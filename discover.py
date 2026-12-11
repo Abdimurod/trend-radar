@@ -56,6 +56,7 @@ TOP7_LANG_PREFIXES = {
     "nb": "Norwegian",
     "nn": "Norwegian",
     "da": "Danish",
+    "fi": "Finnish",
     "pl": "Polish",
     "it": "Italian",
 }
@@ -151,6 +152,7 @@ MIN_VIEWS_BY_LANG = {
     "Swedish": 5_000,
     "Norwegian": 5_000,
     "Danish": 5_000,
+    "Finnish": 5_000,
     "Polish": 30_000,
     "Italian": 30_000,
 }

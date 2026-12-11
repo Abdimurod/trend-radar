@@ -144,5 +144,11 @@
   ["es", "Spanish", "ES", "Psychology & Behavior", "neurociencia habitos mente documental"],
   ["en", "English", "US", "Mystery / UFO", "ancient artifacts scientists cant explain"],
   ["ko", "Korean", "KR", "Science & Space", "우주 미스터리 과학 다큐멘터리"],
-  ["no", "Norwegian", "NO", "Mystery / UFO", "mysterier dokumentar"]
+  ["no", "Norwegian", "NO", "Mystery / UFO", "mysterier dokumentar"],
+  ["fi", "Finnish", "FI", "Documentary / History", "historia dokumentti"],
+  ["fi", "Finnish", "FI", "Mystery / UFO", "ratkaisematon mysteeri dokumentti"],
+  ["fi", "Finnish", "FI", "Finance & Business", "talous historia yritys dokumentti"],
+  ["fi", "Finnish", "FI", "True Crime & Disasters", "rikos katastrofi dokumentti"],
+  ["fi", "Finnish", "FI", "Science & Space", "avaruus tiede mysteeri dokumentti"],
+  ["fi", "Finnish", "FI", "Micro-Niches", "todellinen tarina historia"]
 ]
