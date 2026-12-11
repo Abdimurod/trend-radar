@@ -137,6 +137,47 @@
       margin-top: 2px;
     }
 
+    .quick-picks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .quick-btn {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      text-align: left;
+      padding: 14px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .quick-btn:hover {
+      border-color: var(--above);
+      background: var(--surface-hover);
+    }
+
+    .quick-btn.active {
+      border-color: var(--above);
+      background: rgba(16, 185, 129, 0.14);
+    }
+
+    .quick-title {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .quick-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
     .filters {
       display: flex;
       flex-direction: column;
@@ -478,6 +519,21 @@
       </div>
     </header>
 
+    <section class="quick-picks">
+      <button class="quick-btn" data-quick="best">
+        <span class="quick-title">Eng yaxshi topilmalar</span>
+        <span class="quick-sub">Yangi kanal + 5x obunachi + pul toʻlanadi</span>
+      </button>
+      <button class="quick-btn" data-quick="week">
+        <span class="quick-title">Shu hafta portlaganlar</span>
+        <span class="quick-sub">Kichik kanallar, oxirgi 7 kun</span>
+      </button>
+      <button class="quick-btn" data-quick="all">
+        <span class="quick-title">Hammasi</span>
+        <span class="quick-sub">Barcha filtrlarni tozalash</span>
+      </button>
+    </section>
+
     <section class="filters">
       <div class="filter-row">
         <span class="filter-label">Category</span>
@@ -789,6 +845,53 @@
         .join("");
     }
 
+    function setActive(selector, attr, value) {
+      document.querySelectorAll(selector + " button").forEach((b) => {
+        b.classList.toggle("active", b.dataset[attr] === value);
+      });
+    }
+
+    function applyQuick(kind) {
+      state.category = "All";
+      state.language = "All";
+      state.tier = "all";
+      state.search = "";
+      document.getElementById("searchInput").value = "";
+      if (kind === "best") {
+        state.window = "all";
+        state.preset = "new5xsubs";
+        state.monetizedOnly = true;
+        state.sort = "views_per_sub";
+      } else if (kind === "week") {
+        state.window = "7";
+        state.preset = "live7d";
+        state.monetizedOnly = false;
+        state.sort = "multiplier";
+      } else {
+        state.window = "all";
+        state.preset = "all";
+        state.monetizedOnly = false;
+        state.sort = "multiplier";
+      }
+      setActive("#windowPills", "window", state.window);
+      setActive("#tierPills", "tier", state.tier);
+      setActive("#nichePresetPills", "preset", state.preset);
+      document.getElementById("btnMonetizedOnly").classList.toggle("active", state.monetizedOnly);
+      document.getElementById("sortSelect").value = state.sort;
+      document.querySelectorAll(".quick-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.quick === kind);
+      });
+      if (state.data) {
+        renderCategoryPills(state.data.videos || []);
+        renderLanguagePills(state.data.videos || []);
+        renderVideos();
+      }
+    }
+
+    document.querySelectorAll(".quick-btn").forEach((btn) => {
+      btn.addEventListener("click", () => applyQuick(btn.dataset.quick));
+    });
+
     async function init() {
       try {
         const res = await fetch("./data.json", { cache: "no-store" });
@@ -816,7 +919,12 @@
         renderCategoryPills(data.videos || []);
         renderLanguagePills(data.videos || []);
         renderBaselines(data.channels || []);
-        renderVideos();
+        if (!state.quickApplied) {
+          state.quickApplied = true;
+          applyQuick("best");
+        } else {
+          renderVideos();
+        }
       } catch (err) {
         document.getElementById("updatedAt").textContent = `Failed to load data.json: ${err.message}`;
         document.getElementById("videoGrid").innerHTML = `<div class="empty">Run <code>python fetch.py</code> first to generate <code>data.json</code>.</div>`;
