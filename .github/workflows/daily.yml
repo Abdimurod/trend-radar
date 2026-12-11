@@ -2,7 +2,7 @@ name: Daily Trend Radar Update
 
 on:
   schedule:
-    - cron: '0 4 * * *'
+    - cron: '30 8 * * *'
   workflow_dispatch:
 
 permissions:
@@ -19,6 +19,13 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+
+      - name: Backfill missing languages (if any have 0 channels)
+        continue-on-error: true
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: |
+          python -c "import json, subprocess, sys; chs=json.load(open('channels.json', encoding='utf-8')); have={c.get('language') for c in chs}; want={'pt':'Portuguese','he':'Hebrew','bg':'Bulgarian','hu':'Hungarian','ro':'Romanian','sk':'Slovak'}; miss=[k for k,v in want.items() if v not in have]; print('Missing languages:', miss); sys.exit(0) if not miss else subprocess.run(['python','discover.py','--langs',','.join(miss),'--days','90','--max-subs','100000','--min-duration','600'], check=False)"
 
       - name: Discover new faceless breakouts
         continue-on-error: true
