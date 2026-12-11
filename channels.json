@@ -1,0 +1,1522 @@
+[
+  {
+    "name": "Fern",
+    "handle": "@fern-tv",
+    "url": "https://www.youtube.com/@fern-tv/videos",
+    "category": "Documentary / History",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "RealLifeLore",
+    "handle": "@RealLifeLore",
+    "url": "https://www.youtube.com/@RealLifeLore/videos",
+    "category": "Documentary / History",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "MagnatesMedia",
+    "handle": "@MagnatesMedia",
+    "url": "https://www.youtube.com/@MagnatesMedia/videos",
+    "category": "Documentary / History",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Knowledgia",
+    "handle": "@Knowledgia",
+    "url": "https://www.youtube.com/@Knowledgia/videos",
+    "category": "Documentary / History",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Weird History",
+    "handle": "@WeirdHistory",
+    "url": "https://www.youtube.com/@WeirdHistory/videos",
+    "category": "Documentary / History",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "The Operations Room",
+    "handle": "@TheOperationsRoom",
+    "url": "https://www.youtube.com/@TheOperationsRoom/videos",
+    "category": "Documentary / History",
+    "language": "English",
+    "country": "GB",
+    "enabled": true
+  },
+  {
+    "name": "LEMMiNO",
+    "handle": "@LEMMiNO",
+    "url": "https://www.youtube.com/@LEMMiNO/videos",
+    "category": "Mystery / UFO",
+    "language": "English",
+    "country": "SE",
+    "enabled": true
+  },
+  {
+    "name": "Bedtime Stories",
+    "handle": "@BedtimeStoriesChannel",
+    "url": "https://www.youtube.com/@BedtimeStoriesChannel/videos",
+    "category": "Mystery / UFO",
+    "language": "English",
+    "country": "GB",
+    "enabled": true
+  },
+  {
+    "name": "Barely Sociable",
+    "handle": "@BarelySociable",
+    "url": "https://www.youtube.com/@BarelySociable/videos",
+    "category": "Mystery / UFO",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Nexpo",
+    "handle": "@Nexpo",
+    "url": "https://www.youtube.com/@Nexpo/videos",
+    "category": "Mystery / UFO",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Fascinating Horror",
+    "handle": "@FascinatingHorror",
+    "url": "https://www.youtube.com/@FascinatingHorror/videos",
+    "category": "Mystery / UFO",
+    "language": "English",
+    "country": "GB",
+    "enabled": true
+  },
+  {
+    "name": "Neo",
+    "handle": "@neoexplains",
+    "url": "https://www.youtube.com/@neoexplains/videos",
+    "category": "Mystery / UFO",
+    "language": "English",
+    "country": "DE",
+    "enabled": true
+  },
+  {
+    "name": "Cryton",
+    "handle": "@cryton",
+    "channel_id": "UCb9gttCzPcabOnq1nFYPwsw",
+    "url": "https://www.youtube.com/@cryton/videos",
+    "category": "Mystery / UFO",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Documentary Empire",
+    "handle": "@documentaryempire",
+    "channel_id": "UCZ2MWgBwTbdqRPxjDCypRvg",
+    "url": "https://www.youtube.com/@documentaryempire/videos",
+    "category": "Documentary / History",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Criminally Obsessed",
+    "handle": "@criminallyobsessed",
+    "channel_id": "UCsj4q8PpycUpUgBc6JqE1lg",
+    "url": "https://www.youtube.com/@criminallyobsessed/videos",
+    "category": "Mystery / UFO",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Owens Bible",
+    "handle": "@owensbible",
+    "channel_id": "UCyD2hsqSZvBAsrzLGeyupGg",
+    "url": "https://www.youtube.com/@owensbible/videos",
+    "category": "Mystery / UFO",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Projectionist",
+    "handle": "@the_projectionist",
+    "channel_id": "UCoaU6SfwJOS5rfo6mvSuQtA",
+    "url": "https://www.youtube.com/@the_projectionist/videos",
+    "category": "Documentary / History",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Para Bellum",
+    "handle": "@parabellumhistorychannel",
+    "channel_id": "UCPPrhcXtGR2aMoxrPJRKPLg",
+    "url": "https://www.youtube.com/@parabellumhistorychannel/videos",
+    "category": "Documentary / History",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "War Stories",
+    "handle": "@warstorieschannel",
+    "channel_id": "UC3fOzMSxcmCXZLmAM9vy1IQ",
+    "url": "https://www.youtube.com/@warstorieschannel/videos",
+    "category": "Documentary / History",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "TRUE GLOBE",
+    "handle": "@trueglobe66",
+    "channel_id": "UCSoRPhBTtQ4ntgOj4RA_XqA",
+    "url": "https://www.youtube.com/@trueglobe66/videos",
+    "category": "Documentary / History",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Trace The Globe",
+    "handle": "@tracetheglobe",
+    "channel_id": "UCB0wIGlGpgF-K3RXh7AiP_Q",
+    "url": "https://www.youtube.com/@tracetheglobe/videos",
+    "category": "Documentary / History",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Secret Origins",
+    "handle": "@secretoriginsofficial",
+    "channel_id": "UCxAt0KkZZUxgG3yxl-WDM2A",
+    "url": "https://www.youtube.com/@secretoriginsofficial/videos",
+    "category": "Documentary / History",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "The Paint Explainer",
+    "handle": "@thepaintexplainer",
+    "channel_id": "UCnwUjPK7dXety-AJ4fNw_RQ",
+    "url": "https://www.youtube.com/@thepaintexplainer/videos",
+    "category": "Mystery / UFO",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "The Forgotten",
+    "handle": "@theforgotten-diaries",
+    "channel_id": "UCJnY1BvF8F5s2LDgxZgMxdw",
+    "url": "https://www.youtube.com/@theforgotten-diaries/videos",
+    "category": "Documentary / History",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Le Règlement",
+    "handle": "@lereglement",
+    "channel_id": "UCcqe1EHmdaLVBwfqk5OtmXw",
+    "url": "https://www.youtube.com/@lereglement/videos",
+    "category": "Documentary / History",
+    "language": "French",
+    "country": "FR",
+    "enabled": true
+  },
+  {
+    "name": "Born History",
+    "handle": "@bornhistory-n8v",
+    "channel_id": "UCKiXcD78GU3TgVw-exPRzHQ",
+    "url": "https://www.youtube.com/@bornhistory-n8v/videos",
+    "category": "Documentary / History",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Wild Animals - Animal Documentary",
+    "handle": "@wildanimalsb52",
+    "channel_id": "UCkf4ZhyckqAgr_bf-PPS7jA",
+    "url": "https://www.youtube.com/@wildanimalsb52/videos",
+    "category": "Mystery / UFO",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Easy Documentary",
+    "handle": "@easydocumentary",
+    "channel_id": "UCqD5_a82vcsECJQfmlAoZ-Q",
+    "url": "https://www.youtube.com/@easydocumentary/videos",
+    "category": "Documentary / History",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "My Unreal Planet TV",
+    "handle": "@myunrealplanettv.",
+    "channel_id": "UC0Xq4qcUT1GjcdOX5jYPuBA",
+    "url": "https://www.youtube.com/@myunrealplanettv./videos",
+    "category": "Mystery / UFO",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Clear and Present History",
+    "handle": "@clearpresenthistory",
+    "channel_id": "UC2NvZIJkFixLm_vCltoo1lA",
+    "url": "https://www.youtube.com/@clearpresenthistory/videos",
+    "category": "Documentary / History",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Joe's Sleepy History",
+    "handle": "@joehistorycorner",
+    "channel_id": "UCwzKxv8Dpa1BvxcfMAKUo_g",
+    "url": "https://www.youtube.com/@joehistorycorner/videos",
+    "category": "Documentary / History",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "WUFO Earth",
+    "handle": "@wufoearth",
+    "channel_id": "UCbCb9tjw70AYM4Xp8eEzQWw",
+    "url": "https://www.youtube.com/@wufoearth/videos",
+    "category": "Documentary / History",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "hazards and catastrophes",
+    "handle": "@hazardsandcatastrophes",
+    "channel_id": "UC5WE_bClugxSVG1ENir8qzg",
+    "url": "https://www.youtube.com/@hazardsandcatastrophes/videos",
+    "category": "Documentary / History",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Chris Explains",
+    "handle": "@chris_explainsyt",
+    "channel_id": "UC4flZ-DVneV-yy3Izp4YLzg",
+    "url": "https://www.youtube.com/@chris_explainsyt/videos",
+    "category": "Documentary / History",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "A True Story ",
+    "handle": "@atruestory",
+    "channel_id": "UCfcYpCpAmc9e8WdJyqDUTfg",
+    "url": "https://www.youtube.com/@atruestory/videos",
+    "category": "Documentary / History",
+    "language": "English",
+    "country": "GB",
+    "enabled": true
+  },
+  {
+    "name": "Where on Earth",
+    "handle": "@whereonearth4k",
+    "channel_id": "UC79m58ZoY79og37BhoP3C-g",
+    "url": "https://www.youtube.com/@whereonearth4k/videos",
+    "category": "Documentary / History",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Astraway",
+    "handle": "@astrawayhello",
+    "channel_id": "UCK-SilN5e8UIZ-5mdj1igqA",
+    "url": "https://www.youtube.com/@astrawayhello/videos",
+    "category": "Mystery / UFO",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "WildVerse",
+    "handle": "@wildversechannel",
+    "channel_id": "UCwm2tuDiDGGuULDIx18hEWQ",
+    "url": "https://www.youtube.com/@wildversechannel/videos",
+    "category": "Documentary / History",
+    "language": "English",
+    "country": "NL",
+    "enabled": true
+  },
+  {
+    "name": "Lifeder",
+    "handle": "@lifederhello",
+    "channel_id": "UC-SuHonAEkrikvs2oj7LLXg",
+    "url": "https://www.youtube.com/@lifederhello/videos",
+    "category": "Documentary / History",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "World Tour",
+    "handle": "@world.touryt",
+    "channel_id": "UCaiRK8HOPpj3v-WuUsAFUZg",
+    "url": "https://www.youtube.com/@world.touryt/videos",
+    "category": "Mystery / UFO",
+    "language": "English",
+    "country": "IE",
+    "enabled": true
+  },
+  {
+    "name": "FORGOTTEN HISTORY",
+    "handle": "@forgottenhistorychannel",
+    "channel_id": "UCJ5kKhnQUbZmABUeJJvj9aw",
+    "url": "https://www.youtube.com/@forgottenhistorychannel/videos",
+    "category": "Documentary / History",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "M7 Crime Storytime",
+    "handle": "@m7crimestorytime",
+    "channel_id": "UC7_MOIpN8fn_UZAivnn10_Q",
+    "url": "https://www.youtube.com/@m7crimestorytime/videos",
+    "category": "Mystery / UFO",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "The True Crime Shadow Files",
+    "handle": "@thetruecrimeshadowfiles",
+    "channel_id": "UCLvzGgtxZvTkXT1Tw0yGF9g",
+    "url": "https://www.youtube.com/@thetruecrimeshadowfiles/videos",
+    "category": "Mystery / UFO",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Dead Curious ",
+    "handle": "@deadcuriousstudio",
+    "channel_id": "UCGmbysJQhLK663YVGnjZLmA",
+    "url": "https://www.youtube.com/@deadcuriousstudio/videos",
+    "category": "Mystery / UFO",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Worst Cases",
+    "handle": "@worstcases",
+    "channel_id": "UCgCq0mBLgnCxgymFXY4Mhiw",
+    "url": "https://www.youtube.com/@worstcases/videos",
+    "category": "Mystery / UFO",
+    "language": "English",
+    "country": "AU",
+    "enabled": true
+  },
+  {
+    "name": "History & Civilizations",
+    "handle": "@historycivilisations",
+    "channel_id": "UCkr56dbz1QIuobBPqKSROPw",
+    "url": "https://www.youtube.com/@historycivilisations/videos",
+    "category": "Documentary / History",
+    "language": "French",
+    "country": "FR",
+    "enabled": true
+  },
+  {
+    "name": "abregememe",
+    "handle": "@abregememe",
+    "channel_id": "UC2TH6THJfTO48cgFCatDJsQ",
+    "url": "https://www.youtube.com/@abregememe/videos",
+    "category": "Mystery / UFO",
+    "language": "French",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Alles im Detail",
+    "handle": "@allesimdetail",
+    "channel_id": "UCJzIesMnQsXBwWH763epvLg",
+    "url": "https://www.youtube.com/@allesimdetail/videos",
+    "category": "Documentary / History",
+    "language": "German",
+    "country": "DE",
+    "enabled": true
+  },
+  {
+    "name": "Real History Deutschland",
+    "handle": "@realhistoryde",
+    "channel_id": "UChCW1jnwKnrJDwkSqnakm_g",
+    "url": "https://www.youtube.com/@realhistoryde/videos",
+    "category": "Mystery / UFO",
+    "language": "German",
+    "country": "DE",
+    "enabled": true
+  },
+  {
+    "name": "Real Stories Deutschland",
+    "handle": "@realstoriesde",
+    "channel_id": "UCcHMudRg3_xhJfTGDSRIx1w",
+    "url": "https://www.youtube.com/@realstoriesde/videos",
+    "category": "Mystery / UFO",
+    "language": "German",
+    "country": "DE",
+    "enabled": true
+  },
+  {
+    "name": "世界の裏側ファイル",
+    "handle": "@世界の裏側ファイル",
+    "channel_id": "UC2vvNviMCmRBDs0w4neGZIw",
+    "url": "https://www.youtube.com/@世界の裏側ファイル/videos",
+    "category": "Mystery / UFO",
+    "language": "Japanese",
+    "country": "JP",
+    "enabled": true
+  },
+  {
+    "name": "キリン【考察系youtuber】",
+    "handle": "@キリン考察系youtuber",
+    "channel_id": "UCZ6AXSKWO2AIi5RkSRlPP2A",
+    "url": "https://www.youtube.com/@キリン考察系youtuber/videos",
+    "category": "Mystery / UFO",
+    "language": "Japanese",
+    "country": "JP",
+    "enabled": true
+  },
+  {
+    "name": "奇妙な夜",
+    "handle": "@奇妙な夜",
+    "channel_id": "UCkZ7zMCPzrmTvxNMUiQRcCA",
+    "url": "https://www.youtube.com/@奇妙な夜/videos",
+    "category": "Mystery / UFO",
+    "language": "Japanese",
+    "country": "JP",
+    "enabled": true
+  },
+  {
+    "name": "田中美空のミステリー講座",
+    "handle": "@mystellertanaka",
+    "channel_id": "UCcviD-sN2ozTfLW2fX7pj5A",
+    "url": "https://www.youtube.com/@mystellertanaka/videos",
+    "category": "Documentary / History",
+    "language": "Japanese",
+    "country": "JP",
+    "enabled": true
+  },
+  {
+    "name": "ゆっくりミステリー研究部",
+    "handle": "@yukkuri_sekai",
+    "channel_id": "UCKLuznernYnTvcg8Ezz56YA",
+    "url": "https://www.youtube.com/@yukkuri_sekai/videos",
+    "category": "Documentary / History",
+    "language": "Japanese",
+    "country": "JP",
+    "enabled": true
+  },
+  {
+    "name": "교양 Voyage",
+    "handle": "@교양봐야지",
+    "channel_id": "UCe8HrlhMkYlQ_61EjrrQlHw",
+    "url": "https://www.youtube.com/@교양봐야지/videos",
+    "category": "Documentary / History",
+    "language": "Korean",
+    "country": "KR",
+    "enabled": true
+  },
+  {
+    "name": "웅달 책방",
+    "handle": "@woong-dal",
+    "channel_id": "UCbOIEn95Rvnk97KRtSFqvbQ",
+    "url": "https://www.youtube.com/@woong-dal/videos",
+    "category": "Documentary / History",
+    "language": "Korean",
+    "country": "KR",
+    "enabled": true
+  },
+  {
+    "name": "책과삶",
+    "handle": "@책과삶",
+    "channel_id": "UCgUaqrLRGLL-dHislR1e2TA",
+    "url": "https://www.youtube.com/@책과삶/videos",
+    "category": "Documentary / History",
+    "language": "Korean",
+    "country": "KR",
+    "enabled": true
+  },
+  {
+    "name": "México Desprotegido",
+    "handle": "@mexicodesprotegido",
+    "channel_id": "UC14G60GxHcX8SQYc2eo5b_w",
+    "url": "https://www.youtube.com/@mexicodesprotegido/videos",
+    "category": "Documentary / History",
+    "language": "Spanish",
+    "country": "MX",
+    "enabled": true
+  },
+  {
+    "name": "Unseen Español",
+    "handle": "@unseenespanol",
+    "channel_id": "UCodA_xWvUJzwBprIe5PyaXA",
+    "url": "https://www.youtube.com/@unseenespanol/videos",
+    "category": "Mystery / UFO",
+    "language": "Spanish",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Sin Coordenadas",
+    "handle": "@sincoordenadas-i5v",
+    "channel_id": "UCnIpkOAIMk5pfhHxIIuwa1g",
+    "url": "https://www.youtube.com/@sincoordenadas-i5v/videos",
+    "category": "Documentary / History",
+    "language": "Spanish",
+    "country": "ES",
+    "enabled": true
+  },
+  {
+    "name": "EVIDENCIA INCOMPLETA",
+    "handle": "@evidenciaincompleta",
+    "channel_id": "UCN5oY3KY8yi6Fgh42JYNrng",
+    "url": "https://www.youtube.com/@evidenciaincompleta/videos",
+    "category": "Mystery / UFO",
+    "language": "Spanish",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Ment3curiosa🧠",
+    "handle": "@ment3curiosa-m2e",
+    "channel_id": "UCZToD_4gXxjN_3yhA5sdULg",
+    "url": "https://www.youtube.com/@ment3curiosa-m2e/videos",
+    "category": "Mystery / UFO",
+    "language": "Spanish",
+    "country": "MX",
+    "enabled": true
+  },
+  {
+    "name": "Donkere Eeuwen",
+    "handle": "@donkereeeuwen",
+    "channel_id": "UCm8JbRcKBlphyyBHX6btxCw",
+    "url": "https://www.youtube.com/@donkereeeuwen/videos",
+    "category": "Documentary / History",
+    "language": "Dutch",
+    "country": "NL",
+    "enabled": true
+  },
+  {
+    "name": "Kronieken van het Front",
+    "handle": "@kroniekenvanhetfront",
+    "channel_id": "UCwn2Uso80wt5EPYIE-6pmKA",
+    "url": "https://www.youtube.com/@kroniekenvanhetfront/videos",
+    "category": "Documentary / History",
+    "language": "Dutch",
+    "country": "NL",
+    "enabled": true
+  },
+  {
+    "name": "ChristendomNL",
+    "handle": "@christendomnl",
+    "channel_id": "UCXCzJNiszpEa1DsMjKCp-yA",
+    "url": "https://www.youtube.com/@christendomnl/videos",
+    "category": "Documentary / History",
+    "language": "Dutch",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "The Dream Vault",
+    "handle": "@thedreamvault26",
+    "channel_id": "UC0cupCjIYMiXcJ70-lc9OKQ",
+    "url": "https://www.youtube.com/@thedreamvault26/videos",
+    "category": "Mystery / UFO",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Voyages du bout du monde",
+    "handle": "@voyagesduboutdumonde",
+    "channel_id": "UCK7rnpoqJe3hlGpW83uCqmA",
+    "url": "https://www.youtube.com/@voyagesduboutdumonde/videos",
+    "category": "Documentary / History",
+    "language": "French",
+    "country": "FR",
+    "enabled": true
+  },
+  {
+    "name": "Notre Histoire",
+    "handle": "@notrehistoiredoc",
+    "channel_id": "UCeLnsoEsuM4rWzzCU9RIlPQ",
+    "url": "https://www.youtube.com/@notrehistoiredoc/videos",
+    "category": "Documentary / History",
+    "language": "French",
+    "country": "FR",
+    "enabled": true
+  },
+  {
+    "name": "AabyssalCulture",
+    "handle": "@aabyssal",
+    "channel_id": "UCo2SymEsztW-Y0ombqc4pRg",
+    "url": "https://www.youtube.com/@aabyssal/videos",
+    "category": "Documentary / History",
+    "language": "French",
+    "country": "FR",
+    "enabled": true
+  },
+  {
+    "name": "World View - Civilisations",
+    "handle": "@civilisationstv",
+    "channel_id": "UCPx77MfW_cfPg_-Wi_lJTpQ",
+    "url": "https://www.youtube.com/@civilisationstv/videos",
+    "category": "Documentary / History",
+    "language": "French",
+    "country": "FR",
+    "enabled": true
+  },
+  {
+    "name": "KERNEN",
+    "handle": "@kernendk",
+    "channel_id": "UCRx8qEnpiHuRC31ZUt6BXPw",
+    "url": "https://www.youtube.com/@kernendk/videos",
+    "category": "Documentary / History",
+    "language": "Danish",
+    "country": "DK",
+    "enabled": true
+  },
+  {
+    "name": "Top 5 Unknowns På dansk",
+    "handle": "@top5unknowns_da",
+    "channel_id": "UCJOqaiTd-6zYPMhthYBzV6Q",
+    "url": "https://www.youtube.com/@top5unknowns_da/videos",
+    "category": "Mystery / UFO",
+    "language": "Danish",
+    "country": "DK",
+    "enabled": true
+  },
+  {
+    "name": "Mester Utrolig",
+    "handle": "@mesterutrolig",
+    "channel_id": "UCCQN1_GHM_NyIVnI43fSxZA",
+    "url": "https://www.youtube.com/@mesterutrolig/videos",
+    "category": "Mystery / UFO",
+    "language": "Danish",
+    "country": "DK",
+    "enabled": true
+  },
+  {
+    "name": "Kejseren",
+    "handle": "@kejserenselv",
+    "channel_id": "UCmC4p84zvPp4NxumdOXHsBA",
+    "url": "https://www.youtube.com/@kejserenselv/videos",
+    "category": "Documentary / History",
+    "language": "Danish",
+    "country": "DK",
+    "enabled": true
+  },
+  {
+    "name": "Hidden Truths",
+    "handle": "@hiddentruths9",
+    "channel_id": "UCyGxH1NyzDSt-qdCKEGXggA",
+    "url": "https://www.youtube.com/@hiddentruths9/videos",
+    "category": "Documentary / History",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Ancient City Reconstruction",
+    "handle": "@ancientcityreconstruction",
+    "channel_id": "UC7ri1fY6DWhij2CsXjwhasg",
+    "url": "https://www.youtube.com/@ancientcityreconstruction/videos",
+    "category": "Mystery / UFO",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Arsenale Tattico",
+    "handle": "@takasi-y6g",
+    "channel_id": "UCrGEbHnh1AlT1v1vNKlHCVQ",
+    "url": "https://www.youtube.com/@takasi-y6g/videos",
+    "category": "Documentary / History",
+    "language": "Italian",
+    "country": "IT",
+    "enabled": true
+  },
+  {
+    "name": "Misteri della Storia",
+    "handle": "@misteridellastoria-z9c",
+    "channel_id": "UC_nymXk2a0BQorRxeINNA8A",
+    "url": "https://www.youtube.com/@misteridellastoria-z9c/videos",
+    "category": "Mystery / UFO",
+    "language": "Italian",
+    "country": "IT",
+    "enabled": true
+  },
+  {
+    "name": "Er3bus",
+    "handle": "@erb_us",
+    "channel_id": "UCNnaL50ufN4tW_e69ngpXgA",
+    "url": "https://www.youtube.com/@erb_us/videos",
+    "category": "Mystery / UFO",
+    "language": "Italian",
+    "country": "IE",
+    "enabled": true
+  },
+  {
+    "name": "Der Panzer Norsk",
+    "handle": "@derpanzernorsk",
+    "channel_id": "UCmEbHM2eMg_jO45vDPmipaA",
+    "url": "https://www.youtube.com/@derpanzernorsk/videos",
+    "category": "Documentary / History",
+    "language": "Norwegian",
+    "country": "NO",
+    "enabled": true
+  },
+  {
+    "name": "Dziwny Glob",
+    "handle": "@dziwnyglob",
+    "channel_id": "UCBUqXin7qURwJGmpmU_LrUA",
+    "url": "https://www.youtube.com/@dziwnyglob/videos",
+    "category": "Documentary / History",
+    "language": "Polish",
+    "country": "PL",
+    "enabled": true
+  },
+  {
+    "name": "Niezbadane Zakątki",
+    "handle": "@niezbadanezakatki",
+    "channel_id": "UCxaHx1dnpYVqrnN7Mqj-f7w",
+    "url": "https://www.youtube.com/@niezbadanezakatki/videos",
+    "category": "Documentary / History",
+    "language": "Polish",
+    "country": "PL",
+    "enabled": true
+  },
+  {
+    "name": "Cannal 2",
+    "handle": "@marek2255-d3m",
+    "channel_id": "UCf-YQBL-6hMr7E2yjfd5a8g",
+    "url": "https://www.youtube.com/@marek2255-d3m/videos",
+    "category": "Documentary / History",
+    "language": "Polish",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Orígenes Secretos",
+    "handle": "@origenessecretos1",
+    "channel_id": "UCc-Pm1cEV1ocMn4NG8x-SPQ",
+    "url": "https://www.youtube.com/@origenessecretos1/videos",
+    "category": "Documentary / History",
+    "language": "Spanish",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Cábala Explicada",
+    "handle": "@cabalaexplicada",
+    "channel_id": "UCntCEGx_g2JK0gqoD4d1dyQ",
+    "url": "https://www.youtube.com/@cabalaexplicada/videos",
+    "category": "Documentary / History",
+    "language": "Spanish",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Levande Ruiner",
+    "handle": "@levande_ruiner",
+    "channel_id": "UCS3pMCHSynaE-1PP3swnumQ",
+    "url": "https://www.youtube.com/@levande_ruiner/videos",
+    "category": "Documentary / History",
+    "language": "Swedish",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "North 02",
+    "handle": "@NORTH02",
+    "url": "https://www.youtube.com/@NORTH02/videos",
+    "category": "Human History",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Fall of Civilizations",
+    "handle": "@FallofCivilizations",
+    "url": "https://www.youtube.com/@FallofCivilizations/videos",
+    "category": "Human History",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "History Time",
+    "handle": "@HistoryTime",
+    "url": "https://www.youtube.com/@HistoryTime/videos",
+    "category": "Human History",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Ancient Americas",
+    "handle": "@AncientAmericas",
+    "url": "https://www.youtube.com/@AncientAmericas/videos",
+    "category": "Human History",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Kings and Generals",
+    "handle": "@KingsandGenerals",
+    "url": "https://www.youtube.com/@KingsandGenerals/videos",
+    "category": "Human History",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Voices of the Past",
+    "handle": "@VoicesofthePast",
+    "url": "https://www.youtube.com/@VoicesofthePast/videos",
+    "category": "Human History",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Historia Civilis",
+    "handle": "@HistoriaCivilis",
+    "url": "https://www.youtube.com/@HistoriaCivilis/videos",
+    "category": "Human History",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "History Dose",
+    "handle": "@HistoryDose",
+    "url": "https://www.youtube.com/@HistoryDose/videos",
+    "category": "Human History",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Lore Explained",
+    "handle": "@theloreexplains",
+    "channel_id": "UCBQ0JNXTJeYXDJRrxGfyl1w",
+    "url": "https://www.youtube.com/@theloreexplains/videos",
+    "category": "Human History",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Ink Explainer",
+    "handle": "@inkexplainer96",
+    "channel_id": "UCpgrEMx8diLrw7YNQ6r3uUw",
+    "url": "https://www.youtube.com/@inkexplainer96/videos",
+    "category": "Human History",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "AI Architectural Dreams",
+    "handle": "@aiarchitecturaldreams",
+    "channel_id": "UC9FvMLb72ISqRTVON24UvxA",
+    "url": "https://www.youtube.com/@aiarchitecturaldreams/videos",
+    "category": "Human History",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Zenn",
+    "handle": "@zenn0009",
+    "channel_id": "UCK8TbMQGDbB94EOR3aGJo3Q",
+    "url": "https://www.youtube.com/@zenn0009/videos",
+    "category": "Human History",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Kurzgesagt – In a Nutshell",
+    "handle": "@kurzgesagt",
+    "channel_id": "UCsXVk37bltHxD1rDPwtNM8Q",
+    "url": "https://www.youtube.com/@kurzgesagt/videos",
+    "category": "Human History",
+    "language": "English",
+    "country": "DE",
+    "enabled": true
+  },
+  {
+    "name": "New Travel Insight",
+    "handle": "@newtravelinsight",
+    "channel_id": "UCe8G9fApuCUh7dQr95UWhag",
+    "url": "https://www.youtube.com/@newtravelinsight/videos",
+    "category": "Human History",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Nils History",
+    "handle": "@itsnilsstory",
+    "channel_id": "UC-CzFjDbVlqH_mHK-oBy45Q",
+    "url": "https://www.youtube.com/@itsnilsstory/videos",
+    "category": "Human History",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Historically",
+    "handle": "@heyhistorically",
+    "channel_id": "UCoZd78hRUdxxsuGiABuHF_A",
+    "url": "https://www.youtube.com/@heyhistorically/videos",
+    "category": "Human History",
+    "language": "English",
+    "country": "NL",
+    "enabled": true
+  },
+  {
+    "name": "Archives des Premiers Humains",
+    "handle": "@archivesdespremiershumains",
+    "channel_id": "UCk4925MZ89hABxnjJgIUJdQ",
+    "url": "https://www.youtube.com/@archivesdespremiershumains/videos",
+    "category": "Human History",
+    "language": "French",
+    "country": "FR",
+    "enabled": true
+  },
+  {
+    "name": "Decouverte avec Noé",
+    "handle": "@decouverteavecnoe",
+    "channel_id": "UCcIFA2uuLF6jfF9tAe_RIFA",
+    "url": "https://www.youtube.com/@decouverteavecnoe/videos",
+    "category": "Human History",
+    "language": "French",
+    "country": "FR",
+    "enabled": true
+  },
+  {
+    "name": "Secrets de l'Antiquité",
+    "handle": "@leodupont-u9b",
+    "channel_id": "UCZ8SoXFLVIpLHe-mn9tjckA",
+    "url": "https://www.youtube.com/@leodupont-u9b/videos",
+    "category": "Human History",
+    "language": "French",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Les Récits Endormis",
+    "handle": "@lesrecitsendormis",
+    "channel_id": "UC9WV2eX5NfFWKikoYSHu9rA",
+    "url": "https://www.youtube.com/@lesrecitsendormis/videos",
+    "category": "Human History",
+    "language": "French",
+    "country": "FR",
+    "enabled": true
+  },
+  {
+    "name": "Strictement",
+    "handle": "@strictement88",
+    "channel_id": "UChLopMuZszYSE2bLWdAyDFg",
+    "url": "https://www.youtube.com/@strictement88/videos",
+    "category": "Human History",
+    "language": "French",
+    "country": "FR",
+    "enabled": true
+  },
+  {
+    "name": "Au-delà de toute compréhension",
+    "handle": "@lombredudoutel",
+    "channel_id": "UCqOanFv7TeRi1ULTQWb0YHA",
+    "url": "https://www.youtube.com/@lombredudoutel/videos",
+    "category": "Human History",
+    "language": "French",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Le Labo de la Curiosité",
+    "handle": "@lelabodelacuriosite",
+    "channel_id": "UCYIwBvHQFNQ_w9q0KdWHxFA",
+    "url": "https://www.youtube.com/@lelabodelacuriosite/videos",
+    "category": "Human History",
+    "language": "French",
+    "country": "FR",
+    "enabled": true
+  },
+  {
+    "name": "Fundstelle",
+    "handle": "@fund-stelle",
+    "channel_id": "UCvTsAPgPqNwP2mdlIw6aqBA",
+    "url": "https://www.youtube.com/@fund-stelle/videos",
+    "category": "Human History",
+    "language": "German",
+    "country": "AT",
+    "enabled": true
+  },
+  {
+    "name": "Planet Urzeit",
+    "handle": "@planeturzeit",
+    "channel_id": "UCol9fCzS886kHV5dmPI6F1A",
+    "url": "https://www.youtube.com/@planeturzeit/videos",
+    "category": "Human History",
+    "language": "German",
+    "country": "DE",
+    "enabled": true
+  },
+  {
+    "name": "Urzeit Geschichte",
+    "handle": "@urzeitgeschichte",
+    "channel_id": "UCKC1f4XlUc47GD14j84mLAQ",
+    "url": "https://www.youtube.com/@urzeitgeschichte/videos",
+    "category": "Human History",
+    "language": "German",
+    "country": "DE",
+    "enabled": true
+  },
+  {
+    "name": "Alte Zeiten",
+    "handle": "@altezeiten-h7i",
+    "channel_id": "UCZLjWAT3GcOXpVbph4ntODw",
+    "url": "https://www.youtube.com/@altezeiten-h7i/videos",
+    "category": "Human History",
+    "language": "German",
+    "country": "DE",
+    "enabled": true
+  },
+  {
+    "name": "Schatten der Geschichte ",
+    "handle": "@schatten-der-geschichte",
+    "channel_id": "UC2TB-rmXeVvB4IJcj21nN2Q",
+    "url": "https://www.youtube.com/@schatten-der-geschichte/videos",
+    "category": "Human History",
+    "language": "German",
+    "country": "DE",
+    "enabled": true
+  },
+  {
+    "name": "The Lost World",
+    "handle": "@the-lost-world-aura",
+    "channel_id": "UCiqqCP-lTnNv0Jm0GyiDSNg",
+    "url": "https://www.youtube.com/@the-lost-world-aura/videos",
+    "category": "Human History",
+    "language": "Spanish",
+    "country": "ES",
+    "enabled": true
+  },
+  {
+    "name": "DatoTerra",
+    "handle": "@datoterra",
+    "channel_id": "UCYh_aOdSTEJ--hw3z8O88mA",
+    "url": "https://www.youtube.com/@datoterra/videos",
+    "category": "Human History",
+    "language": "Spanish",
+    "country": "ES",
+    "enabled": true
+  },
+  {
+    "name": "Prehistoria en Español TV",
+    "handle": "@prehistoriaenespanoltv",
+    "channel_id": "UC1a-O_Air_DBnrsds_u8-cg",
+    "url": "https://www.youtube.com/@prehistoriaenespanoltv/videos",
+    "category": "Human History",
+    "language": "Spanish",
+    "country": "ES",
+    "enabled": true
+  },
+  {
+    "name": "WUFO Español",
+    "handle": "@wufoes",
+    "channel_id": "UCwj0s7w_YT9aqbmNDfBOgBA",
+    "url": "https://www.youtube.com/@wufoes/videos",
+    "category": "Human History",
+    "language": "Spanish",
+    "country": "MX",
+    "enabled": true
+  },
+  {
+    "name": "Tiempos Antiguos",
+    "handle": "@tiemposantiguos-l9s",
+    "channel_id": "UCQSiOPL4a-SCbdKAvk8r59A",
+    "url": "https://www.youtube.com/@tiemposantiguos-l9s/videos",
+    "category": "Human History",
+    "language": "Spanish",
+    "country": "ES",
+    "enabled": true
+  },
+  {
+    "name": "Mr. Prehistoria",
+    "handle": "@mr.prehistoria",
+    "channel_id": "UCTWJYyglMopOQ1eCZhIguHg",
+    "url": "https://www.youtube.com/@mr.prehistoria/videos",
+    "category": "Human History",
+    "language": "Spanish",
+    "country": "ES",
+    "enabled": true
+  },
+  {
+    "name": "Academia Play",
+    "handle": "@academiaplay",
+    "channel_id": "UCv05qOuJ6Igbe-EyQibJgwQ",
+    "url": "https://www.youtube.com/@academiaplay/videos",
+    "category": "Human History",
+    "language": "Spanish",
+    "country": "ES",
+    "enabled": true
+  },
+  {
+    "name": "Planeta Antiguo",
+    "handle": "@planeta_antiguo",
+    "channel_id": "UCOQZ1ttGp87vmKqoVzcDKlg",
+    "url": "https://www.youtube.com/@planeta_antiguo/videos",
+    "category": "Human History",
+    "language": "Spanish",
+    "country": "ES",
+    "enabled": true
+  },
+  {
+    "name": "BTN - Historia",
+    "handle": "@btndocumentaries",
+    "channel_id": "UCL01QG9rG7Nvv5OBRZ7P-Fg",
+    "url": "https://www.youtube.com/@btndocumentaries/videos",
+    "category": "Human History",
+    "language": "Spanish",
+    "country": "ES",
+    "enabled": true
+  },
+  {
+    "name": "Dybden",
+    "handle": "@dybden",
+    "channel_id": "UCiRSQHqKuLxGLBatMxdpuAg",
+    "url": "https://www.youtube.com/@dybden/videos",
+    "category": "Documentary / History",
+    "language": "Danish",
+    "country": "DK",
+    "enabled": true
+  },
+  {
+    "name": "Rovine viventi",
+    "handle": "@rovineviventi",
+    "channel_id": "UCC8U8tNkdakq_YqJ2DP1ymA",
+    "url": "https://www.youtube.com/@rovineviventi/videos",
+    "category": "Documentary / History",
+    "language": "Italian",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "그날의스케치",
+    "handle": "@그날의스케치",
+    "channel_id": "UCO5aiz35vRY7CFoxf2dA8QQ",
+    "url": "https://www.youtube.com/@그날의스케치/videos",
+    "category": "Mystery / UFO",
+    "language": "Korean",
+    "country": "KR",
+    "enabled": true
+  },
+  {
+    "name": "오컬트 메멘토",
+    "handle": "@occult_memento",
+    "channel_id": "UC1JFSefTSN-t0h_hVwinnGw",
+    "url": "https://www.youtube.com/@occult_memento/videos",
+    "category": "Documentary / History",
+    "language": "Korean",
+    "country": "KR",
+    "enabled": true
+  },
+  {
+    "name": "왕조의 비밀",
+    "handle": "@sdethj",
+    "channel_id": "UC9XYekUYUfZ_rl2Fb9C-7Bg",
+    "url": "https://www.youtube.com/@sdethj/videos",
+    "category": "Documentary / History",
+    "language": "Korean",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Medieval Times",
+    "handle": "@medievaltimesdiscover",
+    "channel_id": "UCTiyJ3T91ENV2ay1uQd0AYg",
+    "url": "https://www.youtube.com/@medievaltimesdiscover/videos",
+    "category": "Military & Geopolitics",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "The Human Mind ",
+    "handle": "@thehumancodeproject-y4z",
+    "channel_id": "UCEgdesviPxalRyP2_ZbsGRw",
+    "url": "https://www.youtube.com/@thehumancodeproject-y4z/videos",
+    "category": "Psychology & Behavior",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Sarah Johnson",
+    "handle": "@sarahjohnson-b7d",
+    "channel_id": "UClW98ec3oye5Lr6DeFWY58A",
+    "url": "https://www.youtube.com/@sarahjohnson-b7d/videos",
+    "category": "Finance & Business",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Pensioners First UK",
+    "handle": "@pensionersfirst_uk",
+    "channel_id": "UC0S6MH5KJ4OtFTgDEHjBCsw",
+    "url": "https://www.youtube.com/@pensionersfirst_uk/videos",
+    "category": "Finance & Business",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Favoree",
+    "handle": "@favoree-io",
+    "channel_id": "UCfmonrQgBkMWoFcIKXtJjUg",
+    "url": "https://www.youtube.com/@favoree-io/videos",
+    "category": "Finance & Business",
+    "language": "English",
+    "country": "FR",
+    "enabled": true
+  },
+  {
+    "name": "Science Nocturne",
+    "handle": "@sciencenocturne_1",
+    "channel_id": "UCiwhaM_3EIMBVIqd0GoQPIQ",
+    "url": "https://www.youtube.com/@sciencenocturne_1/videos",
+    "category": "Science & Space",
+    "language": "French",
+    "country": "FR",
+    "enabled": true
+  },
+  {
+    "name": "Earth Stories Deutschland",
+    "handle": "@earthstoriesde",
+    "channel_id": "UCUc4Jx7Dr6XHdAexTuLmvnw",
+    "url": "https://www.youtube.com/@earthstoriesde/videos",
+    "category": "Science & Space",
+    "language": "German",
+    "country": "DE",
+    "enabled": true
+  },
+  {
+    "name": "Hyper Velocity",
+    "handle": "@nextflowtech-k7f",
+    "channel_id": "UCt_oRSX72MKWwUvs7WrnPiw",
+    "url": "https://www.youtube.com/@nextflowtech-k7f/videos",
+    "category": "Micro-Niches",
+    "language": "English",
+    "country": "CL",
+    "enabled": true
+  },
+  {
+    "name": "Tribal Legends",
+    "handle": "@triballegends33",
+    "channel_id": "UCQZrFQSyCwKCReA0WSiJAkg",
+    "url": "https://www.youtube.com/@triballegends33/videos",
+    "category": "Micro-Niches",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "AllThingsAfro",
+    "handle": "@allthingsafro",
+    "channel_id": "UCoEA4206emT0YghI8vnyG1A",
+    "url": "https://www.youtube.com/@allthingsafro/videos",
+    "category": "Micro-Niches",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Guitar Assembly",
+    "handle": "@guitarassemblyyt",
+    "channel_id": "UCdWR7mvOT8lIXE2Pn1lnz4w",
+    "url": "https://www.youtube.com/@guitarassemblyyt/videos",
+    "category": "Micro-Niches",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Toron - Histoires Tech & Business",
+    "handle": "@toronhtb",
+    "channel_id": "UCmm1TB9kqEqEKKxvMy6AJSw",
+    "url": "https://www.youtube.com/@toronhtb/videos",
+    "category": "Finance & Business",
+    "language": "French",
+    "country": "FR",
+    "enabled": true
+  },
+  {
+    "name": "Du mauvais côté de la loi",
+    "handle": "@dumauvaiscotedelaloi",
+    "channel_id": "UCYjiSyCdAAcRKefqClhUe2A",
+    "url": "https://www.youtube.com/@dumauvaiscotedelaloi/videos",
+    "category": "Micro-Niches",
+    "language": "French",
+    "country": "FR",
+    "enabled": true
+  },
+  {
+    "name": "Récit Mafieux",
+    "handle": "@recitmafieux",
+    "channel_id": "UCWHkWmHloJHdr7BM41qFE3w",
+    "url": "https://www.youtube.com/@recitmafieux/videos",
+    "category": "Micro-Niches",
+    "language": "French",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Aletheia Logos",
+    "handle": "@obmutescere",
+    "channel_id": "UCBYqUQmeXNy94ilHRR3P1AQ",
+    "url": "https://www.youtube.com/@obmutescere/videos",
+    "category": "Micro-Niches",
+    "language": "French",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Brain & Behavior",
+    "handle": "@geraldhuther-v9x",
+    "channel_id": "UC3cIpLQypV40N5QaK1ICbdQ",
+    "url": "https://www.youtube.com/@geraldhuther-v9x/videos",
+    "category": "Psychology & Behavior",
+    "language": "German",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "¿Quién Fue Realmente?",
+    "handle": "@quienfuerealmente",
+    "channel_id": "UC-eEqahk-ysGPwSMSOVN0lQ",
+    "url": "https://www.youtube.com/@quienfuerealmente/videos",
+    "category": "Micro-Niches",
+    "language": "Spanish",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Historias de hechos reales ",
+    "handle": "@historiasdehechosreales-b3x",
+    "channel_id": "UC-1Gtm_hTMBDYhhPe2qho5w",
+    "url": "https://www.youtube.com/@historiasdehechosreales-b3x/videos",
+    "category": "Micro-Niches",
+    "language": "Spanish",
+    "country": "AR",
+    "enabled": true
+  },
+  {
+    "name": "Sigloteca",
+    "handle": "@sigloteca",
+    "channel_id": "UCQCN2KxDf-TYFiMXLNScVCg",
+    "url": "https://www.youtube.com/@sigloteca/videos",
+    "category": "Micro-Niches",
+    "language": "Spanish",
+    "country": "ES",
+    "enabled": true
+  },
+  {
+    "name": "EL ORIGEN",
+    "handle": "@elorigen_es",
+    "channel_id": "UC25qgftg1KoQBA4AkKjDZzQ",
+    "url": "https://www.youtube.com/@elorigen_es/videos",
+    "category": "Micro-Niches",
+    "language": "Spanish",
+    "country": "ES",
+    "enabled": true
+  },
+  {
+    "name": "Expedientes de la Mafia",
+    "handle": "@expedientesdelamafia",
+    "channel_id": "UCvpn5preGjK51IwcWM-io7w",
+    "url": "https://www.youtube.com/@expedientesdelamafia/videos",
+    "category": "Micro-Niches",
+    "language": "Spanish",
+    "country": "CO",
+    "enabled": true
+  },
+  {
+    "name": "La Era del Hampa",
+    "handle": "@laeradelhampa",
+    "channel_id": "UCLnEgCMtOrp6zPA1OLrtmTA",
+    "url": "https://www.youtube.com/@laeradelhampa/videos",
+    "category": "Micro-Niches",
+    "language": "Spanish",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Fronteras de Polvo",
+    "handle": "@fronterasdepolvo",
+    "channel_id": "UC4BhdW87OFh2XLnLDNeO4Sw",
+    "url": "https://www.youtube.com/@fronterasdepolvo/videos",
+    "category": "Micro-Niches",
+    "language": "Spanish",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "DonovilDoc - Desclasificando",
+    "handle": "@donovildoc",
+    "channel_id": "UCfxN55DS2V6O9l5s0Lz-ARQ",
+    "url": "https://www.youtube.com/@donovildoc/videos",
+    "category": "Micro-Niches",
+    "language": "Spanish",
+    "country": "CO",
+    "enabled": true
+  },
+  {
+    "name": "Crónicas del Hampa",
+    "handle": "@cronicasdelhampaa",
+    "channel_id": "UCnDAf7CxFjXukpmiPqgX7Eg",
+    "url": "https://www.youtube.com/@cronicasdelhampaa/videos",
+    "category": "Micro-Niches",
+    "language": "Spanish",
+    "country": "",
+    "enabled": true
+  }
+]

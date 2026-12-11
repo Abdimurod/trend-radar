@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YouTube Trend Radar</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --surface: #131823;
+      --surface-hover: #192030;
+      --border: #232c3d;
+      --text: #eef2f7;
+      --muted: #93a1b7;
+      --accent: #3b82f6;
+      --monster: #ec4899;
+      --super: #a855f7;
+      --mega: #ef4444;
+      --viral: #f59e0b;
+      --above: #10b981;
+      --normal: #64748b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand .subtitle {
+      margin-top: 4px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .brand-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .action-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .action-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: var(--surface-hover);
+    }
+
+    .action-btn.hunt {
+      background: rgba(16, 185, 129, 0.15);
+      border-color: rgba(16, 185, 129, 0.55);
+      color: #34d399;
+    }
+
+    .action-btn.hunt:hover:not(:disabled) {
+      background: #10b981;
+      color: #052e16;
+      border-color: #10b981;
+    }
+
+    .action-btn:disabled {
+      opacity: 0.55;
+      cursor: wait;
+    }
+
+    .job-status {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .kpis {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .kpi-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 14px;
+      min-width: 105px;
+    }
+
+    .kpi-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .kpi-val {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .filters {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .filter-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      min-width: 78px;
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill-btn {
+      background: #0f141e;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      color: var(--text);
+      border-color: #394865;
+    }
+
+    .pill-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .pill-btn.pill-live {
+      border-color: rgba(16, 185, 129, 0.55);
+      color: #34d399;
+    }
+
+    .pill-btn.pill-live.active {
+      background: #10b981;
+      color: #052e16;
+      border-color: #10b981;
+    }
+
+    .controls-right {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-left: auto;
+      width: 100%;
+    }
+
+    @media (min-width: 820px) {
+      .controls-right {
+        width: auto;
+      }
+    }
+
+    input[type="search"],
+    select {
+      background: #0f141e;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.85rem;
+      outline: none;
+    }
+
+    input[type="search"] {
+      flex: 1 1 200px;
+      min-width: 0;
+    }
+
+    input[type="search"]:focus,
+    select:focus {
+      border-color: var(--accent);
+    }
+
+    .results-meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 640px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: #3b4b68;
+      background: var(--surface-hover);
+    }
+
+    .thumb-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #07090d;
+      overflow: hidden;
+    }
+
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .badge-mult {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    }
+
+    .tier-monster {
+      background: linear-gradient(135deg, #ec4899, #f59e0b);
+      color: #ffffff;
+      box-shadow: 0 0 14px rgba(236, 72, 153, 0.65);
+    }
+    .tier-super { background: var(--super); color: #ffffff; }
+    .tier-mega { background: var(--mega); }
+    .tier-viral { background: var(--viral); color: #111827; }
+    .tier-above { background: var(--above); color: #052e16; }
+    .tier-normal { background: rgba(15, 23, 42, 0.88); border: 1px solid #475569; }
+
+    .badge-dur {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(0, 0, 0, 0.82);
+      color: #f8fafc;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .card-body {
+      padding: 12px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .card-title {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.96rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-title:hover {
+      color: #93c5fd;
+    }
+
+    .card-channel {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .cat-tag {
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #0f141e;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .stats-row {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      font-size: 0.78rem;
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 0.7rem;
+    }
+
+    .stat-val {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    details.baselines {
+      margin-top: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+    }
+
+    details.baselines summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    th {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .status-ok { color: #34d399; font-weight: 600; }
+    .status-err { color: #f87171; font-weight: 600; }
+
+    .empty {
+      padding: 40px 16px;
+      text-align: center;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>YouTube Trend Radar</h1>
+        <div class="subtitle" id="updatedAt">Loading data.json...</div>
+        <div class="brand-actions">
+          <button class="action-btn hunt" id="btnHunt">Hunt New Niches</button>
+          <button class="action-btn" id="btnRefresh">Refresh</button>
+          <span class="job-status" id="jobStatus"></span>
+        </div>
+      </div>
+      <div class="kpis">
+        <div class="kpi-pill">
+          <div class="kpi-label">Channels</div>
+          <div class="kpi-val" id="kpiChannels">-</div>
+        </div>
+        <div class="kpi-pill">
+          <div class="kpi-label">Monetized</div>
+          <div class="kpi-val" id="kpiMonetized" style="color: var(--above)">-</div>
+        </div>
+        <div class="kpi-pill">
+          <div class="kpi-label">Videos</div>
+          <div class="kpi-val" id="kpiVideos">-</div>
+        </div>
+        <div class="kpi-pill">
+          <div class="kpi-label">5x+</div>
+          <div class="kpi-val" id="kpiX5" style="color: var(--mega)">-</div>
+        </div>
+        <div class="kpi-pill">
+          <div class="kpi-label">10x+</div>
+          <div class="kpi-val" id="kpiX10" style="color: var(--super)">-</div>
+        </div>
+        <div class="kpi-pill">
+          <div class="kpi-label">50x+</div>
+          <div class="kpi-val" id="kpiX50" style="color: var(--monster)">-</div>
+        </div>
+        <div class="kpi-pill">
+          <div class="kpi-label">Max Outlier</div>
+          <div class="kpi-val" id="kpiMax" style="color: #fbbf24">-</div>
+        </div>
+      </div>
+    </header>
+
+    <section class="filters">
+      <div class="filter-row">
+        <span class="filter-label">Category</span>
+        <div class="pill-group" id="categoryPills"></div>
+        <div class="pill-group" id="languagePills"></div>
+        <div class="controls-right">
+          <input type="search" id="searchInput" placeholder="Search video title or channel..." />
+          <select id="sortSelect" aria-label="Sort videos">
+            <option value="multiplier">Sort: Multiplier</option>
+            <option value="views_per_sub">Sort: Views / Subs</option>
+            <option value="views_per_day">Sort: Views / Day</option>
+            <option value="view_count">Sort: Total Views</option>
+            <option value="newest">Sort: Newest</option>
+          </select>
+        </div>
+      </div>
+      <div class="filter-row">
+        <span class="filter-label">Time / Tier</span>
+        <div class="pill-group" id="windowPills">
+          <button class="pill-btn" data-window="7">7 Days</button>
+          <button class="pill-btn" data-window="30">30 Days</button>
+          <button class="pill-btn" data-window="90">90 Days</button>
+          <button class="pill-btn" data-window="365">1 Year</button>
+          <button class="pill-btn active" data-window="all">All Tracked</button>
+        </div>
+        <div class="pill-group" id="tierPills">
+          <button class="pill-btn active" data-tier="all">All</button>
+          <button class="pill-btn" data-tier="5">5x+</button>
+          <button class="pill-btn" data-tier="10">10x+</button>
+          <button class="pill-btn" data-tier="25">25x+</button>
+          <button class="pill-btn" data-tier="50">50x+</button>
+          <button class="pill-btn" data-tier="100">100x+</button>
+        </div>
+      </div>
+      <div class="filter-row">
+        <span class="filter-label">Live Niche</span>
+        <div class="pill-group" id="nichePresetPills">
+          <button class="pill-btn active" data-preset="all">All Sizes</button>
+          <button class="pill-btn pill-live" data-preset="new5xsubs">New Ch 5x+ Subs</button>
+          <button class="pill-btn" data-preset="v5xsubs">5x+ Subs (Any Age)</button>
+          <button class="pill-btn pill-live" data-preset="live7d">Live 7d (&lt;10K Subs)</button>
+          <button class="pill-btn" data-preset="small10k">Small (&lt;10K Subs)</button>
+          <button class="pill-btn" data-preset="nogiants">No Giants (&lt;50K Subs)</button>
+          <button class="pill-btn" data-preset="long20">20+ Min</button>
+          <button class="pill-btn" data-preset="under700k">&lt;700K Views</button>
+        </div>
+        <button class="pill-btn pill-live" id="btnMonetizedOnly" type="button">$ Monetized Only</button>
+      </div>
+    </section>
+
+    <div class="results-meta" id="resultsMeta"></div>
+    <main id="videoGrid" class="grid"></main>
+
+    <details class="baselines">
+      <summary>Channel Baselines &amp; Scan Status</summary>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Channel</th>
+              <th>Handle</th>
+              <th>Language</th>
+              <th>Category</th>
+              <th>Subs</th>
+              <th>Age</th>
+              <th>Monetized</th>
+              <th>Videos Scanned</th>
+              <th>Median Views</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="channelTableBody"></tbody>
+        </table>
+      </div>
+    </details>
+  </div>
+
+  <script>
+    const state = {
+      data: null,
+      category: "All",
+      language: "All",
+      window: "all",
+      tier: "all",
+      preset: "all",
+      monetizedOnly: false,
+      sort: "multiplier",
+      search: "",
+    };
+
+    function fmtNum(n) {
+      if (n === null || n === undefined) return "-";
+      if (n >= 1_000_000) return (n / 1_000_000).toFixed(1).replace(/\.0$/, "") + "M";
+      if (n >= 1_000) return (n / 1_000).toFixed(1).replace(/\.0$/, "") + "K";
+      return String(n);
+    }
+
+    function fmtDuration(sec) {
+      if (!sec) return "0:00";
+      const h = Math.floor(sec / 3600);
+      const m = Math.floor((sec % 3600) / 60);
+      const s = sec % 60;
+      if (h > 0) return `${h}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+      return `${m}:${String(s).padStart(2, "0")}`;
+    }
+
+    function fmtAge(days) {
+      if (days === null || days === undefined) return "Archive";
+      if (days <= 1) return "1d ago";
+      if (days < 30) return `${days}d ago`;
+      const months = Math.floor(days / 30);
+      return `${months}mo ago`;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderCategoryPills(videos) {
+      const cats = ["All", ...Array.from(new Set(videos.map((v) => v.category))).sort()];
+      const container = document.getElementById("categoryPills");
+      container.innerHTML = cats
+        .map(
+          (cat) =>
+            `<button class="pill-btn ${state.category === cat ? "active" : ""}" data-cat="${escapeHtml(cat)}">${escapeHtml(cat)}</button>`
+        )
+        .join("");
+      container.querySelectorAll("button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.category = btn.dataset.cat;
+          renderCategoryPills(state.data.videos);
+          renderVideos();
+        });
+      });
+    }
+
+    function renderLanguagePills(videos) {
+      const langs = ["All", ...Array.from(new Set(videos.map((v) => v.language || "English"))).sort()];
+      const container = document.getElementById("languagePills");
+      container.innerHTML = langs
+        .map(
+          (lang) =>
+            `<button class="pill-btn ${state.language === lang ? "active" : ""}" data-lang="${escapeHtml(lang)}">${escapeHtml(lang === "All" ? "All Languages" : lang)}</button>`
+        )
+        .join("");
+      container.querySelectorAll("button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.language = btn.dataset.lang;
+          renderLanguagePills(state.data.videos);
+          renderVideos();
+        });
+      });
+    }
+
+    function renderBaselines(channels) {
+      const tbody = document.getElementById("channelTableBody");
+      tbody.innerHTML = channels
+        .map((c) => {
+          const statusHtml =
+            c.status === "ok"
+              ? `<span class="status-ok">OK</span>`
+              : `<span class="status-err" title="${escapeHtml(c.error || "")}">ERR</span>`;
+          const monLabel =
+            c.monetization === "monetized"
+              ? `<span class="status-ok">$ Yes</span>`
+              : c.monetization === "growing"
+                ? `<span style="color:#94a3b8">&lt;1K</span>`
+                : c.monetization === "unmonetized"
+                  ? `<span style="color:#f59e0b">No</span>`
+                  : `<span style="color:#64748b">?</span>`;
+          return `
+            <tr>
+              <td>${escapeHtml(c.name)}</td>
+              <td>${escapeHtml(c.handle)}</td>
+              <td>${escapeHtml(c.language || "English")}</td>
+              <td>${escapeHtml(c.category)}</td>
+              <td>${c.subscriber_count != null ? fmtNum(c.subscriber_count) : "-"}</td>
+              <td>${c.channel_age_days != null ? fmtAge(c.channel_age_days) : "-"}</td>
+              <td>${monLabel}</td>
+              <td>${c.video_count}</td>
+              <td>${Number(c.median_views || 0).toLocaleString()}</td>
+              <td>${statusHtml}</td>
+            </tr>
+          `;
+        })
+        .join("");
+    }
+
+    function renderVideos() {
+      if (!state.data) return;
+      const q = state.search.trim().toLowerCase();
+
+      let list = state.data.videos.filter((v) => {
+        if (state.category !== "All" && v.category !== state.category) return false;
+        if (state.language !== "All" && (v.language || "English") !== state.language) return false;
+        if (state.window === "7" && (v.age_days === null || v.age_days > 7)) return false;
+        if (state.window === "30" && (v.age_days === null || v.age_days > 30)) return false;
+        if (state.window === "90" && (v.age_days === null || v.age_days > 90)) return false;
+        if (state.window === "365" && (v.age_days === null || v.age_days > 365)) return false;
+        if (state.preset === "new5xsubs") {
+          if (
+            v.channel_age_days === null ||
+            v.channel_age_days === undefined ||
+            v.channel_age_days > 180 ||
+            v.views_per_sub === null ||
+            v.views_per_sub === undefined ||
+            v.views_per_sub < 5.0
+          ) {
+            return false;
+          }
+        } else if (state.preset === "v5xsubs") {
+          if (v.views_per_sub === null || v.views_per_sub === undefined || v.views_per_sub < 5.0) {
+            return false;
+          }
+        } else if (state.preset === "live7d") {
+          if (
+            v.age_days === null ||
+            v.age_days > 7 ||
+            v.view_count < 20_000 ||
+            v.view_count > 700_000 ||
+            (v.channel_subs !== null && v.channel_subs !== undefined && v.channel_subs > 10_000)
+          ) {
+            return false;
+          }
+        } else if (state.preset === "small10k") {
+          if (v.channel_subs === null || v.channel_subs === undefined || v.channel_subs > 10_000) {
+            return false;
+          }
+        } else if (state.preset === "nogiants") {
+          if (v.channel_subs === null || v.channel_subs === undefined || v.channel_subs > 50_000) {
+            return false;
+          }
+        } else if (state.preset === "long20") {
+          if ((v.duration || 0) < 1200) return false;
+        } else if (state.preset === "under700k") {
+          if (v.view_count > 700_000) return false;
+        }
+        if (state.monetizedOnly && !v.is_monetized) return false;
+        if (state.tier !== "all") {
+          const minMult = Number(state.tier);
+          if (!Number.isNaN(minMult) && v.multiplier < minMult) return false;
+        }
+        if (q) {
+          const hay = `${v.title} ${v.channel_name} ${v.category}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      list.sort((a, b) => {
+        if (state.sort === "views_per_sub") return (b.views_per_sub || 0) - (a.views_per_sub || 0);
+        if (state.sort === "views_per_day") return (b.views_per_day || 0) - (a.views_per_day || 0);
+        if (state.sort === "view_count") return b.view_count - a.view_count;
+        if (state.sort === "newest") return (a.age_days ?? 99999) - (b.age_days ?? 99999);
+        return b.multiplier - a.multiplier || b.view_count - a.view_count;
+      });
+
+      document.getElementById("resultsMeta").textContent = `Showing ${list.length} of ${state.data.videos.length} long-form videos`;
+
+      const grid = document.getElementById("videoGrid");
+      if (!list.length) {
+        grid.innerHTML = `<div class="empty">No videos match the current filters. Try switching the time window to <strong>All Tracked</strong> or clearing filters.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list
+        .map((v) => {
+          const tierClass = `tier-${v.tier || "normal"}`;
+          return `
+            <article class="card">
+              <a class="thumb-wrap" href="${escapeHtml(v.url)}" target="_blank" rel="noopener noreferrer">
+                <img src="${escapeHtml(v.thumbnail)}" alt="${escapeHtml(v.title)}" loading="lazy" />
+                <span class="badge-mult ${tierClass}">${v.multiplier.toFixed(2)}x</span>
+                <span class="badge-dur">${fmtDuration(v.duration)}</span>
+              </a>
+              <div class="card-body">
+                <a class="card-title" href="${escapeHtml(v.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(v.title)}</a>
+                <div class="card-channel">
+                  <span>${escapeHtml(v.channel_name)}${v.channel_subs ? ` · ${fmtNum(v.channel_subs)} subs` : ""}${v.channel_age_days != null ? ` · ch ${fmtAge(v.channel_age_days)}` : ""}</span>
+                  <div style="display:flex;gap:4px;align-items:center;flex-wrap:wrap;">
+                    ${v.views_per_sub != null && v.views_per_sub >= 5 ? `<span class="cat-tag" style="color:#34d399;border-color:rgba(16,185,129,0.4)">${v.views_per_sub.toFixed(1)}x subs</span>` : ""}
+                    ${v.monetization === "monetized" ? `<span class="cat-tag" style="color:#34d399;border-color:rgba(16,185,129,0.5)">$ Monetized</span>` : v.monetization === "growing" ? `<span class="cat-tag" style="color:#94a3b8">&lt;1K Subs</span>` : v.monetization === "unmonetized" ? `<span class="cat-tag" style="color:#f59e0b;border-color:rgba(245,158,11,0.4)">No Ads</span>` : ""}
+                    <span class="cat-tag">${escapeHtml(v.language || "English")}</span>
+                    <span class="cat-tag">${escapeHtml(v.category)}</span>
+                  </div>
+                </div>
+                <div class="stats-row">
+                  <div>
+                    <div class="stat-label">Views</div>
+                    <div class="stat-val">${fmtNum(v.view_count)}</div>
+                  </div>
+                  <div>
+                    <div class="stat-label">Median</div>
+                    <div class="stat-val">${fmtNum(v.channel_median)}</div>
+                  </div>
+                  <div>
+                    <div class="stat-label">Velocity / Age</div>
+                    <div class="stat-val">${v.views_per_day ? fmtNum(Math.round(v.views_per_day)) + "/d" : fmtAge(v.age_days)}</div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    async function init() {
+      try {
+        const res = await fetch("./data.json", { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        state.data = data;
+
+        const dt = data.generated_at ? new Date(data.generated_at).toLocaleString() : "Unknown";
+        document.getElementById("updatedAt").textContent = `Last updated: ${dt}`;
+        document.getElementById("kpiChannels").textContent = `${data.ok_channel_count ?? data.channel_count}/${data.channel_count}`;
+        document.getElementById("kpiMonetized").textContent = `${data.monetized_channel_count ?? 0}/${data.channel_count}`;
+        document.getElementById("kpiVideos").textContent = data.video_count ?? 0;
+        document.getElementById("kpiX5").textContent = data.x5_count ?? data.mega_count ?? 0;
+        document.getElementById("kpiX10").textContent = data.x10_count ?? 0;
+        document.getElementById("kpiX50").textContent = data.x50_count ?? 0;
+        const maxMult = data.max_multiplier ?? (data.videos?.[0]?.multiplier || 0);
+        document.getElementById("kpiMax").textContent = `${Number(maxMult).toFixed(1)}x`;
+
+        // Default to All Tracked sorted by highest outlier multiplier first
+        state.window = "all";
+        document.querySelectorAll("#windowPills button").forEach((b) => {
+          b.classList.toggle("active", b.dataset.window === state.window);
+        });
+
+        renderCategoryPills(data.videos || []);
+        renderLanguagePills(data.videos || []);
+        renderBaselines(data.channels || []);
+        renderVideos();
+      } catch (err) {
+        document.getElementById("updatedAt").textContent = `Failed to load data.json: ${err.message}`;
+        document.getElementById("videoGrid").innerHTML = `<div class="empty">Run <code>python fetch.py</code> first to generate <code>data.json</code>.</div>`;
+      }
+    }
+
+    document.querySelectorAll("#windowPills button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.window = btn.dataset.window;
+        document.querySelectorAll("#windowPills button").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderVideos();
+      });
+    });
+
+    document.querySelectorAll("#tierPills button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.tier = btn.dataset.tier;
+        document.querySelectorAll("#tierPills button").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderVideos();
+      });
+    });
+
+    document.querySelectorAll("#nichePresetPills button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.preset = btn.dataset.preset;
+        document.querySelectorAll("#nichePresetPills button").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderVideos();
+      });
+    });
+
+    document.getElementById("btnMonetizedOnly").addEventListener("click", (e) => {
+      state.monetizedOnly = !state.monetizedOnly;
+      e.currentTarget.classList.toggle("active", state.monetizedOnly);
+      renderVideos();
+    });
+
+    document.getElementById("sortSelect").addEventListener("change", (e) => {
+      state.sort = e.target.value;
+      renderVideos();
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      state.search = e.target.value;
+      renderVideos();
+    });
+
+    function setJobButtons(disabled) {
+      document.getElementById("btnHunt").disabled = disabled;
+      document.getElementById("btnRefresh").disabled = disabled;
+    }
+
+    async function pollJobStatus() {
+      const statusEl = document.getElementById("jobStatus");
+      try {
+        const res = await fetch("/api/status", { cache: "no-store" });
+        if (!res.ok) return;
+        const job = await res.json();
+        statusEl.textContent = job.message || "";
+        if (job.running) {
+          setJobButtons(true);
+          setTimeout(pollJobStatus, 3000);
+        } else {
+          setJobButtons(false);
+          if (job.last_exit_code === 0) {
+            await init();
+          }
+        }
+      } catch (err) {
+        setJobButtons(false);
+        statusEl.textContent = `Status error: ${err.message}`;
+      }
+    }
+
+    async function startJob(endpoint, label) {
+      const statusEl = document.getElementById("jobStatus");
+      setJobButtons(true);
+      statusEl.textContent = `Starting ${label}...`;
+      try {
+        const res = await fetch(endpoint, { method: "POST" });
+        const job = await res.json();
+        statusEl.textContent = job.message || `${label} running...`;
+        setTimeout(pollJobStatus, 2500);
+      } catch (err) {
+        setJobButtons(false);
+        statusEl.textContent = `Failed to start ${label}: ${err.message}`;
+      }
+    }
+
+    const isLocalServer = location.hostname === "127.0.0.1" || location.hostname === "localhost";
+    if (!isLocalServer) {
+      document.getElementById("btnHunt").style.display = "none";
+      document.getElementById("btnRefresh").style.display = "none";
+      document.getElementById("jobStatus").textContent = "Auto-updated daily via GitHub Actions";
+    } else {
+      document.getElementById("btnHunt").addEventListener("click", () => {
+        startJob("/api/hunt", "Hunt New Niches");
+      });
+
+      document.getElementById("btnRefresh").addEventListener("click", () => {
+        startJob("/api/refresh", "Refresh");
+      });
+    }
+
+    init();
+  </script>
+</body>
+</html>

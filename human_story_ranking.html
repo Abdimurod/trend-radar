@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Human Story — 30-Section YouTube Opportunity Ranking</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --surface: #131823;
+      --border: #232c3d;
+      --text: #eef2f7;
+      --muted: #93a1b7;
+      --accent: #3b82f6;
+      --hot: #ec4899;
+      --warm: #f59e0b;
+      --ok: #10b981;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    .container { max-width: 1360px; margin: 0 auto; padding: 20px 16px 48px; }
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 16px; margin-bottom: 18px; padding-bottom: 16px; border-bottom: 1px solid var(--border);
+    }
+    h1 { margin: 0; font-size: 1.45rem; }
+    .subtitle { color: var(--muted); font-size: 0.85rem; margin-top: 4px; }
+    .nav-link {
+      color: #93c5fd; text-decoration: none; font-size: 0.85rem;
+      border: 1px solid var(--border); padding: 6px 12px; border-radius: 8px; background: var(--surface);
+    }
+    .kpis { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; min-width: 135px; }
+    .kpi-label { font-size: 0.72rem; text-transform: uppercase; color: var(--muted); }
+    .kpi-val { font-size: 1.2rem; font-weight: 700; margin-top: 2px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .pill-btn {
+      background: var(--surface); color: var(--muted); border: 1px solid var(--border);
+      border-radius: 999px; padding: 7px 14px; font-size: 0.83rem; cursor: pointer;
+    }
+    .pill-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .table-wrap {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow-x: auto;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    th { color: var(--muted); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap; }
+    tr:hover { background: #192030; }
+    .rank-num { font-weight: 700; color: var(--muted); }
+    .score-pill {
+      display: inline-block; padding: 3px 9px; border-radius: 999px; font-weight: 700; font-size: 0.78rem;
+    }
+    .s-hot { background: rgba(236,72,153,0.2); color: #f472b6; border: 1px solid #ec4899; }
+    .s-warm { background: rgba(245,158,11,0.18); color: #fbbf24; border: 1px solid #f59e0b; }
+    .s-cool { background: rgba(100,116,139,0.2); color: #94a3b8; border: 1px solid #475569; }
+    .vid-link { color: #eef2f7; text-decoration: none; font-weight: 600; }
+    .vid-link:hover { color: #93c5fd; text-decoration: underline; }
+    .tag {
+      display: inline-block; font-size: 0.7rem; padding: 2px 6px; border-radius: 6px;
+      background: #0f141e; border: 1px solid var(--border); color: var(--muted); margin-left: 4px;
+    }
+    .tag-7d { color: #34d399; border-color: #059669; }
+    .tag-sm { color: #f472b6; border-color: #db2777; }
+    .mult { font-weight: 700; color: #fbbf24; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>The Human Story — 30-Section Live YouTube Ranking (30 Days)</h1>
+        <div class="subtitle" id="metaText">Loading human_story_30_ranking.json...</div>
+      </div>
+      <a class="nav-link" href="/">← Back to Main Trend Radar</a>
+    </header>
+
+    <section class="kpis">
+      <div class="kpi"><div class="kpi-label">Sections Scanned</div><div class="kpi-val" id="kSec">-</div></div>
+      <div class="kpi"><div class="kpi-label">Hot (&ge;70 Score)</div><div class="kpi-val" id="kHot" style="color:var(--hot)">-</div></div>
+      <div class="kpi"><div class="kpi-label">7-Day Active</div><div class="kpi-val" id="k7d" style="color:var(--ok)">-</div></div>
+      <div class="kpi"><div class="kpi-label">Small Channel Hits</div><div class="kpi-val" id="kSm" style="color:var(--warm)">-</div></div>
+      <div class="kpi"><div class="kpi-label">Max Outlier</div><div class="kpi-val" id="kMax" style="color:#fbbf24">-</div></div>
+    </section>
+
+    <div class="filters" id="filterPills">
+      <button class="pill-btn active" data-mode="all">All 30 Sections</button>
+      <button class="pill-btn" data-mode="top10">HOT (Top 10)</button>
+      <button class="pill-btn" data-mode="7d">7-Day Active</button>
+      <button class="pill-btn" data-mode="small">Small Channel Winners (&le;20K subs)</button>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>Section &amp; Topics</th>
+            <th>Score</th>
+            <th>Top 30d Breakout Video</th>
+            <th>Views</th>
+            <th>Age</th>
+            <th>Channel (Subs)</th>
+            <th>Outlier</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    let allSections = [];
+    let mode = "all";
+
+    function fmtNum(n) {
+      if (!n && n !== 0) return "-";
+      if (n >= 1_000_000) return (n / 1_000_000).toFixed(1).replace(/\.0$/, "") + "M";
+      if (n >= 1_000) return (n / 1_000).toFixed(1).replace(/\.0$/, "") + "K";
+      return String(n);
+    }
+
+    function esc(s) {
+      return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    }
+
+    function render() {
+      let rows = allSections.slice();
+      if (mode === "top10") rows = rows.slice(0, 10);
+      if (mode === "7d") rows = rows.filter(r => r.has_7d_hit);
+      if (mode === "small") rows = rows.filter(r => r.has_small_channel_hit);
+
+      document.getElementById("tbody").innerHTML = rows.map(r => {
+        const tv = r.top_video;
+        const scClass = r.score >= 70 ? "s-hot" : (r.score >= 45 ? "s-warm" : "s-cool");
+        const tags = (r.has_7d_hit ? `<span class="tag tag-7d">7D</span>` : "") +
+                     (r.has_small_channel_hit ? `<span class="tag tag-sm">SMALL CH</span>` : "");
+        const vidCell = tv ? `<a class="vid-link" href="${esc(tv.url)}" target="_blank" rel="noopener">${esc(tv.title)}</a>` : `<span style="color:var(--muted)">No 30d hits &ge;5K</span>`;
+        const viewsCell = tv ? fmtNum(tv.views) : "-";
+        const ageCell = tv ? `${tv.age_days}d` : "-";
+        const chCell = tv ? `${esc(tv.channel_name)} <span style="color:var(--muted)">(${fmtNum(tv.subs)})</span>` : "-";
+        const multCell = tv && tv.multiplier ? `<span class="mult">${tv.multiplier.toFixed(1)}x</span>` : "-";
+        return `
+          <tr>
+            <td class="rank-num">#${r.rank}</td>
+            <td><strong>${esc(r.section_id)}. ${esc(r.title)}</strong><div style="color:var(--muted);font-size:0.76rem">Topics ${esc(r.range)} ${tags}</div></td>
+            <td><span class="score-pill ${scClass}">${r.score.toFixed(1)}</span></td>
+            <td>${vidCell}</td>
+            <td>${viewsCell}</td>
+            <td>${ageCell}</td>
+            <td>${chCell}</td>
+            <td>${multCell}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    document.querySelectorAll("#filterPills button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        mode = btn.dataset.mode;
+        document.querySelectorAll("#filterPills button").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        render();
+      });
+    });
+
+    fetch("./human_story_30_ranking.json", { cache: "no-store" })
+      .then(r => r.json())
+      .then(d => {
+        allSections = d.sections || [];
+        document.getElementById("metaText").textContent = `Updated: ${new Date(d.generated_at).toLocaleString()} | Scanned in ${d.elapsed_sec}s`;
+        document.getElementById("kSec").textContent = d.sections_scanned;
+        document.getElementById("kHot").textContent = d.hot_count;
+        document.getElementById("k7d").textContent = d.active_7d_count;
+        document.getElementById("kSm").textContent = d.small_hit_count;
+        document.getElementById("kMax").textContent = `${Number(d.max_multiplier || 0).toFixed(1)}x`;
+        render();
+      })
+      .catch(err => {
+        document.getElementById("metaText").textContent = `Error: ${err.message}`;
+      });
+  </script>
+</body>
+</html>

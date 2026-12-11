@@ -1,0 +1,708 @@
+#!/usr/bin/env python3
+"""Hunt extreme outlier (5x, 10x, 50x, 100x+) YouTube channels across the Top 7 high-RPM languages."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import statistics
+import sys
+from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import datetime, timedelta, timezone
+from typing import Any
+
+from fetch import (
+    CHANNELS_PATH,
+    MIN_DURATION_SEC,
+    PLAYLIST_LIMIT,
+    api_get_json,
+    compute_age_days,
+    load_api_key,
+    load_channel_cache,
+    parse_iso_duration,
+    sanitize_error,
+    save_channel_cache,
+)
+
+QUERY_BANK_PATH = CHANNELS_PATH.parent / "query_bank.json"
+ROTATION_STATE_PATH = CHANNELS_PATH.parent / "rotation_state.json"
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+if hasattr(sys.stderr, "reconfigure"):
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+
+ALLOWED_COUNTRIES = {
+    "US", "GB", "CA", "AU", "NZ", "IE", "SG",
+    "DE", "CH", "AT", "LU",
+    "FR", "BE", "NL", "SE", "NO", "DK", "FI", "IS",
+    "ES", "MX", "CL", "CO", "AR",
+    "PL", "IT",
+    "JP", "KR",
+}
+
+TOP7_LANG_PREFIXES = {
+    "en": "English",
+    "de": "German",
+    "fr": "French",
+    "nl": "Dutch",
+    "ja": "Japanese",
+    "ko": "Korean",
+    "es": "Spanish",
+    "sv": "Swedish",
+    "no": "Norwegian",
+    "nb": "Norwegian",
+    "nn": "Norwegian",
+    "da": "Danish",
+    "pl": "Polish",
+    "it": "Italian",
+}
+
+BLOCKED_SCRIPTS_RE = re.compile(r"[\u0400-\u04FF\u0600-\u06FF\u0900-\u097F\u0980-\u09FF\u0B80-\u0BFF]")
+CJK_RE = re.compile(r"[\u3040-\u30FF\u4E00-\u9FFF]")
+HANGUL_RE = re.compile(r"[\uAC00-\uD7AF\u1100-\u11FF\u3130-\u318F]")
+LOW_RPM_MARKERS_RE = re.compile(
+    r"\b(hindi|urdu|katha|kahani|bharat|pakistan|bangla|tamil|telugu|marathi|dubbed in hindi)\b",
+    re.IGNORECASE,
+)
+NON_FACELESS_RE = re.compile(
+    r"\b(pbs|bbc|dw documentary|arte|nat geo|national geographic|fox news|cnn|cna insider|history channel|discovery|disney|watchmojo|rmc story|terra x|ebs|kbs|abema|bsyoshimoto|kro-ncrv|cinenet|movie vault|artflix|bigmood films|cinema|podcast|talk show|diary of a ceo|bsmt|geopop|world view - documentary|forgotten empires|timeline deutschland|geopolitical - amp|cnbc|bloomberg|wall street journal|wsj|financial times|forbes|business insider|insider|vox|vice|abc news|nbc news|cbs news|sky news|al jazeera|euronews|yahoo finance|motley fool|valuetainment|huberman|lex fridman|joe rogan|dave ramsey|graham stephan|andrei jikh|tedx|ted-ed|real stories|timeline|le figaro|super fund|joe navarro|brighter super|moris_dieckonomics|morisdieck|expat|apartment tours|gta 6|k-1|macron|musik-album|rachid wolf|gunner goes global|wick gta|fluxryt|black & best)\b| - amp\b",
+    re.IGNORECASE,
+)
+
+# (lang_code, language_label, regionCode, category, query)
+ALL_QUERIES: list[tuple[str, str, str, str, str]] = [
+    ("en", "English", "US", "Documentary / History", "forgotten history documentary"),
+    ("en", "English", "US", "Mystery / UFO", "unexplained mystery documentary"),
+    ("de", "German", "DE", "Mystery / UFO", "ungelöste rätsel doku"),
+    ("de", "German", "DE", "Documentary / History", "vergessene geschichte dokumentation"),
+    ("fr", "French", "FR", "Mystery / UFO", "mystère inexpliqué documentaire"),
+    ("fr", "French", "FR", "Documentary / History", "histoire oubliée documentaire"),
+    ("nl", "Dutch", "NL", "Mystery / UFO", "mysterie documentaire"),
+    ("nl", "Dutch", "NL", "Documentary / History", "geschiedenis documentaire"),
+    ("ja", "Japanese", "JP", "Mystery / UFO", "未解決事件 ミステリー ドキュメンタリー"),
+    ("ja", "Japanese", "JP", "Documentary / History", "歴史 ミステリー 解説"),
+    ("ko", "Korean", "KR", "Mystery / UFO", "미스터리 다큐멘터리"),
+    ("ko", "Korean", "KR", "Documentary / History", "역사 미스터리"),
+    ("es", "Spanish", "ES", "Mystery / UFO", "misterios sin resolver documental"),
+    ("es", "Spanish", "ES", "Documentary / History", "historia oculta documental"),
+    ("sv", "Swedish", "SE", "Documentary / History", "dokumentär historia"),
+    ("sv", "Swedish", "SE", "Mystery / UFO", "olösta mysterier dokumentär"),
+    ("no", "Norwegian", "NO", "Documentary / History", "historie dokumentar"),
+    ("no", "Norwegian", "NO", "Mystery / UFO", "mysterier dokumentar"),
+    ("da", "Danish", "DK", "Documentary / History", "historie dokumentar"),
+    ("da", "Danish", "DK", "Mystery / UFO", "mysterier dokumentar"),
+    ("pl", "Polish", "PL", "Documentary / History", "historia dokument"),
+    ("pl", "Polish", "PL", "Mystery / UFO", "niewyjaśnione tajemnice dokument"),
+    ("it", "Italian", "IT", "Documentary / History", "storia documentario"),
+    ("it", "Italian", "IT", "Mystery / UFO", "misteri irrisolti documentario"),
+    ("en", "English", "US", "Human History", "human evolution prehistory documentary"),
+    ("en", "English", "US", "Human History", "stone age ancient humans documentary"),
+    ("en", "English", "US", "Human History", "ancient civilizations documentary"),
+    ("de", "German", "DE", "Human History", "menschheitsgeschichte steinzeit doku"),
+    ("fr", "French", "FR", "Human History", "histoire de l'humanité préhistoire documentaire"),
+    ("es", "Spanish", "ES", "Human History", "historia de la humanidad prehistoria documental"),
+    ("en", "English", "US", "Finance & Business", "how company collapsed business documentary"),
+    ("en", "English", "US", "Finance & Business", "psychology of money wealth history explained"),
+    ("en", "English", "US", "Finance & Business", "retirement pension rules finance explained"),
+    ("de", "German", "DE", "Finance & Business", "wie konzern scheiterte wirtschaft doku"),
+    ("fr", "French", "FR", "Finance & Business", "comment entreprise faillite histoire business"),
+    ("es", "Spanish", "ES", "Finance & Business", "historia de empresas finanzas documental"),
+    ("en", "English", "US", "True Crime & Disasters", "unsolved true crime documentary faceless"),
+    ("en", "English", "US", "True Crime & Disasters", "worst engineering aviation disaster documentary"),
+    ("de", "German", "DE", "True Crime & Disasters", "ungelöster kriminalfall katastrophe doku"),
+    ("fr", "French", "FR", "True Crime & Disasters", "affaire criminelle catastrophe documentaire"),
+    ("en", "English", "US", "Science & Space", "space mystery universe documentary explained"),
+    ("en", "English", "US", "Science & Space", "deep sea ocean mystery science documentary"),
+    ("de", "German", "DE", "Science & Space", "weltraum universum rätsel wissenschaft doku"),
+    ("fr", "French", "FR", "Science & Space", "mystère espace univers science documentaire"),
+    ("en", "English", "US", "Psychology & Behavior", "human psychology cognitive bias documentary"),
+    ("en", "English", "US", "Psychology & Behavior", "stoicism philosophy human behavior video essay"),
+    ("de", "German", "DE", "Psychology & Behavior", "psychologie manipulation menschliches verhalten"),
+    ("es", "Spanish", "ES", "Psychology & Behavior", "psicologia comportamiento humano documental"),
+    ("en", "English", "US", "Object & Brand Histories", "strange history of everyday objects documentary"),
+    ("en", "English", "US", "Object & Brand Histories", "how it was really made history explained"),
+    ("en", "English", "US", "Military & Geopolitics", "military battle tactics animated history documentary"),
+    ("en", "English", "US", "Military & Geopolitics", "cold war secret operations geopolitics documentary"),
+    ("en", "English", "US", "Micro-Niches", "untold story documentary"),
+    ("en", "English", "US", "Micro-Niches", "strange history of"),
+    ("en", "English", "US", "Micro-Niches", "what really happened to documentary"),
+    ("en", "English", "US", "Micro-Niches", "the secret history of"),
+    ("en", "English", "US", "Micro-Niches", "rise and fall of documentary"),
+    ("en", "English", "US", "Micro-Niches", "dark history documentary"),
+    ("en", "English", "US", "Micro-Niches", "why nobody talks about"),
+    ("en", "English", "US", "Micro-Niches", "how it was really made"),
+    ("en", "English", "US", "Micro-Niches", "forgotten story explained"),
+    ("de", "German", "DE", "Micro-Niches", "die wahre geschichte von doku"),
+    ("fr", "French", "FR", "Micro-Niches", "la vraie histoire de documentaire"),
+    ("es", "Spanish", "ES", "Micro-Niches", "la verdadera historia de documental"),
+]
+
+MIN_VIEWS_BY_LANG = {
+    "English": 100_000,
+    "German": 50_000,
+    "French": 50_000,
+    "Japanese": 50_000,
+    "Korean": 50_000,
+    "Spanish": 50_000,
+    "Dutch": 5_000,
+    "Swedish": 5_000,
+    "Norwegian": 5_000,
+    "Danish": 5_000,
+    "Polish": 30_000,
+    "Italian": 30_000,
+}
+
+MIN_CANDIDATE_DURATION = 240
+MAX_CANDIDATES_PER_LANG = 25
+MAX_KEEP_PER_LANG = 20
+MIN_CHANNEL_VIDEOS = 5
+PRIMARY_OUTLIER = 5.0
+FALLBACK_OUTLIER = 2.5
+
+
+def chunked(seq: list[str], size: int) -> list[list[str]]:
+    """Split a list into chunks of up to size items."""
+    return [seq[i : i + size] for i in range(0, len(seq), size)]
+
+
+def load_query_pool() -> list[tuple[str, str, str, str, str]]:
+    """Load rotating query bank from query_bank.json, falling back to ALL_QUERIES."""
+    if QUERY_BANK_PATH.exists():
+        try:
+            raw = json.loads(QUERY_BANK_PATH.read_text(encoding="utf-8-sig"))
+            parsed = [
+                (str(row[0]), str(row[1]), str(row[2]), str(row[3]), str(row[4]))
+                for row in raw
+                if isinstance(row, list) and len(row) >= 5
+            ]
+            if parsed:
+                return parsed
+        except Exception:
+            pass
+    return list(ALL_QUERIES)
+
+
+def is_clean_for_language(text: str, language: str) -> bool:
+    """Validate script and reject low-RPM markers for the target language."""
+    if not text:
+        return True
+    if BLOCKED_SCRIPTS_RE.search(text):
+        return False
+    if LOW_RPM_MARKERS_RE.search(text):
+        return False
+    if NON_FACELESS_RE.search(text):
+        return False
+    if language not in ("Japanese", "Korean"):
+        if CJK_RE.search(text) or HANGUL_RE.search(text):
+            return False
+    return True
+
+
+def detect_top7_lang(snippet: dict[str, Any], expected_lang: str) -> str | None:
+    """Verify snippet language tags match one of the Top 7 languages."""
+    for key in ("defaultAudioLanguage", "defaultLanguage"):
+        raw = (snippet.get(key) or "").strip().lower()
+        if raw:
+            prefix = raw.split("-", 1)[0].split("_", 1)[0]
+            return TOP7_LANG_PREFIXES.get(prefix)
+    return expected_lang
+
+
+def scan_candidate_channel(
+    ch_meta: dict[str, Any],
+    api_key: str,
+    fresh_days: int = 0,
+    fresh_min_views: int = 20_000,
+    min_views_per_sub: float = 0.0,
+) -> dict[str, Any] | None:
+    """Compute true long-form median views and max outlier multiplier for one candidate."""
+    uploads_id = ch_meta["uploads_playlist_id"]
+    target_lang = ch_meta["language"]
+    fresh_cutoff = (
+        datetime.now(timezone.utc) - timedelta(days=fresh_days)
+        if fresh_days > 0
+        else None
+    )
+    try:
+        pl_data = api_get_json(
+            "playlistItems",
+            {
+                "part": "contentDetails",
+                "playlistId": uploads_id,
+                "maxResults": "35",
+                "key": api_key,
+            },
+        )
+        video_ids = [
+            it["contentDetails"]["videoId"]
+            for it in (pl_data.get("items") or [])
+            if it.get("contentDetails", {}).get("videoId")
+        ]
+        if not video_ids:
+            return None
+
+        vid_data = api_get_json(
+            "videos",
+            {
+                "part": "snippet,statistics,contentDetails",
+                "id": ",".join(video_ids[:50]),
+                "key": api_key,
+            },
+        )
+
+        views_list: list[int] = []
+        best_title = ""
+        best_views = 0
+        fresh_best_views = 0
+        for item in vid_data.get("items") or []:
+            dur_sec = parse_iso_duration(item.get("contentDetails", {}).get("duration"))
+            if dur_sec is None or dur_sec < MIN_DURATION_SEC:
+                continue
+            snippet = item.get("snippet", {})
+            title = snippet.get("title") or ""
+            if not is_clean_for_language(title, target_lang):
+                return None
+            if detect_top7_lang(snippet, target_lang) is None:
+                return None
+
+            raw_views = item.get("statistics", {}).get("viewCount")
+            if raw_views is None:
+                continue
+            views = int(raw_views)
+            if views <= 0:
+                continue
+            if fresh_cutoff is not None:
+                raw_pub = snippet.get("publishedAt") or ""
+                if raw_pub:
+                    try:
+                        pub_dt = datetime.fromisoformat(raw_pub.replace("Z", "+00:00"))
+                        if pub_dt >= fresh_cutoff and views > fresh_best_views:
+                            fresh_best_views = views
+                    except ValueError:
+                        pass
+            views_list.append(views)
+            if views > best_views:
+                best_views = views
+                best_title = title or item["id"]
+            if len(views_list) >= PLAYLIST_LIMIT:
+                break
+
+        if len(views_list) < MIN_CHANNEL_VIDEOS:
+            return None
+        if fresh_days > 0 and fresh_best_views < fresh_min_views:
+            return None
+
+        sub_count = ch_meta.get("subscriber_count") or 0
+        views_per_sub = round(best_views / sub_count, 2) if sub_count > 0 else None
+        if min_views_per_sub > 0:
+            if sub_count <= 0 or views_per_sub is None or views_per_sub < min_views_per_sub:
+                return None
+
+        median_views = int(round(statistics.median(views_list)))
+        if median_views <= 0:
+            return None
+
+        max_multiplier = round(best_views / median_views, 2)
+        return {
+            **ch_meta,
+            "median_views": median_views,
+            "video_count": len(views_list),
+            "max_multiplier": max_multiplier,
+            "best_views": best_views,
+            "best_title": best_title,
+            "fresh_best_views": fresh_best_views,
+            "views_per_sub": views_per_sub,
+        }
+    except Exception:
+        return None
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Hunt breakout channels across Top 7 YouTube languages.")
+    parser.add_argument(
+        "--langs",
+        default=",".join(TOP7_LANG_PREFIXES.keys()),
+        help="Comma-separated language codes (e.g. de,fr,nl,ja,ko,es)",
+    )
+    parser.add_argument(
+        "--category",
+        default="",
+        help="Optional exact category filter (e.g. 'Human History')",
+    )
+    parser.add_argument(
+        "--days",
+        type=int,
+        default=365,
+        help="Lookback window in days for search publishedAfter (default: 365)",
+    )
+    parser.add_argument(
+        "--max-subs",
+        type=int,
+        default=0,
+        help="Optional max subscriber count to skip giant channels (0 = no cap)",
+    )
+    parser.add_argument(
+        "--max-seed-views",
+        type=int,
+        default=0,
+        help="Optional max seed video views to skip top viral giants (0 = no cap)",
+    )
+    parser.add_argument(
+        "--min-duration",
+        type=int,
+        default=MIN_CANDIDATE_DURATION,
+        help=f"Minimum seed video duration in seconds (default: {MIN_CANDIDATE_DURATION})",
+    )
+    parser.add_argument(
+        "--fresh-days",
+        type=int,
+        default=0,
+        help="Require a recent spike video published within the last N days (0 = disabled)",
+    )
+    parser.add_argument(
+        "--fresh-min-views",
+        type=int,
+        default=20_000,
+        help="Minimum views required on the recent spike video when --fresh-days > 0 (default: 20000)",
+    )
+    parser.add_argument(
+        "--max-channel-age-days",
+        type=int,
+        default=0,
+        help="Optional max channel age in days to target newly opened channels (0 = no cap)",
+    )
+    parser.add_argument(
+        "--min-views-per-sub",
+        type=float,
+        default=0.0,
+        help="Minimum best_views / subscriber_count ratio (e.g. 5.0 for 5x+ subs; 0 = disabled)",
+    )
+    parser.add_argument(
+        "--rotate",
+        type=int,
+        default=0,
+        help="Pick the next N queries from the rotating query bank and advance rotation_state.json (0 = disabled)",
+    )
+    parser.add_argument(
+        "--live-niche-preset",
+        action="store_true",
+        help="Preset for newly opened small-channel breakouts (days=30, max-subs=10000, max-channel-age-days=180, min-views-per-sub=5.0, max-seed-views=700000, min-duration=1200, fresh-days=7, fresh-min-views=20000)",
+    )
+    args = parser.parse_args()
+    if args.live_niche_preset:
+        args.days = 30
+        args.max_subs = 10_000
+        args.max_channel_age_days = 180
+        args.min_views_per_sub = 5.0
+        args.max_seed_views = 700_000
+        args.min_duration = 1200
+        args.fresh_days = 7
+        args.fresh_min_views = 20_000
+    target_codes = {c.strip().lower() for c in args.langs.split(",") if c.strip()}
+    target_cats = {c.strip().lower() for c in args.category.split(",") if c.strip()}
+    query_pool = load_query_pool()
+    active_queries = [
+        q for q in query_pool
+        if q[0] in target_codes and (not target_cats or q[3].lower() in target_cats)
+    ]
+    if not active_queries:
+        print(f"No matching languages for --langs={args.langs}", file=sys.stderr)
+        return 1
+
+    if args.rotate > 0 and len(active_queries) > args.rotate:
+        rot_state: dict[str, Any] = {}
+        if ROTATION_STATE_PATH.exists():
+            try:
+                rot_state = json.loads(ROTATION_STATE_PATH.read_text(encoding="utf-8"))
+            except Exception:
+                rot_state = {}
+        start_offset = int(rot_state.get("offset", 0)) % len(active_queries)
+        selected: list[tuple[str, str, str, str, str]] = []
+        for idx in range(args.rotate):
+            selected.append(active_queries[(start_offset + idx) % len(active_queries)])
+        next_offset = (start_offset + len(selected)) % len(active_queries)
+        runs = int(rot_state.get("runs", 0)) + 1
+        ROTATION_STATE_PATH.write_text(
+            json.dumps(
+                {
+                    "offset": next_offset,
+                    "runs": runs,
+                    "last_run": datetime.now(timezone.utc).isoformat(),
+                    "total_queries": len(active_queries),
+                },
+                indent=2,
+            ),
+            encoding="utf-8",
+        )
+        print(
+            f"Rotation batch: {len(selected)} queries (offset {start_offset} -> {next_offset} of {len(active_queries)})"
+        )
+        active_queries = selected
+
+    api_key = load_api_key()
+    if not api_key:
+        print("Error: YOUTUBE_API_KEY is required in .env or environment.", file=sys.stderr)
+        return 1
+
+    existing_channels: list[dict[str, Any]] = []
+    if CHANNELS_PATH.exists():
+        existing_channels = json.loads(CHANNELS_PATH.read_text(encoding="utf-8-sig"))
+
+    cache = load_channel_cache()
+    known_ids: set[str] = set()
+    known_handles: set[str] = set()
+    for ch in existing_channels:
+        if ch.get("channel_id"):
+            known_ids.add(ch["channel_id"])
+        h = (ch.get("handle") or "").strip().lower()
+        if h:
+            known_handles.add(h)
+            cached = cache.get(ch.get("handle", ""))
+            if cached and cached.get("channel_id"):
+                known_ids.add(cached["channel_id"])
+
+    published_after = (datetime.now(timezone.utc) - timedelta(days=args.days)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    print(f"Hunting Top-7 high-RPM outliers ({', '.join(sorted(target_codes))}) across {len(active_queries)} queries...")
+
+    vid_meta: dict[str, tuple[str, str]] = {}
+    for lang_code, lang_label, region_code, category, query in active_queries:
+        try:
+            search_params = {
+                "part": "snippet",
+                "type": "video",
+                "regionCode": region_code,
+                "relevanceLanguage": lang_code,
+                "order": "viewCount",
+                "publishedAfter": published_after,
+                "maxResults": "50",
+                "q": query,
+                "key": api_key,
+            }
+            if args.min_duration >= 1200:
+                search_params["videoDuration"] = "long"
+            res = api_get_json("search", search_params)
+            for item in res.get("items") or []:
+                vid_id = item.get("id", {}).get("videoId")
+                title = item.get("snippet", {}).get("title") or ""
+                if vid_id and vid_id not in vid_meta and is_clean_for_language(title, lang_label):
+                    vid_meta[vid_id] = (category, lang_label)
+        except Exception as exc:
+            print(f"  [WARN] search '{query}' ({lang_code}) failed: {sanitize_error(str(exc))}")
+
+    print(f"  Clean candidate videos found: {len(vid_meta)}. Filtering by language view thresholds...")
+
+    candidate_channels: dict[str, dict[str, Any]] = {}
+    for batch in chunked(list(vid_meta.keys()), 50):
+        try:
+            v_res = api_get_json(
+                "videos",
+                {
+                    "part": "snippet,statistics,contentDetails",
+                    "id": ",".join(batch),
+                    "key": api_key,
+                },
+            )
+        except Exception as exc:
+            print(f"  [WARN] videos batch failed: {sanitize_error(str(exc))}")
+            continue
+
+        for item in v_res.get("items") or []:
+            vid_id = item.get("id")
+            dur_sec = parse_iso_duration(item.get("contentDetails", {}).get("duration"))
+            if dur_sec is None or dur_sec < args.min_duration:
+                continue
+            cat, expected_lang = vid_meta.get(vid_id, ("Documentary / History", "English"))
+            min_views = MIN_VIEWS_BY_LANG.get(expected_lang, 50_000)
+            if args.max_subs > 0 and args.max_subs <= 50_000:
+                min_views = min(min_views, args.fresh_min_views)
+            raw_views = item.get("statistics", {}).get("viewCount")
+            if raw_views is None:
+                continue
+            views_val = int(raw_views)
+            if views_val < min_views:
+                continue
+            if args.max_seed_views > 0 and views_val > args.max_seed_views:
+                continue
+
+            snippet = item.get("snippet", {})
+            title = snippet.get("title") or ""
+            ch_title = snippet.get("channelTitle") or ""
+            detected_lang = detect_top7_lang(snippet, expected_lang)
+            if detected_lang is None:
+                continue
+            if not (is_clean_for_language(title, detected_lang) and is_clean_for_language(ch_title, detected_lang)):
+                continue
+
+            ch_id = snippet.get("channelId")
+            if not ch_id or ch_id in known_ids or ch_id in candidate_channels:
+                continue
+
+            candidate_channels[ch_id] = {
+                "channel_id": ch_id,
+                "category": cat,
+                "language": detected_lang,
+                "seed_views": int(raw_views),
+            }
+
+    # Per-language balanced selection
+    by_lang_cids: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for info in candidate_channels.values():
+        by_lang_cids[info["language"]].append(info)
+
+    ordered_cids: list[str] = []
+    for lang, items in by_lang_cids.items():
+        items.sort(key=lambda x: x["seed_views"], reverse=True)
+        chosen = items[:MAX_CANDIDATES_PER_LANG]
+        print(f"  {lang:<9}: {len(chosen)} candidate channels queued")
+        ordered_cids.extend(x["channel_id"] for x in chosen)
+
+    now_utc = datetime.now(timezone.utc)
+    enriched_candidates: list[dict[str, Any]] = []
+    for batch in chunked(ordered_cids, 50):
+        try:
+            c_res = api_get_json(
+                "channels",
+                {
+                    "part": "snippet,contentDetails,statistics",
+                    "id": ",".join(batch),
+                    "key": api_key,
+                },
+            )
+        except Exception as exc:
+            print(f"  [WARN] channels batch failed: {sanitize_error(str(exc))}")
+            continue
+
+        for ch in c_res.get("items") or []:
+            ch_id = ch.get("id")
+            snippet = ch.get("snippet", {})
+            country = (snippet.get("country") or "").strip().upper()
+            if country and country not in ALLOWED_COUNTRIES:
+                continue
+            raw_subs = ch.get("statistics", {}).get("subscriberCount")
+            sub_count = int(raw_subs) if raw_subs is not None else 0
+            if args.max_subs > 0 and sub_count > args.max_subs:
+                continue
+            if args.min_views_per_sub > 0 and sub_count <= 0:
+                continue
+            ch_age_days = compute_age_days(snippet.get("publishedAt"), now_utc)
+            if args.max_channel_age_days > 0 and (ch_age_days is None or ch_age_days > args.max_channel_age_days):
+                continue
+            lang = candidate_channels[ch_id]["language"]
+            ch_name = snippet.get("title") or ch_id
+            ch_desc = snippet.get("description") or ""
+            if NON_FACELESS_RE.search(ch_name) or NON_FACELESS_RE.search(ch_desc[:500]):
+                continue
+            if not (is_clean_for_language(ch_name, lang) and is_clean_for_language(ch_desc[:400], lang)):
+                continue
+
+            uploads_id = ch.get("contentDetails", {}).get("relatedPlaylists", {}).get("uploads")
+            if not ch_id or not uploads_id:
+                continue
+            raw_custom = (snippet.get("customUrl") or "").strip()
+            handle = raw_custom if raw_custom.startswith("@") else (f"@{raw_custom}" if raw_custom else "")
+            if handle and handle.lower() in known_handles:
+                continue
+            url = (
+                f"https://www.youtube.com/{handle}/videos"
+                if handle
+                else f"https://www.youtube.com/channel/{ch_id}/videos"
+            )
+            enriched_candidates.append(
+                {
+                    "name": ch_name,
+                    "handle": handle or ch_id,
+                    "channel_id": ch_id,
+                    "uploads_playlist_id": uploads_id,
+                    "url": url,
+                    "category": candidate_channels[ch_id]["category"],
+                    "language": lang,
+                    "country": country,
+                    "subscriber_count": sub_count,
+                    "channel_age_days": ch_age_days,
+                }
+            )
+
+    evaluated: list[dict[str, Any]] = []
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        futures = [
+            pool.submit(
+                scan_candidate_channel,
+                meta,
+                api_key,
+                args.fresh_days,
+                args.fresh_min_views,
+                args.min_views_per_sub,
+            )
+            for meta in enriched_candidates
+        ]
+        for fut in as_completed(futures):
+            res = fut.result()
+            if res is not None:
+                evaluated.append(res)
+
+    # Keep up to MAX_KEEP_PER_LANG per language (preferring >=5x, falling back to >=2.5x)
+    eval_by_lang: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for item in evaluated:
+        eval_by_lang[item["language"]].append(item)
+
+    added: list[dict[str, Any]] = []
+    for lang, items in sorted(eval_by_lang.items()):
+        items.sort(key=lambda x: (x["max_multiplier"], x["best_views"]), reverse=True)
+        strong = [x for x in items if x["max_multiplier"] >= PRIMARY_OUTLIER]
+        if len(strong) < 5:
+            strong = [x for x in items if x["max_multiplier"] >= FALLBACK_OUTLIER]
+        if not strong:
+            strong = items[:3]
+        for item in strong[:MAX_KEEP_PER_LANG]:
+            ch_id = item["channel_id"]
+            handle = item["handle"]
+            if ch_id in known_ids or handle.lower() in known_handles:
+                continue
+            known_ids.add(ch_id)
+            known_handles.add(handle.lower())
+
+            existing_channels.append(
+                {
+                    "name": item["name"],
+                    "handle": handle,
+                    "channel_id": ch_id,
+                    "url": item["url"],
+                    "category": item["category"],
+                    "language": item["language"],
+                    "country": item["country"],
+                    "enabled": True,
+                }
+            )
+            cache_key = handle if handle.startswith("@") else ch_id
+            cache[cache_key] = {
+                "channel_id": ch_id,
+                "uploads_playlist_id": item["uploads_playlist_id"],
+            }
+            cache[ch_id] = {
+                "channel_id": ch_id,
+                "uploads_playlist_id": item["uploads_playlist_id"],
+            }
+            added.append(item)
+
+    CHANNELS_PATH.write_text(json.dumps(existing_channels, indent=2, ensure_ascii=False), encoding="utf-8")
+    save_channel_cache(cache)
+
+    added.sort(key=lambda x: x["max_multiplier"], reverse=True)
+    print("-" * 92)
+    print(
+        f"Top-7 Discovery Complete: evaluated {len(evaluated)} channels | added {len(added)} channels (total: {len(existing_channels)})"
+    )
+    for item in added[:20]:
+        subs_part = f" | subs {item['subscriber_count']:>7,}" if item.get("subscriber_count") else ""
+        print(
+            f"  [+{item['max_multiplier']:>6.2f}x] {item['language']:<8} | {item['name']:<26} | median {item['median_views']:>8,}{subs_part}"
+        )
+    print("-" * 92)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

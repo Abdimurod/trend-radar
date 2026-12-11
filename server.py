@@ -1,0 +1,180 @@
+#!/usr/bin/env python3
+"""Zero-dependency HTTP server for the YouTube Trend Radar dashboard."""
+
+from __future__ import annotations
+
+import argparse
+import functools
+import json
+import subprocess
+import sys
+import threading
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from typing import Any
+
+BASE_DIR = Path(__file__).resolve().parent
+
+JOB_LOCK = threading.Lock()
+JOB_STATE: dict[str, Any] = {
+    "running": False,
+    "job": None,
+    "message": "",
+    "last_exit_code": None,
+}
+
+HUNT_CATEGORIES = (
+    "Micro-Niches,Finance & Business,True Crime & Disasters,"
+    "Science & Space,Psychology & Behavior,Object & Brand Histories,Military & Geopolitics"
+)
+
+
+def _run_job_thread(job_name: str, commands: list[list[str]]) -> None:
+    """Execute one or more Trend Radar commands sequentially in the background."""
+    exit_code = 0
+    msg = ""
+    try:
+        for idx, cmd in enumerate(commands, start=1):
+            label = Path(cmd[1]).name if len(cmd) > 1 else cmd[0]
+            with JOB_LOCK:
+                JOB_STATE["message"] = f"Running {label} ({idx}/{len(commands)})..."
+            proc = subprocess.run(
+                cmd,
+                cwd=str(BASE_DIR),
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+            )
+            exit_code = proc.returncode
+            lines = [ln.strip() for ln in (proc.stdout or "").splitlines() if ln.strip()]
+            err_lines = [ln.strip() for ln in (proc.stderr or "").splitlines() if ln.strip()]
+            msg = lines[-1] if lines else (err_lines[-1] if err_lines else f"{label} exited {exit_code}")
+            if exit_code != 0:
+                break
+    except Exception as exc:
+        exit_code = 1
+        msg = str(exc)
+    finally:
+        with JOB_LOCK:
+            JOB_STATE["running"] = False
+            JOB_STATE["last_exit_code"] = exit_code
+            JOB_STATE["message"] = msg
+
+
+def start_background_job(job_name: str, commands: list[list[str]]) -> tuple[bool, dict[str, Any]]:
+    """Start a background job if none is currently running."""
+    with JOB_LOCK:
+        if JOB_STATE["running"]:
+            return False, dict(JOB_STATE)
+        JOB_STATE["running"] = True
+        JOB_STATE["job"] = job_name
+        JOB_STATE["message"] = f"Starting {job_name}..."
+        JOB_STATE["last_exit_code"] = None
+    thread = threading.Thread(target=_run_job_thread, args=(job_name, commands), daemon=True)
+    thread.start()
+    with JOB_LOCK:
+        return True, dict(JOB_STATE)
+
+
+class TrendRadarHandler(SimpleHTTPRequestHandler):
+    """Serve static assets and trigger local Trend Radar jobs via /api/*."""
+
+    def _send_json(self, status: int, payload: dict[str, Any]) -> None:
+        body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store, must-revalidate")
+        self.end_headers()
+        self.wfile.write(body)
+
+    def end_headers(self) -> None:
+        if self.path.split("?", 1)[0].endswith("data.json"):
+            self.send_header("Cache-Control", "no-store, must-revalidate")
+        super().end_headers()
+
+    def do_GET(self) -> None:
+        route = self.path.split("?", 1)[0]
+        if route == "/api/status":
+            with JOB_LOCK:
+                snapshot = dict(JOB_STATE)
+            self._send_json(200, snapshot)
+            return
+        super().do_GET()
+
+    def do_POST(self) -> None:
+        route = self.path.split("?", 1)[0]
+        py_exe = str(Path(sys.executable).with_name("python.exe"))
+        if not Path(py_exe).exists():
+            py_exe = sys.executable
+        if route == "/api/refresh":
+            started, state = start_background_job(
+                "refresh",
+                [[py_exe, str(BASE_DIR / "fetch.py")]],
+            )
+            self._send_json(202 if started else 409, state)
+            return
+        if route == "/api/hunt":
+            started, state = start_background_job(
+                "hunt",
+                [
+                    [
+                        py_exe,
+                        str(BASE_DIR / "discover.py"),
+                        "--rotate",
+                        "20",
+                        "--days",
+                        "30",
+                        "--max-subs",
+                        "25000",
+                        "--max-channel-age-days",
+                        "180",
+                        "--min-views-per-sub",
+                        "5.0",
+                        "--max-seed-views",
+                        "700000",
+                        "--min-duration",
+                        "600",
+                    ],
+                    [py_exe, str(BASE_DIR / "fetch.py")],
+                ],
+            )
+            self._send_json(202 if started else 409, state)
+            return
+        self._send_json(404, {"error": "Not found"})
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Serve the YouTube Trend Radar dashboard.")
+    parser.add_argument("--host", default="127.0.0.1", help="Bind host (default: 127.0.0.1)")
+    parser.add_argument("--port", type=int, default=8080, help="Bind port (default: 8080)")
+    args = parser.parse_args()
+
+    logs_dir = BASE_DIR / "logs"
+    logs_dir.mkdir(exist_ok=True)
+    if sys.stdout is None or sys.stderr is None:
+        log_file = open(logs_dir / "server.log", "a", encoding="utf-8", buffering=1)
+        if sys.stdout is None:
+            sys.stdout = log_file
+        if sys.stderr is None:
+            sys.stderr = log_file
+
+    handler = functools.partial(TrendRadarHandler, directory=str(BASE_DIR))
+    try:
+        server = ThreadingHTTPServer((args.host, args.port), handler)
+    except OSError as exc:
+        print(f"Port {args.port} already in use or unavailable ({exc}); exiting cleanly.")
+        return
+    print(f"YouTube Trend Radar running at http://{args.host}:{args.port}/")
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        print("\nShutting down server.")
+    finally:
+        server.server_close()
+
+
+if __name__ == "__main__":
+    main()

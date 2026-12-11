@@ -1,0 +1,5 @@
+.env
+channel_cache.json
+logs/
+__pycache__/
+*.pyc

@@ -1,0 +1,742 @@
+#!/usr/bin/env python3
+"""Fetch recent YouTube videos for tracked channels and compute outlier metrics.
+
+Uses YouTube Data API v3 when YOUTUBE_API_KEY is available (environ or .env),
+falling back automatically to yt-dlp + Atom RSS when no key is configured.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+import statistics
+import subprocess
+import sys
+import threading
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from typing import Any
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+if hasattr(sys.stderr, "reconfigure"):
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+
+BASE_DIR = Path(__file__).resolve().parent
+CHANNELS_PATH = BASE_DIR / "channels.json"
+DATA_PATH = BASE_DIR / "data.json"
+ENV_PATH = BASE_DIR / ".env"
+CACHE_PATH = BASE_DIR / "channel_cache.json"
+MONETIZATION_CACHE_PATH = BASE_DIR / "monetization_cache.json"
+MONETIZATION_TTL_DAYS = 7
+
+PLAYLIST_LIMIT = 20
+API_PLAYLIST_FETCH = 35
+MIN_DURATION_SEC = 60
+ATOM_NS = {
+    "atom": "http://www.w3.org/2005/Atom",
+    "yt": "http://www.youtube.com/xml/schemas/2015",
+}
+ISO_DURATION_RE = re.compile(r"^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$")
+KEY_SCRUB_RE = re.compile(r"(key=)[^&\s]+")
+CACHE_LOCK = threading.Lock()
+
+
+def sanitize_error(msg: str) -> str:
+    """Redact API keys from error messages before logging or saving."""
+    return KEY_SCRUB_RE.sub(r"\1REDACTED", msg)
+
+
+def load_api_key() -> str | None:
+    """Load YOUTUBE_API_KEY from environment or local .env file."""
+    env_val = os.environ.get("YOUTUBE_API_KEY", "").strip()
+    if env_val:
+        return env_val
+    if ENV_PATH.exists():
+        for raw_line in ENV_PATH.read_text(encoding="utf-8").splitlines():
+            line = raw_line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            k, v = line.split("=", 1)
+            if k.strip() == "YOUTUBE_API_KEY":
+                cleaned = v.strip().strip('"').strip("'")
+                if cleaned:
+                    return cleaned
+    return None
+
+
+def load_channel_cache() -> dict[str, dict[str, str]]:
+    """Load cached handle -> {channel_id, uploads_playlist_id} mappings."""
+    if not CACHE_PATH.exists():
+        return {}
+    try:
+        data = json.loads(CACHE_PATH.read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) else {}
+    except Exception:
+        return {}
+
+
+def save_channel_cache(cache: dict[str, dict[str, str]]) -> None:
+    """Persist channel cache to disk."""
+    CACHE_PATH.write_text(json.dumps(cache, indent=2, ensure_ascii=False), encoding="utf-8")
+
+
+def load_monetization_cache() -> dict[str, dict[str, Any]]:
+    """Load cached channel_id -> monetization status entries."""
+    if not MONETIZATION_CACHE_PATH.exists():
+        return {}
+    try:
+        data = json.loads(MONETIZATION_CACHE_PATH.read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) else {}
+    except Exception:
+        return {}
+
+
+def save_monetization_cache(cache: dict[str, dict[str, Any]]) -> None:
+    """Persist monetization probe cache to disk."""
+    MONETIZATION_CACHE_PATH.write_text(json.dumps(cache, indent=2, ensure_ascii=False), encoding="utf-8")
+
+
+def probe_video_yt_ad(video_id: str) -> bool | None:
+    """Check watch HTML for YouTube's yt_ad=1 monetization signal."""
+    url = f"https://www.youtube.com/watch?v={video_id}"
+    req = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": (
+                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+            ),
+            "Accept-Language": "en-US,en;q=0.9",
+        },
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=12) as resp:
+            html = resp.read().decode("utf-8", errors="ignore")
+        return '"key":"yt_ad","value":"1"' in html or '"key": "yt_ad", "value": "1"' in html
+    except Exception:
+        return None
+
+
+def classify_monetization(subs: int | None, yt_ad: bool | None) -> str:
+    """Classify channel monetization status from YPP threshold and yt_ad probe."""
+    if subs is not None and subs < 1000:
+        return "growing"
+    if yt_ad is True:
+        return "monetized"
+    if yt_ad is False:
+        return "unmonetized"
+    return "unknown"
+
+
+def parse_iso_duration(iso_str: str | None) -> int | None:
+    """Parse YouTube ISO-8601 duration (e.g. PT12M34S) into seconds."""
+    if not iso_str:
+        return None
+    match = ISO_DURATION_RE.match(iso_str.strip())
+    if not match:
+        return None
+    hours = int(match.group(1) or 0)
+    minutes = int(match.group(2) or 0)
+    seconds = int(match.group(3) or 0)
+    return hours * 3600 + minutes * 60 + seconds
+
+
+def classify_tier(multiplier: float) -> str:
+    """Return outlier tier label from multiplier."""
+    if multiplier >= 50.0:
+        return "monster"
+    if multiplier >= 10.0:
+        return "super"
+    if multiplier >= 5.0:
+        return "mega"
+    if multiplier >= 2.0:
+        return "viral"
+    return "normal"
+
+
+def compute_age_days(published_at: str | None, now_utc: datetime) -> int | None:
+    """Compute integer age in days (minimum 1) from ISO timestamp."""
+    if not published_at:
+        return None
+    try:
+        normalized = published_at.replace("Z", "+00:00")
+        dt = datetime.fromisoformat(normalized)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        delta_days = int((now_utc - dt).total_seconds() // 86400)
+        return max(1, delta_days)
+    except Exception:
+        return None
+
+
+def api_get_json(endpoint: str, params: dict[str, str]) -> dict[str, Any]:
+    """Perform a YouTube Data API v3 GET request and return parsed JSON."""
+    query = urllib.parse.urlencode(params)
+    url = f"https://www.googleapis.com/youtube/v3/{endpoint}?{query}"
+    req = urllib.request.Request(
+        url,
+        headers={"User-Agent": "TrendRadar/2.0", "Accept": "application/json"},
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            return json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        body = ""
+        try:
+            err_json = json.loads(exc.read().decode("utf-8", errors="replace"))
+            err_obj = err_json.get("error", {})
+            reason = ""
+            if err_obj.get("errors"):
+                reason = err_obj["errors"][0].get("reason", "")
+            msg = err_obj.get("message", "")
+            body = f"{reason}: {msg}".strip(": ")
+        except Exception:
+            body = exc.reason
+        raise RuntimeError(sanitize_error(f"HTTP {exc.code} ({body})")) from exc
+    except Exception as exc:
+        raise RuntimeError(sanitize_error(str(exc))) from exc
+
+
+def fetch_channel_api(
+    channel_cfg: dict[str, Any],
+    api_key: str,
+    cache: dict[str, dict[str, str]],
+    now_utc: datetime,
+) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    """Fetch recent long-form videos for one channel using YouTube Data API v3."""
+    name = channel_cfg["name"]
+    handle = channel_cfg["handle"]
+    cfg_channel_id = channel_cfg.get("channel_id")
+    category = channel_cfg["category"]
+    language = channel_cfg.get("language") or "English"
+    country = channel_cfg.get("country") or ""
+    clean_handle = handle.lstrip("@").strip()
+
+    try:
+        with CACHE_LOCK:
+            cached = cache.get(handle) or (cache.get(cfg_channel_id) if cfg_channel_id else None)
+
+        if cached and cached.get("channel_id") and cached.get("uploads_playlist_id"):
+            channel_id = cached["channel_id"]
+            uploads_id = cached["uploads_playlist_id"]
+        else:
+            lookup_params = (
+                {"part": "contentDetails", "id": cfg_channel_id, "key": api_key}
+                if cfg_channel_id
+                else {"part": "contentDetails", "forHandle": clean_handle, "key": api_key}
+            )
+            ch_data = api_get_json("channels", lookup_params)
+            items = ch_data.get("items") or []
+            if not items:
+                raise RuntimeError(f"Channel not found for {cfg_channel_id or handle}")
+            channel_id = items[0]["id"]
+            uploads_id = items[0]["contentDetails"]["relatedPlaylists"]["uploads"]
+            with CACHE_LOCK:
+                cache[handle] = {
+                    "channel_id": channel_id,
+                    "uploads_playlist_id": uploads_id,
+                }
+                cache[channel_id] = {
+                    "channel_id": channel_id,
+                    "uploads_playlist_id": uploads_id,
+                }
+
+        pl_data = api_get_json(
+            "playlistItems",
+            {
+                "part": "contentDetails",
+                "playlistId": uploads_id,
+                "maxResults": str(API_PLAYLIST_FETCH),
+                "key": api_key,
+            },
+        )
+        video_ids = [
+            it["contentDetails"]["videoId"]
+            for it in (pl_data.get("items") or [])
+            if it.get("contentDetails", {}).get("videoId")
+        ]
+        if not video_ids:
+            raise RuntimeError("No videos found in uploads playlist")
+
+        vid_data = api_get_json(
+            "videos",
+            {
+                "part": "snippet,statistics,contentDetails",
+                "id": ",".join(video_ids[:50]),
+                "key": api_key,
+            },
+        )
+
+        long_items: list[tuple[dict[str, Any], int, int]] = []
+        for item in vid_data.get("items") or []:
+            dur_sec = parse_iso_duration(item.get("contentDetails", {}).get("duration"))
+            if dur_sec is None or dur_sec < MIN_DURATION_SEC:
+                continue
+            stats = item.get("statistics", {})
+            raw_views = stats.get("viewCount")
+            if raw_views is None:
+                continue
+            views = int(raw_views)
+            if views <= 0:
+                continue
+            long_items.append((item, views, dur_sec))
+            if len(long_items) >= PLAYLIST_LIMIT:
+                break
+
+        if not long_items:
+            raise RuntimeError("No valid long-form videos (>=60s) returned")
+
+        median_views = int(round(statistics.median([v for _, v, _ in long_items])))
+        videos: list[dict[str, Any]] = []
+        for item, views, dur_sec in long_items:
+            vid_id = str(item["id"])
+            snippet = item.get("snippet", {})
+            published_at = snippet.get("publishedAt")
+            age_days = compute_age_days(published_at, now_utc)
+            views_per_day = round(views / age_days, 1) if age_days else None
+            multiplier = round(views / median_views, 2) if median_views > 0 else 0.0
+
+            videos.append(
+                {
+                    "id": vid_id,
+                    "title": snippet.get("title") or vid_id,
+                    "url": f"https://www.youtube.com/watch?v={vid_id}",
+                    "thumbnail": f"https://i.ytimg.com/vi/{vid_id}/hqdefault.jpg",
+                    "channel_name": name,
+                    "channel_handle": handle,
+                    "channel_id": channel_id,
+                    "category": category,
+                    "language": language,
+                    "country": country,
+                    "duration": dur_sec,
+                    "view_count": views,
+                    "channel_median": median_views,
+                    "multiplier": multiplier,
+                    "tier": classify_tier(multiplier),
+                    "published_at": published_at,
+                    "age_days": age_days,
+                    "views_per_day": views_per_day,
+                }
+            )
+
+        return (
+            {
+                "name": name,
+                "handle": handle,
+                "category": category,
+                "language": language,
+                "country": country,
+                "channel_id": channel_id,
+                "median_views": median_views,
+                "video_count": len(videos),
+                "status": "ok",
+                "error": None,
+            },
+            videos,
+        )
+    except Exception as exc:
+        return (
+            {
+                "name": name,
+                "handle": handle,
+                "category": category,
+                "language": language,
+                "country": country,
+                "channel_id": None,
+                "median_views": 0,
+                "video_count": 0,
+                "status": "error",
+                "error": sanitize_error(str(exc))[:240],
+            },
+            [],
+        )
+
+
+def fetch_rss_dates(channel_id: str) -> dict[str, str]:
+    """Fetch video_id -> ISO published timestamp map from YouTube Atom RSS."""
+    if not channel_id:
+        return {}
+    rss_url = f"https://www.youtube.com/feeds/videos.xml?channel_id={channel_id}"
+    req = urllib.request.Request(
+        rss_url,
+        headers={"User-Agent": "Mozilla/5.0 (compatible; TrendRadar/2.0)"},
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            xml_bytes = resp.read()
+        root = ET.fromstring(xml_bytes)
+    except Exception:
+        return {}
+
+    dates: dict[str, str] = {}
+    for entry in root.findall("atom:entry", ATOM_NS):
+        vid_el = entry.find("yt:videoId", ATOM_NS)
+        pub_el = entry.find("atom:published", ATOM_NS)
+        if vid_el is not None and pub_el is not None and vid_el.text and pub_el.text:
+            dates[vid_el.text.strip()] = pub_el.text.strip()
+    return dates
+
+
+def fetch_channel_ytdlp(channel_cfg: dict[str, Any], now_utc: datetime) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    """Fallback fetcher for one channel via yt-dlp and Atom RSS."""
+    name = channel_cfg["name"]
+    handle = channel_cfg["handle"]
+    url = channel_cfg["url"]
+    category = channel_cfg["category"]
+    language = channel_cfg.get("language") or "English"
+    country = channel_cfg.get("country") or ""
+
+    cmd = [
+        "yt-dlp",
+        "--flat-playlist",
+        "--playlist-end",
+        str(PLAYLIST_LIMIT),
+        "--dump-json",
+        "--no-warnings",
+        url,
+    ]
+    try:
+        proc = subprocess.run(
+            cmd,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=90,
+            check=False,
+        )
+    except Exception as exc:
+        return (
+            {
+                "name": name,
+                "handle": handle,
+                "category": category,
+                "language": language,
+                "country": country,
+                "channel_id": None,
+                "median_views": 0,
+                "video_count": 0,
+                "status": "error",
+                "error": str(exc)[:240],
+            },
+            [],
+        )
+
+    if proc.returncode != 0 and not proc.stdout.strip():
+        err_msg = (proc.stderr or "yt-dlp failed").strip().splitlines()[-1] if proc.stderr else f"exit {proc.returncode}"
+        return (
+            {
+                "name": name,
+                "handle": handle,
+                "category": category,
+                "language": language,
+                "country": country,
+                "channel_id": None,
+                "median_views": 0,
+                "video_count": 0,
+                "status": "error",
+                "error": err_msg[:240],
+            },
+            [],
+        )
+
+    raw_items: list[dict[str, Any]] = []
+    channel_id: str | None = None
+    for line in proc.stdout.splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            item = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+
+        if not channel_id:
+            channel_id = item.get("playlist_channel_id") or item.get("channel_id")
+
+        view_count = item.get("view_count")
+        duration = item.get("duration")
+        vid_id = item.get("id")
+        if not vid_id or view_count is None or view_count <= 0:
+            continue
+        if duration is None or duration < MIN_DURATION_SEC:
+            continue
+        raw_items.append(item)
+
+    if not raw_items:
+        return (
+            {
+                "name": name,
+                "handle": handle,
+                "category": category,
+                "language": language,
+                "country": country,
+                "channel_id": channel_id,
+                "median_views": 0,
+                "video_count": 0,
+                "status": "error",
+                "error": "No valid long-form videos returned",
+            },
+            [],
+        )
+
+    rss_dates = fetch_rss_dates(channel_id or "")
+    view_counts = [int(x["view_count"]) for x in raw_items]
+    median_views = int(round(statistics.median(view_counts)))
+
+    videos: list[dict[str, Any]] = []
+    for item in raw_items:
+        vid_id = str(item["id"])
+        views = int(item["view_count"])
+        duration_sec = int(item["duration"])
+        multiplier = round(views / median_views, 2) if median_views > 0 else 0.0
+        published_at = rss_dates.get(vid_id)
+        age_days = compute_age_days(published_at, now_utc)
+        views_per_day = round(views / age_days, 1) if age_days else None
+
+        videos.append(
+            {
+                "id": vid_id,
+                "title": item.get("title") or vid_id,
+                "url": f"https://www.youtube.com/watch?v={vid_id}",
+                "thumbnail": f"https://i.ytimg.com/vi/{vid_id}/hqdefault.jpg",
+                "channel_name": name,
+                "channel_handle": handle,
+                "channel_id": channel_id,
+                "category": category,
+                "language": language,
+                "country": country,
+                "duration": duration_sec,
+                "view_count": views,
+                "channel_median": median_views,
+                "multiplier": multiplier,
+                "tier": classify_tier(multiplier),
+                "published_at": published_at,
+                "age_days": age_days,
+                "views_per_day": views_per_day,
+            }
+        )
+
+    return (
+        {
+            "name": name,
+            "handle": handle,
+            "category": category,
+            "language": language,
+            "country": country,
+            "channel_id": channel_id,
+            "median_views": median_views,
+            "video_count": len(videos),
+            "status": "ok",
+            "error": None,
+        },
+        videos,
+    )
+
+
+def main() -> int:
+    if not CHANNELS_PATH.exists():
+        print(f"Missing {CHANNELS_PATH}", file=sys.stderr)
+        return 1
+
+    t0 = time.perf_counter()
+    channels_cfg = json.loads(CHANNELS_PATH.read_text(encoding="utf-8-sig"))
+    enabled_channels = [c for c in channels_cfg if c.get("enabled", True)]
+    now_utc = datetime.now(timezone.utc)
+
+    api_key = load_api_key()
+    engine = "YouTube Data API v3" if api_key else "yt-dlp"
+    workers = 8 if api_key else 4
+    cache = load_channel_cache() if api_key else {}
+
+    channel_summaries: list[dict[str, Any]] = []
+    all_videos: list[dict[str, Any]] = []
+
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        if api_key:
+            futures = {
+                pool.submit(fetch_channel_api, cfg, api_key, cache, now_utc): cfg["name"]
+                for cfg in enabled_channels
+            }
+        else:
+            futures = {
+                pool.submit(fetch_channel_ytdlp, cfg, now_utc): cfg["name"]
+                for cfg in enabled_channels
+            }
+        for fut in as_completed(futures):
+            summary, videos = fut.result()
+            channel_summaries.append(summary)
+            all_videos.extend(videos)
+
+    if api_key:
+        save_channel_cache(cache)
+
+    subs_by_cid: dict[str, int] = {}
+    created_by_cid: dict[str, str] = {}
+    age_by_cid: dict[str, int | None] = {}
+    if api_key:
+        cids = sorted({c["channel_id"] for c in channel_summaries if c.get("channel_id")})
+        for i in range(0, len(cids), 50):
+            batch = cids[i : i + 50]
+            try:
+                c_res = api_get_json(
+                    "channels",
+                    {"part": "snippet,statistics", "id": ",".join(batch), "key": api_key},
+                )
+                for item in c_res.get("items") or []:
+                    cid = item.get("id")
+                    if not cid:
+                        continue
+                    raw_subs = item.get("statistics", {}).get("subscriberCount")
+                    if raw_subs is not None:
+                        subs_by_cid[cid] = int(raw_subs)
+                    created_at = item.get("snippet", {}).get("publishedAt")
+                    if created_at:
+                        created_by_cid[cid] = created_at
+                        age_by_cid[cid] = compute_age_days(created_at, now_utc)
+            except Exception:
+                pass
+
+    for c in channel_summaries:
+        cid = c.get("channel_id")
+        c["subscriber_count"] = subs_by_cid.get(cid)
+        c["channel_created_at"] = created_by_cid.get(cid)
+        c["channel_age_days"] = age_by_cid.get(cid)
+
+    best_vid_by_cid: dict[str, str] = {}
+    best_views_by_cid: dict[str, int] = {}
+    for v in all_videos:
+        cid = v.get("channel_id")
+        if not cid:
+            continue
+        vc = v.get("view_count", 0)
+        if vc > best_views_by_cid.get(cid, -1):
+            best_views_by_cid[cid] = vc
+            best_vid_by_cid[cid] = v["id"]
+
+    mon_cache = load_monetization_cache()
+    ttl_cutoff = now_utc - timedelta(days=MONETIZATION_TTL_DAYS)
+    to_probe: list[tuple[str, str]] = []
+    for c in channel_summaries:
+        cid = c.get("channel_id")
+        if not cid or c.get("status") != "ok":
+            continue
+        subs = c.get("subscriber_count")
+        if subs is not None and subs < 1000:
+            mon_cache[cid] = {
+                "status": "growing",
+                "yt_ad": False,
+                "checked_at": now_utc.isoformat(),
+            }
+            continue
+        entry = mon_cache.get(cid)
+        needs_probe = True
+        if entry and entry.get("status") in ("monetized", "unmonetized"):
+            try:
+                checked_dt = datetime.fromisoformat(str(entry.get("checked_at", "")).replace("Z", "+00:00"))
+                if checked_dt >= ttl_cutoff:
+                    needs_probe = False
+            except Exception:
+                pass
+        if needs_probe and cid in best_vid_by_cid:
+            to_probe.append((cid, best_vid_by_cid[cid]))
+
+    if to_probe:
+        with ThreadPoolExecutor(max_workers=12) as mon_pool:
+            mon_futures = {mon_pool.submit(probe_video_yt_ad, vid_id): cid for cid, vid_id in to_probe}
+            for fut in as_completed(mon_futures):
+                cid = mon_futures[fut]
+                yt_ad = fut.result()
+                subs = subs_by_cid.get(cid)
+                status = classify_monetization(subs, yt_ad)
+                mon_cache[cid] = {
+                    "status": status,
+                    "yt_ad": yt_ad,
+                    "checked_at": now_utc.isoformat(),
+                }
+    save_monetization_cache(mon_cache)
+
+    mon_by_cid: dict[str, str] = {}
+    for c in channel_summaries:
+        cid = c.get("channel_id")
+        subs = c.get("subscriber_count")
+        entry = mon_cache.get(cid) if cid else None
+        status = classify_monetization(subs, entry.get("yt_ad") if entry else None)
+        c["monetization"] = status
+        c["is_monetized"] = status == "monetized"
+        if cid:
+            mon_by_cid[cid] = status
+
+    for v in all_videos:
+        cid = v.get("channel_id")
+        subs = subs_by_cid.get(cid)
+        mon_status = mon_by_cid.get(cid, "unknown") if cid else "unknown"
+        v["channel_subs"] = subs
+        v["channel_created_at"] = created_by_cid.get(cid)
+        v["channel_age_days"] = age_by_cid.get(cid)
+        v["views_per_sub"] = round(v["view_count"] / subs, 2) if subs and subs > 0 else None
+        v["monetization"] = mon_status
+        v["is_monetized"] = mon_status == "monetized"
+
+    order_map = {cfg["name"]: idx for idx, cfg in enumerate(enabled_channels)}
+    channel_summaries.sort(key=lambda c: order_map.get(c["name"], 999))
+    all_videos.sort(key=lambda v: (v["multiplier"], v["view_count"]), reverse=True)
+
+    viral_count = sum(1 for v in all_videos if v["multiplier"] >= 2.0)
+    mega_count = sum(1 for v in all_videos if v["multiplier"] >= 5.0)
+    x5_count = mega_count
+    x10_count = sum(1 for v in all_videos if v["multiplier"] >= 10.0)
+    x50_count = sum(1 for v in all_videos if v["multiplier"] >= 50.0)
+    x100_count = sum(1 for v in all_videos if v["multiplier"] >= 100.0)
+    max_multiplier = max((v["multiplier"] for v in all_videos), default=0.0)
+    ok_channels = sum(1 for c in channel_summaries if c["status"] == "ok")
+    monetized_channels = sum(1 for c in channel_summaries if c.get("is_monetized"))
+    elapsed = time.perf_counter() - t0
+
+    payload = {
+        "generated_at": now_utc.isoformat(),
+        "engine": engine,
+        "channel_count": len(channel_summaries),
+        "ok_channel_count": ok_channels,
+        "monetized_channel_count": monetized_channels,
+        "video_count": len(all_videos),
+        "viral_count": viral_count,
+        "mega_count": mega_count,
+        "x5_count": x5_count,
+        "x10_count": x10_count,
+        "x50_count": x50_count,
+        "x100_count": x100_count,
+        "max_multiplier": max_multiplier,
+        "channels": channel_summaries,
+        "videos": all_videos,
+    }
+    DATA_PATH.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+
+    print(
+        f"Trend Radar Fetch Complete | Engine: {engine} | {ok_channels}/{len(channel_summaries)} channels ok | {len(all_videos)} videos | {elapsed:.2f}s"
+    )
+    print("-" * 84)
+    for c in channel_summaries:
+        if c["status"] == "ok":
+            print(
+                f"  [OK]   {c['name']:<26} | {c['category']:<21} | {c['video_count']:>2} vids | median {c['median_views']:>10,}"
+            )
+        else:
+            print(f"  [ERR]  {c['name']:<26} | {c['error']}")
+    print("-" * 84)
+    print(
+        f"5x+: {x5_count} | 10x+: {x10_count} | 50x+: {x50_count} | 100x+: {x100_count} | Max: {max_multiplier:.2f}x | Saved: {DATA_PATH}"
+    )
+    return 0 if ok_channels > 0 else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
