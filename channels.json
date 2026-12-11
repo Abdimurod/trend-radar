@@ -1518,5 +1518,155 @@
     "language": "Spanish",
     "country": "",
     "enabled": true
+  },
+  {
+    "name": "Wild Nature Science CZ",
+    "handle": "@wildnaturesciencecestina",
+    "channel_id": "UCA5luS2oDibQme8wz0RwCLw",
+    "url": "https://www.youtube.com/@wildnaturesciencecestina/videos",
+    "category": "Mystery / UFO",
+    "language": "Czech",
+    "country": "CZ",
+    "enabled": true
+  },
+  {
+    "name": "Sjene Carstva",
+    "handle": "@sjenecarstava",
+    "channel_id": "UCoUKu1Yr6M7x0AM08W0Gntg",
+    "url": "https://www.youtube.com/@sjenecarstava/videos",
+    "category": "Micro-Niches",
+    "language": "Croatian",
+    "country": "HR",
+    "enabled": true
+  },
+  {
+    "name": "DocWerstas",
+    "handle": "@docwerstas",
+    "channel_id": "UCa6kji-f633Op-xrlTKAs0Q",
+    "url": "https://www.youtube.com/@docwerstas/videos",
+    "category": "Documentary / History",
+    "language": "Finnish",
+    "country": "FI",
+    "enabled": true
+  },
+  {
+    "name": "Свиток Степи ",
+    "handle": "@свиток_степи",
+    "channel_id": "UC0o4AWzHl65SAr7qqZBv14Q",
+    "url": "https://www.youtube.com/@свиток_степи/videos",
+    "category": "Micro-Niches",
+    "language": "Russian",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Эхо империй",
+    "handle": "@эхоимперии-о3у",
+    "channel_id": "UCzcJRSdiLaKT7xj94A0BiiA",
+    "url": "https://www.youtube.com/@эхоимперии-о3у/videos",
+    "category": "Micro-Niches",
+    "language": "Russian",
+    "country": "KZ",
+    "enabled": true
+  },
+  {
+    "name": "Истории Планеты",
+    "handle": "@storiesofthisplanet",
+    "channel_id": "UCE01Tf2UnpQCfzjOODeCrSg",
+    "url": "https://www.youtube.com/@storiesofthisplanet/videos",
+    "category": "Micro-Niches",
+    "language": "Russian",
+    "country": "KZ",
+    "enabled": true
+  },
+  {
+    "name": "Вырезанный кадр",
+    "handle": "@вырезанныикадр-б3п",
+    "channel_id": "UCfeuAS91F034nfYcW3pTqWQ",
+    "url": "https://www.youtube.com/@вырезанныикадр-б3п/videos",
+    "category": "Micro-Niches",
+    "language": "Russian",
+    "country": "ES",
+    "enabled": true
+  },
+  {
+    "name": "Путешествие во сне",
+    "handle": "@путешествиевосне",
+    "channel_id": "UCqdgcMX6xbVhP16ocN4gc3g",
+    "url": "https://www.youtube.com/@путешествиевосне/videos",
+    "category": "Science & Space",
+    "language": "Russian",
+    "country": "KZ",
+    "enabled": true
+  },
+  {
+    "name": "Animated History Russia",
+    "handle": "@animatedhistoryrussia",
+    "channel_id": "UCgBFzZj-Vqy6RDqBChwaSiw",
+    "url": "https://www.youtube.com/@animatedhistoryrussia/videos",
+    "category": "Micro-Niches",
+    "language": "Russian",
+    "country": "NL",
+    "enabled": true
+  },
+  {
+    "name": "Penskiy",
+    "handle": "@penskiy",
+    "channel_id": "UCmiMRA5mTygStZoFOFtBchQ",
+    "url": "https://www.youtube.com/@penskiy/videos",
+    "category": "Micro-Niches",
+    "language": "Russian",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "La Cara Oculta del Mundo",
+    "handle": "@lacaraocultadelmundo33",
+    "channel_id": "UCt3DHyWun9I9pKcTnvedu5w",
+    "url": "https://www.youtube.com/@lacaraocultadelmundo33/videos",
+    "category": "Documentary / History",
+    "language": "Spanish",
+    "country": "ES",
+    "enabled": true
+  },
+  {
+    "name": "La Historia Oculta",
+    "handle": "@elnarradordelahistoriaoculta",
+    "channel_id": "UC9ZJ-k8ugGwLlHf-eUKP7GA",
+    "url": "https://www.youtube.com/@elnarradordelahistoriaoculta/videos",
+    "category": "Documentary / History",
+    "language": "Spanish",
+    "country": "CO",
+    "enabled": true
+  },
+  {
+    "name": "Planeta Adentro",
+    "handle": "@planetaadentro",
+    "channel_id": "UCQFTVCT7pSRfwFHFmEd50tw",
+    "url": "https://www.youtube.com/@planetaadentro/videos",
+    "category": "Documentary / History",
+    "language": "Spanish",
+    "country": "BR",
+    "enabled": true
+  },
+  {
+    "name": "Destination Discoveries",
+    "handle": "@destinationdiscoveries-u4w",
+    "channel_id": "UCTAmXNq3ZfJIhwrUCEgBZCw",
+    "url": "https://www.youtube.com/@destinationdiscoveries-u4w/videos",
+    "category": "Documentary / History",
+    "language": "Spanish",
+    "country": "ES",
+    "enabled": true
+  },
+  {
+    "name": "Palacios Oscuros",
+    "handle": "@palaciososcuros",
+    "channel_id": "UCw7mvodzkDWQiRlj8VPFdzQ",
+    "url": "https://www.youtube.com/@palaciososcuros/videos",
+    "category": "Documentary / History",
+    "language": "Spanish",
+    "country": "ES",
+    "enabled": true
   }
 ]
