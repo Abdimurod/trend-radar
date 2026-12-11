@@ -27,6 +27,13 @@ jobs:
         run: |
           python -c "import json, subprocess, sys; chs=json.load(open('channels.json', encoding='utf-8')); have={c.get('language') for c in chs}; want={'pt':'Portuguese','he':'Hebrew','bg':'Bulgarian','hu':'Hungarian','ro':'Romanian','sk':'Slovak'}; miss=[k for k,v in want.items() if v not in have]; print('Missing languages:', miss); sys.exit(0) if not miss else subprocess.run(['python','discover.py','--langs',','.join(miss),'--days','90','--max-subs','100000','--min-duration','600'], check=False)"
 
+      - name: Backfill new categories (AI Drama & Nature/Wildlife)
+        continue-on-error: true
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: |
+          python -c "import json, subprocess, collections; chs=json.load(open('channels.json', encoding='utf-8')); cnt=collections.Counter(c.get('category') for c in chs); need=[cat for cat in ['AI Drama & Stories','Nature & Wildlife'] if cnt[cat] < 5]; print('Backfill categories:', need); [subprocess.run(['python','discover.py','--category',cat,'--langs','en,de,fr,es,ru,ja,ko,pl,it,nl','--days','90','--max-subs','100000','--min-duration','300'], check=False) for cat in need]"
+
       - name: Discover new faceless breakouts
         continue-on-error: true
         env:

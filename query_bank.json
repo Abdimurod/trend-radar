@@ -1,184 +1,1486 @@
 [
-  ["en", "English", "US", "Micro-Niches", "untold story documentary"],
-  ["en", "English", "US", "Finance & Business", "how company collapsed business documentary"],
-  ["de", "German", "DE", "Micro-Niches", "die wahre geschichte von doku"],
-  ["en", "English", "US", "True Crime & Disasters", "worst engineering aviation disaster documentary"],
-  ["fr", "French", "FR", "Finance & Business", "comment entreprise faillite histoire business"],
-  ["en", "English", "US", "Science & Space", "space mystery universe documentary explained"],
-  ["es", "Spanish", "ES", "Micro-Niches", "la verdadera historia de documental"],
-  ["en", "English", "US", "Object & Brand Histories", "strange history of everyday objects documentary"],
-  ["en", "English", "US", "Psychology & Behavior", "human psychology cognitive bias documentary"],
-  ["en", "English", "US", "Military & Geopolitics", "military battle tactics animated history documentary"],
-  ["de", "German", "DE", "Finance & Business", "wie konzern scheiterte wirtschaft doku"],
-  ["en", "English", "US", "Human History", "how ancient humans lived documentary"],
-  ["fr", "French", "FR", "Science & Space", "mystère espace univers science documentaire"],
-  ["en", "English", "US", "Micro-Niches", "what really happened to documentary"],
-  ["es", "Spanish", "ES", "True Crime & Disasters", "crimen real documental completo"],
-  ["en", "English", "US", "Finance & Business", "retirement pension rules finance explained"],
-  ["it", "Italian", "IT", "Documentary / History", "storia dimenticata documentario"],
-  ["en", "English", "US", "Mystery / UFO", "unexplained deep sea ocean mystery"],
-  ["pl", "Polish", "PL", "Documentary / History", "zapomniana historia dokument"],
-  ["ko", "Korean", "KR", "Mystery / UFO", "미스터리 다큐멘터리"],
-
-  ["en", "English", "US", "Micro-Niches", "the secret history of"],
-  ["en", "English", "US", "Finance & Business", "biggest corporate frauds history explained"],
-  ["de", "German", "DE", "True Crime & Disasters", "ungelöster kriminalfall katastrophe doku"],
-  ["en", "English", "US", "Object & Brand Histories", "how it was really made history explained"],
-  ["fr", "French", "FR", "Micro-Niches", "la vraie histoire de documentaire"],
-  ["en", "English", "US", "Science & Space", "deep sea ocean mystery science documentary"],
-  ["es", "Spanish", "ES", "Finance & Business", "historia de empresas finanzas documental"],
-  ["en", "English", "US", "Psychology & Behavior", "dark psychology manipulation tactics explained"],
-  ["en", "English", "US", "Military & Geopolitics", "cold war secret operations geopolitics documentary"],
-  ["en", "English", "US", "True Crime & Disasters", "unsolved true crime documentary faceless"],
-  ["nl", "Dutch", "NL", "Documentary / History", "vergeten geschiedenis documentaire"],
-  ["en", "English", "US", "Human History", "ancient civilizations lost city documentary"],
-  ["de", "German", "DE", "Science & Space", "weltraum universum rätsel wissenschaft doku"],
-  ["en", "English", "US", "Micro-Niches", "rise and fall of documentary"],
-  ["fr", "French", "FR", "True Crime & Disasters", "affaire criminelle catastrophe documentaire"],
-  ["en", "English", "US", "Finance & Business", "psychology of money wealth history explained"],
-  ["es", "Spanish", "ES", "Science & Space", "misterios del universo espacio documental"],
-  ["en", "English", "US", "Mystery / UFO", "strangest vanished ships planes documentary"],
-  ["ja", "Japanese", "JP", "Mystery / UFO", "未解決事件 ミステリー ドキュメンタリー"],
-  ["da", "Danish", "DK", "Documentary / History", "historie dokumentar"],
-
-  ["en", "English", "US", "Micro-Niches", "dark history documentary"],
-  ["en", "English", "US", "Finance & Business", "born before 1966 pension social security"],
-  ["de", "German", "DE", "Psychology & Behavior", "psychologie manipulation menschliches verhalten"],
-  ["en", "English", "US", "True Crime & Disasters", "maritime shipwreck disaster documentary"],
-  ["fr", "French", "FR", "Human History", "histoire de l'humanité préhistoire documentaire"],
-  ["en", "English", "US", "Object & Brand Histories", "why this brand died business history"],
-  ["es", "Spanish", "ES", "Psychology & Behavior", "psicologia comportamiento humano documental"],
-  ["en", "English", "US", "Science & Space", "physics quantum paradox documentary explained"],
-  ["en", "English", "US", "Military & Geopolitics", "how medieval battles really worked"],
-  ["en", "English", "US", "Micro-Niches", "why nobody talks about"],
-  ["sv", "Swedish", "SE", "Documentary / History", "dokumentär historia"],
-  ["en", "English", "US", "Finance & Business", "economic crisis bubble history documentary"],
-  ["de", "German", "DE", "Documentary / History", "vergessene geschichte dokumentation"],
-  ["en", "English", "US", "Human History", "stone age survival prehistory documentary"],
-  ["fr", "French", "FR", "Mystery / UFO", "mystère inexpliqué documentaire"],
-  ["en", "English", "US", "True Crime & Disasters", "nuclear radiation accident documentary"],
-  ["es", "Spanish", "ES", "Human History", "historia de la humanidad prehistoria documental"],
-  ["en", "English", "US", "Psychology & Behavior", "stoicism philosophy human behavior video essay"],
-  ["pl", "Polish", "PL", "Mystery / UFO", "niewyjaśnione tajemnice dokument"],
-  ["ko", "Korean", "KR", "Documentary / History", "역사 미스터리"],
-
-  ["en", "English", "US", "Micro-Niches", "forgotten story explained"],
-  ["en", "English", "US", "Finance & Business", "how billionaires hide money tax explained"],
-  ["de", "German", "DE", "Human History", "menschheitsgeschichte steinzeit doku"],
-  ["en", "English", "US", "Object & Brand Histories", "how mega factories make giant machines"],
-  ["fr", "French", "FR", "Documentary / History", "histoire oubliée documentaire"],
-  ["en", "English", "US", "Science & Space", "extremophile biology strange creatures documentary"],
-  ["es", "Spanish", "ES", "Military & Geopolitics", "historia militar batallas documental"],
-  ["en", "English", "US", "True Crime & Disasters", "white collar heist fraud documentary"],
-  ["en", "English", "US", "Military & Geopolitics", "ancient warfare siege tactics documentary"],
-  ["en", "English", "US", "Micro-Niches", "how it was really made"],
-  ["it", "Italian", "IT", "Mystery / UFO", "misteri irrisolti documentario"],
-  ["en", "English", "US", "Finance & Business", "monopoly business empire story explained"],
-  ["de", "German", "DE", "Mystery / UFO", "ungelöste rätsel doku"],
-  ["en", "English", "US", "Psychology & Behavior", "why smart people fail psychology explained"],
-  ["fr", "French", "FR", "Finance & Business", "histoire des marques business faillite"],
-  ["en", "English", "US", "Human History", "daily life in medieval castles documentary"],
-  ["es", "Spanish", "ES", "Object & Brand Histories", "historia secreta de objetos marcas"],
-  ["en", "English", "US", "Mystery / UFO", "unexplained disappearance national parks documentary"],
-  ["ja", "Japanese", "JP", "Documentary / History", "歴史 ミステリー 解説"],
-  ["no", "Norwegian", "NO", "Documentary / History", "historie dokumentar"],
-
-  ["en", "English", "US", "Micro-Niches", "strange history of"],
-  ["en", "English", "US", "Finance & Business", "supply chain shortage economy documentary"],
-  ["de", "German", "DE", "Object & Brand Histories", "geschichte bekannter marken doku"],
-  ["en", "English", "US", "True Crime & Disasters", "mining cave rescue disaster documentary"],
-  ["fr", "French", "FR", "Psychology & Behavior", "psychologie humaine biais cognitifs documentaire"],
-  ["en", "English", "US", "Science & Space", "terrifying planets exoplanets space documentary"],
-  ["es", "Spanish", "ES", "Mystery / UFO", "misterios sin resolver documental"],
-  ["en", "English", "US", "Object & Brand Histories", "invention that changed world history documentary"],
-  ["en", "English", "US", "Military & Geopolitics", "intelligence espionage cold war documentary"],
-  ["en", "English", "US", "Micro-Niches", "the bizarre truth about"],
-  ["nl", "Dutch", "NL", "Mystery / UFO", "mysterie documentaire"],
-  ["en", "English", "US", "Finance & Business", "real estate crash housing history documentary"],
-  ["de", "German", "DE", "Military & Geopolitics", "geopolitik kalter krieg geschichte doku"],
-  ["en", "English", "US", "Human History", "bronze age collapse ancient history documentary"],
-  ["fr", "French", "FR", "Military & Geopolitics", "géopolitique guerre froide documentaire"],
-  ["en", "English", "US", "Psychology & Behavior", "neuroscience sleep brain habits documentary"],
-  ["es", "Spanish", "ES", "Documentary / History", "historia oculta documental"],
-  ["en", "English", "US", "True Crime & Disasters", "abandoned ghost town disaster documentary"],
-  ["ko", "Korean", "KR", "Finance & Business", "기업 몰락 경제 다큐멘터리"],
-  ["sv", "Swedish", "SE", "Mystery / UFO", "olösta mysterier dokumentär"],
-
-  ["en", "English", "US", "Micro-Niches", "how one mistake caused disaster documentary"],
-  ["en", "English", "US", "Finance & Business", "hidden monopolies that control everything"],
-  ["de", "German", "DE", "Finance & Business", "finanzkrise wirtschaftsgeschichte doku"],
-  ["en", "English", "US", "Object & Brand Histories", "forgotten luxury brands history documentary"],
-  ["fr", "French", "FR", "Object & Brand Histories", "l'histoire incroyable des objets marques"],
-  ["en", "English", "US", "Science & Space", "megastructures engineering how built documentary"],
-  ["es", "Spanish", "ES", "True Crime & Disasters", "peores desastres ingenieria documental"],
-  ["en", "English", "US", "Psychology & Behavior", "social experiment human behavior documentary"],
-  ["en", "English", "US", "Military & Geopolitics", "naval warfare submarine history documentary"],
-  ["en", "English", "US", "Micro-Niches", "insane true story of survival"],
-  ["pl", "Polish", "PL", "Finance & Business", "upadek wielkich firm biznes dokument"],
-  ["en", "English", "US", "Human History", "life in ancient rome colorized history"],
-  ["de", "German", "DE", "True Crime & Disasters", "schlimmste katastrophen geschichte doku"],
-  ["en", "English", "US", "Finance & Business", "retail apocalypse stores closing documentary"],
-  ["fr", "French", "FR", "Science & Space", "abysses océans mystères science documentaire"],
-  ["en", "English", "US", "Mystery / UFO", "classified files declassified mystery documentary"],
-  ["es", "Spanish", "ES", "Finance & Business", "crisis economica burbujas historia documental"],
-  ["en", "English", "US", "True Crime & Disasters", "art heist museum theft documentary"],
-  ["ja", "Japanese", "JP", "Finance & Business", "企業 倒産 経済 ドキュメンタリー"],
-  ["da", "Danish", "DK", "Mystery / UFO", "mysterier dokumentar"],
-
-  ["en", "English", "US", "Micro-Niches", "the darkest secret of history"],
-  ["en", "English", "US", "Finance & Business", "country economy crisis explained documentary"],
-  ["de", "German", "DE", "Science & Space", "tiefsee ozean geheimnisse wissenschaft doku"],
-  ["en", "English", "US", "Object & Brand Histories", "how everyday food was invented history"],
-  ["fr", "French", "FR", "True Crime & Disasters", "catastrophe aérienne enquête documentaire"],
-  ["en", "English", "US", "Science & Space", "ancient earth geology mass extinction documentary"],
-  ["es", "Spanish", "ES", "Micro-Niches", "secretos ocultos de la historia documental"],
-  ["en", "English", "US", "Psychology & Behavior", "mental models decision making psychology"],
-  ["en", "English", "US", "Military & Geopolitics", "forgotten border conflicts geopolitics explained"],
-  ["en", "English", "US", "Micro-Niches", "vanished civilizations mystery documentary"],
-  ["it", "Italian", "IT", "Finance & Business", "storia aziende crisi economia documentario"],
-  ["en", "English", "US", "Human History", "human evolution neanderthal documentary"],
-  ["de", "German", "DE", "Micro-Niches", "verrückte geschichte von dingen doku"],
-  ["en", "English", "US", "Finance & Business", "billionaire scam downfall business story"],
-  ["fr", "French", "FR", "Micro-Niches", "les secrets cachés de l'histoire"],
-  ["en", "English", "US", "True Crime & Disasters", "bridge dam collapse engineering failure"],
-  ["es", "Spanish", "ES", "Psychology & Behavior", "neurociencia habitos mente documental"],
-  ["en", "English", "US", "Mystery / UFO", "ancient artifacts scientists cant explain"],
-  ["ko", "Korean", "KR", "Science & Space", "우주 미스터리 과학 다큐멘터리"],
-  ["no", "Norwegian", "NO", "Mystery / UFO", "mysterier dokumentar"],
-  ["fi", "Finnish", "FI", "Documentary / History", "historia dokumentti"],
-  ["fi", "Finnish", "FI", "Mystery / UFO", "ratkaisematon mysteeri dokumentti"],
-  ["fi", "Finnish", "FI", "Finance & Business", "talous historia yritys dokumentti"],
-  ["fi", "Finnish", "FI", "True Crime & Disasters", "rikos katastrofi dokumentti"],
-  ["fi", "Finnish", "FI", "Science & Space", "avaruus tiede mysteeri dokumentti"],
-  ["fi", "Finnish", "FI", "Micro-Niches", "todellinen tarina historia"],
-  ["cs", "Czech", "CZ", "Documentary / History", "zapomenutá historie dokument"],
-  ["cs", "Czech", "CZ", "Mystery / UFO", "nevyřešené záhady dokument"],
-  ["cs", "Czech", "CZ", "Finance & Business", "ekonomika historie firem dokument"],
-  ["pt", "Portuguese", "PT", "Documentary / History", "história oculta documentário completo"],
-  ["pt", "Portuguese", "BR", "Finance & Business", "como empresa faliu história negócios"],
-  ["pt", "Portuguese", "BR", "Mystery / UFO", "mistérios sem solução documentário"],
-  ["he", "Hebrew", "IL", "Documentary / History", "היסטוריה דוקומנטרי"],
-  ["he", "Hebrew", "IL", "Mystery / UFO", "תעלומות לא פתורות"],
-  ["he", "Hebrew", "IL", "Finance & Business", "כלכלה היסטוריה עסקים"],
-  ["hr", "Croatian", "HR", "Documentary / History", "zaboravljena povijest dokumentarac"],
-  ["hr", "Croatian", "HR", "Mystery / UFO", "neriješene misterije dokumentarac"],
-  ["hr", "Croatian", "HR", "Micro-Niches", "istinita priča povijest"],
-  ["bg", "Bulgarian", "BG", "Documentary / History", "забравена история документален филм"],
-  ["bg", "Bulgarian", "BG", "Mystery / UFO", "неразгадани мистерии документален"],
-  ["bg", "Bulgarian", "BG", "Micro-Niches", "истинската история на"],
-  ["hu", "Hungarian", "HU", "Documentary / History", "elfeledett történelem dokumentumfilm"],
-  ["hu", "Hungarian", "HU", "Mystery / UFO", "megoldatlan rejtélyek dokumentumfilm"],
-  ["hu", "Hungarian", "HU", "Finance & Business", "gazdaság cégek története"],
-  ["ro", "Romanian", "RO", "Documentary / History", "istorie ascunsă documentar"],
-  ["ro", "Romanian", "RO", "Mystery / UFO", "mistere neelucidate documentar"],
-  ["ro", "Romanian", "RO", "Micro-Niches", "adevărata poveste istorie"],
-  ["sk", "Slovak", "SK", "Documentary / History", "skrytá história dokument"],
-  ["sk", "Slovak", "SK", "Mystery / UFO", "nevyriešené záhady dokument"],
-  ["sk", "Slovak", "SK", "Micro-Niches", "skutočný príbeh história"],
-  ["ru", "Russian", "RU", "Documentary / History", "забытая история документальный фильм"],
-  ["ru", "Russian", "RU", "Mystery / UFO", "нераскрытые тайны загадки документальный"],
-  ["ru", "Russian", "RU", "Finance & Business", "история компаний банкротство бизнес"],
-  ["ru", "Russian", "RU", "True Crime & Disasters", "тру крайм катастрофа документальный"],
-  ["ru", "Russian", "RU", "Science & Space", "тайны космоса наука документальный"],
-  ["ru", "Russian", "RU", "Micro-Niches", "настоящая история как было на самом деле"]
+  [
+    "en",
+    "English",
+    "US",
+    "Micro-Niches",
+    "untold story documentary"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "Finance & Business",
+    "how company collapsed business documentary"
+  ],
+  [
+    "de",
+    "German",
+    "DE",
+    "Micro-Niches",
+    "die wahre geschichte von doku"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "True Crime & Disasters",
+    "worst engineering aviation disaster documentary"
+  ],
+  [
+    "fr",
+    "French",
+    "FR",
+    "Finance & Business",
+    "comment entreprise faillite histoire business"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "Science & Space",
+    "space mystery universe documentary explained"
+  ],
+  [
+    "es",
+    "Spanish",
+    "ES",
+    "Micro-Niches",
+    "la verdadera historia de documental"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "Object & Brand Histories",
+    "strange history of everyday objects documentary"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "Psychology & Behavior",
+    "human psychology cognitive bias documentary"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "Military & Geopolitics",
+    "military battle tactics animated history documentary"
+  ],
+  [
+    "de",
+    "German",
+    "DE",
+    "Finance & Business",
+    "wie konzern scheiterte wirtschaft doku"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "Human History",
+    "how ancient humans lived documentary"
+  ],
+  [
+    "fr",
+    "French",
+    "FR",
+    "Science & Space",
+    "mystère espace univers science documentaire"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "Micro-Niches",
+    "what really happened to documentary"
+  ],
+  [
+    "es",
+    "Spanish",
+    "ES",
+    "True Crime & Disasters",
+    "crimen real documental completo"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "Finance & Business",
+    "retirement pension rules finance explained"
+  ],
+  [
+    "it",
+    "Italian",
+    "IT",
+    "Documentary / History",
+    "storia dimenticata documentario"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "Mystery / UFO",
+    "unexplained deep sea ocean mystery"
+  ],
+  [
+    "pl",
+    "Polish",
+    "PL",
+    "Documentary / History",
+    "zapomniana historia dokument"
+  ],
+  [
+    "ko",
+    "Korean",
+    "KR",
+    "Mystery / UFO",
+    "미스터리 다큐멘터리"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "Micro-Niches",
+    "the secret history of"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "Finance & Business",
+    "biggest corporate frauds history explained"
+  ],
+  [
+    "de",
+    "German",
+    "DE",
+    "True Crime & Disasters",
+    "ungelöster kriminalfall katastrophe doku"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "Object & Brand Histories",
+    "how it was really made history explained"
+  ],
+  [
+    "fr",
+    "French",
+    "FR",
+    "Micro-Niches",
+    "la vraie histoire de documentaire"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "Science & Space",
+    "deep sea ocean mystery science documentary"
+  ],
+  [
+    "es",
+    "Spanish",
+    "ES",
+    "Finance & Business",
+    "historia de empresas finanzas documental"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "Psychology & Behavior",
+    "dark psychology manipulation tactics explained"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "Military & Geopolitics",
+    "cold war secret operations geopolitics documentary"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "True Crime & Disasters",
+    "unsolved true crime documentary faceless"
+  ],
+  [
+    "nl",
+    "Dutch",
+    "NL",
+    "Documentary / History",
+    "vergeten geschiedenis documentaire"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "Human History",
+    "ancient civilizations lost city documentary"
+  ],
+  [
+    "de",
+    "German",
+    "DE",
+    "Science & Space",
+    "weltraum universum rätsel wissenschaft doku"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "Micro-Niches",
+    "rise and fall of documentary"
+  ],
+  [
+    "fr",
+    "French",
+    "FR",
+    "True Crime & Disasters",
+    "affaire criminelle catastrophe documentaire"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "Finance & Business",
+    "psychology of money wealth history explained"
+  ],
+  [
+    "es",
+    "Spanish",
+    "ES",
+    "Science & Space",
+    "misterios del universo espacio documental"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "Mystery / UFO",
+    "strangest vanished ships planes documentary"
+  ],
+  [
+    "ja",
+    "Japanese",
+    "JP",
+    "Mystery / UFO",
+    "未解決事件 ミステリー ドキュメンタリー"
+  ],
+  [
+    "da",
+    "Danish",
+    "DK",
+    "Documentary / History",
+    "historie dokumentar"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "Micro-Niches",
+    "dark history documentary"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "Finance & Business",
+    "born before 1966 pension social security"
+  ],
+  [
+    "de",
+    "German",
+    "DE",
+    "Psychology & Behavior",
+    "psychologie manipulation menschliches verhalten"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "True Crime & Disasters",
+    "maritime shipwreck disaster documentary"
+  ],
+  [
+    "fr",
+    "French",
+    "FR",
+    "Human History",
+    "histoire de l'humanité préhistoire documentaire"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "Object & Brand Histories",
+    "why this brand died business history"
+  ],
+  [
+    "es",
+    "Spanish",
+    "ES",
+    "Psychology & Behavior",
+    "psicologia comportamiento humano documental"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "Science & Space",
+    "physics quantum paradox documentary explained"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "Military & Geopolitics",
+    "how medieval battles really worked"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "Micro-Niches",
+    "why nobody talks about"
+  ],
+  [
+    "sv",
+    "Swedish",
+    "SE",
+    "Documentary / History",
+    "dokumentär historia"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "Finance & Business",
+    "economic crisis bubble history documentary"
+  ],
+  [
+    "de",
+    "German",
+    "DE",
+    "Documentary / History",
+    "vergessene geschichte dokumentation"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "Human History",
+    "stone age survival prehistory documentary"
+  ],
+  [
+    "fr",
+    "French",
+    "FR",
+    "Mystery / UFO",
+    "mystère inexpliqué documentaire"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "True Crime & Disasters",
+    "nuclear radiation accident documentary"
+  ],
+  [
+    "es",
+    "Spanish",
+    "ES",
+    "Human History",
+    "historia de la humanidad prehistoria documental"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "Psychology & Behavior",
+    "stoicism philosophy human behavior video essay"
+  ],
+  [
+    "pl",
+    "Polish",
+    "PL",
+    "Mystery / UFO",
+    "niewyjaśnione tajemnice dokument"
+  ],
+  [
+    "ko",
+    "Korean",
+    "KR",
+    "Documentary / History",
+    "역사 미스터리"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "Micro-Niches",
+    "forgotten story explained"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "Finance & Business",
+    "how billionaires hide money tax explained"
+  ],
+  [
+    "de",
+    "German",
+    "DE",
+    "Human History",
+    "menschheitsgeschichte steinzeit doku"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "Object & Brand Histories",
+    "how mega factories make giant machines"
+  ],
+  [
+    "fr",
+    "French",
+    "FR",
+    "Documentary / History",
+    "histoire oubliée documentaire"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "Science & Space",
+    "extremophile biology strange creatures documentary"
+  ],
+  [
+    "es",
+    "Spanish",
+    "ES",
+    "Military & Geopolitics",
+    "historia militar batallas documental"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "True Crime & Disasters",
+    "white collar heist fraud documentary"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "Military & Geopolitics",
+    "ancient warfare siege tactics documentary"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "Micro-Niches",
+    "how it was really made"
+  ],
+  [
+    "it",
+    "Italian",
+    "IT",
+    "Mystery / UFO",
+    "misteri irrisolti documentario"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "Finance & Business",
+    "monopoly business empire story explained"
+  ],
+  [
+    "de",
+    "German",
+    "DE",
+    "Mystery / UFO",
+    "ungelöste rätsel doku"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "Psychology & Behavior",
+    "why smart people fail psychology explained"
+  ],
+  [
+    "fr",
+    "French",
+    "FR",
+    "Finance & Business",
+    "histoire des marques business faillite"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "Human History",
+    "daily life in medieval castles documentary"
+  ],
+  [
+    "es",
+    "Spanish",
+    "ES",
+    "Object & Brand Histories",
+    "historia secreta de objetos marcas"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "Mystery / UFO",
+    "unexplained disappearance national parks documentary"
+  ],
+  [
+    "ja",
+    "Japanese",
+    "JP",
+    "Documentary / History",
+    "歴史 ミステリー 解説"
+  ],
+  [
+    "no",
+    "Norwegian",
+    "NO",
+    "Documentary / History",
+    "historie dokumentar"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "Micro-Niches",
+    "strange history of"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "Finance & Business",
+    "supply chain shortage economy documentary"
+  ],
+  [
+    "de",
+    "German",
+    "DE",
+    "Object & Brand Histories",
+    "geschichte bekannter marken doku"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "True Crime & Disasters",
+    "mining cave rescue disaster documentary"
+  ],
+  [
+    "fr",
+    "French",
+    "FR",
+    "Psychology & Behavior",
+    "psychologie humaine biais cognitifs documentaire"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "Science & Space",
+    "terrifying planets exoplanets space documentary"
+  ],
+  [
+    "es",
+    "Spanish",
+    "ES",
+    "Mystery / UFO",
+    "misterios sin resolver documental"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "Object & Brand Histories",
+    "invention that changed world history documentary"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "Military & Geopolitics",
+    "intelligence espionage cold war documentary"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "Micro-Niches",
+    "the bizarre truth about"
+  ],
+  [
+    "nl",
+    "Dutch",
+    "NL",
+    "Mystery / UFO",
+    "mysterie documentaire"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "Finance & Business",
+    "real estate crash housing history documentary"
+  ],
+  [
+    "de",
+    "German",
+    "DE",
+    "Military & Geopolitics",
+    "geopolitik kalter krieg geschichte doku"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "Human History",
+    "bronze age collapse ancient history documentary"
+  ],
+  [
+    "fr",
+    "French",
+    "FR",
+    "Military & Geopolitics",
+    "géopolitique guerre froide documentaire"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "Psychology & Behavior",
+    "neuroscience sleep brain habits documentary"
+  ],
+  [
+    "es",
+    "Spanish",
+    "ES",
+    "Documentary / History",
+    "historia oculta documental"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "True Crime & Disasters",
+    "abandoned ghost town disaster documentary"
+  ],
+  [
+    "ko",
+    "Korean",
+    "KR",
+    "Finance & Business",
+    "기업 몰락 경제 다큐멘터리"
+  ],
+  [
+    "sv",
+    "Swedish",
+    "SE",
+    "Mystery / UFO",
+    "olösta mysterier dokumentär"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "Micro-Niches",
+    "how one mistake caused disaster documentary"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "Finance & Business",
+    "hidden monopolies that control everything"
+  ],
+  [
+    "de",
+    "German",
+    "DE",
+    "Finance & Business",
+    "finanzkrise wirtschaftsgeschichte doku"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "Object & Brand Histories",
+    "forgotten luxury brands history documentary"
+  ],
+  [
+    "fr",
+    "French",
+    "FR",
+    "Object & Brand Histories",
+    "l'histoire incroyable des objets marques"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "Science & Space",
+    "megastructures engineering how built documentary"
+  ],
+  [
+    "es",
+    "Spanish",
+    "ES",
+    "True Crime & Disasters",
+    "peores desastres ingenieria documental"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "Psychology & Behavior",
+    "social experiment human behavior documentary"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "Military & Geopolitics",
+    "naval warfare submarine history documentary"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "Micro-Niches",
+    "insane true story of survival"
+  ],
+  [
+    "pl",
+    "Polish",
+    "PL",
+    "Finance & Business",
+    "upadek wielkich firm biznes dokument"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "Human History",
+    "life in ancient rome colorized history"
+  ],
+  [
+    "de",
+    "German",
+    "DE",
+    "True Crime & Disasters",
+    "schlimmste katastrophen geschichte doku"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "Finance & Business",
+    "retail apocalypse stores closing documentary"
+  ],
+  [
+    "fr",
+    "French",
+    "FR",
+    "Science & Space",
+    "abysses océans mystères science documentaire"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "Mystery / UFO",
+    "classified files declassified mystery documentary"
+  ],
+  [
+    "es",
+    "Spanish",
+    "ES",
+    "Finance & Business",
+    "crisis economica burbujas historia documental"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "True Crime & Disasters",
+    "art heist museum theft documentary"
+  ],
+  [
+    "ja",
+    "Japanese",
+    "JP",
+    "Finance & Business",
+    "企業 倒産 経済 ドキュメンタリー"
+  ],
+  [
+    "da",
+    "Danish",
+    "DK",
+    "Mystery / UFO",
+    "mysterier dokumentar"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "Micro-Niches",
+    "the darkest secret of history"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "Finance & Business",
+    "country economy crisis explained documentary"
+  ],
+  [
+    "de",
+    "German",
+    "DE",
+    "Science & Space",
+    "tiefsee ozean geheimnisse wissenschaft doku"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "Object & Brand Histories",
+    "how everyday food was invented history"
+  ],
+  [
+    "fr",
+    "French",
+    "FR",
+    "True Crime & Disasters",
+    "catastrophe aérienne enquête documentaire"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "Science & Space",
+    "ancient earth geology mass extinction documentary"
+  ],
+  [
+    "es",
+    "Spanish",
+    "ES",
+    "Micro-Niches",
+    "secretos ocultos de la historia documental"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "Psychology & Behavior",
+    "mental models decision making psychology"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "Military & Geopolitics",
+    "forgotten border conflicts geopolitics explained"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "Micro-Niches",
+    "vanished civilizations mystery documentary"
+  ],
+  [
+    "it",
+    "Italian",
+    "IT",
+    "Finance & Business",
+    "storia aziende crisi economia documentario"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "Human History",
+    "human evolution neanderthal documentary"
+  ],
+  [
+    "de",
+    "German",
+    "DE",
+    "Micro-Niches",
+    "verrückte geschichte von dingen doku"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "Finance & Business",
+    "billionaire scam downfall business story"
+  ],
+  [
+    "fr",
+    "French",
+    "FR",
+    "Micro-Niches",
+    "les secrets cachés de l'histoire"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "True Crime & Disasters",
+    "bridge dam collapse engineering failure"
+  ],
+  [
+    "es",
+    "Spanish",
+    "ES",
+    "Psychology & Behavior",
+    "neurociencia habitos mente documental"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "Mystery / UFO",
+    "ancient artifacts scientists cant explain"
+  ],
+  [
+    "ko",
+    "Korean",
+    "KR",
+    "Science & Space",
+    "우주 미스터리 과학 다큐멘터리"
+  ],
+  [
+    "no",
+    "Norwegian",
+    "NO",
+    "Mystery / UFO",
+    "mysterier dokumentar"
+  ],
+  [
+    "fi",
+    "Finnish",
+    "FI",
+    "Documentary / History",
+    "historia dokumentti"
+  ],
+  [
+    "fi",
+    "Finnish",
+    "FI",
+    "Mystery / UFO",
+    "ratkaisematon mysteeri dokumentti"
+  ],
+  [
+    "fi",
+    "Finnish",
+    "FI",
+    "Finance & Business",
+    "talous historia yritys dokumentti"
+  ],
+  [
+    "fi",
+    "Finnish",
+    "FI",
+    "True Crime & Disasters",
+    "rikos katastrofi dokumentti"
+  ],
+  [
+    "fi",
+    "Finnish",
+    "FI",
+    "Science & Space",
+    "avaruus tiede mysteeri dokumentti"
+  ],
+  [
+    "fi",
+    "Finnish",
+    "FI",
+    "Micro-Niches",
+    "todellinen tarina historia"
+  ],
+  [
+    "cs",
+    "Czech",
+    "CZ",
+    "Documentary / History",
+    "zapomenutá historie dokument"
+  ],
+  [
+    "cs",
+    "Czech",
+    "CZ",
+    "Mystery / UFO",
+    "nevyřešené záhady dokument"
+  ],
+  [
+    "cs",
+    "Czech",
+    "CZ",
+    "Finance & Business",
+    "ekonomika historie firem dokument"
+  ],
+  [
+    "pt",
+    "Portuguese",
+    "PT",
+    "Documentary / History",
+    "história oculta documentário completo"
+  ],
+  [
+    "pt",
+    "Portuguese",
+    "BR",
+    "Finance & Business",
+    "como empresa faliu história negócios"
+  ],
+  [
+    "pt",
+    "Portuguese",
+    "BR",
+    "Mystery / UFO",
+    "mistérios sem solução documentário"
+  ],
+  [
+    "he",
+    "Hebrew",
+    "IL",
+    "Documentary / History",
+    "היסטוריה דוקומנטרי"
+  ],
+  [
+    "he",
+    "Hebrew",
+    "IL",
+    "Mystery / UFO",
+    "תעלומות לא פתורות"
+  ],
+  [
+    "he",
+    "Hebrew",
+    "IL",
+    "Finance & Business",
+    "כלכלה היסטוריה עסקים"
+  ],
+  [
+    "hr",
+    "Croatian",
+    "HR",
+    "Documentary / History",
+    "zaboravljena povijest dokumentarac"
+  ],
+  [
+    "hr",
+    "Croatian",
+    "HR",
+    "Mystery / UFO",
+    "neriješene misterije dokumentarac"
+  ],
+  [
+    "hr",
+    "Croatian",
+    "HR",
+    "Micro-Niches",
+    "istinita priča povijest"
+  ],
+  [
+    "bg",
+    "Bulgarian",
+    "BG",
+    "Documentary / History",
+    "забравена история документален филм"
+  ],
+  [
+    "bg",
+    "Bulgarian",
+    "BG",
+    "Mystery / UFO",
+    "неразгадани мистерии документален"
+  ],
+  [
+    "bg",
+    "Bulgarian",
+    "BG",
+    "Micro-Niches",
+    "истинската история на"
+  ],
+  [
+    "hu",
+    "Hungarian",
+    "HU",
+    "Documentary / History",
+    "elfeledett történelem dokumentumfilm"
+  ],
+  [
+    "hu",
+    "Hungarian",
+    "HU",
+    "Mystery / UFO",
+    "megoldatlan rejtélyek dokumentumfilm"
+  ],
+  [
+    "hu",
+    "Hungarian",
+    "HU",
+    "Finance & Business",
+    "gazdaság cégek története"
+  ],
+  [
+    "ro",
+    "Romanian",
+    "RO",
+    "Documentary / History",
+    "istorie ascunsă documentar"
+  ],
+  [
+    "ro",
+    "Romanian",
+    "RO",
+    "Mystery / UFO",
+    "mistere neelucidate documentar"
+  ],
+  [
+    "ro",
+    "Romanian",
+    "RO",
+    "Micro-Niches",
+    "adevărata poveste istorie"
+  ],
+  [
+    "sk",
+    "Slovak",
+    "SK",
+    "Documentary / History",
+    "skrytá história dokument"
+  ],
+  [
+    "sk",
+    "Slovak",
+    "SK",
+    "Mystery / UFO",
+    "nevyriešené záhady dokument"
+  ],
+  [
+    "sk",
+    "Slovak",
+    "SK",
+    "Micro-Niches",
+    "skutočný príbeh história"
+  ],
+  [
+    "ru",
+    "Russian",
+    "RU",
+    "Documentary / History",
+    "забытая история документальный фильм"
+  ],
+  [
+    "ru",
+    "Russian",
+    "RU",
+    "Mystery / UFO",
+    "нераскрытые тайны загадки документальный"
+  ],
+  [
+    "ru",
+    "Russian",
+    "RU",
+    "Finance & Business",
+    "история компаний банкротство бизнес"
+  ],
+  [
+    "ru",
+    "Russian",
+    "RU",
+    "True Crime & Disasters",
+    "тру крайм катастрофа документальный"
+  ],
+  [
+    "ru",
+    "Russian",
+    "RU",
+    "Science & Space",
+    "тайны космоса наука документальный"
+  ],
+  [
+    "ru",
+    "Russian",
+    "RU",
+    "Micro-Niches",
+    "настоящая история как было на самом деле"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "AI Drama & Stories",
+    "ai short film emotional drama story"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "AI Drama & Stories",
+    "cinematic ai story full movie"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "AI Drama & Stories",
+    "heartbreaking ai story film"
+  ],
+  [
+    "de",
+    "German",
+    "DE",
+    "AI Drama & Stories",
+    "ki kurzfilm drama geschichte"
+  ],
+  [
+    "fr",
+    "French",
+    "FR",
+    "AI Drama & Stories",
+    "court métrage ia histoire dramatique"
+  ],
+  [
+    "es",
+    "Spanish",
+    "ES",
+    "AI Drama & Stories",
+    "película corta ia historia dramática"
+  ],
+  [
+    "pt",
+    "Portuguese",
+    "BR",
+    "AI Drama & Stories",
+    "curta metragem ia história emocionante"
+  ],
+  [
+    "it",
+    "Italian",
+    "IT",
+    "AI Drama & Stories",
+    "cortometraggio ia storia drammatica"
+  ],
+  [
+    "pl",
+    "Polish",
+    "PL",
+    "AI Drama & Stories",
+    "film krótkometrażowy ai dramatyczna historia"
+  ],
+  [
+    "nl",
+    "Dutch",
+    "NL",
+    "AI Drama & Stories",
+    "ai korte film dramatisch verhaal"
+  ],
+  [
+    "ja",
+    "Japanese",
+    "JP",
+    "AI Drama & Stories",
+    "AI 短編映画 感動 ストーリー"
+  ],
+  [
+    "ko",
+    "Korean",
+    "KR",
+    "AI Drama & Stories",
+    "AI 단편영화 감동 드라마 스토리"
+  ],
+  [
+    "ru",
+    "Russian",
+    "RU",
+    "AI Drama & Stories",
+    "ИИ короткометражка драма история"
+  ],
+  [
+    "sv",
+    "Swedish",
+    "SE",
+    "AI Drama & Stories",
+    "ai kortfilm drama berättelse"
+  ],
+  [
+    "fi",
+    "Finnish",
+    "FI",
+    "AI Drama & Stories",
+    "tekoäly lyhytelokuva draama tarina"
+  ],
+  [
+    "cs",
+    "Czech",
+    "CZ",
+    "AI Drama & Stories",
+    "ai krátký film dramatický příběh"
+  ],
+  [
+    "hr",
+    "Croatian",
+    "HR",
+    "AI Drama & Stories",
+    "ai kratki film emotivna priča"
+  ],
+  [
+    "hu",
+    "Hungarian",
+    "HU",
+    "AI Drama & Stories",
+    "ai rövidfilm drámai történet"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "Nature & Wildlife",
+    "wildlife documentary animals survival"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "Nature & Wildlife",
+    "deep ocean creatures nature documentary"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "Nature & Wildlife",
+    "untold animal kingdom documentary"
+  ],
+  [
+    "de",
+    "German",
+    "DE",
+    "Nature & Wildlife",
+    "tierdokumentation natur wildnis doku"
+  ],
+  [
+    "fr",
+    "French",
+    "FR",
+    "Nature & Wildlife",
+    "documentaire animalier nature sauvage"
+  ],
+  [
+    "es",
+    "Spanish",
+    "ES",
+    "Nature & Wildlife",
+    "documental de animales naturaleza salvaje"
+  ],
+  [
+    "pt",
+    "Portuguese",
+    "BR",
+    "Nature & Wildlife",
+    "documentário animais natureza selvagem"
+  ],
+  [
+    "it",
+    "Italian",
+    "IT",
+    "Nature & Wildlife",
+    "documentario animali natura selvaggia"
+  ],
+  [
+    "pl",
+    "Polish",
+    "PL",
+    "Nature & Wildlife",
+    "dokument przyrodniczy dzikie zwierzęta"
+  ],
+  [
+    "nl",
+    "Dutch",
+    "NL",
+    "Nature & Wildlife",
+    "natuurdocumentaire wilde dieren"
+  ],
+  [
+    "ja",
+    "Japanese",
+    "JP",
+    "Nature & Wildlife",
+    "野生動物 自然 ドキュメンタリー"
+  ],
+  [
+    "ko",
+    "Korean",
+    "KR",
+    "Nature & Wildlife",
+    "야생동물 자연 다큐멘터리"
+  ],
+  [
+    "ru",
+    "Russian",
+    "RU",
+    "Nature & Wildlife",
+    "дикая природа животные документальный фильм"
+  ],
+  [
+    "sv",
+    "Swedish",
+    "SE",
+    "Nature & Wildlife",
+    "naturdokumentär vilda djur"
+  ],
+  [
+    "no",
+    "Norwegian",
+    "NO",
+    "Nature & Wildlife",
+    "naturdokumentar ville dyr"
+  ],
+  [
+    "da",
+    "Danish",
+    "DK",
+    "Nature & Wildlife",
+    "naturdokumentar vilde dyr"
+  ],
+  [
+    "fi",
+    "Finnish",
+    "FI",
+    "Nature & Wildlife",
+    "luontodokumentti villieläimet"
+  ],
+  [
+    "cs",
+    "Czech",
+    "CZ",
+    "Nature & Wildlife",
+    "přírodopisný dokument divoká zvířata"
+  ]
 ]
