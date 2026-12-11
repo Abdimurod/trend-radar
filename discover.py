@@ -41,6 +41,7 @@ ALLOWED_COUNTRIES = {
     "ES", "MX", "CL", "CO", "AR",
     "PL", "IT",
     "JP", "KR",
+    "CZ", "PT", "BR", "IL", "HR", "BG", "HU", "RO", "SK",
 }
 
 TOP7_LANG_PREFIXES = {
@@ -59,9 +60,19 @@ TOP7_LANG_PREFIXES = {
     "fi": "Finnish",
     "pl": "Polish",
     "it": "Italian",
+    "cs": "Czech",
+    "pt": "Portuguese",
+    "he": "Hebrew",
+    "iw": "Hebrew",
+    "hr": "Croatian",
+    "bg": "Bulgarian",
+    "hu": "Hungarian",
+    "ro": "Romanian",
+    "sk": "Slovak",
 }
 
-BLOCKED_SCRIPTS_RE = re.compile(r"[\u0400-\u04FF\u0600-\u06FF\u0900-\u097F\u0980-\u09FF\u0B80-\u0BFF]")
+CYRILLIC_RE = re.compile(r"[\u0400-\u04FF]")
+BLOCKED_SCRIPTS_RE = re.compile(r"[\u0600-\u06FF\u0900-\u097F\u0980-\u09FF\u0B80-\u0BFF]")
 CJK_RE = re.compile(r"[\u3040-\u30FF\u4E00-\u9FFF]")
 HANGUL_RE = re.compile(r"[\uAC00-\uD7AF\u1100-\u11FF\u3130-\u318F]")
 LOW_RPM_MARKERS_RE = re.compile(
@@ -155,6 +166,14 @@ MIN_VIEWS_BY_LANG = {
     "Finnish": 5_000,
     "Polish": 30_000,
     "Italian": 30_000,
+    "Czech": 10_000,
+    "Portuguese": 50_000,
+    "Hebrew": 10_000,
+    "Croatian": 5_000,
+    "Bulgarian": 5_000,
+    "Hungarian": 10_000,
+    "Romanian": 10_000,
+    "Slovak": 5_000,
 }
 
 MIN_CANDIDATE_DURATION = 240
@@ -192,6 +211,8 @@ def is_clean_for_language(text: str, language: str) -> bool:
     if not text:
         return True
     if BLOCKED_SCRIPTS_RE.search(text):
+        return False
+    if language != "Bulgarian" and CYRILLIC_RE.search(text):
         return False
     if LOW_RPM_MARKERS_RE.search(text):
         return False
