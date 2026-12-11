@@ -42,6 +42,7 @@ ALLOWED_COUNTRIES = {
     "PL", "IT",
     "JP", "KR",
     "CZ", "PT", "BR", "IL", "HR", "BG", "HU", "RO", "SK",
+    "RU", "KZ", "UA",
 }
 
 TOP7_LANG_PREFIXES = {
@@ -69,6 +70,7 @@ TOP7_LANG_PREFIXES = {
     "hu": "Hungarian",
     "ro": "Romanian",
     "sk": "Slovak",
+    "ru": "Russian",
 }
 
 CYRILLIC_RE = re.compile(r"[\u0400-\u04FF]")
@@ -174,6 +176,7 @@ MIN_VIEWS_BY_LANG = {
     "Hungarian": 10_000,
     "Romanian": 10_000,
     "Slovak": 5_000,
+    "Russian": 50_000,
 }
 
 MIN_CANDIDATE_DURATION = 240
@@ -212,7 +215,7 @@ def is_clean_for_language(text: str, language: str) -> bool:
         return True
     if BLOCKED_SCRIPTS_RE.search(text):
         return False
-    if language != "Bulgarian" and CYRILLIC_RE.search(text):
+    if language not in ("Bulgarian", "Russian") and CYRILLIC_RE.search(text):
         return False
     if LOW_RPM_MARKERS_RE.search(text):
         return False

@@ -174,5 +174,11 @@
   ["ro", "Romanian", "RO", "Micro-Niches", "adevărata poveste istorie"],
   ["sk", "Slovak", "SK", "Documentary / History", "skrytá história dokument"],
   ["sk", "Slovak", "SK", "Mystery / UFO", "nevyriešené záhady dokument"],
-  ["sk", "Slovak", "SK", "Micro-Niches", "skutočný príbeh história"]
+  ["sk", "Slovak", "SK", "Micro-Niches", "skutočný príbeh história"],
+  ["ru", "Russian", "RU", "Documentary / History", "забытая история документальный фильм"],
+  ["ru", "Russian", "RU", "Mystery / UFO", "нераскрытые тайны загадки документальный"],
+  ["ru", "Russian", "RU", "Finance & Business", "история компаний банкротство бизнес"],
+  ["ru", "Russian", "RU", "True Crime & Disasters", "тру крайм катастрофа документальный"],
+  ["ru", "Russian", "RU", "Science & Space", "тайны космоса наука документальный"],
+  ["ru", "Russian", "RU", "Micro-Niches", "настоящая история как было на самом деле"]
 ]
