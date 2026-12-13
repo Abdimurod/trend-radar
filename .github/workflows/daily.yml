@@ -46,7 +46,7 @@ jobs:
           YOUTUBE_API_KEYS: ${{ secrets.YOUTUBE_API_KEYS }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          python -c "import subprocess; from fetch import load_api_keys; n=max(1, len(load_api_keys())); rot=str(min(20, 4*n)); print(f'API keys: {n} -> rotating {rot} queries'); subprocess.run(['python','discover.py','--rotate',rot,'--days','30','--max-subs','35000','--min-views-per-sub','5.0','--max-seed-views','1000000','--min-duration','480'], check=False)"
+          python -c "import subprocess; from fetch import load_api_keys; n=max(1, len(load_api_keys())); rot=str(min(35, 7*n)); print(f'API keys: {n} -> rotating {rot} queries'); subprocess.run(['python','discover.py','--rotate',rot,'--days','30','--max-subs','35000','--min-views-per-sub','5.0','--max-seed-views','1000000','--min-duration','480'], check=False)"
 
       - name: Refresh data and monetization
         env:
