@@ -6,11 +6,11 @@
   <meta name="theme-color" content="#0b0e14" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Trend Radar" />
+  <meta name="apple-mobile-web-app-title" content="NichePulse" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="icon-192.png" />
   <link rel="apple-touch-icon" href="icon-192.png" />
-  <title>YouTube Trend Radar</title>
+  <title>NichePulse — Faceless Niche Intelligence</title>
   <style>
     :root {
       --bg: #0b0e14;
@@ -961,7 +961,7 @@
   <div class="container">
     <header>
       <div class="brand">
-        <h1 id="brandHomeTitle" style="cursor:pointer;" title="Home &amp; Reload">YouTube Trend Radar</h1>
+        <h1 id="brandHomeTitle" style="cursor:pointer;" title="Home &amp; Reload">NichePulse</h1>
         <div class="subtitle" id="updatedAt">Loading data.json...</div>
         <div class="brand-actions">
           <button class="action-btn hunt" id="btnHunt">Hunt New Niches</button>
@@ -2246,7 +2246,7 @@
     if (!isLocalServer) {
       document.getElementById("btnHunt").style.display = "none";
       document.getElementById("btnRefresh").style.display = "none";
-      document.getElementById("jobStatus").textContent = "Auto-updated daily · Live Faceless Radar";
+      document.getElementById("jobStatus").textContent = "Live Faceless Niche Intelligence · Daily Auto-Sync";
     } else {
       document.getElementById("btnHunt").addEventListener("click", () => {
         startJob("/api/hunt", "Hunt New Niches");

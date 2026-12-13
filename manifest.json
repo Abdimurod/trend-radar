@@ -1,6 +1,6 @@
 {
-  "name": "YouTube Trend Radar",
-  "short_name": "Trend Radar",
+  "name": "NichePulse",
+  "short_name": "NichePulse",
   "description": "Autonomous faceless YouTube niche & breakout channel radar.",
   "start_url": "./",
   "display": "standalone",
