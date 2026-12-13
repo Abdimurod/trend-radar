@@ -2203,7 +2203,7 @@
     async function pollJobStatus() {
       const statusEl = document.getElementById("jobStatus");
       try {
-        const res = await fetch("/api/status", { cache: "no-store" });
+        const res = await fetch(`${getApiBase()}/api/status`, { cache: "no-store" });
         if (!res.ok) return;
         const job = await res.json();
         statusEl.textContent = job.message || "";
@@ -2237,9 +2237,21 @@
       }
     }
 
-    document.getElementById("brandHomeTitle").addEventListener("click", () => {
+    document.getElementById("brandHomeTitle").addEventListener("click", async () => {
       switchTab("niches");
-      loadData();
+      const statusEl = document.getElementById("jobStatus");
+      statusEl.textContent = "Refreshing latest data...";
+      try {
+        await init();
+        const probe = await fetch(`${getApiBase()}/api/refresh`, { method: "POST" });
+        if (probe.ok || probe.status === 202 || probe.status === 409) {
+          const job = await probe.json();
+          statusEl.textContent = job.message || "Updating from YouTube...";
+          setTimeout(pollJobStatus, 2500);
+          return;
+        }
+      } catch (_) {}
+      statusEl.textContent = "Reloaded latest snapshot";
     });
 
     const isLocalServer = location.hostname === "127.0.0.1" || location.hostname === "localhost";
@@ -2249,11 +2261,11 @@
       document.getElementById("jobStatus").textContent = "Live Faceless Niche Intelligence · Daily Auto-Sync";
     } else {
       document.getElementById("btnHunt").addEventListener("click", () => {
-        startJob("/api/hunt", "Hunt New Niches");
+        startJob(`${getApiBase()}/api/hunt`, "Hunt New Niches");
       });
 
       document.getElementById("btnRefresh").addEventListener("click", () => {
-        startJob("/api/refresh", "Refresh");
+        startJob(`${getApiBase()}/api/refresh`, "Refresh");
       });
     }
 
