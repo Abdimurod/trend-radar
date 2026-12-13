@@ -2388,5 +2388,75 @@
     "country": "US",
     "url": "https://www.youtube.com/@naturestether/videos",
     "enabled": true
+  },
+  {
+    "name": "Panther & Film",
+    "handle": "@panther_film",
+    "channel_id": "UCNezNiDd1tp6t1ZMEsOZIoA",
+    "url": "https://www.youtube.com/@panther_film/videos",
+    "category": "Disasters",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Decoded Minds",
+    "handle": "@decodedmindsss",
+    "channel_id": "UC-QK1-aom9ns2oUrL2lSOzA",
+    "url": "https://www.youtube.com/@decodedmindsss/videos",
+    "category": "Psychology & Behavior",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Atlas One",
+    "handle": "@atlasone-h2b",
+    "channel_id": "UCFGbFxED1ZssIePFzToxRxA",
+    "url": "https://www.youtube.com/@atlasone-h2b/videos",
+    "category": "Disasters",
+    "language": "English",
+    "country": "NL",
+    "enabled": true
+  },
+  {
+    "name": "Bodycam C4",
+    "handle": "@bodycamc4",
+    "channel_id": "UCtoxoIsudLFxMl8HGMHF6wA",
+    "url": "https://www.youtube.com/@bodycamc4/videos",
+    "category": "True Crime",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "DESVELA2YT",
+    "handle": "@desvela2-yt",
+    "channel_id": "UC1qbO3_pmnRjx4JLoRQk80A",
+    "url": "https://www.youtube.com/@desvela2-yt/videos",
+    "category": "True Crime",
+    "language": "Spanish",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Jan Krimi",
+    "handle": "@jankrimi",
+    "channel_id": "UCKSwxBQp37geLvxdpa8hQ7w",
+    "url": "https://www.youtube.com/@jankrimi/videos",
+    "category": "True Crime",
+    "language": "Spanish",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Pistas y Evidencias",
+    "handle": "@malikkhawar3271",
+    "channel_id": "UC4is9cWGJ_ovdMsoLsBa55g",
+    "url": "https://www.youtube.com/@malikkhawar3271/videos",
+    "category": "True Crime",
+    "language": "Spanish",
+    "country": "",
+    "enabled": true
   }
 ]
