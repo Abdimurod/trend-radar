@@ -828,16 +828,16 @@
 
     <section class="quick-picks">
       <button class="quick-btn" data-quick="best">
-        <span class="quick-title">Eng yaxshi topilmalar</span>
-        <span class="quick-sub">Yangi kanal + 5x obunachi + pul toʻlanadi</span>
+        <span class="quick-title">Top Picks</span>
+        <span class="quick-sub">New channels · 5x+ subs · Monetized</span>
       </button>
       <button class="quick-btn" data-quick="week">
-        <span class="quick-title">Shu hafta portlaganlar</span>
-        <span class="quick-sub">Kichik kanallar, oxirgi 7 kun</span>
+        <span class="quick-title">Trending This Week</span>
+        <span class="quick-sub">Small channels · Last 7 days</span>
       </button>
       <button class="quick-btn" data-quick="all">
-        <span class="quick-title">Hammasi</span>
-        <span class="quick-sub">Barcha filtrlarni tozalash</span>
+        <span class="quick-title">All Videos</span>
+        <span class="quick-sub">Clear all filters</span>
       </button>
     </section>
 
@@ -1321,15 +1321,48 @@
 
       const stage = document.getElementById("nicheBubbleStage");
       if (stage) {
+        const stageW = Math.max(760, stage.clientWidth || 1000);
+        const stageH = 310;
         const maxCh = Math.max(1, ...rows.map((r) => r.totalCh));
         const maxHot = Math.max(1, ...rows.map((r) => r.hot30));
-        const orbs = rows
-          .map((r, idx) => {
-            // X: 14% (OPEN / green) -> 86% (CROWDED / red)
-            const xPct = Math.max(12, Math.min(88, 14 + ((100 - r.smallPct) / 100) * 72 + ((idx % 3) - 1) * 4));
-            // Y: 18% (HIGH DEMAND top) -> 78% (QUIET bottom)
-            const yPct = Math.max(18, Math.min(78, 76 - (r.hot30 / maxHot) * 52 + ((idx % 2) ? -4 : 4)));
-            const size = Math.round(62 + (r.totalCh / maxCh) * 52);
+        const nodes = rows.map((r, idx) => {
+          const size = Math.round(68 + (r.totalCh / maxCh) * 44);
+          const rad = size / 2;
+          const x = ((14 + ((100 - r.smallPct) / 100) * 72) / 100) * stageW + ((idx % 3) - 1) * 18;
+          const y = ((76 - (r.hot30 / maxHot) * 52) / 100) * stageH + (idx % 2 ? -14 : 14);
+          return { r, idx, size, rad, x, y };
+        });
+        // Collision-avoidance relaxation so zero bubbles ever overlap
+        const pad = 10;
+        for (let iter = 0; iter < 60; iter++) {
+          for (let i = 0; i < nodes.length; i++) {
+            for (let j = i + 1; j < nodes.length; j++) {
+              const a = nodes[i];
+              const b = nodes[j];
+              let dx = b.x - a.x;
+              let dy = b.y - a.y;
+              let dist = Math.hypot(dx, dy) || 0.1;
+              const minDist = a.rad + b.rad + pad;
+              if (dist < minDist) {
+                const push = (minDist - dist) / 2;
+                dx /= dist;
+                dy /= dist;
+                a.x -= dx * push;
+                a.y -= dy * push;
+                b.x += dx * push;
+                b.y += dy * push;
+              }
+            }
+          }
+          for (const n of nodes) {
+            n.x = Math.max(n.rad + 14, Math.min(stageW - n.rad - 14, n.x));
+            n.y = Math.max(n.rad + 28, Math.min(stageH - n.rad - 28, n.y));
+          }
+        }
+        const orbs = nodes
+          .map(({ r, idx, size, x, y }) => {
+            const xPct = (x / stageW) * 100;
+            const yPct = (y / stageH) * 100;
             const bg =
               r.score >= 65
                 ? "radial-gradient(circle at 32% 30%, rgba(52,211,153,0.92), rgba(5,150,105,0.72))"
@@ -1342,7 +1375,7 @@
                 : r.score >= 45
                 ? "0 0 22px rgba(56,189,248,0.45), inset 0 0 12px rgba(255,255,255,0.24)"
                 : "0 0 20px rgba(248,113,113,0.45), inset 0 0 12px rgba(255,255,255,0.2)";
-            const shortName = r.cat.split(" / ")[0].replace(" & ", " & ");
+            const shortName = r.cat.split(" / ")[0];
             return `<div class="bubble-orb" data-intel-cat="${escapeHtml(r.cat)}" title="${escapeHtml(r.cat)}: ${r.score}/100 (${r.verdict}) · ${r.totalCh} ch · ${r.hot30} hot · ${r.monPct}% monetized" style="left:${xPct.toFixed(1)}%;top:${yPct.toFixed(1)}%;width:${size}px;height:${size}px;background:${bg};box-shadow:${glow};animation-delay:${(idx * 0.25).toFixed(2)}s;"><span class="bubble-orb-name">${escapeHtml(shortName)}</span><span class="bubble-orb-sub">${r.score} · ${r.totalCh}ch</span></div>`;
           })
           .join("");
