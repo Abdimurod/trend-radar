@@ -2255,19 +2255,17 @@
     });
 
     const isLocalServer = location.hostname === "127.0.0.1" || location.hostname === "localhost";
-    if (!isLocalServer) {
-      document.getElementById("btnHunt").style.display = "none";
-      document.getElementById("btnRefresh").style.display = "none";
-      document.getElementById("jobStatus").textContent = "Live Faceless Niche Intelligence · Daily Auto-Sync";
-    } else {
-      document.getElementById("btnHunt").addEventListener("click", () => {
-        startJob(`${getApiBase()}/api/hunt`, "Hunt New Niches");
-      });
+    document.getElementById("jobStatus").textContent = isLocalServer
+      ? ""
+      : "Live Faceless Niche Intelligence · Daily Auto-Sync";
 
-      document.getElementById("btnRefresh").addEventListener("click", () => {
-        startJob(`${getApiBase()}/api/refresh`, "Refresh");
-      });
-    }
+    document.getElementById("btnHunt").addEventListener("click", () => {
+      startJob(`${getApiBase()}/api/hunt`, "Hunt New Niches");
+    });
+
+    document.getElementById("btnRefresh").addEventListener("click", () => {
+      startJob(`${getApiBase()}/api/refresh`, "Refresh");
+    });
 
     document.querySelectorAll("#viewModePills button").forEach((btn) => {
       btn.addEventListener("click", () => {
