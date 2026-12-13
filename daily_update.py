@@ -13,7 +13,7 @@ LOGS_DIR = BASE_DIR / "logs"
 LOG_PATH = LOGS_DIR / "daily_update.log"
 
 HUNT_CATEGORIES = (
-    "Micro-Niches,Finance & Business,True Crime & Disasters,"
+    "Micro-Niches,Finance & Business,True Crime,Disasters,AI Drama,AI Sci-Fi & Fantasy,"
     "Science & Space,Psychology & Behavior,Object & Brand Histories,Military & Geopolitics"
 )
 

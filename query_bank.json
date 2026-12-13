@@ -24,7 +24,7 @@
     "en",
     "English",
     "US",
-    "True Crime & Disasters",
+    "Disasters",
     "worst engineering aviation disaster documentary"
   ],
   [
@@ -101,7 +101,7 @@
     "es",
     "Spanish",
     "ES",
-    "True Crime & Disasters",
+    "True Crime",
     "crimen real documental completo"
   ],
   [
@@ -157,7 +157,7 @@
     "de",
     "German",
     "DE",
-    "True Crime & Disasters",
+    "Disasters",
     "ungelöster kriminalfall katastrophe doku"
   ],
   [
@@ -206,7 +206,7 @@
     "en",
     "English",
     "US",
-    "True Crime & Disasters",
+    "True Crime",
     "unsolved true crime documentary faceless"
   ],
   [
@@ -241,7 +241,7 @@
     "fr",
     "French",
     "FR",
-    "True Crime & Disasters",
+    "Disasters",
     "affaire criminelle catastrophe documentaire"
   ],
   [
@@ -304,7 +304,7 @@
     "en",
     "English",
     "US",
-    "True Crime & Disasters",
+    "Disasters",
     "maritime shipwreck disaster documentary"
   ],
   [
@@ -388,7 +388,7 @@
     "en",
     "English",
     "US",
-    "True Crime & Disasters",
+    "Disasters",
     "nuclear radiation accident documentary"
   ],
   [
@@ -472,7 +472,7 @@
     "en",
     "English",
     "US",
-    "True Crime & Disasters",
+    "True Crime",
     "white collar heist fraud documentary"
   ],
   [
@@ -584,7 +584,7 @@
     "en",
     "English",
     "US",
-    "True Crime & Disasters",
+    "Disasters",
     "mining cave rescue disaster documentary"
   ],
   [
@@ -682,7 +682,7 @@
     "en",
     "English",
     "US",
-    "True Crime & Disasters",
+    "Disasters",
     "abandoned ghost town disaster documentary"
   ],
   [
@@ -745,7 +745,7 @@
     "es",
     "Spanish",
     "ES",
-    "True Crime & Disasters",
+    "Disasters",
     "peores desastres ingenieria documental"
   ],
   [
@@ -787,7 +787,7 @@
     "de",
     "German",
     "DE",
-    "True Crime & Disasters",
+    "Disasters",
     "schlimmste katastrophen geschichte doku"
   ],
   [
@@ -822,7 +822,7 @@
     "en",
     "English",
     "US",
-    "True Crime & Disasters",
+    "True Crime",
     "art heist museum theft documentary"
   ],
   [
@@ -871,7 +871,7 @@
     "fr",
     "French",
     "FR",
-    "True Crime & Disasters",
+    "Disasters",
     "catastrophe aérienne enquête documentaire"
   ],
   [
@@ -948,7 +948,7 @@
     "en",
     "English",
     "US",
-    "True Crime & Disasters",
+    "Disasters",
     "bridge dam collapse engineering failure"
   ],
   [
@@ -1004,7 +1004,7 @@
     "fi",
     "Finnish",
     "FI",
-    "True Crime & Disasters",
+    "True Crime",
     "rikos katastrofi dokumentti"
   ],
   [
@@ -1214,7 +1214,7 @@
     "ru",
     "Russian",
     "RU",
-    "True Crime & Disasters",
+    "Disasters",
     "тру крайм катастрофа документальный"
   ],
   [
@@ -1235,126 +1235,126 @@
     "en",
     "English",
     "US",
-    "AI Drama & Stories",
+    "AI Drama",
     "ai short film emotional drama story"
   ],
   [
     "en",
     "English",
     "US",
-    "AI Drama & Stories",
+    "AI Drama",
     "cinematic ai story full movie"
   ],
   [
     "en",
     "English",
     "US",
-    "AI Drama & Stories",
+    "AI Drama",
     "heartbreaking ai story film"
   ],
   [
     "de",
     "German",
     "DE",
-    "AI Drama & Stories",
+    "AI Drama",
     "ki kurzfilm drama geschichte"
   ],
   [
     "fr",
     "French",
     "FR",
-    "AI Drama & Stories",
+    "AI Drama",
     "court métrage ia histoire dramatique"
   ],
   [
     "es",
     "Spanish",
     "ES",
-    "AI Drama & Stories",
+    "AI Drama",
     "película corta ia historia dramática"
   ],
   [
     "pt",
     "Portuguese",
     "BR",
-    "AI Drama & Stories",
+    "AI Drama",
     "curta metragem ia história emocionante"
   ],
   [
     "it",
     "Italian",
     "IT",
-    "AI Drama & Stories",
+    "AI Drama",
     "cortometraggio ia storia drammatica"
   ],
   [
     "pl",
     "Polish",
     "PL",
-    "AI Drama & Stories",
+    "AI Drama",
     "film krótkometrażowy ai dramatyczna historia"
   ],
   [
     "nl",
     "Dutch",
     "NL",
-    "AI Drama & Stories",
+    "AI Drama",
     "ai korte film dramatisch verhaal"
   ],
   [
     "ja",
     "Japanese",
     "JP",
-    "AI Drama & Stories",
+    "AI Drama",
     "AI 短編映画 感動 ストーリー"
   ],
   [
     "ko",
     "Korean",
     "KR",
-    "AI Drama & Stories",
+    "AI Drama",
     "AI 단편영화 감동 드라마 스토리"
   ],
   [
     "ru",
     "Russian",
     "RU",
-    "AI Drama & Stories",
+    "AI Drama",
     "ИИ короткометражка драма история"
   ],
   [
     "sv",
     "Swedish",
     "SE",
-    "AI Drama & Stories",
+    "AI Drama",
     "ai kortfilm drama berättelse"
   ],
   [
     "fi",
     "Finnish",
     "FI",
-    "AI Drama & Stories",
+    "AI Drama",
     "tekoäly lyhytelokuva draama tarina"
   ],
   [
     "cs",
     "Czech",
     "CZ",
-    "AI Drama & Stories",
+    "AI Drama",
     "ai krátký film dramatický příběh"
   ],
   [
     "hr",
     "Croatian",
     "HR",
-    "AI Drama & Stories",
+    "AI Drama",
     "ai kratki film emotivna priča"
   ],
   [
     "hu",
     "Hungarian",
     "HU",
-    "AI Drama & Stories",
+    "AI Drama",
     "ai rövidfilm drámai történet"
   ],
   [
@@ -1487,21 +1487,21 @@
     "en",
     "English",
     "US",
-    "AI Drama & Stories",
+    "AI Drama",
     "secret heiress emotional drama film"
   ],
   [
     "en",
     "English",
     "US",
-    "AI Drama & Stories",
+    "AI Drama",
     "billionaire pretends to be poor drama story"
   ],
   [
     "en",
     "English",
     "US",
-    "AI Drama & Stories",
+    "AI Drama",
     "humiliated waitress karma drama film"
   ],
   [
@@ -1811,5 +1811,103 @@
     "BR",
     "Tech & AI",
     "inteligência artificial tecnologia futuro documentário"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "AI Sci-Fi & Fantasy",
+    "ai sci fi short film full movie"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "AI Sci-Fi & Fantasy",
+    "ai fantasy full movie 4k"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "AI Sci-Fi & Fantasy",
+    "ai cyberpunk dystopian short film"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "AI Sci-Fi & Fantasy",
+    "ai space survival story film"
+  ],
+  [
+    "de",
+    "German",
+    "DE",
+    "AI Sci-Fi & Fantasy",
+    "ki scifi fantasy kurzfilm"
+  ],
+  [
+    "fr",
+    "French",
+    "FR",
+    "AI Sci-Fi & Fantasy",
+    "court métrage ia science fiction fantasy"
+  ],
+  [
+    "es",
+    "Spanish",
+    "ES",
+    "AI Sci-Fi & Fantasy",
+    "película corta ia ciencia ficción fantasía"
+  ],
+  [
+    "ja",
+    "Japanese",
+    "JP",
+    "AI Sci-Fi & Fantasy",
+    "AI SF ファンタジー 短編映画"
+  ],
+  [
+    "ko",
+    "Korean",
+    "KR",
+    "AI Sci-Fi & Fantasy",
+    "AI 판타지 SF 단편영화"
+  ],
+  [
+    "ru",
+    "Russian",
+    "RU",
+    "AI Sci-Fi & Fantasy",
+    "ИИ фантастика фэнтези короткометражка"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "True Crime",
+    "cold case solved documentary faceless"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "True Crime",
+    "criminal investigation documentary story"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "Disasters",
+    "engineering disaster failure documentary"
+  ],
+  [
+    "en",
+    "English",
+    "US",
+    "Disasters",
+    "survival disaster true story documentary"
   ]
 ]

@@ -229,13 +229,13 @@ def api_get_json(endpoint: str, params: dict[str, str]) -> dict[str, Any]:
         pool = list(_API_KEY_POOL)
     if not pool:
         pool = load_api_keys()
-    max_attempts = max(1, len(pool)) if "key" in params and pool else 1
+    max_attempts = max(1, len(pool)) if pool else 1
 
     last_err: Exception | None = None
     for _ in range(max_attempts):
         req_params = dict(params)
         used_idx = 0
-        if "key" in req_params and pool:
+        if pool:
             with _API_KEY_LOCK:
                 used_idx = _API_KEY_IDX % len(pool)
                 req_params["key"] = pool[used_idx]
@@ -260,11 +260,8 @@ def api_get_json(endpoint: str, params: dict[str, str]) -> dict[str, Any]:
                 body = f"{reason}: {msg}".strip(": ")
             except Exception:
                 body = exc.reason
-            is_quota = exc.code in (403, 429) and any(
-                tok in (reason + " " + body).lower()
-                for tok in ("quotaexceeded", "dailylimitexceeded", "ratelimitexceeded", "quota")
-            )
-            if is_quota and len(pool) > 1:
+            is_retryable_key_err = exc.code in (403, 429)
+            if is_retryable_key_err and len(pool) > 1:
                 with _API_KEY_LOCK:
                     if _API_KEY_IDX % len(pool) == used_idx:
                         _API_KEY_IDX = (used_idx + 1) % len(pool)

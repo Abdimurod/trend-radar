@@ -9,9 +9,12 @@ import json
 import subprocess
 import sys
 import threading
+import urllib.parse
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
+
+import analyzer
 
 BASE_DIR = Path(__file__).resolve().parent
 
@@ -24,7 +27,7 @@ JOB_STATE: dict[str, Any] = {
 }
 
 HUNT_CATEGORIES = (
-    "Micro-Niches,Finance & Business,True Crime & Disasters,"
+    "Micro-Niches,Finance & Business,True Crime,Disasters,AI Drama,AI Sci-Fi & Fantasy,"
     "Science & Space,Psychology & Behavior,Object & Brand Histories,Military & Geopolitics"
 )
 
@@ -87,8 +90,18 @@ class TrendRadarHandler(SimpleHTTPRequestHandler):
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Cache-Control", "no-store, must-revalidate")
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type")
         self.end_headers()
         self.wfile.write(body)
+
+    def do_OPTIONS(self) -> None:
+        self.send_response(204)
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type")
+        self.end_headers()
 
     def end_headers(self) -> None:
         if self.path.split("?", 1)[0].endswith("data.json"):
@@ -96,11 +109,21 @@ class TrendRadarHandler(SimpleHTTPRequestHandler):
         super().end_headers()
 
     def do_GET(self) -> None:
-        route = self.path.split("?", 1)[0]
+        parsed = urllib.parse.urlparse(self.path)
+        route = parsed.path
         if route == "/api/status":
             with JOB_LOCK:
                 snapshot = dict(JOB_STATE)
             self._send_json(200, snapshot)
+            return
+        if route == "/api/analyze":
+            qs = urllib.parse.parse_qs(parsed.query)
+            target_url = (qs.get("url") or [""])[0]
+            try:
+                result = analyzer.analyze_url(target_url)
+                self._send_json(200 if result.get("ok") else 400, result)
+            except Exception as exc:
+                self._send_json(500, {"ok": False, "error": str(exc)})
             return
         super().do_GET()
 
@@ -109,6 +132,35 @@ class TrendRadarHandler(SimpleHTTPRequestHandler):
         py_exe = str(Path(sys.executable).with_name("python.exe"))
         if not Path(py_exe).exists():
             py_exe = sys.executable
+        if route == "/api/add-channel":
+            try:
+                length = int(self.headers.get("Content-Length") or "0")
+                raw_body = self.rfile.read(length).decode("utf-8") if length > 0 else "{}"
+                payload = json.loads(raw_body)
+                cid = (payload.get("channel_id") or "").strip()
+                if not cid:
+                    self._send_json(400, {"ok": False, "error": "Missing channel_id"})
+                    return
+                ch_path = BASE_DIR / "channels.json"
+                channels = json.loads(ch_path.read_text(encoding="utf-8"))
+                if any(c.get("channel_id") == cid for c in channels):
+                    self._send_json(200, {"ok": True, "already_exists": True})
+                    return
+                entry = {
+                    "name": payload.get("title") or cid,
+                    "handle": payload.get("handle") or f"@{cid}",
+                    "category": payload.get("category") or "Micro-Niches",
+                    "language": payload.get("language") or "English",
+                    "country": payload.get("country") or "US",
+                    "channel_id": cid,
+                }
+                channels.append(entry)
+                ch_path.write_text(json.dumps(channels, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+                start_background_job("refresh", [[py_exe, str(BASE_DIR / "fetch.py")]])
+                self._send_json(200, {"ok": True, "added": entry})
+            except Exception as exc:
+                self._send_json(500, {"ok": False, "error": str(exc)})
+            return
         if route == "/api/refresh":
             started, state = start_background_job(
                 "refresh",
@@ -129,8 +181,6 @@ class TrendRadarHandler(SimpleHTTPRequestHandler):
                         "30",
                         "--max-subs",
                         "25000",
-                        "--max-channel-age-days",
-                        "180",
                         "--min-views-per-sub",
                         "5.0",
                         "--max-seed-views",

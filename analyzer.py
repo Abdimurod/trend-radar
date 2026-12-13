@@ -1,0 +1,241 @@
+#!/usr/bin/env python3
+"""Live YouTube channel/video URL analyzer for Trend Radar."""
+
+from __future__ import annotations
+
+import json
+import re
+import statistics
+import urllib.parse
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+import discover
+import fetch
+
+BASE_DIR = Path(__file__).resolve().parent
+
+
+def parse_youtube_target(raw: str) -> dict[str, str]:
+    """Extract channel ID, handle, video ID, or search query from a YouTube URL/handle."""
+    text = (raw or "").strip()
+    if not text:
+        return {"kind": "empty", "value": ""}
+
+    if text.startswith("@"):
+        return {"kind": "handle", "value": text.lstrip("@").split("/")[0].split("?")[0]}
+
+    # Direct video ID
+    if re.fullmatch(r"[A-Za-z0-9_-]{11}", text):
+        return {"kind": "video", "value": text}
+
+    if not re.match(r"^https?://", text, re.I):
+        if "youtube.com/" in text or "youtu.be/" in text:
+            text = "https://" + text
+        else:
+            return {"kind": "query", "value": text}
+
+    parsed = urllib.parse.urlparse(text)
+    host = (parsed.netloc or "").lower()
+    path = parsed.path or ""
+    qs = urllib.parse.parse_qs(parsed.query)
+
+    if "youtu.be" in host:
+        vid = path.strip("/").split("/")[0]
+        if vid:
+            return {"kind": "video", "value": vid}
+
+    if "v" in qs and qs["v"]:
+        return {"kind": "video", "value": qs["v"][0]}
+
+    m_shorts = re.match(r"^/shorts/([A-Za-z0-9_-]{11})", path)
+    if m_shorts:
+        return {"kind": "video", "value": m_shorts.group(1)}
+
+    m_chan = re.match(r"^/channel/(UC[A-Za-z0-9_-]+)", path)
+    if m_chan:
+        return {"kind": "channel_id", "value": m_chan.group(1)}
+
+    m_handle = re.match(r"^/@([^/?#]+)", path)
+    if m_handle:
+        return {"kind": "handle", "value": urllib.parse.unquote(m_handle.group(1))}
+
+    m_custom = re.match(r"^/(?:c|user)/([^/?#]+)", path)
+    if m_custom:
+        return {"kind": "query", "value": urllib.parse.unquote(m_custom.group(1))}
+
+    return {"kind": "query", "value": text}
+
+
+def _resolve_channel(target: dict[str, str]) -> dict[str, Any] | None:
+    kind, val = target["kind"], target["value"]
+    if kind == "video":
+        vdata = fetch.api_get_json("videos", {"part": "snippet", "id": val})
+        vitems = vdata.get("items") or []
+        if not vitems:
+            return None
+        kind, val = "channel_id", vitems[0]["snippet"]["channelId"]
+
+    if kind == "channel_id":
+        cdata = fetch.api_get_json("channels", {"part": "snippet,statistics,contentDetails", "id": val})
+        items = cdata.get("items") or []
+        return items[0] if items else None
+
+    if kind == "handle":
+        cdata = fetch.api_get_json("channels", {"part": "snippet,statistics,contentDetails", "forHandle": val})
+        items = cdata.get("items") or []
+        if items:
+            return items[0]
+
+    # Fallback search
+    sdata = fetch.api_get_json("search", {"part": "snippet", "type": "channel", "maxResults": "1", "q": val})
+    sitems = sdata.get("items") or []
+    if not sitems:
+        return None
+    cid = sitems[0]["snippet"]["channelId"]
+    cdata = fetch.api_get_json("channels", {"part": "snippet,statistics,contentDetails", "id": cid})
+    items = cdata.get("items") or []
+    return items[0] if items else None
+
+
+def analyze_url(raw_url: str) -> dict[str, Any]:
+    """Fetch live YouTube stats, long-form ratio, monetization, and faceless audit for any URL."""
+    target = parse_youtube_target(raw_url)
+    if target["kind"] == "empty":
+        return {"ok": False, "error": "Please paste a YouTube channel or video URL."}
+
+    keys = fetch.load_api_keys()
+    if not keys:
+        return {"ok": False, "error": "No YouTube API keys configured in .env."}
+
+    ch = _resolve_channel(target)
+    if not ch:
+        return {"ok": False, "error": f"Could not find YouTube channel for: {raw_url}"}
+
+    cid = ch["id"]
+    snip = ch.get("snippet", {})
+    stats = ch.get("statistics", {})
+    uploads_pl = (ch.get("contentDetails", {}).get("relatedPlaylists") or {}).get("uploads", "")
+
+    title = snip.get("title", "")
+    handle = snip.get("customUrl") or f"@{cid}"
+    if not handle.startswith("@"):
+        handle = f"@{handle}"
+    desc = snip.get("description", "")
+    country = snip.get("country", "")
+    created_at = snip.get("publishedAt", "")
+    avatar = ((snip.get("thumbnails") or {}).get("medium") or {}).get("url", "")
+    subs = int(stats.get("subscriberCount") or 0)
+    total_views = int(stats.get("viewCount") or 0)
+    video_count = int(stats.get("videoCount") or 0)
+
+    age_days = None
+    if created_at:
+        try:
+            dt = datetime.fromisoformat(created_at.replace("Z", "+00:00"))
+            age_days = max(1, (datetime.now(timezone.utc) - dt).days)
+        except Exception:
+            pass
+
+    videos: list[dict[str, Any]] = []
+    if uploads_pl:
+        pl_data = fetch.api_get_json(
+            "playlistItems",
+            {"part": "contentDetails", "playlistId": uploads_pl, "maxResults": "12"},
+        )
+        vids_ids = [i["contentDetails"]["videoId"] for i in (pl_data.get("items") or []) if i.get("contentDetails")]
+        if vids_ids:
+            v_data = fetch.api_get_json(
+                "videos",
+                {"part": "snippet,statistics,contentDetails", "id": ",".join(vids_ids)},
+            )
+            for v in v_data.get("items") or []:
+                vs = v.get("snippet", {})
+                vst = v.get("statistics", {})
+                dur = fetch.parse_iso_duration(v.get("contentDetails", {}).get("duration", "")) or 0
+                vc = int(vst.get("viewCount") or 0)
+                vid_id = v["id"]
+                videos.append({
+                    "id": vid_id,
+                    "title": vs.get("title", ""),
+                    "url": f"https://www.youtube.com/watch?v={vid_id}",
+                    "thumbnail": f"https://i.ytimg.com/vi/{vid_id}/mqdefault.jpg",
+                    "duration": dur,
+                    "views": vc,
+                    "published_at": vs.get("publishedAt", ""),
+                    "views_per_sub": round(vc / max(1, subs), 2),
+                })
+
+    non_shorts = [v for v in videos if v["duration"] >= 60]
+    long_forms = [v for v in videos if v["duration"] >= 480]
+    long_form_pct = round(100 * len(long_forms) / len(videos)) if videos else 0
+    avg_dur = round(sum(v["duration"] for v in videos) / len(videos)) if videos else 0
+    views_list = [v["views"] for v in (non_shorts or videos)]
+    median_views = int(statistics.median(views_list)) if views_list else 0
+    top_videos = sorted(videos, key=lambda x: x["views"], reverse=True)[:6]
+    max_mult = round(top_videos[0]["views"] / max(1, median_views), 2) if top_videos and median_views else 0.0
+
+    # Monetization probe on top video
+    monetized = None
+    if top_videos:
+        try:
+            monetized = fetch.probe_video_yt_ad(top_videos[0]["id"])
+        except Exception:
+            monetized = None
+
+    # Faceless check (regex + Gemini Vision)
+    faceless_ok = True
+    faceless_reason = "Passed faceless check"
+    if discover.NON_FACELESS_RE.search(f"{title} {desc[:250]}"):
+        faceless_ok = False
+        faceless_reason = "Channel title/description matches non-faceless/TV/podcast/gaming pattern."
+    else:
+        gkey = discover.load_gemini_key()
+        if gkey and top_videos:
+            item_payload = {
+                "name": title,
+                "description": desc,
+                "sample_vids": [(v["id"], v["title"]) for v in top_videos[:3]],
+            }
+            faceless_ok, faceless_reason = discover.ai_is_faceless_channel(item_payload, gkey)
+
+    # Check if already tracked in channels.json
+    already_tracked = False
+    ch_path = BASE_DIR / "channels.json"
+    if ch_path.exists():
+        try:
+            existing = json.loads(ch_path.read_text(encoding="utf-8"))
+            already_tracked = any(c.get("channel_id") == cid for c in existing)
+        except Exception:
+            pass
+
+    return {
+        "ok": True,
+        "channel_id": cid,
+        "title": title,
+        "handle": handle,
+        "url": f"https://www.youtube.com/channel/{cid}",
+        "avatar": avatar,
+        "country": country,
+        "created_at": created_at,
+        "age_days": age_days,
+        "subscribers": subs,
+        "total_views": total_views,
+        "video_count": video_count,
+        "median_views": median_views,
+        "max_multiplier": max_mult,
+        "long_form_pct": long_form_pct,
+        "avg_duration_sec": avg_dur,
+        "monetized": monetized,
+        "faceless_ok": faceless_ok,
+        "faceless_reason": faceless_reason,
+        "already_tracked": already_tracked,
+        "top_videos": top_videos,
+    }
+
+
+if __name__ == "__main__":
+    import sys
+    u = sys.argv[1] if len(sys.argv) > 1 else "@Scarffyeatsmonkes"
+    print(json.dumps(analyze_url(u), indent=2, ensure_ascii=False))

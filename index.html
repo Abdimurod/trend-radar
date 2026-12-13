@@ -258,6 +258,70 @@
       height: 42px;
       padding: 0 14px;
       border-radius: 12px;
+    }
+
+    .analyze-btn {
+      height: 42px;
+      padding: 0 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(59, 130, 246, 0.55);
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.85), rgba(59, 130, 246, 0.75));
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .analyze-btn:hover {
+      filter: brightness(1.12);
+      transform: translateY(-1px);
+    }
+
+    .analyze-btn:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    .url-analysis-box {
+      background: rgba(15, 22, 36, 0.92);
+      border: 1px solid rgba(59, 130, 246, 0.38);
+      border-radius: 16px;
+      padding: 16px;
+      margin-top: 4px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .url-analysis-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .url-analysis-vids {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .url-mini-card {
+      background: rgba(10, 14, 22, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+
+    .url-mini-card:hover {
+      border-color: rgba(59, 130, 246, 0.55);
+    }
       background: rgba(10, 14, 22, 0.85);
       border: 1px solid rgba(255, 255, 255, 0.1);
       font-size: 0.88rem;
@@ -843,7 +907,8 @@
 
     <section class="filters">
       <div class="filter-block search-bar-block">
-        <input type="search" id="searchInput" placeholder="Search video title, channel, or niche..." />
+        <input type="search" id="searchInput" placeholder="Search video/channel, or paste YouTube URL / @handle..." />
+        <button id="btnAnalyzeUrl" class="analyze-btn" type="button">Analyze URL</button>
         <select id="sortSelect" aria-label="Sort videos">
           <option value="multiplier">Sort: Multiplier</option>
           <option value="views_per_sub">Sort: Views / Subs</option>
@@ -857,6 +922,8 @@
           <button class="pill-btn" data-view="language" type="button">By Language</button>
         </div>
       </div>
+
+      <div id="urlAnalysisBox" class="url-analysis-box" style="display:none;"></div>
 
       <div class="filter-block">
         <div class="filter-block-head"><span class="filter-dot dot-cat"></span> Category (Niches)</div>
@@ -903,6 +970,7 @@
             <button class="pill-btn pill-live" data-preset="live7d">Live 7d (&lt;10K Subs)</button>
             <button class="pill-btn" data-preset="small10k">Small (&lt;10K Subs)</button>
             <button class="pill-btn" data-preset="nogiants">No Giants (&lt;50K Subs)</button>
+            <button class="pill-btn" data-preset="long10">10+ Min (Long)</button>
             <button class="pill-btn" data-preset="long20">20+ Min</button>
             <button class="pill-btn" data-preset="under700k">&lt;700K Views</button>
           </div>
@@ -1116,6 +1184,8 @@
           if (v.channel_subs === null || v.channel_subs === undefined || v.channel_subs > 50_000) {
             return false;
           }
+        } else if (state.preset === "long10") {
+          if ((v.duration || 0) < 600) return false;
         } else if (state.preset === "long20") {
           if ((v.duration || 0) < 1200) return false;
         } else if (state.preset === "under700k") {
@@ -1541,9 +1611,135 @@
       renderVideos();
     });
 
+    function isYouTubeTarget(val) {
+      const s = (val || "").trim();
+      return /^@[^\s]{2,}$/i.test(s) || /youtube\.com\/|youtu\.be\//i.test(s);
+    }
+
+    function getApiBase() {
+      const h = window.location.hostname;
+      if (h === "127.0.0.1" || h === "localhost") return "";
+      return "http://127.0.0.1:8080";
+    }
+
+    async function runUrlAnalysis(rawVal) {
+      const box = document.getElementById("urlAnalysisBox");
+      const btn = document.getElementById("btnAnalyzeUrl");
+      const val = (rawVal || document.getElementById("searchInput").value || "").trim();
+      if (!val) return;
+      box.style.display = "block";
+      box.innerHTML = `<div style="color:#94a3b8;font-size:0.88rem;">Analyzing <strong>${escapeHtml(val)}</strong> via YouTube API + Gemini Vision...</div>`;
+      btn.disabled = true;
+      try {
+        const res = await fetch(`${getApiBase()}/api/analyze?url=${encodeURIComponent(val)}`, { cache: "no-store" });
+        const d = await res.json();
+        if (!d.ok) {
+          box.innerHTML = `<div style="color:#f87171;font-size:0.88rem;">${escapeHtml(d.error || "Analysis failed.")}</div>`;
+          return;
+        }
+        const monBadge = d.monetized === true
+          ? `<span class="cat-tag" style="color:#34d399;border-color:rgba(16,185,129,0.5)">$ Monetized</span>`
+          : d.monetized === false
+            ? `<span class="cat-tag" style="color:#f59e0b;border-color:rgba(245,158,11,0.4)">No Ads</span>`
+            : `<span class="cat-tag">Ads Unknown</span>`;
+        const faceBadge = d.faceless_ok
+          ? `<span class="cat-tag" style="color:#34d399;border-color:rgba(16,185,129,0.5)">Faceless OK</span>`
+          : `<span class="cat-tag" style="color:#f87171;border-color:rgba(248,113,113,0.5)">Not Faceless</span>`;
+        const longBadge = `<span class="cat-tag" style="color:${d.long_form_pct >= 70 ? "#38bdf8" : "#f59e0b"}">${d.long_form_pct}% Long-Form (8m+)</span>`;
+        const addBtnHtml = d.already_tracked
+          ? `<span class="cat-tag" style="color:#34d399">Already in Radar</span>`
+          : d.faceless_ok
+            ? `<button id="btnAddAnalyzed" class="analyze-btn" type="button" style="height:34px;font-size:0.78rem;">+ Add to Radar</button>`
+            : "";
+
+        box.innerHTML = `
+          <div class="url-analysis-head">
+            <div style="display:flex;align-items:center;gap:12px;">
+              ${d.avatar ? `<img src="${escapeHtml(d.avatar)}" alt="" style="width:48px;height:48px;border-radius:50%;object-fit:cover;border:1px solid rgba(255,255,255,0.15);" />` : ""}
+              <div>
+                <div style="font-weight:700;font-size:1rem;">
+                  <a href="${escapeHtml(d.url)}" target="_blank" rel="noopener noreferrer" style="color:#fff;text-decoration:none;">${escapeHtml(d.title)}</a>
+                  <span style="color:#94a3b8;font-weight:500;font-size:0.84rem;"> · ${escapeHtml(d.handle)}</span>
+                </div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;">
+                  ${faceBadge} ${monBadge} ${longBadge}
+                  <span class="cat-tag">${fmtNum(d.subscribers)} subs</span>
+                  <span class="cat-tag">Median ${fmtNum(d.median_views)}</span>
+                  <span class="cat-tag">Avg ${fmtDuration(d.avg_duration_sec)}</span>
+                  <span class="cat-tag">Age ${d.age_days != null ? fmtAge(d.age_days) : "-"}</span>
+                </div>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              ${addBtnHtml}
+              <button id="btnCloseAnalysis" class="pill-btn" type="button">Close</button>
+            </div>
+          </div>
+          <div style="font-size:0.8rem;color:#94a3b8;">AI Audit: ${escapeHtml(d.faceless_reason || "")}</div>
+          <div class="url-analysis-vids">
+            ${(d.top_videos || []).map((v) => `
+              <a class="url-mini-card" href="${escapeHtml(v.url)}" target="_blank" rel="noopener noreferrer">
+                <div style="position:relative;">
+                  <img src="${escapeHtml(v.thumbnail)}" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;" />
+                  <span class="badge-dur">${fmtDuration(v.duration)}</span>
+                </div>
+                <div style="padding:8px;">
+                  <div style="font-size:0.78rem;font-weight:600;line-height:1.25;margin-bottom:4px;">${escapeHtml(v.title)}</div>
+                  <div style="font-size:0.72rem;color:#94a3b8;">${fmtNum(v.views)} views · ${v.views_per_sub}x subs</div>
+                </div>
+              </a>
+            `).join("")}
+          </div>
+        `;
+        document.getElementById("btnCloseAnalysis").addEventListener("click", () => {
+          box.style.display = "none";
+        });
+        const addBtn = document.getElementById("btnAddAnalyzed");
+        if (addBtn) {
+          addBtn.addEventListener("click", async () => {
+            addBtn.disabled = true;
+            addBtn.textContent = "Adding...";
+            const r = await fetch(`${getApiBase()}/api/add-channel`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                channel_id: d.channel_id,
+                title: d.title,
+                handle: d.handle,
+                country: d.country || "US",
+                category: "Micro-Niches",
+                language: "English",
+              }),
+            });
+            const resJson = await r.json();
+            addBtn.textContent = resJson.ok ? "Added! Refreshing..." : "Error";
+          });
+        }
+      } catch (err) {
+        box.innerHTML = `<div style="color:#f59e0b;font-size:0.85rem;">Live URL analysis requires your local Trend Radar server running on <code>127.0.0.1:8080</code>. Open your Desktop shortcut or paste the link in chat!</div>`;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    document.getElementById("btnAnalyzeUrl").addEventListener("click", () => runUrlAnalysis());
+
+    document.getElementById("searchInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && isYouTubeTarget(e.target.value)) {
+        e.preventDefault();
+        runUrlAnalysis(e.target.value);
+      }
+    });
+
     document.getElementById("searchInput").addEventListener("input", (e) => {
-      state.search = e.target.value;
-      renderVideos();
+      const val = e.target.value;
+      if (isYouTubeTarget(val)) {
+        state.search = "";
+        renderVideos();
+      } else {
+        state.search = val;
+        renderVideos();
+      }
     });
 
     function setJobButtons(disabled) {
