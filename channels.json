@@ -1668,5 +1668,725 @@
     "language": "Spanish",
     "country": "ES",
     "enabled": true
+  },
+  {
+    "name": "Звездни истории",
+    "handle": "@josianefrida",
+    "channel_id": "UCYjFqsWybDt6msEBZSmfcpQ",
+    "url": "https://www.youtube.com/@josianefrida/videos",
+    "category": "Micro-Niches",
+    "language": "Bulgarian",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Архивите на СССР",
+    "handle": "@архивитенассср",
+    "channel_id": "UChRH22ojnPwSAR2WPfED-FA",
+    "url": "https://www.youtube.com/@архивитенассср/videos",
+    "category": "Micro-Niches",
+    "language": "Bulgarian",
+    "country": "KZ",
+    "enabled": true
+  },
+  {
+    "name": "ВЕРЕН.",
+    "handle": "@верен.точка",
+    "channel_id": "UCi7-zseEL9DgGih-qlFyrYQ",
+    "url": "https://www.youtube.com/@верен.точка/videos",
+    "category": "Micro-Niches",
+    "language": "Bulgarian",
+    "country": "BG",
+    "enabled": true
+  },
+  {
+    "name": "Истински престъпления",
+    "handle": "@истински_престъпления",
+    "channel_id": "UC7esnaXrx3dRrarboVB_blg",
+    "url": "https://www.youtube.com/@истински_престъпления/videos",
+    "category": "Micro-Niches",
+    "language": "Bulgarian",
+    "country": "BG",
+    "enabled": true
+  },
+  {
+    "name": "Истинска Земя",
+    "handle": "@istinskazemya",
+    "channel_id": "UC4XjQp8O5uMQ_X9BLDwnjfw",
+    "url": "https://www.youtube.com/@istinskazemya/videos",
+    "category": "Micro-Niches",
+    "language": "Bulgarian",
+    "country": "BG",
+    "enabled": true
+  },
+  {
+    "name": "Wildlife Documentary 8888",
+    "handle": "@wildlifedocumentary8888",
+    "channel_id": "UCd_1V3WMWeXE6bKjZ5RtwGA",
+    "url": "https://www.youtube.com/@wildlifedocumentary8888/videos",
+    "category": "Nature & Wildlife",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Hostile Planet",
+    "handle": "@hostileplanet4k",
+    "channel_id": "UCMrvKDTb2p7wH5gafbDiWWg",
+    "url": "https://www.youtube.com/@hostileplanet4k/videos",
+    "category": "Nature & Wildlife",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "MozizzVelünk",
+    "handle": "@mozizzvelunk",
+    "channel_id": "UCO51PZAGR51xE4tz9ZC0q-g",
+    "url": "https://www.youtube.com/@mozizzvelunk/videos",
+    "category": "AI Drama & Stories",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Elfeledett Történelem",
+    "handle": "@elfeledetttortenelem",
+    "channel_id": "UCfpBy5cBhcN1AQnR4xwOyLA",
+    "url": "https://www.youtube.com/@elfeledetttortenelem/videos",
+    "category": "Documentary / History",
+    "language": "Hungarian",
+    "country": "HU",
+    "enabled": true
+  },
+  {
+    "name": "Tudástér",
+    "handle": "@tudaster969",
+    "channel_id": "UC_jN4mgbaVLdK9LcBewicSw",
+    "url": "https://www.youtube.com/@tudaster969/videos",
+    "category": "Documentary / History",
+    "language": "Hungarian",
+    "country": "HU",
+    "enabled": true
+  },
+  {
+    "name": "Zapomniane Twarze",
+    "handle": "@zapomnianetwarze",
+    "channel_id": "UCCmau2RRwFRjsA2BNIzCoQA",
+    "url": "https://www.youtube.com/@zapomnianetwarze/videos",
+    "category": "Documentary / History",
+    "language": "Polish",
+    "country": "PL",
+    "enabled": true
+  },
+  {
+    "name": "Destinos Cruzados | Novelas e Doramas",
+    "handle": "@destinos-cruzados-novelas",
+    "channel_id": "UC5T0BVlu1xllZbDTWkibGMg",
+    "url": "https://www.youtube.com/@destinos-cruzados-novelas/videos",
+    "category": "AI Drama & Stories",
+    "language": "Portuguese",
+    "country": "BR",
+    "enabled": true
+  },
+  {
+    "name": "Vida Selvagem Brasil",
+    "handle": "@vidaselvagembrasill",
+    "channel_id": "UCbXt1uKrRJMVwwCCvc-xhsw",
+    "url": "https://www.youtube.com/@vidaselvagembrasill/videos",
+    "category": "Nature & Wildlife",
+    "language": "Portuguese",
+    "country": "BR",
+    "enabled": true
+  },
+  {
+    "name": "Código do Predador",
+    "handle": "@codigodopredadorx",
+    "channel_id": "UCXlSOeNIiSdctRG7kuLQJSw",
+    "url": "https://www.youtube.com/@codigodopredadorx/videos",
+    "category": "Nature & Wildlife",
+    "language": "Portuguese",
+    "country": "BR",
+    "enabled": true
+  },
+  {
+    "name": "Adriano Santos da silva",
+    "handle": "@adrianosantosdasilva",
+    "channel_id": "UCzn2XjWOH66CAEDGQTeZevw",
+    "url": "https://www.youtube.com/@adrianosantosdasilva/videos",
+    "category": "AI Drama & Stories",
+    "language": "Portuguese",
+    "country": "BR",
+    "enabled": true
+  },
+  {
+    "name": "Natureza Selvagem",
+    "handle": "@naturezaselvagem-oficial",
+    "channel_id": "UCNru3s8GYgjs37j_Qj4m0yw",
+    "url": "https://www.youtube.com/@naturezaselvagem-oficial/videos",
+    "category": "Nature & Wildlife",
+    "language": "Portuguese",
+    "country": "BR",
+    "enabled": true
+  },
+  {
+    "name": "ONÇA SILVESTRE - Portugal",
+    "handle": "@oncasilvestre",
+    "channel_id": "UCtlmkl7pemZdjBiHmtwJr3Q",
+    "url": "https://www.youtube.com/@oncasilvestre/videos",
+    "category": "Nature & Wildlife",
+    "language": "Portuguese",
+    "country": "PT",
+    "enabled": true
+  },
+  {
+    "name": "Ecos Selvagens",
+    "handle": "@ecosselvagens2",
+    "channel_id": "UCMlsVAehkoVbjhTRgqFtnKg",
+    "url": "https://www.youtube.com/@ecosselvagens2/videos",
+    "category": "Nature & Wildlife",
+    "language": "Portuguese",
+    "country": "BR",
+    "enabled": true
+  },
+  {
+    "name": "Mundo Espantoso - Documentários",
+    "handle": "@mundoespantosooficial",
+    "channel_id": "UCbId1ofScq-OV8jB9t3Rdpw",
+    "url": "https://www.youtube.com/@mundoespantosooficial/videos",
+    "category": "Nature & Wildlife",
+    "language": "Portuguese",
+    "country": "BR",
+    "enabled": true
+  },
+  {
+    "name": "Belezas Vivas",
+    "handle": "@belezasvivas",
+    "channel_id": "UCdvbrNJmkrJD0siKSpsb4Aw",
+    "url": "https://www.youtube.com/@belezasvivas/videos",
+    "category": "Nature & Wildlife",
+    "language": "Portuguese",
+    "country": "BR",
+    "enabled": true
+  },
+  {
+    "name": "Reino Selvagem",
+    "handle": "@reinoselvagem4k",
+    "channel_id": "UC1IyiE76OxGCQHnWoIo7gBQ",
+    "url": "https://www.youtube.com/@reinoselvagem4k/videos",
+    "category": "Nature & Wildlife",
+    "language": "Portuguese",
+    "country": "BR",
+    "enabled": true
+  },
+  {
+    "name": "Instintos Ferozes TV",
+    "handle": "@instintosferozes",
+    "channel_id": "UCP3l2OLc2j1AnEli4Q2QX_Q",
+    "url": "https://www.youtube.com/@instintosferozes/videos",
+    "category": "Nature & Wildlife",
+    "language": "Portuguese",
+    "country": "BR",
+    "enabled": true
+  },
+  {
+    "name": "Santuário Natural - Documentários de Animais",
+    "handle": "@santuarionatural",
+    "channel_id": "UCB5MTAKeqvIKHWWFGZQS3XQ",
+    "url": "https://www.youtube.com/@santuarionatural/videos",
+    "category": "Nature & Wildlife",
+    "language": "Portuguese",
+    "country": "BR",
+    "enabled": true
+  },
+  {
+    "name": "Dosare din umbră",
+    "handle": "@urssdosaredinumbra",
+    "channel_id": "UC9b6DS4pmiuPUrHIzTdDSiQ",
+    "url": "https://www.youtube.com/@urssdosaredinumbra/videos",
+    "category": "Documentary / History",
+    "language": "Romanian",
+    "country": "ES",
+    "enabled": true
+  },
+  {
+    "name": "SCOLARUL ISTET",
+    "handle": "@scolarulistet",
+    "channel_id": "UC9EjHygMjgBXCexZH43DlTA",
+    "url": "https://www.youtube.com/@scolarulistet/videos",
+    "category": "Micro-Niches",
+    "language": "Romanian",
+    "country": "RO",
+    "enabled": true
+  },
+  {
+    "name": "Istoria Adevarata",
+    "handle": "@istoriaadevarata",
+    "channel_id": "UCfKKnldgIdXzdojOoLUz9Sw",
+    "url": "https://www.youtube.com/@istoriaadevarata/videos",
+    "category": "Micro-Niches",
+    "language": "Romanian",
+    "country": "RO",
+    "enabled": true
+  },
+  {
+    "name": "Cărți pentru copii",
+    "handle": "@cartipentrucopii2490",
+    "channel_id": "UCuMtkoKSXrDB8IX-2KQhUnw",
+    "url": "https://www.youtube.com/@cartipentrucopii2490/videos",
+    "category": "Micro-Niches",
+    "language": "Romanian",
+    "country": "RO",
+    "enabled": true
+  },
+  {
+    "name": "Der Kommandant Română",
+    "handle": "@derkommandantromana",
+    "channel_id": "UCQBPtNz0uuXRCXZSOap4w_w",
+    "url": "https://www.youtube.com/@derkommandantromana/videos",
+    "category": "Documentary / History",
+    "language": "Romanian",
+    "country": "RO",
+    "enabled": true
+  },
+  {
+    "name": "Destine Celebre",
+    "handle": "@destinecelebreyt",
+    "channel_id": "UCpCaznXD7clRxI97ymCBCqw",
+    "url": "https://www.youtube.com/@destinecelebreyt/videos",
+    "category": "Documentary / History",
+    "language": "Romanian",
+    "country": "RO",
+    "enabled": true
+  },
+  {
+    "name": "AMPRENTE",
+    "handle": "@amprente",
+    "channel_id": "UCC6kiPYbhmmJ51flyyVXzGg",
+    "url": "https://www.youtube.com/@amprente/videos",
+    "category": "Micro-Niches",
+    "language": "Romanian",
+    "country": "RO",
+    "enabled": true
+  },
+  {
+    "name": "Wingman",
+    "handle": "@wingman_sk",
+    "channel_id": "UCl38q2ioQRS3RqiCIYMnplA",
+    "url": "https://www.youtube.com/@wingman_sk/videos",
+    "category": "Micro-Niches",
+    "language": "Slovak",
+    "country": "SK",
+    "enabled": true
+  },
+  {
+    "name": "Ecos Salvajes",
+    "handle": "@ecossalvajes2",
+    "channel_id": "UCOpJC_RpFol80d5onufkEDw",
+    "url": "https://www.youtube.com/@ecossalvajes2/videos",
+    "category": "Nature & Wildlife",
+    "language": "Spanish",
+    "country": "ES",
+    "enabled": true
+  },
+  {
+    "name": "Isaac Lopez",
+    "handle": "@islopez92",
+    "channel_id": "UCiiuPVcSqH_RDkWwoHnQjBg",
+    "url": "https://www.youtube.com/@islopez92/videos",
+    "category": "Mystery / UFO",
+    "language": "Spanish",
+    "country": "MX",
+    "enabled": true
+  },
+  {
+    "name": "Lugares Imposibles ",
+    "handle": "@lugaresimposibles-docu",
+    "channel_id": "UCZSOnOo0UNtLZMbF9bjG_zA",
+    "url": "https://www.youtube.com/@lugaresimposibles-docu/videos",
+    "category": "Documentary / History",
+    "language": "Spanish",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "América Restaurada",
+    "handle": "@americarestaurada",
+    "channel_id": "UCKMwzlUw9EPTKzdLNNnvmLA",
+    "url": "https://www.youtube.com/@americarestaurada/videos",
+    "category": "Documentary / History",
+    "language": "Spanish",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "MindStory Studio",
+    "handle": "@mindstorystudio",
+    "channel_id": "UCJM6aMeQhQcDIf7v6VxZh_w",
+    "url": "https://www.youtube.com/@mindstorystudio/videos",
+    "category": "AI Drama & Stories",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "PolyFilms",
+    "handle": "@polyfilmsofficial",
+    "channel_id": "UCpzUp21QjEZo_Jp7rt5w83Q",
+    "url": "https://www.youtube.com/@polyfilmsofficial/videos",
+    "category": "AI Drama & Stories",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "TORVÆL ",
+    "handle": "@torvael",
+    "channel_id": "UCEv6oVrZSytRPbI5LDHqaGQ",
+    "url": "https://www.youtube.com/@torvael/videos",
+    "category": "AI Drama & Stories",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Silent Vengeance 2026",
+    "handle": "@silentvengeance2026",
+    "channel_id": "UCTXXLdIfdgeomLvuJRsPgUw",
+    "url": "https://www.youtube.com/@silentvengeance2026/videos",
+    "category": "AI Drama & Stories",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "The Department of O.O.P.S.",
+    "handle": "@deptofoops",
+    "channel_id": "UCfnX8yZaR48dj6_M7X4nZfQ",
+    "url": "https://www.youtube.com/@deptofoops/videos",
+    "category": "AI Drama & Stories",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "THG Films",
+    "handle": "@thgfilmsv",
+    "channel_id": "UCARXlCEp7SZCto6YxkAR7XQ",
+    "url": "https://www.youtube.com/@thgfilmsv/videos",
+    "category": "AI Drama & Stories",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Nov Drama",
+    "handle": "@novdrama-tv",
+    "channel_id": "UCSw6ioYa5xF7xlSgHjc2Smg",
+    "url": "https://www.youtube.com/@novdrama-tv/videos",
+    "category": "AI Drama & Stories",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Velvet Romance",
+    "handle": "@aivelvetromance",
+    "channel_id": "UCpizx5k3N-KfXV0Eihm0-NQ",
+    "url": "https://www.youtube.com/@aivelvetromance/videos",
+    "category": "AI Drama & Stories",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Causality",
+    "handle": "@causality_labs",
+    "channel_id": "UC0w1d6Hny6WWtrq8nASNKSA",
+    "url": "https://www.youtube.com/@causality_labs/videos",
+    "category": "AI Drama & Stories",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "The Noctuary",
+    "handle": "@thenoctuaryfilms",
+    "channel_id": "UCAVom224BJV4-Z39VcTF-yw",
+    "url": "https://www.youtube.com/@thenoctuaryfilms/videos",
+    "category": "AI Drama & Stories",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Neural Pictures",
+    "handle": "@neuralpicturestv",
+    "channel_id": "UCS97ctTfb7CxQvUGCAfbu2g",
+    "url": "https://www.youtube.com/@neuralpicturestv/videos",
+    "category": "AI Drama & Stories",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Chroniques N'zassa",
+    "handle": "@chroniquesnzassa",
+    "channel_id": "UCo-JZlDZBCAw2r7oBQSoaXg",
+    "url": "https://www.youtube.com/@chroniquesnzassa/videos",
+    "category": "AI Drama & Stories",
+    "language": "French",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Océan Cinéma",
+    "handle": "@oceancinema_nd",
+    "channel_id": "UCuAPO5mwGCVaNKibAnMOEUA",
+    "url": "https://www.youtube.com/@oceancinema_nd/videos",
+    "category": "AI Drama & Stories",
+    "language": "French",
+    "country": "FR",
+    "enabled": true
+  },
+  {
+    "name": "DAUR TV HISTOIRE ÉDIFIANTES ",
+    "handle": "@daurtv435",
+    "channel_id": "UCNvbTuJXuKpVbF9bRN19MWQ",
+    "url": "https://www.youtube.com/@daurtv435/videos",
+    "category": "AI Drama & Stories",
+    "language": "French",
+    "country": "FR",
+    "enabled": true
+  },
+  {
+    "name": "ClicClac Drame",
+    "handle": "@clicclacdrame",
+    "channel_id": "UC93g_zh8yHbI0ZkEtRi6GGw",
+    "url": "https://www.youtube.com/@clicclacdrame/videos",
+    "category": "AI Drama & Stories",
+    "language": "French",
+    "country": "FR",
+    "enabled": true
+  },
+  {
+    "name": "SummerRain Drama",
+    "handle": "@summerraindrama",
+    "channel_id": "UCjjmqPvTlFV5xtI4uzAD4Iw",
+    "url": "https://www.youtube.com/@summerraindrama/videos",
+    "category": "AI Drama & Stories",
+    "language": "French",
+    "country": "FR",
+    "enabled": true
+  },
+  {
+    "name": "Drama Suprême",
+    "handle": "@drama-supreme",
+    "channel_id": "UC3Jd_ql6oKDQoxpIMOMhRBw",
+    "url": "https://www.youtube.com/@drama-supreme/videos",
+    "category": "AI Drama & Stories",
+    "language": "French",
+    "country": "FR",
+    "enabled": true
+  },
+  {
+    "name": "GRÂCE ABONDANTE ",
+    "handle": "@gracetv1-w9f",
+    "channel_id": "UCR39otcFTThPflAU-33e6Xw",
+    "url": "https://www.youtube.com/@gracetv1-w9f/videos",
+    "category": "AI Drama & Stories",
+    "language": "French",
+    "country": "FR",
+    "enabled": true
+  },
+  {
+    "name": "妖怪の和菓子屋さん",
+    "handle": "@ai_wagasiyasan",
+    "channel_id": "UC6h55i5AZABbtRvi5KYO7PQ",
+    "url": "https://www.youtube.com/@ai_wagasiyasan/videos",
+    "category": "AI Drama & Stories",
+    "language": "Japanese",
+    "country": "JP",
+    "enabled": true
+  },
+  {
+    "name": "인생스튜디오",
+    "handle": "@참교육이야기",
+    "channel_id": "UCBKSxtFMGHD8ZUrxRrKfCDw",
+    "url": "https://www.youtube.com/@참교육이야기/videos",
+    "category": "AI Drama & Stories",
+    "language": "Korean",
+    "country": "KR",
+    "enabled": true
+  },
+  {
+    "name": "심심극장",
+    "handle": "@심심극장",
+    "channel_id": "UCxRUy-T-ZDRtl5OkPTmyKhg",
+    "url": "https://www.youtube.com/@심심극장/videos",
+    "category": "AI Drama & Stories",
+    "language": "Korean",
+    "country": "KR",
+    "enabled": true
+  },
+  {
+    "name": "에이아이드라마",
+    "handle": "@aidrama-0912",
+    "channel_id": "UCsLNgBA1QPWgjhaQZ0PKkfw",
+    "url": "https://www.youtube.com/@aidrama-0912/videos",
+    "category": "AI Drama & Stories",
+    "language": "Korean",
+    "country": "KR",
+    "enabled": true
+  },
+  {
+    "name": "ТеатрВал",
+    "handle": "@театрвал",
+    "channel_id": "UCt7VA4KL8bj242MZ2z3KJtw",
+    "url": "https://www.youtube.com/@театрвал/videos",
+    "category": "AI Drama & Stories",
+    "language": "Russian",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "ИсторииСердца",
+    "handle": "@историисердца66",
+    "channel_id": "UCKMmFKH_uDAJtFsx6h8G_PQ",
+    "url": "https://www.youtube.com/@историисердца66/videos",
+    "category": "AI Drama & Stories",
+    "language": "Russian",
+    "country": "RU",
+    "enabled": true
+  },
+  {
+    "name": "Кадр Судьбы",
+    "handle": "@кадрсудьбы",
+    "channel_id": "UCkR9SM0InHgpNCk2oJ0up5A",
+    "url": "https://www.youtube.com/@кадрсудьбы/videos",
+    "category": "AI Drama & Stories",
+    "language": "Russian",
+    "country": "RU",
+    "enabled": true
+  },
+  {
+    "name": "Драма Высшей Власти",
+    "handle": "@драмавысшеивласти",
+    "channel_id": "UCaBPQLJ7FBL8go4Ns9JhJpA",
+    "url": "https://www.youtube.com/@драмавысшеивласти/videos",
+    "category": "AI Drama & Stories",
+    "language": "Russian",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Леди Драма",
+    "handle": "@ледидрама",
+    "channel_id": "UCpXQRVtGU5_UN0doRrN0rlw",
+    "url": "https://www.youtube.com/@ледидрама/videos",
+    "category": "AI Drama & Stories",
+    "language": "Russian",
+    "country": "RU",
+    "enabled": true
+  },
+  {
+    "name": "Секреты Любви",
+    "handle": "@006-l7u",
+    "channel_id": "UCdz6-scaf_i9ZX8917nWY8w",
+    "url": "https://www.youtube.com/@006-l7u/videos",
+    "category": "AI Drama & Stories",
+    "language": "Russian",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Bigtime - Películas Cristianas",
+    "handle": "@bigtimepeliculascristianas",
+    "channel_id": "UC-V30NY-OSlc15Th2aGk2dg",
+    "url": "https://www.youtube.com/@bigtimepeliculascristianas/videos",
+    "category": "AI Drama & Stories",
+    "language": "Spanish",
+    "country": "AR",
+    "enabled": true
+  },
+  {
+    "name": "Novelas AA",
+    "handle": "@novelasaa7",
+    "channel_id": "UCSH3t1q4Dq8NGEEP60R5lqA",
+    "url": "https://www.youtube.com/@novelasaa7/videos",
+    "category": "AI Drama & Stories",
+    "language": "Spanish",
+    "country": "CO",
+    "enabled": true
+  },
+  {
+    "name": "Mini Novelas TV",
+    "handle": "@mini_novelas-tv",
+    "channel_id": "UCe5kTW-8_dmWWqEMj0F_gqA",
+    "url": "https://www.youtube.com/@mini_novelas-tv/videos",
+    "category": "AI Drama & Stories",
+    "language": "Spanish",
+    "country": "CO",
+    "enabled": true
+  },
+  {
+    "name": "Studios MDE",
+    "handle": "@studios_mde",
+    "channel_id": "UCrpg12rEs1Z_yPAQYcKIdUw",
+    "url": "https://www.youtube.com/@studios_mde/videos",
+    "category": "AI Drama & Stories",
+    "language": "Spanish",
+    "country": "CO",
+    "enabled": true
+  },
+  {
+    "name": "Bodhi",
+    "handle": "@bodhihistory",
+    "channel_id": "UCa5EuTq3MY1Eqsag220227Q",
+    "url": "https://www.youtube.com/@bodhihistory/videos",
+    "category": "Documentary / History",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "미스터리 탐험",
+    "handle": "@미스터리탐험-hn",
+    "channel_id": "UCjMSuSoaNnKu7w7cuNKEhXQ",
+    "url": "https://www.youtube.com/@미스터리탐험-hn/videos",
+    "category": "Mystery / UFO",
+    "language": "Korean",
+    "country": "KR",
+    "enabled": true
+  },
+  {
+    "name": "Illán Torres",
+    "handle": "@illantorres",
+    "channel_id": "UCB_1H5E9haixdoQ3P-9rthg",
+    "url": "https://www.youtube.com/@illantorres/videos",
+    "category": "Micro-Niches",
+    "language": "Spanish",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Inspector Mateo | True Crime",
+    "handle": "@inspectormateotruecrime",
+    "channel_id": "UC35HgghV7moV5q1H9WpKeCQ",
+    "url": "https://www.youtube.com/@inspectormateotruecrime/videos",
+    "category": "True Crime & Disasters",
+    "language": "Spanish",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Rumbo Salvaje",
+    "handle": "@rumbosalvajedocs",
+    "channel_id": "UCyFDOFzKEDNVSA5iYIJOhGA",
+    "url": "https://www.youtube.com/@rumbosalvajedocs/videos",
+    "category": "Micro-Niches",
+    "language": "Spanish",
+    "country": "US",
+    "enabled": true
   }
 ]
