@@ -961,7 +961,7 @@
   <div class="container">
     <header>
       <div class="brand">
-        <h1>YouTube Trend Radar</h1>
+        <h1 id="brandHomeTitle" style="cursor:pointer;" title="Home &amp; Reload">YouTube Trend Radar</h1>
         <div class="subtitle" id="updatedAt">Loading data.json...</div>
         <div class="brand-actions">
           <button class="action-btn hunt" id="btnHunt">Hunt New Niches</button>
@@ -1008,6 +1008,10 @@
     </nav>
 
     <div id="tab-videos" class="tab-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
+      <button class="pill-btn" onclick="switchTab('niches')" type="button">← Back to Home (Niche Finder)</button>
+      <button class="pill-btn" onclick="switchTab('channels')" type="button">View Channels →</button>
+    </div>
     <section class="quick-picks">
       <button class="quick-btn" data-quick="best">
         <span class="quick-title">Top Picks</span>
@@ -1124,6 +1128,10 @@
     </div>
 
     <div id="tab-channels" class="tab-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
+      <button class="pill-btn" onclick="switchTab('niches')" type="button">← Back to Home (Niche Finder)</button>
+      <button class="pill-btn" onclick="switchTab('videos')" type="button">← Viral Videos</button>
+    </div>
     <details class="baselines" open>
       <summary>Channel Baselines &amp; Scan Status</summary>
       <div class="table-wrap">
@@ -2113,11 +2121,16 @@
       }
     }
 
+    document.getElementById("brandHomeTitle").addEventListener("click", () => {
+      switchTab("niches");
+      loadData();
+    });
+
     const isLocalServer = location.hostname === "127.0.0.1" || location.hostname === "localhost";
     if (!isLocalServer) {
       document.getElementById("btnHunt").style.display = "none";
       document.getElementById("btnRefresh").style.display = "none";
-      document.getElementById("jobStatus").textContent = "Auto-updated daily via GitHub Actions";
+      document.getElementById("jobStatus").textContent = "Auto-updated daily · Live Faceless Radar";
     } else {
       document.getElementById("btnHunt").addEventListener("click", () => {
         startJob("/api/hunt", "Hunt New Niches");
