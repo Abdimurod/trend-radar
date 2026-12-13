@@ -328,16 +328,6 @@
     "enabled": true
   },
   {
-    "name": "A True Story ",
-    "handle": "@atruestory",
-    "channel_id": "UCfcYpCpAmc9e8WdJyqDUTfg",
-    "url": "https://www.youtube.com/@atruestory/videos",
-    "category": "Documentary / History",
-    "language": "English",
-    "country": "GB",
-    "enabled": true
-  },
-  {
     "name": "Where on Earth",
     "handle": "@whereonearth4k",
     "channel_id": "UC79m58ZoY79og37BhoP3C-g",
@@ -535,16 +525,6 @@
     "category": "Documentary / History",
     "language": "Japanese",
     "country": "JP",
-    "enabled": true
-  },
-  {
-    "name": "교양 Voyage",
-    "handle": "@교양봐야지",
-    "channel_id": "UCe8HrlhMkYlQ_61EjrrQlHw",
-    "url": "https://www.youtube.com/@교양봐야지/videos",
-    "category": "Documentary / History",
-    "language": "Korean",
-    "country": "KR",
     "enabled": true
   },
   {
