@@ -476,13 +476,22 @@
       padding: 6px;
       cursor: pointer;
       user-select: none;
-      transition: transform 0.22s ease, box-shadow 0.22s ease;
-      animation: orbPulse 3.4s ease-in-out infinite;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(6px);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      animation: orbFloat 7.5s ease-in-out infinite;
     }
 
     .bubble-orb:hover {
-      transform: translate(-50%, -50%) scale(1.12);
+      transform: translate(-50%, -50%) scale(1.1);
+      border-color: rgba(255, 255, 255, 0.5);
       z-index: 10;
+    }
+
+    .bubble-orb.active-orb {
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 22px rgba(255, 255, 255, 0.35) !important;
+      z-index: 9;
     }
 
     .bubble-orb-name {
@@ -500,9 +509,37 @@
       margin-top: 2px;
     }
 
-    @keyframes orbPulse {
-      0%, 100% { filter: brightness(1); }
-      50% { filter: brightness(1.18); }
+    @keyframes orbFloat {
+      0%, 100% {
+        transform: translate(-50%, -50%) translateY(0px) scale(1);
+        filter: brightness(0.92);
+      }
+      50% {
+        transform: translate(-50%, -50%) translateY(-6px) scale(1.03);
+        filter: brightness(1.06);
+      }
+    }
+
+    @keyframes focusFlash {
+      0% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.65); border-color: rgba(56, 189, 248, 0.9); }
+      100% { box-shadow: 0 0 0 14px rgba(56, 189, 248, 0); border-color: rgba(56, 189, 248, 0.35); }
+    }
+
+    .niche-focus-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 16px;
+      margin: 14px 0 8px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.95));
+      border: 1px solid rgba(56, 189, 248, 0.45);
+    }
+
+    .niche-focus-banner.flash {
+      animation: focusFlash 1.4s ease-out 2;
     }
 
     .intel-grid {
@@ -998,6 +1035,7 @@
       <div class="intel-grid" id="nicheIntelGrid"></div>
     </details>
 
+    <div id="nicheFocusBanner" class="niche-focus-banner" style="display:none;"></div>
     <div class="results-meta" id="resultsMeta"></div>
     <main id="videoGrid" class="grid"></main>
 
@@ -1457,29 +1495,72 @@
             const yPct = (y / stageH) * 100;
             const bg =
               r.score >= 65
-                ? "radial-gradient(circle at 32% 30%, rgba(52,211,153,0.92), rgba(5,150,105,0.72))"
+                ? "radial-gradient(circle at 32% 30%, rgba(52,211,153,0.68), rgba(5,150,105,0.48))"
                 : r.score >= 45
-                ? "radial-gradient(circle at 32% 30%, rgba(56,189,248,0.88), rgba(2,132,199,0.68))"
-                : "radial-gradient(circle at 32% 30%, rgba(251,146,60,0.86), rgba(220,38,38,0.68))";
+                ? "radial-gradient(circle at 32% 30%, rgba(56,189,248,0.65), rgba(2,132,199,0.45))"
+                : "radial-gradient(circle at 32% 30%, rgba(251,146,60,0.62), rgba(220,38,38,0.45))";
             const glow =
               r.score >= 65
-                ? "0 0 24px rgba(16,185,129,0.55), inset 0 0 12px rgba(255,255,255,0.28)"
+                ? "0 0 14px rgba(16,185,129,0.28), inset 0 0 8px rgba(255,255,255,0.16)"
                 : r.score >= 45
-                ? "0 0 22px rgba(56,189,248,0.45), inset 0 0 12px rgba(255,255,255,0.24)"
-                : "0 0 20px rgba(248,113,113,0.45), inset 0 0 12px rgba(255,255,255,0.2)";
+                ? "0 0 14px rgba(56,189,248,0.25), inset 0 0 8px rgba(255,255,255,0.14)"
+                : "0 0 14px rgba(248,113,113,0.24), inset 0 0 8px rgba(255,255,255,0.12)";
             const shortName = r.cat.split(" / ")[0];
-            return `<div class="bubble-orb" data-intel-cat="${escapeHtml(r.cat)}" title="${escapeHtml(r.cat)}: ${r.score}/100 (${r.verdict}) · ${r.totalCh} ch · ${r.hot30} hot · ${r.monPct}% monetized" style="left:${xPct.toFixed(1)}%;top:${yPct.toFixed(1)}%;width:${size}px;height:${size}px;background:${bg};box-shadow:${glow};animation-delay:${(idx * 0.25).toFixed(2)}s;"><span class="bubble-orb-name">${escapeHtml(shortName)}</span><span class="bubble-orb-sub">${r.score} · ${r.totalCh}ch</span></div>`;
+            const isAct = state.category === r.cat ? "active-orb" : "";
+            const durSec = (6.5 + (idx % 4) * 0.9).toFixed(1);
+            return `<div class="bubble-orb ${isAct}" data-intel-cat="${escapeHtml(r.cat)}" title="${escapeHtml(r.cat)}: ${r.score}/100 (${r.verdict}) · ${r.totalCh} ch · ${r.hot30} hot · ${r.monPct}% monetized" style="left:${xPct.toFixed(1)}%;top:${yPct.toFixed(1)}%;width:${size}px;height:${size}px;background:${bg};box-shadow:${glow};animation-duration:${durSec}s;animation-delay:-${(idx * 0.6).toFixed(2)}s;"><span class="bubble-orb-name">${escapeHtml(shortName)}</span><span class="bubble-orb-sub">${r.score} · ${r.totalCh}ch</span></div>`;
           })
           .join("");
         stage.innerHTML = `<div class="bubble-axis-y">↑ HIGH DEMAND (VIRAL)</div>${orbs}<div class="bubble-axis-x"><span>🟢 OPEN / ENTER NOW</span><span>🔴 CROWDED / MATURE</span></div>`;
-        stage.querySelectorAll("[data-intel-cat]").forEach((orb) => {
-          orb.addEventListener("click", () => {
-            state.category = orb.dataset.intelCat;
-            setActive("#categoryPills", "cat", state.category);
-            renderVideos();
+        function focusNicheFromIntel(catName) {
+          state.category = catName;
+          state.window = "all";
+          state.tier = "all";
+          state.preset = "all";
+          state.monetizedOnly = false;
+          setActive("#categoryPills", "cat", catName);
+          setActive("#windowPills", "window", "all");
+          setActive("#tierPills", "tier", "all");
+          setActive("#nichePresetPills", "preset", "all");
+          document.getElementById("btnMonetizedOnly")?.classList.remove("active");
+          document.querySelectorAll(".quick-btn").forEach((b) => b.classList.remove("active"));
+          renderVideos();
+          const banner = document.getElementById("nicheFocusBanner");
+          const row = rows.find((x) => x.cat === catName);
+          if (banner && row) {
+            banner.style.display = "flex";
+            banner.classList.remove("flash");
+            void banner.offsetWidth;
+            banner.classList.add("flash");
+            banner.innerHTML = `
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                <span class="filter-dot dot-live"></span>
+                <strong style="font-size:0.95rem;color:#fff;">Selected Niche: ${escapeHtml(catName)}</strong>
+                <span class="intel-score" style="background:${row.scoreBg};color:${row.scoreCol}">${row.score}/100 · ${row.verdict}</span>
+                <span style="color:#94a3b8;font-size:0.82rem;">${row.totalCh} channels · ${row.monPct}% monetized · Avg ${fmtDuration(row.avgDur)} · ${row.avgVps}x v/sub</span>
+              </div>
+              <button class="pill-btn" id="btnClearNicheFocus" type="button">Show All Niches</button>
+            `;
+            document.getElementById("btnClearNicheFocus")?.addEventListener("click", () => {
+              state.category = "All";
+              setActive("#categoryPills", "cat", "All");
+              banner.style.display = "none";
+              renderVideos();
+            });
+            banner.scrollIntoView({ behavior: "smooth", block: "start" });
+          } else {
             document.getElementById("resultsMeta")?.scrollIntoView({ behavior: "smooth", block: "start" });
-          });
+          }
+        }
+
+        stage.querySelectorAll("[data-intel-cat]").forEach((orb) => {
+          orb.addEventListener("click", () => focusNicheFromIntel(orb.dataset.intelCat));
         });
+      }
+
+      const banner = document.getElementById("nicheFocusBanner");
+      if (banner && state.category === "All") {
+        banner.style.display = "none";
       }
 
       if (state.intelView === "table") {
@@ -1544,10 +1625,16 @@
       }
       container.querySelectorAll("[data-intel-cat]").forEach((card) => {
         card.addEventListener("click", () => {
-          state.category = card.dataset.intelCat;
-          setActive("#categoryPills", "cat", state.category);
-          renderVideos();
-          document.getElementById("resultsMeta")?.scrollIntoView({ behavior: "smooth", block: "start" });
+          const catName = card.dataset.intelCat;
+          const orb = document.querySelector(`#nicheBubbleStage [data-intel-cat="${CSS.escape(catName)}"]`);
+          if (orb) {
+            orb.click();
+          } else {
+            state.category = catName;
+            setActive("#categoryPills", "cat", catName);
+            renderVideos();
+            document.getElementById("resultsMeta")?.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
         });
       });
     }
