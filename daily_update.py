@@ -91,7 +91,7 @@ def main() -> int:
                     "--max-seed-views",
                     "700000",
                     "--min-duration",
-                    "600",
+                    "480",
                 ],
                 log_fh,
             )

@@ -186,7 +186,7 @@ class TrendRadarHandler(SimpleHTTPRequestHandler):
                         "--max-seed-views",
                         "700000",
                         "--min-duration",
-                        "600",
+                        "480",
                     ],
                     [py_exe, str(BASE_DIR / "fetch.py")],
                 ],

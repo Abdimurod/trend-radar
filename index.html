@@ -970,7 +970,7 @@
             <button class="pill-btn pill-live" data-preset="live7d">Live 7d (&lt;10K Subs)</button>
             <button class="pill-btn" data-preset="small10k">Small (&lt;10K Subs)</button>
             <button class="pill-btn" data-preset="nogiants">No Giants (&lt;50K Subs)</button>
-            <button class="pill-btn" data-preset="long10">10+ Min (Long)</button>
+            <button class="pill-btn" data-preset="long8">8+ Min (Long)</button>
             <button class="pill-btn" data-preset="long20">20+ Min</button>
             <button class="pill-btn" data-preset="under700k">&lt;700K Views</button>
           </div>
@@ -1184,8 +1184,8 @@
           if (v.channel_subs === null || v.channel_subs === undefined || v.channel_subs > 50_000) {
             return false;
           }
-        } else if (state.preset === "long10") {
-          if ((v.duration || 0) < 600) return false;
+        } else if (state.preset === "long8") {
+          if ((v.duration || 0) < 480) return false;
         } else if (state.preset === "long20") {
           if ((v.duration || 0) < 1200) return false;
         } else if (state.preset === "under700k") {
