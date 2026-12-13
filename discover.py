@@ -401,6 +401,7 @@ def ai_invent_new_queries(
         "psychology/stoicism, ancient/medieval life, geography/maps, gaming lore.\n"
         "Strictly NO talking-head vlogs, podcasts, TV news, or academic 6-word phrases.\n"
         f"Existing categories: {', '.join(sample_cats)}\n"
+        "If you spot a strong emerging 2026 faceless format that doesn't fit cleanly above, CREATE a new concise Category Name (2-3 words).\n"
         f"Recent winning outlier titles: {json.dumps(sample_winners, ensure_ascii=False)}\n"
         "Return ONLY a JSON array of arrays: "
         '[["en","English","US","Category Name","short natural query"], ...]. '
