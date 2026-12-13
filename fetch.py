@@ -54,22 +54,50 @@ def sanitize_error(msg: str) -> str:
     return KEY_SCRUB_RE.sub(r"\1REDACTED", msg)
 
 
-def load_api_key() -> str | None:
-    """Load YOUTUBE_API_KEY from environment or local .env file."""
-    env_val = os.environ.get("YOUTUBE_API_KEY", "").strip()
-    if env_val:
-        return env_val
-    if ENV_PATH.exists():
+_API_KEY_LOCK = threading.Lock()
+_API_KEY_POOL: list[str] = []
+_API_KEY_IDX = 0
+
+
+def _split_keys(raw: str) -> list[str]:
+    out: list[str] = []
+    for part in re.split(r"[,\s;]+", raw.strip()):
+        cleaned = part.strip().strip('"').strip("'")
+        if cleaned and cleaned not in out:
+            out.append(cleaned)
+    return out
+
+
+def load_api_keys() -> list[str]:
+    """Load one or more YouTube API keys from YOUTUBE_API_KEYS / YOUTUBE_API_KEY (env or .env)."""
+    global _API_KEY_POOL
+    keys: list[str] = []
+    for env_name in ("YOUTUBE_API_KEYS", "YOUTUBE_API_KEY"):
+        val = os.environ.get(env_name, "").strip()
+        if val:
+            for k in _split_keys(val):
+                if k not in keys:
+                    keys.append(k)
+    if not keys and ENV_PATH.exists():
         for raw_line in ENV_PATH.read_text(encoding="utf-8").splitlines():
             line = raw_line.strip()
             if not line or line.startswith("#") or "=" not in line:
                 continue
-            k, v = line.split("=", 1)
-            if k.strip() == "YOUTUBE_API_KEY":
-                cleaned = v.strip().strip('"').strip("'")
-                if cleaned:
-                    return cleaned
-    return None
+            k_name, v = line.split("=", 1)
+            if k_name.strip() in ("YOUTUBE_API_KEYS", "YOUTUBE_API_KEY"):
+                for k in _split_keys(v):
+                    if k not in keys:
+                        keys.append(k)
+    with _API_KEY_LOCK:
+        if keys and not _API_KEY_POOL:
+            _API_KEY_POOL = list(keys)
+    return keys
+
+
+def load_api_key() -> str | None:
+    """Load primary YouTube API key (backward-compatible helper)."""
+    keys = load_api_keys()
+    return keys[0] if keys else None
 
 
 def load_channel_cache() -> dict[str, dict[str, str]]:
@@ -195,31 +223,58 @@ def compute_age_days(published_at: str | None, now_utc: datetime) -> int | None:
 
 
 def api_get_json(endpoint: str, params: dict[str, str]) -> dict[str, Any]:
-    """Perform a YouTube Data API v3 GET request and return parsed JSON."""
-    query = urllib.parse.urlencode(params)
-    url = f"https://www.googleapis.com/youtube/v3/{endpoint}?{query}"
-    req = urllib.request.Request(
-        url,
-        headers={"User-Agent": "TrendRadar/2.0", "Accept": "application/json"},
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=20) as resp:
-            return json.loads(resp.read().decode("utf-8"))
-    except urllib.error.HTTPError as exc:
-        body = ""
+    """Perform a YouTube Data API v3 GET request with automatic multi-key quota failover."""
+    global _API_KEY_IDX
+    with _API_KEY_LOCK:
+        pool = list(_API_KEY_POOL)
+    if not pool:
+        pool = load_api_keys()
+    max_attempts = max(1, len(pool)) if "key" in params and pool else 1
+
+    last_err: Exception | None = None
+    for _ in range(max_attempts):
+        req_params = dict(params)
+        used_idx = 0
+        if "key" in req_params and pool:
+            with _API_KEY_LOCK:
+                used_idx = _API_KEY_IDX % len(pool)
+                req_params["key"] = pool[used_idx]
+        query = urllib.parse.urlencode(req_params)
+        url = f"https://www.googleapis.com/youtube/v3/{endpoint}?{query}"
+        req = urllib.request.Request(
+            url,
+            headers={"User-Agent": "TrendRadar/2.0", "Accept": "application/json"},
+        )
         try:
-            err_json = json.loads(exc.read().decode("utf-8", errors="replace"))
-            err_obj = err_json.get("error", {})
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                return json.loads(resp.read().decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            body = ""
             reason = ""
-            if err_obj.get("errors"):
-                reason = err_obj["errors"][0].get("reason", "")
-            msg = err_obj.get("message", "")
-            body = f"{reason}: {msg}".strip(": ")
-        except Exception:
-            body = exc.reason
-        raise RuntimeError(sanitize_error(f"HTTP {exc.code} ({body})")) from exc
-    except Exception as exc:
-        raise RuntimeError(sanitize_error(str(exc))) from exc
+            try:
+                err_json = json.loads(exc.read().decode("utf-8", errors="replace"))
+                err_obj = err_json.get("error", {})
+                if err_obj.get("errors"):
+                    reason = err_obj["errors"][0].get("reason", "")
+                msg = err_obj.get("message", "")
+                body = f"{reason}: {msg}".strip(": ")
+            except Exception:
+                body = exc.reason
+            is_quota = exc.code in (403, 429) and any(
+                tok in (reason + " " + body).lower()
+                for tok in ("quotaexceeded", "dailylimitexceeded", "ratelimitexceeded", "quota")
+            )
+            if is_quota and len(pool) > 1:
+                with _API_KEY_LOCK:
+                    if _API_KEY_IDX % len(pool) == used_idx:
+                        _API_KEY_IDX = (used_idx + 1) % len(pool)
+                last_err = RuntimeError(sanitize_error(f"HTTP {exc.code} ({body})"))
+                continue
+            raise RuntimeError(sanitize_error(f"HTTP {exc.code} ({body})")) from exc
+        except Exception as exc:
+            raise RuntimeError(sanitize_error(str(exc))) from exc
+
+    raise last_err or RuntimeError("All YouTube API keys exhausted quota.")
 
 
 def fetch_channel_api(
