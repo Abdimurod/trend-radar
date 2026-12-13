@@ -3,6 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0e14" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Trend Radar" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
   <title>YouTube Trend Radar</title>
   <style>
     :root {
@@ -438,7 +445,16 @@
         radial-gradient(circle at 82% 72%, rgba(248, 113, 113, 0.12), transparent 45%),
         linear-gradient(180deg, rgba(8, 12, 20, 0.95), rgba(14, 20, 32, 0.95));
       border: 1px solid rgba(255, 255, 255, 0.08);
-      overflow: hidden;
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .bubble-canvas {
+      position: relative;
+      width: 100%;
+      min-width: 680px;
+      height: 310px;
     }
 
     .bubble-axis-x, .bubble-axis-y {
@@ -541,7 +557,7 @@
 
     .intel-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
       gap: 14px;
       margin-top: 16px;
     }
@@ -569,6 +585,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
       gap: 8px;
       margin-bottom: 8px;
     }
@@ -1453,7 +1470,7 @@
 
       const stage = document.getElementById("nicheBubbleStage");
       if (stage) {
-        const stageW = Math.max(760, stage.clientWidth || 1000);
+        const stageW = Math.max(680, stage.clientWidth || 1000);
         const stageH = 310;
         const maxCh = Math.max(1, ...rows.map((r) => r.totalCh));
         const maxHot = Math.max(1, ...rows.map((r) => r.hot30));
@@ -1513,7 +1530,7 @@
             return `<div class="bubble-orb ${isAct}" data-intel-cat="${escapeHtml(r.cat)}" title="${escapeHtml(r.cat)}: ${r.score}/100 (${r.verdict}) · ${r.totalCh} ch · ${r.hot30} hot · ${r.monPct}% monetized" style="left:${xPct.toFixed(1)}%;top:${yPct.toFixed(1)}%;width:${size}px;height:${size}px;background:${bg};box-shadow:${glow};animation-duration:${durSec}s;animation-delay:-${(idx * 0.6).toFixed(2)}s;"><span class="bubble-orb-name">${escapeHtml(shortName)}</span><span class="bubble-orb-sub">${r.score} · ${r.totalCh}ch</span></div>`;
           })
           .join("");
-        stage.innerHTML = `<div class="bubble-axis-y">↑ HIGH DEMAND (VIRAL)</div>${orbs}<div class="bubble-axis-x"><span>🟢 OPEN / ENTER NOW</span><span>🔴 CROWDED / MATURE</span></div>`;
+        stage.innerHTML = `<div class="bubble-canvas" style="width:${stageW}px;"><div class="bubble-axis-y">↑ HIGH DEMAND (VIRAL)</div>${orbs}<div class="bubble-axis-x"><span>🟢 OPEN / ENTER NOW</span><span>🔴 CROWDED / MATURE</span></div></div>`;
         function focusNicheFromIntel(catName) {
           state.category = catName;
           state.window = "all";
@@ -1978,6 +1995,9 @@
     });
 
     init();
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    }
   </script>
 </body>
 </html>
