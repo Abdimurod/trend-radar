@@ -1620,16 +1620,6 @@
     "enabled": true
   },
   {
-    "name": "La Cara Oculta del Mundo",
-    "handle": "@lacaraocultadelmundo33",
-    "channel_id": "UCt3DHyWun9I9pKcTnvedu5w",
-    "url": "https://www.youtube.com/@lacaraocultadelmundo33/videos",
-    "category": "Documentary / History",
-    "language": "Spanish",
-    "country": "ES",
-    "enabled": true
-  },
-  {
     "name": "La Historia Oculta",
     "handle": "@elnarradordelahistoriaoculta",
     "channel_id": "UC9ZJ-k8ugGwLlHf-eUKP7GA",
@@ -1740,16 +1730,6 @@
     "enabled": true
   },
   {
-    "name": "MozizzVelünk",
-    "handle": "@mozizzvelunk",
-    "channel_id": "UCO51PZAGR51xE4tz9ZC0q-g",
-    "url": "https://www.youtube.com/@mozizzvelunk/videos",
-    "category": "AI Drama & Stories",
-    "language": "English",
-    "country": "US",
-    "enabled": true
-  },
-  {
     "name": "Elfeledett Történelem",
     "handle": "@elfeledetttortenelem",
     "channel_id": "UCfpBy5cBhcN1AQnR4xwOyLA",
@@ -1805,16 +1785,6 @@
     "channel_id": "UCXlSOeNIiSdctRG7kuLQJSw",
     "url": "https://www.youtube.com/@codigodopredadorx/videos",
     "category": "Nature & Wildlife",
-    "language": "Portuguese",
-    "country": "BR",
-    "enabled": true
-  },
-  {
-    "name": "Adriano Santos da silva",
-    "handle": "@adrianosantosdasilva",
-    "channel_id": "UCzn2XjWOH66CAEDGQTeZevw",
-    "url": "https://www.youtube.com/@adrianosantosdasilva/videos",
-    "category": "AI Drama & Stories",
     "language": "Portuguese",
     "country": "BR",
     "enabled": true
@@ -1910,30 +1880,10 @@
     "enabled": true
   },
   {
-    "name": "SCOLARUL ISTET",
-    "handle": "@scolarulistet",
-    "channel_id": "UC9EjHygMjgBXCexZH43DlTA",
-    "url": "https://www.youtube.com/@scolarulistet/videos",
-    "category": "Micro-Niches",
-    "language": "Romanian",
-    "country": "RO",
-    "enabled": true
-  },
-  {
     "name": "Istoria Adevarata",
     "handle": "@istoriaadevarata",
     "channel_id": "UCfKKnldgIdXzdojOoLUz9Sw",
     "url": "https://www.youtube.com/@istoriaadevarata/videos",
-    "category": "Micro-Niches",
-    "language": "Romanian",
-    "country": "RO",
-    "enabled": true
-  },
-  {
-    "name": "Cărți pentru copii",
-    "handle": "@cartipentrucopii2490",
-    "channel_id": "UCuMtkoKSXrDB8IX-2KQhUnw",
-    "url": "https://www.youtube.com/@cartipentrucopii2490/videos",
     "category": "Micro-Niches",
     "language": "Romanian",
     "country": "RO",
@@ -1987,16 +1937,6 @@
     "category": "Nature & Wildlife",
     "language": "Spanish",
     "country": "ES",
-    "enabled": true
-  },
-  {
-    "name": "Isaac Lopez",
-    "handle": "@islopez92",
-    "channel_id": "UCiiuPVcSqH_RDkWwoHnQjBg",
-    "url": "https://www.youtube.com/@islopez92/videos",
-    "category": "Mystery / UFO",
-    "language": "Spanish",
-    "country": "MX",
     "enabled": true
   },
   {
@@ -2300,16 +2240,6 @@
     "enabled": true
   },
   {
-    "name": "Bigtime - Películas Cristianas",
-    "handle": "@bigtimepeliculascristianas",
-    "channel_id": "UC-V30NY-OSlc15Th2aGk2dg",
-    "url": "https://www.youtube.com/@bigtimepeliculascristianas/videos",
-    "category": "AI Drama & Stories",
-    "language": "Spanish",
-    "country": "AR",
-    "enabled": true
-  },
-  {
     "name": "Novelas AA",
     "handle": "@novelasaa7",
     "channel_id": "UCSH3t1q4Dq8NGEEP60R5lqA",
@@ -2360,16 +2290,6 @@
     "enabled": true
   },
   {
-    "name": "Illán Torres",
-    "handle": "@illantorres",
-    "channel_id": "UCB_1H5E9haixdoQ3P-9rthg",
-    "url": "https://www.youtube.com/@illantorres/videos",
-    "category": "Micro-Niches",
-    "language": "Spanish",
-    "country": "",
-    "enabled": true
-  },
-  {
     "name": "Inspector Mateo | True Crime",
     "handle": "@inspectormateotruecrime",
     "channel_id": "UC35HgghV7moV5q1H9WpKeCQ",
@@ -2387,6 +2307,106 @@
     "category": "Micro-Niches",
     "language": "Spanish",
     "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "AivantaFlow",
+    "handle": "@aivantaflow",
+    "channel_id": "UCPsNZ0LUZ-GfbYn9gXoVzTw",
+    "url": "https://www.youtube.com/@aivantaflow/videos",
+    "category": "Human History",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Shots Fired West",
+    "handle": "@shotsfiredwest",
+    "channel_id": "UCH6T4AVydSJMHuSOErAVHRw",
+    "url": "https://www.youtube.com/@shotsfiredwest/videos",
+    "category": "Micro-Niches",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Le Monde Sans Filtre",
+    "handle": "@lemondesansfiltre-y5h",
+    "channel_id": "UCHNQwO6Ie6ExQ_SNl_-VbcA",
+    "url": "https://www.youtube.com/@lemondesansfiltre-y5h/videos",
+    "category": "Micro-Niches",
+    "language": "French",
+    "country": "FR",
+    "enabled": true
+  },
+  {
+    "name": "GENÈSE",
+    "handle": "@genesehistoire",
+    "channel_id": "UCCpMwMDUzWjCZqMD5DssU9Q",
+    "url": "https://www.youtube.com/@genesehistoire/videos",
+    "category": "Micro-Niches",
+    "language": "French",
+    "country": "FR",
+    "enabled": true
+  },
+  {
+    "name": "2時の記録",
+    "handle": "@nijinokiroku",
+    "channel_id": "UCvHrZR5imtfJHJlgRDw0FoQ",
+    "url": "https://www.youtube.com/@nijinokiroku/videos",
+    "category": "Mystery / UFO",
+    "language": "Japanese",
+    "country": "JP",
+    "enabled": true
+  },
+  {
+    "name": "FACTORA",
+    "handle": "@factora-e2v",
+    "channel_id": "UCP2i2xfpNCRtkc7RkQFNknA",
+    "url": "https://www.youtube.com/@factora-e2v/videos",
+    "category": "Science & Space",
+    "language": "Spanish",
+    "country": "MX",
+    "enabled": true
+  },
+  {
+    "name": "Fermiverso",
+    "handle": "@fermiverso",
+    "channel_id": "UCI16OFJ2RRXu6QS-YmlKB3g",
+    "url": "https://www.youtube.com/@fermiverso/videos",
+    "category": "Science & Space",
+    "language": "Spanish",
+    "country": "ES",
+    "enabled": true
+  },
+  {
+    "name": "Secretos del Abismo",
+    "handle": "@secretosdelabismospain",
+    "channel_id": "UCrRzTnZQjVBLtmv1iS9aqUg",
+    "url": "https://www.youtube.com/@secretosdelabismospain/videos",
+    "category": "Science & Space",
+    "language": "Spanish",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Hushfall Drama",
+    "channel_id": "UClwGdlzDZ1tKykFnXl407Pw",
+    "handle": "@hushfalldrama",
+    "category": "AI Drama & Stories",
+    "language": "English",
+    "country": "IN",
+    "url": "https://www.youtube.com/@hushfalldrama/videos",
+    "enabled": true
+  },
+  {
+    "name": "Nature's Tether",
+    "channel_id": "UCpw_I21AoF3N6Dqm3LLY9bw",
+    "handle": "@naturestether",
+    "category": "Nature & Wildlife",
+    "language": "English",
+    "country": "US",
+    "url": "https://www.youtube.com/@naturestether/videos",
     "enabled": true
   }
 ]
