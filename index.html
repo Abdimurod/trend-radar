@@ -60,8 +60,37 @@
 
     .brand h1 {
       margin: 0;
-      font-size: 1.5rem;
-      letter-spacing: -0.02em;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.85rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      background: linear-gradient(135deg, #ffffff 0%, #7dd3fc 52%, #34d399 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 3px 14px rgba(56, 189, 248, 0.25));
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .brand h1:hover {
+      transform: translateY(-1px);
+      filter: drop-shadow(0 5px 18px rgba(52, 211, 153, 0.38));
+    }
+
+    .brand-pulse-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 12px rgba(52, 211, 153, 0.85);
+      display: inline-block;
+      animation: brandPulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes brandPulse {
+      0%, 100% { transform: scale(1); opacity: 0.85; }
+      50% { transform: scale(1.28); opacity: 1; }
     }
 
     .brand .subtitle {
@@ -961,7 +990,7 @@
   <div class="container">
     <header>
       <div class="brand">
-        <h1 id="brandHomeTitle" style="cursor:pointer;" title="Home &amp; Reload">NichePulse</h1>
+        <h1 id="brandHomeTitle" style="cursor:pointer;" title="Home &amp; Reload"><span class="brand-pulse-dot"></span>NichePulse</h1>
         <div class="subtitle" id="updatedAt">Loading data.json...</div>
         <div class="brand-actions">
           <button class="action-btn hunt" id="btnHunt">Hunt New Niches</button>
