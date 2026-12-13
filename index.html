@@ -341,6 +341,54 @@
       box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4);
     }
 
+    .group-section {
+      margin-bottom: 28px;
+    }
+
+    .group-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .group-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .group-count {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #94a3b8;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .view-toggle {
+      display: inline-flex;
+      gap: 4px;
+      background: rgba(10, 14, 22, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 4px;
+    }
+
+    .view-toggle .pill-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+    }
+
     .live-niche-row {
       display: flex;
       flex-wrap: wrap;
@@ -649,6 +697,11 @@
           <option value="view_count">Sort: Total Views</option>
           <option value="newest">Sort: Newest</option>
         </select>
+        <div class="view-toggle" id="viewModePills">
+          <button class="pill-btn active" data-view="grid" type="button">All Grid</button>
+          <button class="pill-btn" data-view="category" type="button">By Category</button>
+          <button class="pill-btn" data-view="language" type="button">By Language</button>
+        </div>
       </div>
 
       <div class="filter-block">
@@ -744,6 +797,7 @@
       search: "",
       visibleCount: 60,
       lastFilterKey: "",
+      viewMode: "grid",
     };
 
     function fmtNum(n) {
@@ -954,10 +1008,9 @@
         return;
       }
 
-      grid.innerHTML = shown
-        .map((v) => {
-          const tierClass = `tier-${v.tier || "normal"}`;
-          return `
+      function renderCard(v) {
+        const tierClass = `tier-${v.tier || "normal"}`;
+        return `
             <article class="card">
               <a class="thumb-wrap" href="${escapeHtml(v.url)}" target="_blank" rel="noopener noreferrer">
                 <img src="${escapeHtml(v.thumbnail)}" alt="${escapeHtml(v.title)}" loading="lazy" />
@@ -1004,8 +1057,50 @@
               </div>
             </article>
           `;
-        })
-        .join("");
+      }
+
+      if (state.viewMode === "category" || state.viewMode === "language") {
+        grid.className = "";
+        loadMoreWrap.innerHTML = "";
+        const groups = new Map();
+        for (const v of list) {
+          const key = state.viewMode === "category" ? (v.category || "Other") : (v.language || "English");
+          if (!groups.has(key)) groups.set(key, []);
+          groups.get(key).push(v);
+        }
+        const sortedGroups = Array.from(groups.entries()).sort((a, b) => b[1].length - a[1].length);
+        grid.innerHTML = sortedGroups
+          .map(([name, items]) => `
+            <section class="group-section">
+              <div class="group-header">
+                <div class="group-title">${escapeHtml(name)} <span class="group-count">${items.length} videos</span></div>
+                <button class="pill-btn" data-open-group="${escapeHtml(name)}" type="button">View all →</button>
+              </div>
+              <div class="grid">${items.slice(0, 8).map(renderCard).join("")}</div>
+            </section>
+          `)
+          .join("");
+        grid.querySelectorAll("[data-open-group]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const val = btn.dataset.openGroup;
+            if (state.viewMode === "category") {
+              state.category = val;
+              setActive("#categoryPills", "cat", val);
+            } else {
+              state.language = val;
+              setActive("#languagePills", "lang", val);
+            }
+            state.viewMode = "grid";
+            setActive("#viewModePills", "view", "grid");
+            renderVideos();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          });
+        });
+        return;
+      }
+
+      grid.className = "grid";
+      grid.innerHTML = shown.map(renderCard).join("");
 
       if (list.length > shown.length) {
         const remaining = list.length - shown.length;
@@ -1204,6 +1299,14 @@
         startJob("/api/refresh", "Refresh");
       });
     }
+
+    document.querySelectorAll("#viewModePills button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.viewMode = btn.dataset.view;
+        setActive("#viewModePills", "view", state.viewMode);
+        renderVideos();
+      });
+    });
 
     init();
   </script>
