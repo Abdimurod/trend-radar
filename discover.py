@@ -10,6 +10,7 @@ import os
 import re
 import statistics
 import sys
+import time
 import urllib.request
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed

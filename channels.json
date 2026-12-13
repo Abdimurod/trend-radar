@@ -2466,5 +2466,215 @@
     "language": "English",
     "country": "US",
     "channel_id": "UCqFkbwyV8_ZIeNJHgL3X3WQ"
+  },
+  {
+    "name": "DariVerse Backup Studio ",
+    "handle": "@darlingtonamitaye",
+    "channel_id": "UC3NROtit_i7lYG_-2PoJbmA",
+    "url": "https://www.youtube.com/@darlingtonamitaye/videos",
+    "category": "Luxury & Wealth",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Demystifying Science",
+    "handle": "@demystifyingscience100",
+    "channel_id": "UC829k-GFRbRPrhePnRSq30A",
+    "url": "https://www.youtube.com/@demystifyingscience100/videos",
+    "category": "AI & Code Explainers",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Into Unseen World",
+    "handle": "@intounseenworld",
+    "channel_id": "UC7K3B7rnO0C-h6zV1j6-uOA",
+    "url": "https://www.youtube.com/@intounseenworld/videos",
+    "category": "Megaprojects & Engineering",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Quiet Science",
+    "handle": "@quietscienceworld",
+    "channel_id": "UCnphuZ6WXx5ITahkCy89ZoA",
+    "url": "https://www.youtube.com/@quietscienceworld/videos",
+    "category": "Sleep History",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Crown Drama",
+    "handle": "@crowndrama-tk99",
+    "channel_id": "UC4JRS7SxwvNLrHVAI5dJvZg",
+    "url": "https://www.youtube.com/@crowndrama-tk99/videos",
+    "category": "Luxury & Wealth",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Nowhere To Land",
+    "handle": "@nowheretolandpresents",
+    "channel_id": "UCtuOQu2HdbpvTy7PR9rfsMA",
+    "url": "https://www.youtube.com/@nowheretolandpresents/videos",
+    "category": "Stickman Explainers",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Au Bord de la Nuit – Histoires pour Dormir",
+    "handle": "@auborddelanuit",
+    "channel_id": "UCa4qIJ3Hg_h2YJhlO5PX-4A",
+    "url": "https://www.youtube.com/@auborddelanuit/videos",
+    "category": "Sleep History",
+    "language": "French",
+    "country": "FR",
+    "enabled": true
+  },
+  {
+    "name": "Nordjarl",
+    "handle": "@nordjarl6913",
+    "channel_id": "UCM5eOB7IOI7u1-uCbuwsiDw",
+    "url": "https://www.youtube.com/@nordjarl6913/videos",
+    "category": "Sleep History",
+    "language": "German",
+    "country": "DE",
+    "enabled": true
+  },
+  {
+    "name": "Wunderwelt",
+    "handle": "@wunderweltchannel",
+    "channel_id": "UCvntBPKajxSQaHmCQrIqsjA",
+    "url": "https://www.youtube.com/@wunderweltchannel/videos",
+    "category": "Megaprojects & Engineering",
+    "language": "German",
+    "country": "DE",
+    "enabled": true
+  },
+  {
+    "name": "Unter dem Mond",
+    "handle": "@tophistory128",
+    "channel_id": "UC5VRX-SO8jzt-jms--55Y-A",
+    "url": "https://www.youtube.com/@tophistory128/videos",
+    "category": "Sleep History",
+    "language": "German",
+    "country": "DE",
+    "enabled": true
+  },
+  {
+    "name": "Schlummerchronik",
+    "handle": "@schlummer.chronik",
+    "channel_id": "UCP_MAgSeUcSxDgpnpNM0SsQ",
+    "url": "https://www.youtube.com/@schlummer.chronik/videos",
+    "category": "Sleep History",
+    "language": "German",
+    "country": "DE",
+    "enabled": true
+  },
+  {
+    "name": "O Ancestral",
+    "handle": "@oancestralemportugues",
+    "channel_id": "UC8PdjCrDVZf652Gn99sJrPg",
+    "url": "https://www.youtube.com/@oancestralemportugues/videos",
+    "category": "Sleep History",
+    "language": "Portuguese",
+    "country": "BR",
+    "enabled": true
+  },
+  {
+    "name": "Salud y Vida",
+    "handle": "@saludyvida-s8h",
+    "channel_id": "UC4Guva2-SVRWn6BvOAPLo4Q",
+    "url": "https://www.youtube.com/@saludyvida-s8h/videos",
+    "category": "Health & Longevity",
+    "language": "Spanish",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "The Hidden Future",
+    "handle": "@thehiddenfuturetv",
+    "channel_id": "UC_tnF9e6QgYy_VlhfIT2g2A",
+    "url": "https://www.youtube.com/@thehiddenfuturetv/videos",
+    "category": "Tech & AI",
+    "language": "Spanish",
+    "country": "IE",
+    "enabled": true
+  },
+  {
+    "name": "ETERNO AURELIO 2.0",
+    "handle": "@eternoaurelio2.0",
+    "channel_id": "UC9HpSzB1Stl08xKKQce_IEA",
+    "url": "https://www.youtube.com/@eternoaurelio2.0/videos",
+    "category": "Stoicism & Wisdom",
+    "language": "Spanish",
+    "country": "ES",
+    "enabled": true
+  },
+  {
+    "name": "Sueños Inducidos Con Abuelo Alex",
+    "handle": "@alex-p1v5q",
+    "channel_id": "UC2C6RFvcMVdcgmRw0Mmxlsg",
+    "url": "https://www.youtube.com/@alex-p1v5q/videos",
+    "category": "Sleep History",
+    "language": "Spanish",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Cómo Funciona El Mundo",
+    "handle": "@comofuncionaelmundotv",
+    "channel_id": "UC45hZ724ej31p-Kt3LETNyQ",
+    "url": "https://www.youtube.com/@comofuncionaelmundotv/videos",
+    "category": "Tech & AI",
+    "language": "Spanish",
+    "country": "AR",
+    "enabled": true
+  },
+  {
+    "name": "Ingenio Chino",
+    "handle": "@ingeniochino123",
+    "channel_id": "UCotehFnDYVz5Az39qE-jqBQ",
+    "url": "https://www.youtube.com/@ingeniochino123/videos",
+    "category": "Tech & AI",
+    "language": "Spanish",
+    "country": "ES",
+    "enabled": true
+  },
+  {
+    "name": "Expedición Vital",
+    "handle": "@expedicionvital",
+    "channel_id": "UCpFeQWZji1MlKssLQMUAnvg",
+    "url": "https://www.youtube.com/@expedicionvital/videos",
+    "category": "Tech & AI",
+    "language": "Spanish",
+    "country": "MX",
+    "enabled": true
+  },
+  {
+    "name": "Historia del futuro IA",
+    "handle": "@historiadelfuturoia-o5w",
+    "channel_id": "UC_29q_d45wYX0rF9gzQP4Qw",
+    "url": "https://www.youtube.com/@historiadelfuturoia-o5w/videos",
+    "category": "Tech & AI",
+    "language": "Spanish",
+    "country": "ES",
+    "enabled": true
+  },
+  {
+    "name": "NovaGea",
+    "handle": "@novagea",
+    "channel_id": "UCpRzJ0uX8ATOQkJfBfGS1uA",
+    "url": "https://www.youtube.com/@novagea/videos",
+    "category": "Tech & AI",
+    "language": "Spanish",
+    "country": "US",
+    "enabled": true
   }
 ]
