@@ -4,10 +4,13 @@
 from __future__ import annotations
 
 import argparse
+import base64
 import json
+import os
 import re
 import statistics
 import sys
+import urllib.request
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timedelta, timezone
@@ -280,6 +283,7 @@ def scan_candidate_channel(
         )
 
         views_list: list[int] = []
+        sample_vids: list[tuple[str, str]] = []
         best_title = ""
         best_views = 0
         fresh_best_views = 0
@@ -310,6 +314,8 @@ def scan_candidate_channel(
                     except ValueError:
                         pass
             views_list.append(views)
+            if len(sample_vids) < 3:
+                sample_vids.append((item["id"], title or item["id"]))
             if views > best_views:
                 best_views = views
                 best_title = title or item["id"]
@@ -341,9 +347,87 @@ def scan_candidate_channel(
             "best_title": best_title,
             "fresh_best_views": fresh_best_views,
             "views_per_sub": views_per_sub,
+            "sample_vids": sample_vids,
         }
     except Exception:
         return None
+
+
+def load_gemini_key() -> str | None:
+    """Load GEMINI_API_KEY from environment or local .env file."""
+    val = os.environ.get("GEMINI_API_KEY", "").strip()
+    if val:
+        return val
+    env_path = CHANNELS_PATH.parent / ".env"
+    if env_path.exists():
+        for raw_line in env_path.read_text(encoding="utf-8").splitlines():
+            line = raw_line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            k, v = line.split("=", 1)
+            if k.strip() == "GEMINI_API_KEY":
+                cleaned = v.strip().strip('"').strip("'")
+                if cleaned:
+                    return cleaned
+    return None
+
+
+def ai_is_faceless_channel(item: dict[str, Any], gemini_key: str | None) -> tuple[bool, str]:
+    """Use Gemini 2.5 Flash vision on up to 3 thumbnails to reject TV shows, podcasts, and face-on-camera channels."""
+    if not gemini_key:
+        return True, "no_gemini_key"
+    sample_vids = item.get("sample_vids") or []
+    parts: list[dict[str, Any]] = []
+    titles = [t for _, t in sample_vids[:3]]
+    for vid_id, _ in sample_vids[:3]:
+        try:
+            req = urllib.request.Request(
+                f"https://i.ytimg.com/vi/{vid_id}/mqdefault.jpg",
+                headers={"User-Agent": "TrendRadar/2.0"},
+            )
+            with urllib.request.urlopen(req, timeout=8) as resp:
+                img_b64 = base64.b64encode(resp.read()).decode("ascii")
+            parts.append({"inline_data": {"mime_type": "image/jpeg", "data": img_b64}})
+        except Exception:
+            continue
+
+    prompt = (
+        f"You are a strict YouTube faceless-channel auditor. Channel: '{item.get('name')}' "
+        f"(Language: {item.get('language')}, Category: {item.get('category')}). "
+        f"Sample video titles: {titles}.\n"
+        "Inspect the thumbnails and titles carefully.\n"
+        "Return JSON ONLY: {\"faceless\": true/false, \"reason\": \"short 5-word reason\"}.\n"
+        "Set faceless=false (REJECT) if this is ANY of:\n"
+        "- TV broadcast, TV network/syndicator, talk show, studio panel, news desk, reality TV, street interviews\n"
+        "- Podcast, host with microphone, talking-head vlogger, reaction channel, personal commentary\n"
+        "- Reposted commercial/Hollywood movies, celebrity gossip, kids cartoons, or software tutorials\n"
+        "Set faceless=true (APPROVE) ONLY if it is an independent faceless creator (narrated documentary, "
+        "history, mystery, true crime, AI drama/story, nature/wildlife, science, animation, or map explainer). "
+        "Note: showing a historical figure, crime subject, or AI-generated character on a thumbnail is OK as long as it is not a TV show or host."
+    )
+    parts.append({"text": prompt})
+
+    payload = json.dumps(
+        {
+            "contents": [{"parts": parts}],
+            "generationConfig": {"temperature": 0.0, "responseMimeType": "application/json"},
+        }
+    ).encode("utf-8")
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key={gemini_key}"
+    try:
+        req = urllib.request.Request(
+            url,
+            data=payload,
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        text = data["candidates"][0]["content"]["parts"][0]["text"]
+        parsed = json.loads(text)
+        return bool(parsed.get("faceless", True)), str(parsed.get("reason", "ok"))
+    except Exception as exc:
+        return True, f"ai_skip:{type(exc).__name__}"
 
 
 def main() -> int:
@@ -674,6 +758,7 @@ def main() -> int:
     for item in evaluated:
         eval_by_lang[item["language"]].append(item)
 
+    gemini_key = load_gemini_key()
     added: list[dict[str, Any]] = []
     for lang, items in sorted(eval_by_lang.items()):
         items.sort(key=lambda x: (x["max_multiplier"], x["best_views"]), reverse=True)
@@ -686,6 +771,10 @@ def main() -> int:
             ch_id = item["channel_id"]
             handle = item["handle"]
             if ch_id in known_ids or handle.lower() in known_handles:
+                continue
+            is_ok, ai_reason = ai_is_faceless_channel(item, gemini_key)
+            if not is_ok:
+                print(f"  [AI-REJECT] {item['name']} ({ai_reason})")
                 continue
             known_ids.add(ch_id)
             known_handles.add(handle.lower())
