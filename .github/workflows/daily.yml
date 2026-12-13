@@ -2,7 +2,7 @@ name: Daily Trend Radar Update
 
 on:
   schedule:
-    - cron: '30 8 * * *'
+    - cron: '17 9 * * *'
   workflow_dispatch:
 
 permissions:

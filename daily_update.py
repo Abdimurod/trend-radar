@@ -55,29 +55,68 @@ def main() -> int:
     py_exe = resolve_python()
     with open(LOG_PATH, "a", encoding="utf-8") as log_fh:
         log_fh.write(f"\n=== Trend Radar Daily Update {datetime.now().isoformat(timespec='seconds')} ===\n")
-        run_step(
-            "discover.py",
-            [
-                py_exe,
-                str(BASE_DIR / "discover.py"),
-                "--rotate",
-                "20",
-                "--days",
-                "30",
-                "--max-subs",
-                "25000",
-                "--max-channel-age-days",
-                "180",
-                "--min-views-per-sub",
-                "5.0",
-                "--max-seed-views",
-                "700000",
-                "--min-duration",
-                "600",
-            ],
-            log_fh,
+        run_step("git pull", ["git", "pull", "--rebase", "--autostash", "origin", "main"], log_fh)
+
+        # Avoid double-burning Search API quota if GitHub Actions already ran today
+        last_bot = subprocess.run(
+            ["git", "log", "-n", "1", "--author=github-actions", "--format=%cs"],
+            cwd=str(BASE_DIR),
+            capture_output=True,
+            text=True,
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
         )
+        today_utc = subprocess.run(
+            [py_exe, "-c", "from datetime import datetime, timezone; print(datetime.now(timezone.utc).strftime('%Y-%m-%d'))"],
+            capture_output=True,
+            text=True,
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+        ).stdout.strip()
+
+        if last_bot.stdout.strip() == today_utc:
+            log_fh.write(f"[INFO] GitHub Actions already ran today ({today_utc}); skipping discover.py.\n")
+        else:
+            run_step(
+                "discover.py",
+                [
+                    py_exe,
+                    str(BASE_DIR / "discover.py"),
+                    "--rotate",
+                    "15",
+                    "--days",
+                    "30",
+                    "--max-subs",
+                    "25000",
+                    "--max-channel-age-days",
+                    "180",
+                    "--min-views-per-sub",
+                    "5.0",
+                    "--max-seed-views",
+                    "700000",
+                    "--min-duration",
+                    "600",
+                ],
+                log_fh,
+            )
+
         fetch_rc = run_step("fetch.py", [py_exe, str(BASE_DIR / "fetch.py")], log_fh)
+        if fetch_rc == 0:
+            run_step(
+                "git add",
+                ["git", "add", "channels.json", "data.json", "monetization_cache.json", "rotation_state.json"],
+                log_fh,
+            )
+            diff_rc = subprocess.run(
+                ["git", "diff", "--cached", "--quiet"],
+                cwd=str(BASE_DIR),
+                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+            ).returncode
+            if diff_rc != 0:
+                run_step(
+                    "git commit",
+                    ["git", "commit", "-m", "chore: local Trend Radar sync & monetization verify [skip ci]"],
+                    log_fh,
+                )
+                run_step("git push", ["git", "push", "origin", "main"], log_fh)
     return fetch_rc
 
 
