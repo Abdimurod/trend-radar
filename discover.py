@@ -469,6 +469,83 @@ def ai_invent_new_queries(
         return []
 
 
+def ai_chain_queries_from_winners(
+    gemini_key: str | None,
+    count: int = 6,
+) -> list[tuple[str, str, str, str, str]]:
+    """Snowball/chain search: extract title patterns from top 8+ min breakout videos to find sibling channels."""
+    data_path = QUERY_BANK_PATH.parent / "data.json"
+    if not gemini_key or not data_path.exists():
+        return []
+    try:
+        d = json.loads(data_path.read_text(encoding="utf-8"))
+        winners = [
+            v for v in d.get("videos", [])
+            if (v.get("duration") or 0) >= 480
+            and (v.get("views_per_sub") or 0) >= 10.0
+            and (v.get("channel_subs") or 999999) <= 50_000
+        ]
+        winners.sort(key=lambda x: (x.get("views_per_sub") or 0), reverse=True)
+        # Pick up to 10 distinct winning channels/titles
+        seen_ch = set()
+        samples: list[dict[str, str]] = []
+        for v in winners:
+            cid = v.get("channel_id")
+            if cid in seen_ch:
+                continue
+            seen_ch.add(cid)
+            samples.append({
+                "lang": v.get("language", "English"),
+                "cat": v.get("category", "Micro-Niches"),
+                "title": (v.get("title") or "")[:90],
+            })
+            if len(samples) >= 10:
+                break
+        if not samples:
+            return []
+    except Exception:
+        return []
+
+    prompt = (
+        f"Look at these {len(samples)} viral 8+ min faceless YouTube breakout titles from small channels. "
+        f"Generate {count} snowball search queries (3 to 5 words each) that will find OTHER small copycat/sibling channels "
+        "making the EXACT SAME format/micro-niche.\n"
+        f"Winning titles: {json.dumps(samples, ensure_ascii=False)}\n"
+        "Return ONLY a JSON array of arrays: "
+        '[["en","English","US","Category Name","snowball search query"], ...].'
+    )
+    payload = {
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {"temperature": 0.6, "maxOutputTokens": 450},
+    }
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key={gemini_key}"
+    try:
+        req = urllib.request.Request(
+            url,
+            data=json.dumps(payload).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            raw = json.loads(resp.read().decode("utf-8"))
+        text = raw["candidates"][0]["content"]["parts"][0]["text"].strip()
+        m = re.search(r"\[.*\]", text, re.S)
+        if not m:
+            return []
+        rows = json.loads(m.group(0))
+        out: list[tuple[str, str, str, str, str]] = []
+        for r in rows:
+            if not isinstance(r, list) or len(r) != 5:
+                continue
+            lc, ln, reg, cat, q = [str(x).strip() for x in r]
+            if not (lc and ln and cat and q):
+                continue
+            out.append((lc.lower(), ln, (reg or "US").upper(), cat, q))
+        return out
+    except Exception:
+        return []
+
+
 def ai_is_faceless_channel(item: dict[str, Any], gemini_key: str | None) -> tuple[bool, str]:
     """Use Gemini 2.5 Flash vision on up to 3 thumbnails to reject TV shows, podcasts, and face-on-camera channels."""
     if not gemini_key:
@@ -650,7 +727,8 @@ def main() -> int:
         active_queries = selected
 
         # Autonomously explore 6 brand-new AI-invented faceless queries during rotating runs
-        auto_new = ai_invent_new_queries(load_gemini_key(), query_pool, count=6)
+        gkey_early = load_gemini_key()
+        auto_new = ai_invent_new_queries(gkey_early, query_pool, count=6)
         if auto_new:
             filtered_new = [q for q in auto_new if q[0] in target_codes]
             if filtered_new:
@@ -658,6 +736,16 @@ def main() -> int:
                 for q in filtered_new:
                     print(f"  + [{q[3]}] ({q[0]}) {q[4]}")
                 active_queries = active_queries + filtered_new
+
+        # Snowball/chain queries from our hottest 8+ min breakout winners
+        chain_new = ai_chain_queries_from_winners(gkey_early, count=6)
+        if chain_new:
+            filtered_chain = [q for q in chain_new if q[0] in target_codes]
+            if filtered_chain:
+                print(f"Winner Chain Discovery: generated {len(filtered_chain)} sibling queries:")
+                for q in filtered_chain:
+                    print(f"  -> [{q[3]}] ({q[0]}) {q[4]}")
+                active_queries = active_queries + filtered_chain
 
     api_key = load_api_key()
     if not api_key:
