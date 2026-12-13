@@ -900,6 +900,61 @@
       border: 1px dashed var(--border);
       border-radius: 12px;
     }
+
+    .main-nav {
+      display: inline-flex;
+      gap: 6px;
+      padding: 5px;
+      margin-bottom: 18px;
+      border-radius: 14px;
+      background: rgba(15, 22, 36, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      flex-wrap: wrap;
+    }
+
+    .nav-tab {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 9px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .nav-tab:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .nav-tab.active {
+      color: #fff;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.9), rgba(59, 130, 246, 0.8));
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .bubble-orb {
+      cursor: grab;
+      touch-action: none;
+    }
+
+    .bubble-orb.dragging {
+      cursor: grabbing;
+      animation: none !important;
+      z-index: 20 !important;
+      transition: none !important;
+    }
   </style>
 </head>
 <body>
@@ -946,6 +1001,13 @@
       </div>
     </header>
 
+    <nav class="main-nav" id="mainNavTabs">
+      <button class="nav-tab active" data-tab="niches" type="button">🎯 Niche Finder</button>
+      <button class="nav-tab" data-tab="videos" type="button">🎬 Viral Videos</button>
+      <button class="nav-tab" data-tab="channels" type="button">📊 Channels</button>
+    </nav>
+
+    <div id="tab-videos" class="tab-panel">
     <section class="quick-picks">
       <button class="quick-btn" data-quick="best">
         <span class="quick-title">Top Picks</span>
@@ -1035,8 +1097,14 @@
       </div>
     </section>
 
+    <div id="nicheFocusBanner" class="niche-focus-banner" style="display:none;"></div>
+    <div class="results-meta" id="resultsMeta"></div>
+    <main id="videoGrid" class="grid"></main>
+    </div>
+
+    <div id="tab-niches" class="tab-panel active">
     <details class="niche-intel" id="nicheIntelPanel" open>
-      <summary><span class="filter-dot dot-live"></span> Niche Intelligence — Glowing Opportunity Map · Compare, Study &amp; Detect Winning Niches</summary>
+      <summary><span class="filter-dot dot-live"></span> Niche Intelligence — Drag Orbs · Compare, Study &amp; Detect Winning Niches</summary>
       <div class="bubble-stage" id="nicheBubbleStage"></div>
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:14px;">
         <div class="pill-group" id="intelSortPills">
@@ -1053,12 +1121,10 @@
       </div>
       <div class="intel-grid" id="nicheIntelGrid"></div>
     </details>
+    </div>
 
-    <div id="nicheFocusBanner" class="niche-focus-banner" style="display:none;"></div>
-    <div class="results-meta" id="resultsMeta"></div>
-    <main id="videoGrid" class="grid"></main>
-
-    <details class="baselines">
+    <div id="tab-channels" class="tab-panel">
+    <details class="baselines" open>
       <summary>Channel Baselines &amp; Scan Status</summary>
       <div class="table-wrap">
         <table>
@@ -1080,6 +1146,7 @@
         </table>
       </div>
     </details>
+    </div>
   </div>
 
   <script>
@@ -1417,6 +1484,63 @@
       }
     }
 
+    function switchTab(tabName) {
+      document.querySelectorAll("#mainNavTabs .nav-tab").forEach((b) => {
+        b.classList.toggle("active", b.dataset.tab === tabName);
+      });
+      document.querySelectorAll(".tab-panel").forEach((p) => {
+        p.classList.toggle("active", p.id === `tab-${tabName}`);
+      });
+      if (tabName === "niches") {
+        renderNicheIntel();
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.querySelectorAll("#mainNavTabs .nav-tab").forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    function focusNicheFromIntel(catName) {
+      state.category = catName;
+      state.window = "all";
+      state.tier = "all";
+      state.preset = "all";
+      state.monetizedOnly = false;
+      setActive("#categoryPills", "cat", catName);
+      setActive("#windowPills", "window", "all");
+      setActive("#tierPills", "tier", "all");
+      setActive("#nichePresetPills", "preset", "all");
+      document.getElementById("btnMonetizedOnly")?.classList.remove("active");
+      document.querySelectorAll(".quick-btn").forEach((b) => b.classList.remove("active"));
+      switchTab("videos");
+      renderVideos();
+      const banner = document.getElementById("nicheFocusBanner");
+      const metaEl = document.getElementById("resultsMeta");
+      if (banner) {
+        banner.style.display = "flex";
+        banner.innerHTML = `
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <span class="filter-dot dot-live"></span>
+            <strong style="font-size:0.95rem;color:#fff;">Selected Niche: ${escapeHtml(catName)}</strong>
+            <span style="color:#94a3b8;font-size:0.82rem;">${metaEl ? escapeHtml(metaEl.textContent) : ""}</span>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <button class="pill-btn" id="btnBackToNiches" type="button">← Niche Finder</button>
+            <button class="pill-btn" id="btnClearNicheFocus" type="button">Show All Niches</button>
+          </div>
+        `;
+        document.getElementById("btnBackToNiches")?.addEventListener("click", () => switchTab("niches"));
+        document.getElementById("btnClearNicheFocus")?.addEventListener("click", () => {
+          state.category = "All";
+          setActive("#categoryPills", "cat", "All");
+          banner.style.display = "none";
+          renderVideos();
+        });
+        banner.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
     function renderNicheIntel() {
       const container = document.getElementById("nicheIntelGrid");
       if (!container || !state.data) return;
@@ -1531,50 +1655,79 @@
           })
           .join("");
         stage.innerHTML = `<div class="bubble-canvas" style="width:${stageW}px;"><div class="bubble-axis-y">↑ HIGH DEMAND (VIRAL)</div>${orbs}<div class="bubble-axis-x"><span>🟢 OPEN / ENTER NOW</span><span>🔴 CROWDED / MATURE</span></div></div>`;
-        function focusNicheFromIntel(catName) {
-          state.category = catName;
-          state.window = "all";
-          state.tier = "all";
-          state.preset = "all";
-          state.monetizedOnly = false;
-          setActive("#categoryPills", "cat", catName);
-          setActive("#windowPills", "window", "all");
-          setActive("#tierPills", "tier", "all");
-          setActive("#nichePresetPills", "preset", "all");
-          document.getElementById("btnMonetizedOnly")?.classList.remove("active");
-          document.querySelectorAll(".quick-btn").forEach((b) => b.classList.remove("active"));
-          renderVideos();
-          const banner = document.getElementById("nicheFocusBanner");
-          const row = rows.find((x) => x.cat === catName);
-          if (banner && row) {
-            banner.style.display = "flex";
-            banner.classList.remove("flash");
-            void banner.offsetWidth;
-            banner.classList.add("flash");
-            banner.innerHTML = `
-              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-                <span class="filter-dot dot-live"></span>
-                <strong style="font-size:0.95rem;color:#fff;">Selected Niche: ${escapeHtml(catName)}</strong>
-                <span class="intel-score" style="background:${row.scoreBg};color:${row.scoreCol}">${row.score}/100 · ${row.verdict}</span>
-                <span style="color:#94a3b8;font-size:0.82rem;">${row.totalCh} channels · ${row.monPct}% monetized · Avg ${fmtDuration(row.avgDur)} · ${row.avgVps}x v/sub</span>
-              </div>
-              <button class="pill-btn" id="btnClearNicheFocus" type="button">Show All Niches</button>
-            `;
-            document.getElementById("btnClearNicheFocus")?.addEventListener("click", () => {
-              state.category = "All";
-              setActive("#categoryPills", "cat", "All");
-              banner.style.display = "none";
-              renderVideos();
-            });
-            banner.scrollIntoView({ behavior: "smooth", block: "start" });
-          } else {
-            document.getElementById("resultsMeta")?.scrollIntoView({ behavior: "smooth", block: "start" });
-          }
-        }
+
+        const canvas = stage.querySelector(".bubble-canvas");
+        let activeDragOrb = null;
+        let dragMoved = false;
+        let startX = 0;
+        let startY = 0;
+        let origLeftPct = 0;
+        let origTopPct = 0;
 
         stage.querySelectorAll("[data-intel-cat]").forEach((orb) => {
-          orb.addEventListener("click", () => focusNicheFromIntel(orb.dataset.intelCat));
+          orb.addEventListener("pointerdown", (e) => {
+            activeDragOrb = orb;
+            dragMoved = false;
+            startX = e.clientX;
+            startY = e.clientY;
+            origLeftPct = parseFloat(orb.style.left);
+            origTopPct = parseFloat(orb.style.top);
+            orb.classList.add("dragging");
+            orb.setPointerCapture(e.pointerId);
+          });
+          orb.addEventListener("pointermove", (e) => {
+            if (activeDragOrb !== orb || !canvas) return;
+            const dx = e.clientX - startX;
+            const dy = e.clientY - startY;
+            if (Math.hypot(dx, dy) > 5) dragMoved = true;
+            const rect = canvas.getBoundingClientRect();
+            const newL = Math.max(6, Math.min(94, origLeftPct + (dx / rect.width) * 100));
+            const newT = Math.max(14, Math.min(86, origTopPct + (dy / rect.height) * 100));
+            orb.style.left = `${newL.toFixed(2)}%`;
+            orb.style.top = `${newT.toFixed(2)}%`;
+          });
+          orb.addEventListener("pointerup", (e) => {
+            if (activeDragOrb !== orb) return;
+            orb.classList.remove("dragging");
+            orb.releasePointerCapture(e.pointerId);
+            const wasDrag = dragMoved;
+            activeDragOrb = null;
+            if (!wasDrag) {
+              focusNicheFromIntel(orb.dataset.intelCat);
+            }
+          });
         });
+
+        // Gentle mouse-reactive repel when hovering across the map
+        if (canvas) {
+          canvas.addEventListener("mousemove", (e) => {
+            if (activeDragOrb) return;
+            const rect = canvas.getBoundingClientRect();
+            const mx = e.clientX - rect.left;
+            const my = e.clientY - rect.top;
+            canvas.querySelectorAll(".bubble-orb").forEach((orb) => {
+              const ox = (parseFloat(orb.style.left) / 100) * rect.width;
+              const oy = (parseFloat(orb.style.top) / 100) * rect.height;
+              const dx = ox - mx;
+              const dy = oy - my;
+              const dist = Math.hypot(dx, dy);
+              if (dist < 130 && dist > 1) {
+                const push = ((130 - dist) / 130) * 12;
+                orb.style.marginLeft = `${((dx / dist) * push).toFixed(1)}px`;
+                orb.style.marginTop = `${((dy / dist) * push).toFixed(1)}px`;
+              } else {
+                orb.style.marginLeft = "0px";
+                orb.style.marginTop = "0px";
+              }
+            });
+          });
+          canvas.addEventListener("mouseleave", () => {
+            canvas.querySelectorAll(".bubble-orb").forEach((orb) => {
+              orb.style.marginLeft = "0px";
+              orb.style.marginTop = "0px";
+            });
+          });
+        }
       }
 
       const banner = document.getElementById("nicheFocusBanner");
@@ -1643,18 +1796,7 @@
           .join("");
       }
       container.querySelectorAll("[data-intel-cat]").forEach((card) => {
-        card.addEventListener("click", () => {
-          const catName = card.dataset.intelCat;
-          const orb = document.querySelector(`#nicheBubbleStage [data-intel-cat="${CSS.escape(catName)}"]`);
-          if (orb) {
-            orb.click();
-          } else {
-            state.category = catName;
-            setActive("#categoryPills", "cat", catName);
-            renderVideos();
-            document.getElementById("resultsMeta")?.scrollIntoView({ behavior: "smooth", block: "start" });
-          }
-        });
+        card.addEventListener("click", () => focusNicheFromIntel(card.dataset.intelCat));
       });
     }
 
