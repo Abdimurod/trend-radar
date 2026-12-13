@@ -393,15 +393,18 @@ def ai_invent_new_queries(
             pass
 
     prompt = (
-        f"You are a YouTube faceless niche researcher. Invent {count} brand-new, high-RPM, 8+ minute long-form "
-        "faceless YouTube search queries for emerging 2026 micro-niches (AI cinema, 3D simulations, deep documentaries, "
-        "forgotten tech/finance/history/science, sleep stories, quizzes, geopolitics, true crime, disasters). "
-        "Strictly NO talking-head vlogs, podcasts, TV news, or live-action streamers.\n"
+        f"You are an elite YouTube faceless niche hunter (like NexLev / NicheLix). Invent {count} natural, repeatable "
+        "YouTube search queries (2 to 4 words each — how real viral videos are titled, NOT academic jargon) to find "
+        "profitable 8+ minute faceless niches with high demand and low competition.\n"
+        "Focus on repeatable channel concepts: AI cinema/sci-fi/drama, sleep documentaries, true crime/bodycam, "
+        "disasters/survival, 3D what-if/comparisons, stickman explainers, quizzes/riddles, business collapses, "
+        "psychology/stoicism, ancient/medieval life, geography/maps, gaming lore.\n"
+        "Strictly NO talking-head vlogs, podcasts, TV news, or academic 6-word phrases.\n"
         f"Existing categories: {', '.join(sample_cats)}\n"
-        f"Recent winning outlier titles for inspiration: {json.dumps(sample_winners, ensure_ascii=False)}\n"
+        f"Recent winning outlier titles: {json.dumps(sample_winners, ensure_ascii=False)}\n"
         "Return ONLY a JSON array of arrays: "
-        '[["en","English","US","Category Name","search query 3 to 6 words"], ...]. '
-        "Use mostly English ('en','English','US') plus 2-3 high-RPM European/Asian languages ('de','fr','es','ja','ko')."
+        '[["en","English","US","Category Name","short natural query"], ...]. '
+        "Use mostly English ('en','English','US') plus 2-3 high-RPM languages ('de','fr','es','ja','ko')."
     )
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
