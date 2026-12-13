@@ -1385,6 +1385,7 @@
             state.category = orb.dataset.intelCat;
             setActive("#categoryPills", "cat", state.category);
             renderVideos();
+            document.getElementById("resultsMeta")?.scrollIntoView({ behavior: "smooth", block: "start" });
           });
         });
       }
@@ -1411,6 +1412,7 @@
           state.category = card.dataset.intelCat;
           setActive("#categoryPills", "cat", state.category);
           renderVideos();
+          document.getElementById("resultsMeta")?.scrollIntoView({ behavior: "smooth", block: "start" });
         });
       });
     }
