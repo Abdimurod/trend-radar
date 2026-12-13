@@ -238,7 +238,7 @@
     .dot-live { background: #10b981; box-shadow: 0 0 8px rgba(16, 185, 129, 0.7); }
 
     .search-bar-block {
-      display: flex;
+      flex-direction: row;
       flex-wrap: wrap;
       gap: 10px;
       align-items: center;
@@ -246,7 +246,8 @@
 
     .search-bar-block input[type="search"] {
       flex: 1 1 280px;
-      padding: 10px 14px;
+      height: 42px;
+      padding: 0 14px;
       border-radius: 12px;
       background: rgba(10, 14, 22, 0.85);
       border: 1px solid rgba(255, 255, 255, 0.1);
@@ -254,7 +255,8 @@
     }
 
     .search-bar-block select {
-      padding: 10px 14px;
+      height: 42px;
+      padding: 0 14px;
       border-radius: 12px;
       background: rgba(10, 14, 22, 0.85);
       border: 1px solid rgba(255, 255, 255, 0.1);
