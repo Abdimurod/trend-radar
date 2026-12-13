@@ -622,6 +622,8 @@
       monetizedOnly: false,
       sort: "multiplier",
       search: "",
+      visibleCount: 60,
+      lastFilterKey: "",
     };
 
     function fmtNum(n) {
@@ -795,15 +797,34 @@
         return b.multiplier - a.multiplier || b.view_count - a.view_count;
       });
 
-      document.getElementById("resultsMeta").textContent = `Showing ${list.length} of ${state.data.videos.length} long-form videos`;
+      const filterKey = `${state.category}|${state.language}|${state.window}|${state.tier}|${state.preset}|${state.monetizedOnly}|${state.sort}|${q}`;
+      if (filterKey !== state.lastFilterKey) {
+        state.visibleCount = 60;
+        state.lastFilterKey = filterKey;
+      }
+
+      const shown = list.slice(0, state.visibleCount);
+      document.getElementById("resultsMeta").textContent =
+        list.length > shown.length
+          ? `Showing ${shown.length} of ${list.length} matching videos (${state.data.videos.length} total)`
+          : `Showing ${list.length} of ${state.data.videos.length} long-form videos`;
 
       const grid = document.getElementById("videoGrid");
+      let loadMoreWrap = document.getElementById("loadMoreWrap");
+      if (!loadMoreWrap) {
+        loadMoreWrap = document.createElement("div");
+        loadMoreWrap.id = "loadMoreWrap";
+        loadMoreWrap.style.cssText = "display:flex;justify-content:center;margin:20px 0 10px;";
+        grid.insertAdjacentElement("afterend", loadMoreWrap);
+      }
+
       if (!list.length) {
         grid.innerHTML = `<div class="empty">No videos match the current filters. Try switching the time window to <strong>All Tracked</strong> or clearing filters.</div>`;
+        loadMoreWrap.innerHTML = "";
         return;
       }
 
-      grid.innerHTML = list
+      grid.innerHTML = shown
         .map((v) => {
           const tierClass = `tier-${v.tier || "normal"}`;
           return `
@@ -843,6 +864,17 @@
           `;
         })
         .join("");
+
+      if (list.length > shown.length) {
+        const remaining = list.length - shown.length;
+        loadMoreWrap.innerHTML = `<button class="pill-btn active" id="loadMoreBtn" style="padding:10px 24px;font-size:0.9rem;">Load More (+${Math.min(60, remaining)} of ${remaining} remaining)</button>`;
+        document.getElementById("loadMoreBtn").addEventListener("click", () => {
+          state.visibleCount += 60;
+          renderVideos();
+        });
+      } else {
+        loadMoreWrap.innerHTML = "";
+      }
     }
 
     function setActive(selector, attr, value) {
