@@ -182,11 +182,84 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
-      margin-bottom: 20px;
-      background: var(--surface);
-      border: 1px solid var(--border);
+      margin-bottom: 24px;
+      background: transparent;
+      border: none;
+      padding: 0;
+    }
+
+    .filter-block {
+      background: rgba(19, 25, 38, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 14px 16px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .filter-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 860px) {
+      .filter-grid-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .filter-block-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #94a3b8;
+    }
+
+    .filter-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .dot-cat { background: #3b82f6; box-shadow: 0 0 8px rgba(59, 130, 246, 0.7); }
+    .dot-lang { background: #a855f7; box-shadow: 0 0 8px rgba(168, 85, 247, 0.7); }
+    .dot-time { background: #38bdf8; box-shadow: 0 0 8px rgba(56, 189, 248, 0.7); }
+    .dot-tier { background: #f59e0b; box-shadow: 0 0 8px rgba(245, 158, 11, 0.7); }
+    .dot-live { background: #10b981; box-shadow: 0 0 8px rgba(16, 185, 129, 0.7); }
+
+    .search-bar-block {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .search-bar-block input[type="search"] {
+      flex: 1 1 280px;
+      padding: 10px 14px;
       border-radius: 12px;
-      padding: 14px;
+      background: rgba(10, 14, 22, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.9rem;
+    }
+
+    .search-bar-block select {
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(10, 14, 22, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.88rem;
+      min-width: 190px;
     }
 
     .filter-row {
@@ -207,41 +280,71 @@
     .pill-group {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 7px;
     }
 
     .pill-btn {
-      background: #0f141e;
-      color: var(--muted);
-      border: 1px solid var(--border);
+      background: rgba(15, 20, 30, 0.85);
+      color: #cbd5e1;
+      border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 999px;
-      padding: 6px 12px;
+      padding: 6px 13px;
       font-size: 0.82rem;
       font-weight: 500;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .pill-btn:hover {
-      color: var(--text);
-      border-color: #394865;
+      color: #ffffff;
+      background: rgba(30, 41, 59, 0.95);
+      border-color: rgba(255, 255, 255, 0.22);
+      transform: translateY(-1px);
     }
 
     .pill-btn.active {
-      background: var(--accent);
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
       color: #ffffff;
-      border-color: var(--accent);
+      border-color: transparent;
+      box-shadow: 0 4px 14px rgba(59, 130, 246, 0.35);
+    }
+
+    #languagePills .pill-btn.active {
+      background: linear-gradient(135deg, #a855f7, #7c3aed);
+      box-shadow: 0 4px 14px rgba(168, 85, 247, 0.35);
+    }
+
+    #windowPills .pill-btn.active {
+      background: linear-gradient(135deg, #0ea5e9, #0284c7);
+      box-shadow: 0 4px 14px rgba(14, 165, 233, 0.35);
+    }
+
+    #tierPills .pill-btn.active {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #0b0f17;
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
     }
 
     .pill-btn.pill-live {
-      border-color: rgba(16, 185, 129, 0.55);
+      border-color: rgba(16, 185, 129, 0.45);
       color: #34d399;
     }
 
     .pill-btn.pill-live.active {
-      background: #10b981;
-      color: #052e16;
-      border-color: #10b981;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #022c22;
+      font-weight: 700;
+      border-color: transparent;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4);
+    }
+
+    .live-niche-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
 
     .controls-right {
@@ -535,52 +638,67 @@
     </section>
 
     <section class="filters">
-      <div class="filter-row">
-        <span class="filter-label">Category</span>
+      <div class="filter-block search-bar-block">
+        <input type="search" id="searchInput" placeholder="Search video title, channel, or niche..." />
+        <select id="sortSelect" aria-label="Sort videos">
+          <option value="multiplier">Sort: Multiplier</option>
+          <option value="views_per_sub">Sort: Views / Subs</option>
+          <option value="views_per_day">Sort: Views / Day</option>
+          <option value="view_count">Sort: Total Views</option>
+          <option value="newest">Sort: Newest</option>
+        </select>
+      </div>
+
+      <div class="filter-block">
+        <div class="filter-block-head"><span class="filter-dot dot-cat"></span> Category (Niches)</div>
         <div class="pill-group" id="categoryPills"></div>
+      </div>
+
+      <div class="filter-block">
+        <div class="filter-block-head"><span class="filter-dot dot-lang"></span> Language</div>
         <div class="pill-group" id="languagePills"></div>
-        <div class="controls-right">
-          <input type="search" id="searchInput" placeholder="Search video title or channel..." />
-          <select id="sortSelect" aria-label="Sort videos">
-            <option value="multiplier">Sort: Multiplier</option>
-            <option value="views_per_sub">Sort: Views / Subs</option>
-            <option value="views_per_day">Sort: Views / Day</option>
-            <option value="view_count">Sort: Total Views</option>
-            <option value="newest">Sort: Newest</option>
-          </select>
+      </div>
+
+      <div class="filter-grid-2">
+        <div class="filter-block">
+          <div class="filter-block-head"><span class="filter-dot dot-time"></span> Time Window</div>
+          <div class="pill-group" id="windowPills">
+            <button class="pill-btn" data-window="7">7 Days</button>
+            <button class="pill-btn" data-window="30">30 Days</button>
+            <button class="pill-btn" data-window="90">90 Days</button>
+            <button class="pill-btn" data-window="365">1 Year</button>
+            <button class="pill-btn active" data-window="all">All Tracked</button>
+          </div>
+        </div>
+
+        <div class="filter-block">
+          <div class="filter-block-head"><span class="filter-dot dot-tier"></span> Outlier Tier</div>
+          <div class="pill-group" id="tierPills">
+            <button class="pill-btn active" data-tier="all">All</button>
+            <button class="pill-btn" data-tier="5">5x+</button>
+            <button class="pill-btn" data-tier="10">10x+</button>
+            <button class="pill-btn" data-tier="25">25x+</button>
+            <button class="pill-btn" data-tier="50">50x+</button>
+            <button class="pill-btn" data-tier="100">100x+</button>
+          </div>
         </div>
       </div>
-      <div class="filter-row">
-        <span class="filter-label">Time / Tier</span>
-        <div class="pill-group" id="windowPills">
-          <button class="pill-btn" data-window="7">7 Days</button>
-          <button class="pill-btn" data-window="30">30 Days</button>
-          <button class="pill-btn" data-window="90">90 Days</button>
-          <button class="pill-btn" data-window="365">1 Year</button>
-          <button class="pill-btn active" data-window="all">All Tracked</button>
+
+      <div class="filter-block">
+        <div class="filter-block-head"><span class="filter-dot dot-live"></span> Live Niche &amp; Monetization</div>
+        <div class="live-niche-row">
+          <div class="pill-group" id="nichePresetPills">
+            <button class="pill-btn active" data-preset="all">All Sizes</button>
+            <button class="pill-btn pill-live" data-preset="new5xsubs">New Ch 5x+ Subs</button>
+            <button class="pill-btn" data-preset="v5xsubs">5x+ Subs (Any Age)</button>
+            <button class="pill-btn pill-live" data-preset="live7d">Live 7d (&lt;10K Subs)</button>
+            <button class="pill-btn" data-preset="small10k">Small (&lt;10K Subs)</button>
+            <button class="pill-btn" data-preset="nogiants">No Giants (&lt;50K Subs)</button>
+            <button class="pill-btn" data-preset="long20">20+ Min</button>
+            <button class="pill-btn" data-preset="under700k">&lt;700K Views</button>
+          </div>
+          <button class="pill-btn pill-live" id="btnMonetizedOnly" type="button">$ Monetized Only</button>
         </div>
-        <div class="pill-group" id="tierPills">
-          <button class="pill-btn active" data-tier="all">All</button>
-          <button class="pill-btn" data-tier="5">5x+</button>
-          <button class="pill-btn" data-tier="10">10x+</button>
-          <button class="pill-btn" data-tier="25">25x+</button>
-          <button class="pill-btn" data-tier="50">50x+</button>
-          <button class="pill-btn" data-tier="100">100x+</button>
-        </div>
-      </div>
-      <div class="filter-row">
-        <span class="filter-label">Live Niche</span>
-        <div class="pill-group" id="nichePresetPills">
-          <button class="pill-btn active" data-preset="all">All Sizes</button>
-          <button class="pill-btn pill-live" data-preset="new5xsubs">New Ch 5x+ Subs</button>
-          <button class="pill-btn" data-preset="v5xsubs">5x+ Subs (Any Age)</button>
-          <button class="pill-btn pill-live" data-preset="live7d">Live 7d (&lt;10K Subs)</button>
-          <button class="pill-btn" data-preset="small10k">Small (&lt;10K Subs)</button>
-          <button class="pill-btn" data-preset="nogiants">No Giants (&lt;50K Subs)</button>
-          <button class="pill-btn" data-preset="long20">20+ Min</button>
-          <button class="pill-btn" data-preset="under700k">&lt;700K Views</button>
-        </div>
-        <button class="pill-btn pill-live" id="btnMonetizedOnly" type="button">$ Monetized Only</button>
       </div>
     </section>
 
