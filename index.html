@@ -762,6 +762,16 @@
       return `${m}:${String(s).padStart(2, "0")}`;
     }
 
+    function fmtDate(iso) {
+      if (!iso) return "-";
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return "-";
+      const dd = String(d.getDate()).padStart(2, "0");
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      const yyyy = d.getFullYear();
+      return `${dd}.${mm}.${yyyy}`;
+    }
+
     function fmtAge(days) {
       if (days === null || days === undefined) return "Archive";
       if (days <= 1) return "1d ago";
@@ -965,18 +975,30 @@
                     <span class="cat-tag">${escapeHtml(v.category)}</span>
                   </div>
                 </div>
-                <div class="stats-row">
+                <div class="stats-row" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px 8px;">
                   <div>
                     <div class="stat-label">Views</div>
                     <div class="stat-val">${fmtNum(v.view_count)}</div>
                   </div>
                   <div>
-                    <div class="stat-label">Median</div>
-                    <div class="stat-val">${fmtNum(v.channel_median)}</div>
+                    <div class="stat-label">Subs</div>
+                    <div class="stat-val">${v.channel_subs != null ? fmtNum(v.channel_subs) : "-"}</div>
                   </div>
                   <div>
-                    <div class="stat-label">Velocity / Age</div>
-                    <div class="stat-val">${v.views_per_day ? fmtNum(Math.round(v.views_per_day)) + "/d" : fmtAge(v.age_days)}</div>
+                    <div class="stat-label">Velocity</div>
+                    <div class="stat-val">${v.views_per_day ? fmtNum(Math.round(v.views_per_day)) + "/d" : "-"}</div>
+                  </div>
+                  <div>
+                    <div class="stat-label">Video Date</div>
+                    <div class="stat-val" style="font-size:0.78rem;">${v.published_at ? fmtDate(v.published_at) : fmtAge(v.age_days)}${v.age_days != null ? ` <span style="color:var(--muted);font-weight:400;">(${fmtAge(v.age_days)})</span>` : ""}</div>
+                  </div>
+                  <div>
+                    <div class="stat-label">Channel Age</div>
+                    <div class="stat-val" style="font-size:0.78rem;">${v.channel_age_days != null ? fmtAge(v.channel_age_days) : "-"}${v.channel_created_at ? ` <span style="color:var(--muted);font-weight:400;">(${fmtDate(v.channel_created_at)})</span>` : ""}</div>
+                  </div>
+                  <div>
+                    <div class="stat-label">Median</div>
+                    <div class="stat-val">${fmtNum(v.channel_median)}</div>
                   </div>
                 </div>
               </div>
