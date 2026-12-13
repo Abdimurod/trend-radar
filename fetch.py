@@ -105,7 +105,11 @@ def save_monetization_cache(cache: dict[str, dict[str, Any]]) -> None:
 
 
 def probe_video_yt_ad(video_id: str) -> bool | None:
-    """Check watch HTML for YouTube's yt_ad=1 monetization signal."""
+    """Check watch HTML for YouTube's yt_ad=1 monetization signal.
+
+    Returns True (ads enabled), False (watch page loaded cleanly with no ads),
+    or None (blocked/consent-walled/bot-challenged, e.g. from cloud datacenter IPs).
+    """
     url = f"https://www.youtube.com/watch?v={video_id}"
     req = urllib.request.Request(
         url,
@@ -115,12 +119,25 @@ def probe_video_yt_ad(video_id: str) -> bool | None:
                 "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
             ),
             "Accept-Language": "en-US,en;q=0.9",
+            "Cookie": "CONSENT=YES+cb.20210328-17-p0.en+FX+999; SOCS=CAI",
         },
     )
     try:
         with urllib.request.urlopen(req, timeout=12) as resp:
             html = resp.read().decode("utf-8", errors="ignore")
-        return '"key":"yt_ad","value":"1"' in html or '"key": "yt_ad", "value": "1"' in html
+        if '"key":"yt_ad","value":"1"' in html or '"key": "yt_ad", "value": "1"' in html:
+            return True
+        # Ensure YouTube actually returned the full player response (not a consent/bot wall)
+        if "ytInitialPlayerResponse" not in html or '"videoDetails"' not in html:
+            return None
+        if '"status":"LOGIN_REQUIRED"' in html or '"status":"UNPLAYABLE"' in html:
+            return None
+        if '"key":"yt_ad"' in html or '"adPlacements"' in html or '"playerAds"' in html:
+            return False
+        # Cloud datacenter IPs often get stripped player responses with no ad keys at all
+        if '"streamingData"' not in html:
+            return None
+        return False
     except Exception:
         return None
 
@@ -656,6 +673,8 @@ def main() -> int:
                 cid = mon_futures[fut]
                 yt_ad = fut.result()
                 subs = subs_by_cid.get(cid)
+                if yt_ad is None and mon_cache.get(cid, {}).get("status") in ("monetized", "unmonetized"):
+                    continue
                 status = classify_monetization(subs, yt_ad)
                 mon_cache[cid] = {
                     "status": status,
