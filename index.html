@@ -1128,32 +1128,30 @@
     </div>
 
     <div id="tab-channels" class="tab-panel">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
       <button class="pill-btn" onclick="switchTab('niches')" type="button">← Back to Home (Niche Finder)</button>
       <button class="pill-btn" onclick="switchTab('videos')" type="button">← Viral Videos</button>
     </div>
-    <details class="baselines" open>
-      <summary>Channel Baselines &amp; Scan Status</summary>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Channel</th>
-              <th>Handle</th>
-              <th>Language</th>
-              <th>Category</th>
-              <th>Subs</th>
-              <th>Age</th>
-              <th>Monetized</th>
-              <th>Videos Scanned</th>
-              <th>Median Views</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody id="channelTableBody"></tbody>
-        </table>
+    <section class="filters" style="margin-bottom:16px;">
+      <div class="filter-block search-bar-block">
+        <input type="search" id="chSearchInput" placeholder="Search channel name or @handle..." />
+        <button class="pill-btn pill-live" id="btnChMonetized" type="button">$ Monetized Only</button>
+        <div class="view-toggle" id="chGroupPills">
+          <button class="pill-btn active" data-chg="category" type="button">By Category</button>
+          <button class="pill-btn" data-chg="language" type="button">By Language</button>
+          <button class="pill-btn" data-chg="flat" type="button">All List</button>
+        </div>
       </div>
-    </details>
+      <div class="filter-block">
+        <div class="filter-block-head"><span class="filter-dot dot-cat"></span> Category</div>
+        <div class="pill-group" id="chCategoryPills"></div>
+      </div>
+      <div class="filter-block">
+        <div class="filter-block-head"><span class="filter-dot dot-lang"></span> Language</div>
+        <div class="pill-group" id="chLanguagePills"></div>
+      </div>
+    </section>
+    <div id="channelsContainer"></div>
     </div>
   </div>
 
@@ -1253,39 +1251,157 @@
       });
     }
 
+    const chState = {
+      search: "",
+      category: "All",
+      language: "All",
+      monetizedOnly: false,
+      groupBy: "category",
+    };
+
+    function renderChannelRow(c) {
+      const statusHtml =
+        c.status === "ok"
+          ? `<span class="status-ok">OK</span>`
+          : `<span class="status-err" title="${escapeHtml(c.error || "")}">ERR</span>`;
+      const monLabel =
+        c.monetization === "monetized"
+          ? `<span class="status-ok">$ Yes</span>`
+          : c.monetization === "growing"
+            ? `<span style="color:#94a3b8">&lt;1K</span>`
+            : c.monetization === "unmonetized"
+              ? `<span style="color:#f59e0b">No</span>`
+              : `<span style="color:#64748b">?</span>`;
+      const chUrl = c.channel_id ? `https://www.youtube.com/channel/${escapeHtml(c.channel_id)}` : `https://www.youtube.com/${escapeHtml(c.handle || "")}`;
+      return `
+        <tr>
+          <td><a href="${chUrl}" target="_blank" rel="noopener noreferrer" style="color:#e2e8f0;text-decoration:none;font-weight:600;">${escapeHtml(c.name)}</a></td>
+          <td style="color:#94a3b8">${escapeHtml(c.handle)}</td>
+          <td>${escapeHtml(c.language || "English")}</td>
+          <td>${escapeHtml(c.category)}</td>
+          <td>${c.subscriber_count != null ? fmtNum(c.subscriber_count) : "-"}</td>
+          <td>${c.channel_age_days != null ? fmtAge(c.channel_age_days) : "-"}</td>
+          <td>${monLabel}</td>
+          <td>${c.video_count}</td>
+          <td>${Number(c.median_views || 0).toLocaleString()}</td>
+          <td>${statusHtml}</td>
+        </tr>
+      `;
+    }
+
+    function renderChannelTableHtml(items) {
+      return `
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Channel</th>
+                <th>Handle</th>
+                <th>Language</th>
+                <th>Category</th>
+                <th>Subs</th>
+                <th>Age</th>
+                <th>Monetized</th>
+                <th>Videos</th>
+                <th>Median Views</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>${items.map(renderChannelRow).join("")}</tbody>
+          </table>
+        </div>`;
+    }
+
     function renderBaselines(channels) {
-      const tbody = document.getElementById("channelTableBody");
-      tbody.innerHTML = channels
-        .map((c) => {
-          const statusHtml =
-            c.status === "ok"
-              ? `<span class="status-ok">OK</span>`
-              : `<span class="status-err" title="${escapeHtml(c.error || "")}">ERR</span>`;
-          const monLabel =
-            c.monetization === "monetized"
-              ? `<span class="status-ok">$ Yes</span>`
-              : c.monetization === "growing"
-                ? `<span style="color:#94a3b8">&lt;1K</span>`
-                : c.monetization === "unmonetized"
-                  ? `<span style="color:#f59e0b">No</span>`
-                  : `<span style="color:#64748b">?</span>`;
+      const container = document.getElementById("channelsContainer");
+      if (!container) return;
+
+      const catBox = document.getElementById("chCategoryPills");
+      if (catBox && !catBox.dataset.ready) {
+        catBox.dataset.ready = "1";
+        const cats = ["All", ...Array.from(new Set(channels.map((c) => c.category || "Other"))).sort()];
+        catBox.innerHTML = cats.map((cat) => `<button class="pill-btn ${chState.category === cat ? "active" : ""}" data-chcat="${escapeHtml(cat)}">${escapeHtml(cat)}</button>`).join("");
+        catBox.querySelectorAll("button").forEach((b) => {
+          b.addEventListener("click", () => {
+            chState.category = b.dataset.chcat;
+            catBox.querySelectorAll("button").forEach((x) => x.classList.toggle("active", x === b));
+            renderBaselines(state.data.channels || []);
+          });
+        });
+      }
+
+      const langBox = document.getElementById("chLanguagePills");
+      if (langBox && !langBox.dataset.ready) {
+        langBox.dataset.ready = "1";
+        const langs = ["All", ...Array.from(new Set(channels.map((c) => c.language || "English"))).sort()];
+        langBox.innerHTML = langs.map((l) => `<button class="pill-btn ${chState.language === l ? "active" : ""}" data-chlang="${escapeHtml(l)}">${escapeHtml(l === "All" ? "All Languages" : l)}</button>`).join("");
+        langBox.querySelectorAll("button").forEach((b) => {
+          b.addEventListener("click", () => {
+            chState.language = b.dataset.chlang;
+            langBox.querySelectorAll("button").forEach((x) => x.classList.toggle("active", x === b));
+            renderBaselines(state.data.channels || []);
+          });
+        });
+      }
+
+      const q = chState.search.trim().toLowerCase();
+      const filtered = channels.filter((c) => {
+        if (chState.category !== "All" && (c.category || "Other") !== chState.category) return false;
+        if (chState.language !== "All" && (c.language || "English") !== chState.language) return false;
+        if (chState.monetizedOnly && !c.is_monetized) return false;
+        if (q && !`${c.name} ${c.handle} ${c.category}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="empty">No channels match your filters.</div>`;
+        return;
+      }
+
+      if (chState.groupBy === "flat") {
+        container.innerHTML = `<div class="baselines" style="margin-top:0;padding:12px 16px;background:var(--surface);border:1px solid var(--border);border-radius:12px;">${renderChannelTableHtml(filtered)}</div>`;
+        return;
+      }
+
+      const groups = new Map();
+      for (const c of filtered) {
+        const key = chState.groupBy === "category" ? (c.category || "Other") : (c.language || "English");
+        if (!groups.has(key)) groups.set(key, []);
+        groups.get(key).push(c);
+      }
+      const sorted = Array.from(groups.entries()).sort((a, b) => b[1].length - a[1].length);
+      container.innerHTML = sorted
+        .map(([name, items], idx) => {
+          const monCnt = items.filter((x) => x.is_monetized).length;
+          const monPct = Math.round((monCnt / items.length) * 100);
           return `
-            <tr>
-              <td>${escapeHtml(c.name)}</td>
-              <td>${escapeHtml(c.handle)}</td>
-              <td>${escapeHtml(c.language || "English")}</td>
-              <td>${escapeHtml(c.category)}</td>
-              <td>${c.subscriber_count != null ? fmtNum(c.subscriber_count) : "-"}</td>
-              <td>${c.channel_age_days != null ? fmtAge(c.channel_age_days) : "-"}</td>
-              <td>${monLabel}</td>
-              <td>${c.video_count}</td>
-              <td>${Number(c.median_views || 0).toLocaleString()}</td>
-              <td>${statusHtml}</td>
-            </tr>
-          `;
+            <details class="baselines" style="margin-top:${idx === 0 ? "0" : "10px"};" ${idx === 0 || sorted.length <= 2 ? "open" : ""}>
+              <summary style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span>${escapeHtml(name)} <span style="color:#94a3b8;font-weight:500;">(${items.length} channels)</span></span>
+                <span style="font-size:0.78rem;color:#34d399;font-weight:600;">${monPct}% monetized</span>
+              </summary>
+              ${renderChannelTableHtml(items)}
+            </details>`;
         })
         .join("");
     }
+
+    document.getElementById("chSearchInput")?.addEventListener("input", (e) => {
+      chState.search = e.target.value;
+      if (state.data) renderBaselines(state.data.channels || []);
+    });
+    document.getElementById("btnChMonetized")?.addEventListener("click", (e) => {
+      chState.monetizedOnly = !chState.monetizedOnly;
+      e.currentTarget.classList.toggle("active", chState.monetizedOnly);
+      if (state.data) renderBaselines(state.data.channels || []);
+    });
+    document.querySelectorAll("#chGroupPills button").forEach((b) => {
+      b.addEventListener("click", () => {
+        chState.groupBy = b.dataset.chg;
+        document.querySelectorAll("#chGroupPills button").forEach((x) => x.classList.toggle("active", x === b));
+        if (state.data) renderBaselines(state.data.channels || []);
+      });
+    });
 
     function renderVideos() {
       if (!state.data) return;
