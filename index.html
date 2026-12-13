@@ -1325,10 +1325,10 @@
                 <div class="card-channel">
                   <span>${escapeHtml(v.channel_name)}${v.channel_subs ? ` · ${fmtNum(v.channel_subs)} subs` : ""}${v.channel_age_days != null ? ` · ch ${fmtAge(v.channel_age_days)}` : ""}</span>
                   <div style="display:flex;gap:4px;align-items:center;flex-wrap:wrap;">
-                    ${v.views_per_sub != null && v.views_per_sub >= 5 ? `<span class="cat-tag" style="color:#34d399;border-color:rgba(16,185,129,0.4)">${v.views_per_sub.toFixed(1)}x subs</span>` : ""}
+                    ${v.views_per_sub != null && v.views_per_sub >= 5 ? `<span class="cat-tag" style="color:#38bdf8;border-color:rgba(56,189,248,0.45)">${v.views_per_sub.toFixed(1)}x subs</span>` : ""}
                     ${v.monetization === "monetized" ? `<span class="cat-tag" style="color:#34d399;border-color:rgba(16,185,129,0.5)">$ Monetized</span>` : v.monetization === "growing" ? `<span class="cat-tag" style="color:#94a3b8">&lt;1K Subs</span>` : v.monetization === "unmonetized" ? `<span class="cat-tag" style="color:#f59e0b;border-color:rgba(245,158,11,0.4)">No Ads</span>` : ""}
-                    <span class="cat-tag">${escapeHtml(v.language || "English")}</span>
-                    <span class="cat-tag">${escapeHtml(v.category)}</span>
+                    <span class="cat-tag" style="color:#c084fc;border-color:rgba(192,132,252,0.32)">${escapeHtml(v.language || "English")}</span>
+                    <span class="cat-tag" style="color:#cbd5e1;border-color:rgba(148,163,184,0.32)">${escapeHtml(v.category)}</span>
                   </div>
                 </div>
                 <div class="stats-row" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px 8px;">
@@ -1457,9 +1457,9 @@
         const monPct = Math.round((monCh / totalCh) * 100);
         const score = Math.min(100, Math.round(newPct * 0.3 + smallPct * 0.3 + Math.min(100, hot30 * 12) * 0.25 + monPct * 0.15));
 
-        const freshBadge = newPct >= 40 ? ["NEW", "#34d399"] : newPct >= 15 ? ["GROWING", "#38bdf8"] : ["MATURE", "#94a3b8"];
-        const compBadge = smallPct >= 60 ? ["OPEN", "#34d399"] : smallPct >= 35 ? ["MEDIUM", "#f59e0b"] : ["CROWDED", "#f87171"];
-        const demBadge = hot30 >= 5 ? ["HIGH DEMAND", "#34d399"] : hot30 >= 2 ? ["ACTIVE", "#38bdf8"] : ["QUIET", "#94a3b8"];
+        const freshBadge = newPct >= 40 ? ["NEW", "#38bdf8"] : newPct >= 15 ? ["GROWING", "#818cf8"] : ["MATURE", "#94a3b8"];
+        const compBadge = smallPct >= 60 ? ["OPEN", "#34d399"] : smallPct >= 35 ? ["MEDIUM", "#fbbf24"] : ["CROWDED", "#fb7185"];
+        const demBadge = hot30 >= 5 ? ["HIGH DEMAND", "#f59e0b"] : hot30 >= 2 ? ["ACTIVE", "#c084fc"] : ["QUIET", "#64748b"];
         const verdict = score >= 65 ? "ENTER NOW" : score >= 45 ? "GOOD" : "COMPETITIVE";
         const scoreBg = score >= 65 ? "rgba(16,185,129,0.2)" : score >= 45 ? "rgba(56,189,248,0.2)" : "rgba(148,163,184,0.18)";
         const scoreCol = score >= 65 ? "#34d399" : score >= 45 ? "#38bdf8" : "#cbd5e1";
@@ -1636,7 +1636,7 @@
                 <span class="cat-tag" style="color:${r.compBadge[1]};border-color:${r.compBadge[1]}55">${r.compBadge[0]} (${r.smallPct}% &lt;25K)</span>
                 <span class="cat-tag" style="color:${r.demBadge[1]};border-color:${r.demBadge[1]}55">${r.demBadge[0]} (${r.hot30} hot)</span>
               </div>
-              <div class="intel-meta">${r.totalCh} ch · ${r.monPct}% monetized · ${r.longPct}% 8m+ · Avg ${fmtDuration(r.avgDur)} · <strong>${r.avgVps}x</strong> v/sub</div>
+              <div class="intel-meta"><span style="color:#e2e8f0;font-weight:600;">${r.totalCh} ch</span> · <span style="color:#34d399;">${r.monPct}% monetized</span> · <span style="color:#93c5fd;">${r.longPct}% 8m+</span> · Avg ${fmtDuration(r.avgDur)} · <strong style="color:#fbbf24;">${r.avgVps}x</strong> v/sub</div>
               <div class="intel-meta" style="margin-top:2px;color:#38bdf8;">Top: ${escapeHtml(r.topChName)}</div>
             </div>`
           )
