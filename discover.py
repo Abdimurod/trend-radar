@@ -372,6 +372,79 @@ def load_gemini_key() -> str | None:
     return None
 
 
+def ai_invent_new_queries(
+    gemini_key: str | None,
+    existing_pool: list[tuple[str, str, str, str, str]],
+    count: int = 8,
+) -> list[tuple[str, str, str, str, str]]:
+    """Use Gemini to autonomously invent fresh, emerging faceless 8+ min YouTube search queries."""
+    if not gemini_key:
+        return []
+    existing_set = {(q[0].lower(), q[4].lower()) for q in existing_pool}
+    sample_cats = sorted({q[3] for q in existing_pool})
+    sample_winners: list[str] = []
+    data_path = QUERY_BANK_PATH.parent / "data.json"
+    if data_path.exists():
+        try:
+            d = json.loads(data_path.read_text(encoding="utf-8"))
+            vids = sorted(d.get("videos", []), key=lambda v: v.get("views_per_sub") or 0, reverse=True)
+            sample_winners = [v.get("title", "")[:70] for v in vids[:8] if v.get("title")]
+        except Exception:
+            pass
+
+    prompt = (
+        f"You are a YouTube faceless niche researcher. Invent {count} brand-new, high-RPM, 8+ minute long-form "
+        "faceless YouTube search queries for emerging 2026 micro-niches (AI cinema, 3D simulations, deep documentaries, "
+        "forgotten tech/finance/history/science, sleep stories, quizzes, geopolitics, true crime, disasters). "
+        "Strictly NO talking-head vlogs, podcasts, TV news, or live-action streamers.\n"
+        f"Existing categories: {', '.join(sample_cats)}\n"
+        f"Recent winning outlier titles for inspiration: {json.dumps(sample_winners, ensure_ascii=False)}\n"
+        "Return ONLY a JSON array of arrays: "
+        '[["en","English","US","Category Name","search query 3 to 6 words"], ...]. '
+        "Use mostly English ('en','English','US') plus 2-3 high-RPM European/Asian languages ('de','fr','es','ja','ko')."
+    )
+    payload = {
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {"temperature": 0.8, "maxOutputTokens": 600},
+    }
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key={gemini_key}"
+    try:
+        req = urllib.request.Request(
+            url,
+            data=json.dumps(payload).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            raw = json.loads(resp.read().decode("utf-8"))
+        text = raw["candidates"][0]["content"]["parts"][0]["text"].strip()
+        m = re.search(r"\[.*\]", text, re.S)
+        if not m:
+            return []
+        rows = json.loads(m.group(0))
+        out: list[tuple[str, str, str, str, str]] = []
+        for r in rows:
+            if not isinstance(r, list) or len(r) != 5:
+                continue
+            lc, ln, reg, cat, q = [str(x).strip() for x in r]
+            if not (lc and ln and reg and cat and q):
+                continue
+            if (lc.lower(), q.lower()) in existing_set:
+                continue
+            existing_set.add((lc.lower(), q.lower()))
+            out.append((lc.lower(), ln, reg.upper(), cat, q))
+        if out and QUERY_BANK_PATH.exists():
+            try:
+                qb = json.loads(QUERY_BANK_PATH.read_text(encoding="utf-8"))
+                qb.extend([list(x) for x in out])
+                QUERY_BANK_PATH.write_text(json.dumps(qb, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            except Exception:
+                pass
+        return out
+    except Exception:
+        return []
+
+
 def ai_is_faceless_channel(item: dict[str, Any], gemini_key: str | None) -> tuple[bool, str]:
     """Use Gemini 2.5 Flash vision on up to 3 thumbnails to reject TV shows, podcasts, and face-on-camera channels."""
     if not gemini_key:
@@ -551,6 +624,16 @@ def main() -> int:
             f"Rotation batch: {len(selected)} queries (offset {start_offset} -> {next_offset} of {len(active_queries)})"
         )
         active_queries = selected
+
+        # Autonomously explore 6 brand-new AI-invented faceless queries during rotating runs
+        auto_new = ai_invent_new_queries(load_gemini_key(), query_pool, count=6)
+        if auto_new:
+            filtered_new = [q for q in auto_new if q[0] in target_codes]
+            if filtered_new:
+                print(f"Autonomous AI Explorer: invented {len(filtered_new)} new faceless niche queries:")
+                for q in filtered_new:
+                    print(f"  + [{q[3]}] ({q[0]}) {q[4]}")
+                active_queries = active_queries + filtered_new
 
     api_key = load_api_key()
     if not api_key:
