@@ -88,6 +88,146 @@
       animation: brandPulse 2.4s ease-in-out infinite;
     }
 
+    /* Clean Apple Light Theme (Default) */
+    body.light-theme {
+      --bg: #f5f6f8;
+      --surface: #ffffff;
+      --surface-hover: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #2563eb;
+    }
+
+    body.light-theme .brand h1 {
+      background: linear-gradient(135deg, #0f172a 0%, #2563eb 55%, #059669 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 8px rgba(37, 99, 235, 0.14));
+    }
+
+    body.light-theme .kpi-pill,
+    body.light-theme .quick-btn,
+    body.light-theme .filter-block,
+    body.light-theme .niche-intel,
+    body.light-theme .card,
+    body.light-theme .baselines,
+    body.light-theme .main-nav,
+    body.light-theme .url-analysis-box {
+      background: #ffffff !important;
+      border-color: #e2e8f0 !important;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    body.light-theme .intel-card {
+      background: #f8fafc !important;
+      border-color: #e2e8f0 !important;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
+    }
+
+    body.light-theme .intel-card:hover {
+      background: #ffffff !important;
+      border-color: #93c5fd !important;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.08);
+    }
+
+    body.light-theme .intel-name,
+    body.light-theme .card-title,
+    body.light-theme .quick-title,
+    body.light-theme .niche-intel summary,
+    body.light-theme .baselines summary {
+      color: #0f172a !important;
+    }
+
+    body.light-theme .pill-btn {
+      background: #f1f5f9 !important;
+      border-color: #cbd5e1 !important;
+      color: #334155 !important;
+    }
+
+    body.light-theme .pill-btn.active {
+      background: #2563eb !important;
+      border-color: #2563eb !important;
+      color: #ffffff !important;
+    }
+
+    body.light-theme .nav-tab {
+      color: #475569;
+    }
+
+    body.light-theme .nav-tab.active {
+      color: #ffffff;
+    }
+
+    body.light-theme .bubble-stage {
+      background:
+        radial-gradient(circle at 20% 25%, rgba(16, 185, 129, 0.12), transparent 48%),
+        radial-gradient(circle at 82% 72%, rgba(244, 63, 94, 0.09), transparent 48%),
+        linear-gradient(180deg, #f8fafc, #eff6ff) !important;
+      border-color: #dbeafe !important;
+    }
+
+    body.light-theme .bubble-orb-name,
+    body.light-theme .bubble-orb-sub {
+      color: #0f172a;
+      text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+    }
+
+    body.light-theme .bubble-orb {
+      border-color: rgba(15, 23, 42, 0.12);
+    }
+
+    body.light-theme .search-bar-block input[type="search"],
+    body.light-theme .search-bar-block select,
+    body.light-theme input,
+    body.light-theme select {
+      background: #f8fafc !important;
+      border-color: #cbd5e1 !important;
+      color: #0f172a !important;
+    }
+
+    body.light-theme .cat-tag {
+      background: #f1f5f9 !important;
+      border-color: #e2e8f0 !important;
+    }
+
+    body.light-theme .niche-focus-banner {
+      background: #eff6ff !important;
+      border-color: #93c5fd !important;
+    }
+
+    body.light-theme .niche-focus-banner strong {
+      color: #0f172a !important;
+    }
+
+    body.light-theme .action-btn {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+      color: #0f172a;
+    }
+
+    body.light-theme .action-btn.hunt {
+      background: #059669;
+      border-color: #059669;
+      color: #ffffff;
+    }
+
+    .intel-stat-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin: 10px 0 8px;
+    }
+
+    .intel-stat-pill {
+      padding: 6px 8px;
+      border-radius: 8px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-align: center;
+      background: rgba(148, 163, 184, 0.12);
+    }
+
     @keyframes brandPulse {
       0%, 100% { transform: scale(1); opacity: 0.85; }
       50% { transform: scale(1.28); opacity: 1; }
@@ -986,7 +1126,7 @@
     }
   </style>
 </head>
-<body>
+<body class="light-theme">
   <div class="container">
     <header>
       <div class="brand">
@@ -995,6 +1135,7 @@
         <div class="brand-actions">
           <button class="action-btn hunt" id="btnHunt">Hunt New Niches</button>
           <button class="action-btn" id="btnRefresh">Refresh</button>
+          <button class="action-btn" id="btnThemeToggle" type="button">🌙 Dark</button>
           <span class="job-status" id="jobStatus"></span>
         </div>
       </div>
@@ -1937,13 +2078,13 @@
                 <span class="intel-name">${escapeHtml(r.cat)}</span>
                 <span class="intel-score" style="background:${r.scoreBg};color:${r.scoreCol}">${r.score}/100 · ${r.verdict}</span>
               </div>
-              <div class="intel-badges">
-                <span class="cat-tag" style="color:${r.freshBadge[1]};border-color:${r.freshBadge[1]}55">${r.freshBadge[0]} (${r.newPct}% &lt;6m)</span>
-                <span class="cat-tag" style="color:${r.compBadge[1]};border-color:${r.compBadge[1]}55">${r.compBadge[0]} (${r.smallPct}% &lt;25K)</span>
-                <span class="cat-tag" style="color:${r.demBadge[1]};border-color:${r.demBadge[1]}55">${r.demBadge[0]} (${r.hot30} hot)</span>
+              <div class="intel-stat-strip">
+                <div class="intel-stat-pill" style="color:${r.freshBadge[1]};background:${r.freshBadge[1]}18">${r.freshBadge[0]} · ${r.newPct}%</div>
+                <div class="intel-stat-pill" style="color:${r.compBadge[1]};background:${r.compBadge[1]}18">${r.compBadge[0]} · ${r.smallPct}%</div>
+                <div class="intel-stat-pill" style="color:${r.demBadge[1]};background:${r.demBadge[1]}18">${r.hot30} Hot</div>
               </div>
-              <div class="intel-meta"><span style="color:#e2e8f0;font-weight:600;">${r.totalCh} ch</span> · <span style="color:#34d399;">${r.monPct}% monetized</span> · <span style="color:#93c5fd;">${r.longPct}% 8m+</span> · Avg ${fmtDuration(r.avgDur)} · <strong style="color:#fbbf24;">${r.avgVps}x</strong> v/sub</div>
-              <div class="intel-meta" style="margin-top:2px;color:#38bdf8;">Top: ${escapeHtml(r.topChName)}</div>
+              <div class="intel-meta">${r.totalCh} ch · <span style="color:#059669;font-weight:600;">${r.monPct}% monetized</span> · ${r.longPct}% 8m+ · <strong style="color:#d97706;">${r.avgVps}x</strong> v/sub</div>
+              <div class="intel-meta" style="margin-top:2px;color:#2563eb;font-weight:500;">Top: ${escapeHtml(r.topChName)}</div>
             </div>`
           )
           .join("");
@@ -2309,6 +2450,17 @@
         setActive("#viewModePills", "view", state.viewMode);
         renderVideos();
       });
+    });
+
+    const themeBtn = document.getElementById("btnThemeToggle");
+    if (localStorage.getItem("np_theme") === "dark") {
+      document.body.classList.remove("light-theme");
+      if (themeBtn) themeBtn.textContent = "☀️ Light";
+    }
+    themeBtn?.addEventListener("click", () => {
+      const isLight = document.body.classList.toggle("light-theme");
+      localStorage.setItem("np_theme", isLight ? "light" : "dark");
+      themeBtn.textContent = isLight ? "🌙 Dark" : "☀️ Light";
     });
 
     init();
