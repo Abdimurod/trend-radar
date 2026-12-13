@@ -99,6 +99,74 @@ def _resolve_channel(target: dict[str, str]) -> dict[str, Any] | None:
     return items[0] if items else None
 
 
+def _demand_competition_audit(topic_query: str) -> dict[str, Any]:
+    """Measure live YouTube Demand (recent views/velocity) vs Competition (small-channel share) for a topic."""
+    if not topic_query.strip():
+        return {}
+    try:
+        from datetime import timedelta
+        published_after = (datetime.now(timezone.utc) - timedelta(days=60)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        sdata = fetch.api_get_json(
+            "search",
+            {
+                "part": "snippet",
+                "type": "video",
+                "order": "viewCount",
+                "maxResults": "20",
+                "publishedAfter": published_after,
+                "q": topic_query,
+            },
+        )
+        vids_ids = [i["id"]["videoId"] for i in (sdata.get("items") or []) if i.get("id", {}).get("videoId")]
+        if not vids_ids:
+            return {"topic": topic_query, "sample_videos": 0}
+        vdata = fetch.api_get_json(
+            "videos",
+            {"part": "snippet,statistics,contentDetails", "id": ",".join(vids_ids)},
+        )
+        vitems = vdata.get("items") or []
+        cids = list({v["snippet"]["channelId"] for v in vitems if v.get("snippet", {}).get("channelId")})
+        subs_map: dict[str, int] = {}
+        if cids:
+            cdata = fetch.api_get_json("channels", {"part": "statistics", "id": ",".join(cids[:50])})
+            for c in cdata.get("items") or []:
+                subs_map[c["id"]] = int(c.get("statistics", {}).get("subscriberCount") or 0)
+
+        views_list = [int(v.get("statistics", {}).get("viewCount") or 0) for v in vitems]
+        small_hits = 0
+        breakout_hits = 0
+        for v in vitems:
+            vc = int(v.get("statistics", {}).get("viewCount") or 0)
+            cid = v.get("snippet", {}).get("channelId", "")
+            subs = subs_map.get(cid, 0)
+            if subs <= 50_000:
+                small_hits += 1
+                if subs > 0 and (vc / subs) >= 5.0:
+                    breakout_hits += 1
+        n = len(vitems)
+        median_topic_views = int(statistics.median(views_list)) if views_list else 0
+        hits_50k = sum(1 for x in views_list if x >= 50_000)
+        small_pct = round(100 * small_hits / n) if n else 0
+        demand_score = min(100, round((hits_50k / max(1, n)) * 60 + min(40, median_topic_views / 5000)))
+        openness_score = min(100, round(small_pct * 0.7 + min(30, breakout_hits * 8)))
+        overall = round(demand_score * 0.5 + openness_score * 0.5)
+        verdict = "ENTER NOW" if overall >= 65 else ("GOOD" if overall >= 45 else "CROWDED")
+        return {
+            "topic": topic_query,
+            "sample_videos": n,
+            "median_topic_views": median_topic_views,
+            "hits_50k": hits_50k,
+            "small_ch_pct": small_pct,
+            "breakout_5x_count": breakout_hits,
+            "demand_score": demand_score,
+            "openness_score": openness_score,
+            "overall_score": overall,
+            "verdict": verdict,
+        }
+    except Exception:
+        return {}
+
+
 def analyze_url(raw_url: str) -> dict[str, Any]:
     """Fetch live YouTube stats, long-form ratio, monetization, and faceless audit for any URL."""
     target = parse_youtube_target(raw_url)
@@ -210,6 +278,15 @@ def analyze_url(raw_url: str) -> dict[str, Any]:
         except Exception:
             pass
 
+    # Demand & Competition audit on the channel's top video topic
+    topic_words = []
+    if top_videos:
+        raw_t = re.sub(r"[^A-Za-z0-9\s]", " ", top_videos[0]["title"])
+        topic_words = [w for w in raw_t.split() if len(w) > 2][:5]
+    elif target["kind"] == "query":
+        topic_words = target["value"].split()[:5]
+    market = _demand_competition_audit(" ".join(topic_words)) if topic_words else {}
+
     return {
         "ok": True,
         "channel_id": cid,
@@ -231,6 +308,7 @@ def analyze_url(raw_url: str) -> dict[str, Any]:
         "faceless_ok": faceless_ok,
         "faceless_reason": faceless_reason,
         "already_tracked": already_tracked,
+        "market_audit": market,
         "top_videos": top_videos,
     }
 

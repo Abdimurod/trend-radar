@@ -2158,6 +2158,13 @@
             </div>
           </div>
           <div style="font-size:0.8rem;color:#94a3b8;">AI Audit: ${escapeHtml(d.faceless_reason || "")}</div>
+          ${d.market_audit && d.market_audit.sample_videos ? `
+            <div style="margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(8,12,20,0.75);border:1px solid rgba(56,189,248,0.25);display:flex;gap:12px;flex-wrap:wrap;align-items:center;font-size:0.8rem;">
+              <strong style="color:#fff;">Demand &amp; Competition (${escapeHtml(d.market_audit.topic)}):</strong>
+              <span class="cat-tag" style="color:${d.market_audit.overall_score >= 65 ? "#34d399" : d.market_audit.overall_score >= 45 ? "#38bdf8" : "#fb7185"}">${d.market_audit.overall_score}/100 · ${d.market_audit.verdict}</span>
+              <span style="color:#f59e0b;">Demand: ${d.market_audit.demand_score}/100 (${d.market_audit.hits_50k}/${d.market_audit.sample_videos} hits 50K+)</span>
+              <span style="color:#34d399;">Openness: ${d.market_audit.openness_score}/100 (${d.market_audit.small_ch_pct}% &lt;50K ch · ${d.market_audit.breakout_5x_count} breakouts)</span>
+            </div>` : ""}
           <div class="url-analysis-vids">
             ${(d.top_videos || []).map((v) => `
               <a class="url-mini-card" href="${escapeHtml(v.url)}" target="_blank" rel="noopener noreferrer">
