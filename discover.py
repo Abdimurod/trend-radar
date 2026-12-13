@@ -31,6 +31,26 @@ from fetch import (
 
 QUERY_BANK_PATH = CHANNELS_PATH.parent / "query_bank.json"
 ROTATION_STATE_PATH = CHANNELS_PATH.parent / "rotation_state.json"
+REJECTED_CACHE_PATH = CHANNELS_PATH.parent / "rejected_cache.json"
+
+
+def load_rejected_cache(ttl_days: int = 14) -> dict[str, int]:
+    """Load channel IDs already rejected within ttl_days so we never re-scan them."""
+    if not REJECTED_CACHE_PATH.exists():
+        return {}
+    try:
+        raw = json.loads(REJECTED_CACHE_PATH.read_text(encoding="utf-8"))
+        cutoff = int(time.time()) - ttl_days * 86400
+        return {k: int(v) for k, v in raw.items() if int(v) >= cutoff}
+    except Exception:
+        return {}
+
+
+def save_rejected_cache(rc: dict[str, int]) -> None:
+    try:
+        REJECTED_CACHE_PATH.write_text(json.dumps(rc, indent=2), encoding="utf-8")
+    except Exception:
+        pass
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -647,6 +667,7 @@ def main() -> int:
     existing_channels: list[dict[str, Any]] = []
     if CHANNELS_PATH.exists():
         existing_channels = json.loads(CHANNELS_PATH.read_text(encoding="utf-8-sig"))
+    rejected_cache = load_rejected_cache()
 
     cache = load_channel_cache()
     known_ids: set[str] = set()
@@ -734,7 +755,7 @@ def main() -> int:
                 continue
 
             ch_id = snippet.get("channelId")
-            if not ch_id or ch_id in known_ids or ch_id in candidate_channels:
+            if not ch_id or ch_id in known_ids or ch_id in candidate_channels or ch_id in rejected_cache:
                 continue
 
             candidate_channels[ch_id] = {
@@ -791,6 +812,7 @@ def main() -> int:
             ch_name = snippet.get("title") or ch_id
             ch_desc = snippet.get("description") or ""
             if NON_FACELESS_RE.search(ch_name) or NON_FACELESS_RE.search(ch_desc[:500]):
+                rejected_cache[ch_id] = int(time.time())
                 continue
             if not (is_clean_for_language(ch_name, lang) and is_clean_for_language(ch_desc[:400], lang)):
                 continue
@@ -862,6 +884,7 @@ def main() -> int:
             is_ok, ai_reason = ai_is_faceless_channel(item, gemini_key)
             if not is_ok:
                 print(f"  [AI-REJECT] {item['name']} ({ai_reason})")
+                rejected_cache[ch_id] = int(time.time())
                 continue
             known_ids.add(ch_id)
             known_handles.add(handle.lower())
@@ -891,6 +914,7 @@ def main() -> int:
 
     CHANNELS_PATH.write_text(json.dumps(existing_channels, indent=2, ensure_ascii=False), encoding="utf-8")
     save_channel_cache(cache)
+    save_rejected_cache(rejected_cache)
 
     added.sort(key=lambda x: x["max_multiplier"], reverse=True)
     print("-" * 92)

@@ -2458,5 +2458,13 @@
     "language": "Spanish",
     "country": "",
     "enabled": true
+  },
+  {
+    "name": "Scarffy",
+    "handle": "@scarffyeatsmonkes",
+    "category": "Micro-Niches",
+    "language": "English",
+    "country": "US",
+    "channel_id": "UCqFkbwyV8_ZIeNJHgL3X3WQ"
   }
 ]
