@@ -86,8 +86,6 @@ def main() -> int:
                     "30",
                     "--max-subs",
                     "25000",
-                    "--max-channel-age-days",
-                    "180",
                     "--min-views-per-sub",
                     "5.0",
                     "--max-seed-views",
