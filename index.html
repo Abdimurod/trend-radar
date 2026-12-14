@@ -3143,6 +3143,7 @@
             if (resJson.ok) {
               addBtn.textContent = "✓ Added to Radar";
               addBtn.style.background = "#16a34a";
+              addBtn.style.cursor = "default";
             } else {
               addBtn.textContent = resJson.error || "Error";
               addBtn.disabled = false;
