@@ -5152,5 +5152,103 @@
     "language": "Spanish",
     "country": "MX",
     "enabled": true
+  },
+  {
+    "name": "History Unleashed ",
+    "handle": "@historyunleashedyoutube",
+    "channel_id": "UClTM96-qnsgF1o6rHds-1OA",
+    "url": "https://www.youtube.com/@historyunleashedyoutube/videos",
+    "category": "Micro-Niches",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Origines Interdites",
+    "handle": "@originesinterdites-k7j",
+    "channel_id": "UC3l5_-ZRZQqTTMO17ZHcXow",
+    "url": "https://www.youtube.com/@originesinterdites-k7j/videos",
+    "category": "Mystery / UFO",
+    "language": "French",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Les Énigmes Silencieuses",
+    "handle": "@lesenigmessilencieuses",
+    "channel_id": "UC0H5dCu_oDIlq7I_GAgxgVA",
+    "url": "https://www.youtube.com/@lesenigmessilencieuses/videos",
+    "category": "Mystery / UFO",
+    "language": "French",
+    "country": "FR",
+    "enabled": true
+  },
+  {
+    "name": "bawTV",
+    "handle": "@bawtv00",
+    "channel_id": "UCXPvS26rx1KimgEw16vbBGQ",
+    "url": "https://www.youtube.com/@bawtv00/videos",
+    "category": "Micro-Niches",
+    "language": "French",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": " Páginas_de Historia",
+    "handle": "@paginas-de-hiistoria",
+    "channel_id": "UCaONYMeDuqEAThXltDR-J1w",
+    "url": "https://www.youtube.com/@paginas-de-hiistoria/videos",
+    "category": "Military & Geopolitics",
+    "language": "Spanish",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "las patas de conejo",
+    "handle": "@lahistoriadetras-z3e",
+    "channel_id": "UCvAZ2h1E4Wat7PJt708TJxQ",
+    "url": "https://www.youtube.com/@lahistoriadetras-z3e/videos",
+    "category": "Military & Geopolitics",
+    "language": "Spanish",
+    "country": "ES",
+    "enabled": true
+  },
+  {
+    "name": "Historia Global",
+    "handle": "@historiaglobal-n8x",
+    "channel_id": "UCELGVmr-901ab-G90BdVANg",
+    "url": "https://www.youtube.com/@historiaglobal-n8x/videos",
+    "category": "Military & Geopolitics",
+    "language": "Spanish",
+    "country": "ES",
+    "enabled": true
+  },
+  {
+    "name": "Yelmo Rojo",
+    "handle": "@yelmorojohistoria",
+    "channel_id": "UCknJUVnwpqcd6trNfCq1_Jg",
+    "url": "https://www.youtube.com/@yelmorojohistoria/videos",
+    "category": "Military & Geopolitics",
+    "language": "Spanish",
+    "country": "ES",
+    "enabled": true
+  },
+  {
+    "name": "Satisfying Simulations",
+    "handle": "@satisfyingsimm",
+    "category": "Micro-Niches",
+    "language": "English",
+    "country": "US",
+    "channel_id": "UC4cbKL28pxFOzKFhnMDGcUA"
+  },
+  {
+    "name": "Dark Attic TV",
+    "handle": "@darkattic-tv",
+    "channel_id": "UCppifp7-qSbIm1TVh6M8LJQ",
+    "url": "https://www.youtube.com/@darkattic-tv/videos",
+    "category": "Mystery / UFO",
+    "language": "English",
+    "country": "AU",
+    "enabled": true
   }
 ]
