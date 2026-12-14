@@ -4516,5 +4516,45 @@
     "language": "Spanish",
     "country": "MX",
     "enabled": true
+  },
+  {
+    "name": "Brain Quiz",
+    "handle": "@brainquiz-fg7rt",
+    "channel_id": "UCyDfQoSb75UvLNS_2-vg2QQ",
+    "url": "https://www.youtube.com/@brainquiz-fg7rt/videos",
+    "category": "Quizzes & Riddles",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Crosswind Files",
+    "handle": "@crosswindfiles",
+    "channel_id": "UCKMcFjIrqBefXgNffePD9iQ",
+    "url": "https://www.youtube.com/@crosswindfiles/videos",
+    "category": "Disasters",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Airborne Aviation",
+    "handle": "@official-air-borne",
+    "channel_id": "UCbuIwamwduCLtuiG2NYVMQw",
+    "url": "https://www.youtube.com/@official-air-borne/videos",
+    "category": "Disasters",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Paramos Ocultos",
+    "handle": "@paramosocultos",
+    "channel_id": "UClJ35LOoLznO0BqrWz6phmg",
+    "url": "https://www.youtube.com/@paramosocultos/videos",
+    "category": "Real Estate & Property",
+    "language": "Spanish",
+    "country": "",
+    "enabled": true
   }
 ]
