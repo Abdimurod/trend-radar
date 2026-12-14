@@ -164,9 +164,9 @@
 
     body.light-theme .bubble-stage {
       background:
-        radial-gradient(circle at 20% 25%, rgba(16, 185, 129, 0.12), transparent 48%),
-        radial-gradient(circle at 82% 72%, rgba(244, 63, 94, 0.09), transparent 48%),
-        linear-gradient(180deg, #f8fafc, #eff6ff) !important;
+        radial-gradient(circle at 14% 50%, rgba(16, 185, 129, 0.24), transparent 52%),
+        radial-gradient(circle at 86% 50%, rgba(244, 63, 94, 0.21), transparent 52%),
+        linear-gradient(90deg, rgba(16, 185, 129, 0.10) 0%, #f8fafc 48%, rgba(244, 63, 94, 0.09) 100%) !important;
       border-color: #dbeafe !important;
     }
 
@@ -608,13 +608,13 @@
     .bubble-stage {
       position: relative;
       width: 100%;
-      height: 310px;
+      height: auto;
       margin-top: 14px;
       margin-bottom: 14px;
       border-radius: 14px;
       background:
-        radial-gradient(circle at 22% 24%, rgba(16, 185, 129, 0.14), transparent 45%),
-        radial-gradient(circle at 82% 72%, rgba(248, 113, 113, 0.12), transparent 45%),
+        radial-gradient(circle at 14% 50%, rgba(16, 185, 129, 0.26), transparent 52%),
+        radial-gradient(circle at 86% 50%, rgba(244, 63, 94, 0.22), transparent 52%),
         linear-gradient(180deg, rgba(8, 12, 20, 0.95), rgba(14, 20, 32, 0.95));
       border: 1px solid rgba(255, 255, 255, 0.08);
       overflow-x: auto;
@@ -626,7 +626,7 @@
       position: relative;
       width: 100%;
       min-width: 680px;
-      height: 310px;
+      height: 316px;
     }
 
     .bubble-axis-x, .bubble-axis-y {
@@ -637,10 +637,11 @@
       text-transform: uppercase;
       color: rgba(148, 163, 184, 0.72);
       pointer-events: none;
+      z-index: 2;
     }
 
     .bubble-axis-x {
-      bottom: 8px;
+      bottom: 10px;
       left: 14px;
       right: 14px;
       display: flex;
@@ -656,24 +657,31 @@
       position: absolute;
       transform: translate(-50%, -50%);
       border-radius: 50%;
+      box-sizing: border-box;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 6px;
+      padding: 8px 10px;
       cursor: pointer;
       user-select: none;
       border: 1px solid rgba(255, 255, 255, 0.16);
       backdrop-filter: blur(6px);
       transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease, margin-left 0.55s cubic-bezier(0.22, 1, 0.36, 1), margin-top 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-      animation: orbFloat 7.5s ease-in-out infinite;
+      animation: orbFloat 10s ease-in-out infinite;
     }
 
     .bubble-orb:hover {
+      animation-play-state: paused;
       transform: translate(-50%, -50%) scale(1.1);
       border-color: rgba(255, 255, 255, 0.5);
       z-index: 10;
+    }
+
+    .bubble-orb.dragging {
+      animation-play-state: paused;
     }
 
     .bubble-orb.active-orb {
@@ -683,28 +691,47 @@
     }
 
     .bubble-orb-name {
-      font-size: 0.72rem;
+      font-size: 0.66rem;
       font-weight: 700;
       color: #ffffff;
-      line-height: 1.15;
+      line-height: 1.12;
+      max-width: 92%;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
       text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
     }
 
     .bubble-orb-sub {
-      font-size: 0.64rem;
+      font-size: 0.58rem;
       font-weight: 600;
       color: rgba(255, 255, 255, 0.85);
       margin-top: 2px;
+      max-width: 90%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     @keyframes orbFloat {
       0%, 100% {
-        transform: translate(-50%, -50%) translateY(0px) scale(1);
-        filter: brightness(0.92);
+        transform: translate(-50%, -50%) translate(0px, 0px) scale(1);
+        filter: brightness(0.96);
+      }
+      25% {
+        transform: translate(-50%, -50%) translate(7px, -6px) scale(1.025);
+        filter: brightness(1.03);
       }
       50% {
-        transform: translate(-50%, -50%) translateY(-6px) scale(1.03);
+        transform: translate(-50%, -50%) translate(0px, -11px) scale(1.04);
         filter: brightness(1.06);
+      }
+      75% {
+        transform: translate(-50%, -50%) translate(-7px, -5px) scale(1.02);
+        filter: brightness(1.01);
       }
     }
 
@@ -2659,6 +2686,42 @@
             }
           });
         });
+
+        // Smooth ambient floating drift across the canvas (pauses on hover/drag for easy clicking)
+        if (window._orbDriftRaf) cancelAnimationFrame(window._orbDriftRaf);
+        if (canvas) {
+          const orbNodes = Array.from(canvas.querySelectorAll(".bubble-orb"));
+          const driftMeta = orbNodes.map((el, i) => ({
+            el,
+            x: parseFloat(el.style.left) || 50,
+            y: parseFloat(el.style.top) || 50,
+            vx: ((i % 2 === 0 ? 1 : -1) * (0.014 + (i % 5) * 0.004)),
+            vy: (((i % 3 === 0) ? 1 : -1) * (0.010 + (i % 4) * 0.003)),
+            hovered: false,
+          }));
+          driftMeta.forEach((m) => {
+            m.el.addEventListener("mouseenter", () => { m.hovered = true; });
+            m.el.addEventListener("mouseleave", () => {
+              m.hovered = false;
+              m.x = parseFloat(m.el.style.left) || m.x;
+              m.y = parseFloat(m.el.style.top) || m.y;
+            });
+          });
+          function stepOrbDrift() {
+            if (!document.body.contains(canvas)) return;
+            for (const m of driftMeta) {
+              if (m.hovered || activeDragOrb === m.el) continue;
+              m.x += m.vx;
+              m.y += m.vy;
+              if (m.x <= 6 || m.x >= 94) { m.vx = -m.vx; m.x = Math.max(6, Math.min(94, m.x)); }
+              if (m.y <= 14 || m.y >= 86) { m.vy = -m.vy; m.y = Math.max(14, Math.min(86, m.y)); }
+              m.el.style.left = `${m.x.toFixed(3)}%`;
+              m.el.style.top = `${m.y.toFixed(3)}%`;
+            }
+            window._orbDriftRaf = requestAnimationFrame(stepOrbDrift);
+          }
+          window._orbDriftRaf = requestAnimationFrame(stepOrbDrift);
+        }
 
         // Gentle mouse-reactive repel when hovering across the map
         if (canvas) {
