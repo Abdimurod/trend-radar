@@ -2687,36 +2687,46 @@
           });
         });
 
-        // Smooth ambient floating drift across the canvas (pauses on hover/drag for easy clicking)
+        // Smooth GPU sub-pixel ambient floating drift (zero layout jitter, pauses on hover/drag)
         if (window._orbDriftRaf) cancelAnimationFrame(window._orbDriftRaf);
         if (canvas) {
+          const rect0 = canvas.getBoundingClientRect();
+          const cW = Math.max(600, rect0.width || 1000);
+          const cH = Math.max(240, rect0.height || 300);
           const orbNodes = Array.from(canvas.querySelectorAll(".bubble-orb"));
-          const driftMeta = orbNodes.map((el, i) => ({
-            el,
-            x: parseFloat(el.style.left) || 50,
-            y: parseFloat(el.style.top) || 50,
-            vx: ((i % 2 === 0 ? 1 : -1) * (0.0025 + (i % 5) * 0.0006)),
-            vy: (((i % 3 === 0) ? 1 : -1) * (0.0030 + (i % 4) * 0.0007)),
-            hovered: false,
-          }));
+          const driftMeta = orbNodes.map((el, i) => {
+            el.style.transition = "box-shadow 0.2s ease, border-color 0.2s ease";
+            el.style.willChange = "transform";
+            const baseX = ((parseFloat(el.style.left) || 50) / 100) * cW;
+            const baseY = ((parseFloat(el.style.top) || 50) / 100) * cH;
+            return {
+              el,
+              baseX,
+              baseY,
+              dx: 0,
+              dy: 0,
+              vx: ((i % 2 === 0 ? 1 : -1) * (0.08 + (i % 5) * 0.025)),
+              vy: (((i % 3 === 0) ? 1 : -1) * (0.06 + (i % 4) * 0.02)),
+              hovered: false,
+            };
+          });
           driftMeta.forEach((m) => {
             m.el.addEventListener("mouseenter", () => { m.hovered = true; });
-            m.el.addEventListener("mouseleave", () => {
-              m.hovered = false;
-              m.x = parseFloat(m.el.style.left) || m.x;
-              m.y = parseFloat(m.el.style.top) || m.y;
-            });
+            m.el.addEventListener("mouseleave", () => { m.hovered = false; });
           });
           function stepOrbDrift() {
             if (!document.body.contains(canvas)) return;
+            const minX = cW * 0.06, maxX = cW * 0.94;
+            const minY = cH * 0.15, maxY = cH * 0.85;
             for (const m of driftMeta) {
               if (m.hovered || activeDragOrb === m.el) continue;
-              m.x += m.vx;
-              m.y += m.vy;
-              if (m.x <= 6 || m.x >= 94) { m.vx = -m.vx; m.x = Math.max(6, Math.min(94, m.x)); }
-              if (m.y <= 14 || m.y >= 86) { m.vy = -m.vy; m.y = Math.max(14, Math.min(86, m.y)); }
-              m.el.style.left = `${m.x.toFixed(3)}%`;
-              m.el.style.top = `${m.y.toFixed(3)}%`;
+              m.dx += m.vx;
+              m.dy += m.vy;
+              const curX = m.baseX + m.dx;
+              const curY = m.baseY + m.dy;
+              if (curX <= minX || curX >= maxX) m.vx = -m.vx;
+              if (curY <= minY || curY >= maxY) m.vy = -m.vy;
+              m.el.style.transform = `translate3d(calc(-50% + ${m.dx.toFixed(2)}px), calc(-50% + ${m.dy.toFixed(2)}px), 0)`;
             }
             window._orbDriftRaf = requestAnimationFrame(stepOrbDrift);
           }
