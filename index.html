@@ -3279,9 +3279,9 @@
             </a>
             <div class="card-body" style="padding:14px;">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap;">
-                <span class="monetized-yes" style="padding:2px 8px;border-radius:999px;font-size:0.72rem;font-weight:700;">🔄 ${p.topic_novelty_pct}% New Topic</span>
+                <span class="monetized-yes" style="padding:2px 8px;border-radius:999px;font-size:0.72rem;font-weight:700;">🎯 ${p.sniper_score || 80}/100 · ${escapeHtml(p.format_tag || 'Pivot')}</span>
                 ${p.monetized ? '<span class="monetized-yes" style="padding:2px 8px;border-radius:999px;font-size:0.72rem;">$ Monetized</span>' : ''}
-                <span class="cat-badge" style="padding:2px 8px;border-radius:999px;font-size:0.72rem;">ch ${Math.round((p.channel_age_days || 0)/30)}mo · ${p.age_days}d ago</span>
+                <span class="cat-badge" style="padding:2px 8px;border-radius:999px;font-size:0.72rem;">🔄 ${p.topic_novelty_pct}% new · ${p.age_days}d ago</span>
               </div>
               <a class="card-title" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer" style="margin-bottom:6px;display:block;">${escapeHtml(p.title)}</a>
               <div style="font-size:0.8rem;color:var(--muted);margin-bottom:8px;">

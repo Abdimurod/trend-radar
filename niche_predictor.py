@@ -24,7 +24,24 @@ BLOCK_TITLE_WORDS = (
     "mother-in-law", "kicked out", "bodycam", "arrested", "police chase",
     "nfl", "nba", "fifa", "ufc", "minecraft", "roblox", "fortnite", "gta",
     "live stream", "podcast", "reaction", "trailer", "official video",
+    "full movie", "short film", "sci-fi film", "executes", "killer", "murder",
+    "murdered", "killed her", "killed his", "deadly trap", "attacks lion",
+    "vs ", " versus ", "fight for survival", "episode ", "season ",
 )
+
+def detect_format_tag(title: str) -> str:
+    tl = (title or "").lower()
+    if re.search(r"\b(level|levels|iq |tier|tiers|spectrum|ranked|every type)\b", tl):
+        return "Levels / Spectrum"
+    if re.search(r"\b(collapse|collapsed|downfall|bankrupt|failed|destroyed|disaster|sank)\b", tl):
+        return "Collapse / Failure"
+    if re.search(r"\b(what if|what happens|million years|evolv|island|disappear)\b", tl):
+        return "What-If / Simulation"
+    if re.search(r"\b(history|ancient|medieval|empire|century|forgotten|rise and fall|full story)\b", tl):
+        return "Deep Story / History"
+    if re.search(r"\b(psychology|brain|mind|habit|dark side|hidden truth|why )\b", tl):
+        return "Psychology / Explainer"
+    return "Long-Form Explainer"
 
 FORMAT_PATTERNS = [
     {
@@ -242,28 +259,42 @@ def main() -> int:
         overlap = (len(new_words & old_words) / max(1, len(new_words))) if new_words else 1.0
         if overlap <= 0.25:
             sample_old = sorted(older, key=lambda x: x.get("age_days") or 999)[0]
+            out_val = round(float(best_recent.get("multiplier") or 0), 1)
+            subs_val = best_recent.get("channel_subs") or 0
+            mon_val = bool(best_recent.get("is_monetized"))
+            nov_pct = round((1.0 - overlap) * 100)
+            sniper_score = min(
+                100,
+                40
+                + (20 if mon_val else 0)
+                + (15 if subs_val < 50000 else (8 if subs_val < 150000 else 0))
+                + (15 if nov_pct >= 80 else 8)
+                + (10 if out_val >= 20 else 5),
+            )
             pivot_breakouts.append({
                 "video_id": best_recent.get("id"),
                 "url": best_recent.get("url") or f"https://www.youtube.com/watch?v={best_recent.get('id')}",
                 "title": best_recent.get("title") or "",
                 "views": best_recent.get("view_count") or 0,
-                "outlier": round(float(best_recent.get("multiplier") or 0), 1),
+                "outlier": out_val,
+                "sniper_score": sniper_score,
+                "format_tag": detect_format_tag(best_recent.get("title") or ""),
                 "duration_min": round((best_recent.get("duration") or 0) / 60.0, 1),
                 "age_days": best_recent.get("age_days"),
                 "velocity": int(best_recent.get("views_per_day") or 0),
                 "channel_id": cid,
                 "channel_name": best_recent.get("channel_name") or "",
                 "channel_age_days": best_recent.get("channel_age_days") or 0,
-                "subscribers": best_recent.get("channel_subs") or 0,
+                "subscribers": subs_val,
                 "category": best_recent.get("category") or "",
-                "monetized": bool(best_recent.get("is_monetized")),
+                "monetized": mon_val,
                 "thumbnail": best_recent.get("thumbnail") or f"https://i.ytimg.com/vi/{best_recent.get('id')}/hqdefault.jpg",
                 "previous_topic_example": sample_old.get("title") or "",
                 "previous_views": sample_old.get("view_count") or 0,
-                "topic_novelty_pct": round((1.0 - overlap) * 100),
+                "topic_novelty_pct": nov_pct,
             })
 
-    pivot_breakouts.sort(key=lambda x: (x["outlier"], x["views"]), reverse=True)
+    pivot_breakouts.sort(key=lambda x: (x["sniper_score"], x["outlier"], x["views"]), reverse=True)
 
     for v in videos:
         if (v.get("language") or "English") != "English":
