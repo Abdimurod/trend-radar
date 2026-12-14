@@ -2424,7 +2424,7 @@
     "handle": "@bodycamc4",
     "channel_id": "UCtoxoIsudLFxMl8HGMHF6wA",
     "url": "https://www.youtube.com/@bodycamc4/videos",
-    "category": "True Crime",
+    "category": "Bodycam",
     "language": "English",
     "country": "US",
     "enabled": true
@@ -3065,6 +3065,126 @@
     "category": "Military & Geopolitics",
     "language": "Spanish",
     "country": "ES",
+    "enabled": true
+  },
+  {
+    "name": "CASEVEX",
+    "handle": "@casevexfiles",
+    "channel_id": "UCmlFMR5U9aMY47DVM8ha3rQ",
+    "url": "https://www.youtube.com/@casevexfiles/videos",
+    "category": "Bodycam",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "The Convict Cam",
+    "handle": "@theconvictcam-i2g",
+    "channel_id": "UCRq_Z3-YPx68hz6Z98ItIuQ",
+    "url": "https://www.youtube.com/@theconvictcam-i2g/videos",
+    "category": "Bodycam",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Bodycam Analyzed",
+    "handle": "@bodycamanalyzed",
+    "channel_id": "UCS-orIr0Ip6tYY54uzPEI-A",
+    "url": "https://www.youtube.com/@bodycamanalyzed/videos",
+    "category": "Bodycam",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "INTERROGATION DOMAIN",
+    "handle": "@interrodomain",
+    "channel_id": "UCAlgUJlZivr_D0zcp9F8zMg",
+    "url": "https://www.youtube.com/@interrodomain/videos",
+    "category": "Bodycam",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Case Signal",
+    "handle": "@casesignali",
+    "channel_id": "UCeJMt8kTZKKRVVzO_bKJQbg",
+    "url": "https://www.youtube.com/@casesignali/videos",
+    "category": "Bodycam",
+    "language": "English",
+    "country": "CA",
+    "enabled": true
+  },
+  {
+    "name": "Declassified Cam",
+    "handle": "@declassifiedcam-n5w",
+    "channel_id": "UCM2cRk0VlJUqXNjUGuaPrLg",
+    "url": "https://www.youtube.com/@declassifiedcam-n5w/videos",
+    "category": "Bodycam",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Bodycam Captured",
+    "handle": "@bodycamcaptured-y7z",
+    "channel_id": "UCwZt9quDXUG8g3QoPZw33GQ",
+    "url": "https://www.youtube.com/@bodycamcaptured-y7z/videos",
+    "category": "Bodycam",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Thin Line Interrogations",
+    "handle": "@thinlineinterrogations",
+    "channel_id": "UCCPGgIOyTA6GE6YszToHHlw",
+    "url": "https://www.youtube.com/@thinlineinterrogations/videos",
+    "category": "Bodycam",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Truth & Bodycam",
+    "handle": "@truth-u3z",
+    "channel_id": "UC6s0ajyg0bvuFJ0kmZsHCxQ",
+    "url": "https://www.youtube.com/@truth-u3z/videos",
+    "category": "Bodycam",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Policam",
+    "handle": "@policamyt",
+    "channel_id": "UCM2vl0WyNZmmXQJtr9B43aw",
+    "url": "https://www.youtube.com/@policamyt/videos",
+    "category": "Bodycam",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Bad Day Bodycam",
+    "handle": "@baddaybodycam",
+    "channel_id": "UCYYFdq4TbaAZMJYnC8RHZXA",
+    "url": "https://www.youtube.com/@baddaybodycam/videos",
+    "category": "Bodycam",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Bodycam Rico",
+    "handle": "@bodycamrico",
+    "channel_id": "UCUBJdJFqZJdSkEGJ96-hPxQ",
+    "url": "https://www.youtube.com/@bodycamrico/videos",
+    "category": "Bodycam",
+    "language": "English",
+    "country": "",
     "enabled": true
   }
 ]
