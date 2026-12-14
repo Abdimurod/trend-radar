@@ -2150,11 +2150,19 @@
         chState.language = "All";
         chState.search = "";
         chState.monetizedOnly = true;
+        chState.consistentOnly = false;
+        const csi = document.getElementById("chSearchInput");
+        if (csi) csi.value = "";
+        setActive("#chCategoryPills", "chcat", "All");
+        setActive("#chLanguagePills", "chlang", "All");
         document.getElementById("btnChMonetized")?.classList.add("active");
+        document.getElementById("btnChConsistent")?.classList.remove("active");
         switchTab("channels");
         if (state.data) renderBaselines(state.data.channels || []);
         return;
       }
+      const nfb = document.getElementById("nicheFocusBanner");
+      if (nfb) nfb.style.display = "none";
       state.category = "All";
       state.language = "All";
       state.window = "all";
@@ -2226,7 +2234,7 @@
       });
       document.getElementById("btnFocusEng")?.addEventListener("click", () => {
         state.language = state.language === "English" ? "All" : "English";
-        setActive("#langPills", "lang", state.language);
+        setActive("#languagePills", "lang", state.language);
         renderVideos();
         renderNicheFocusBanner(catName);
       });
@@ -2261,7 +2269,7 @@
       );
       if (state.language === "All" && hasEng) {
         state.language = "English";
-        setActive("#langPills", "lang", "English");
+        setActive("#languagePills", "lang", "English");
       }
       setActive("#categoryPills", "cat", catName);
       setActive("#windowPills", "window", "all");
