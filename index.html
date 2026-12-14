@@ -3514,24 +3514,29 @@
           grid.innerHTML = `<div class="empty">No verified 55+ micro-niches in this cycle yet. Switch to Pivot Breakouts or Next-Wave Niches.</div>`;
           return;
         }
-        grid.innerHTML = list.map((r) => `
+        grid.innerHTML = list.map((r) => {
+          const vidId = (r.sample_url || "").split("v=")[1]?.split("&")[0] || "";
+          const thumbUrl = vidId ? `https://i.ytimg.com/vi/${vidId}/hqdefault.jpg` : "";
+          return `
           <article class="card">
-            <div class="card-body" style="padding:16px;">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
-                <span class="monetized-yes" style="padding:3px 10px;border-radius:999px;font-size:0.78rem;font-weight:800;">🎯 ${r.overall_score}/100 · ${escapeHtml(r.verdict || 'Go for it')}</span>
-                <span class="cat-badge" style="padding:3px 9px;border-radius:999px;font-size:0.74rem;">⚡ ${escapeHtml(r.format || 'Long-Form')} · ~${r.typical_min || '-'}m</span>
+            ${thumbUrl ? `<a class="thumb-wrap" href="${escapeHtml(r.sample_url)}" target="_blank" rel="noopener noreferrer">
+              <img class="thumb" src="${thumbUrl}" alt="" loading="lazy" />
+              <span class="outlier-badge" style="background:rgba(34,197,94,0.94);color:#052e16;">🎯 ${r.overall_score}/100 · ${escapeHtml(r.verdict || 'Worth testing')}</span>
+              <span class="dur-badge">~${r.typical_min || '-'}m</span>
+            </a>` : ""}
+            <div class="card-body" style="padding:14px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap;">
+                <span class="cat-badge" style="padding:2px 8px;border-radius:999px;font-size:0.73rem;color:#22c55e;">⚡ ${escapeHtml(r.format || 'Faceless Long-Form')}</span>
+                <span class="cat-badge" style="padding:2px 8px;border-radius:999px;font-size:0.73rem;">${escapeHtml(r.source_signal)}</span>
               </div>
-              <div style="font-size:1.05rem;font-weight:800;color:var(--text);margin-bottom:6px;text-transform:capitalize;">${escapeHtml(r.niche_query)}</div>
-              <div style="font-size:0.78rem;color:var(--muted);margin-bottom:10px;">Signal: <strong style="color:var(--text);">${escapeHtml(r.source_signal)}</strong></div>
-              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px;font-size:0.74rem;">
-                <div style="background:rgba(148,163,184,0.08);padding:6px 8px;border-radius:7px;"><div style="color:var(--muted);">Demand</div><strong style="color:#16a34a;">${r.demand_score}/100</strong></div>
-                <div style="background:rgba(148,163,184,0.08);padding:6px 8px;border-radius:7px;"><div style="color:var(--muted);">New &lt;6mo</div><strong>${r.new_ch_pct}%</strong></div>
-                <div style="background:rgba(148,163,184,0.08);padding:6px 8px;border-radius:7px;"><div style="color:var(--muted);">Room &lt;1M</div><strong>${r.room_pct}%</strong></div>
+              <a href="${escapeHtml(r.sample_url)}" target="_blank" rel="noopener noreferrer" style="display:block;font-size:0.95rem;font-weight:700;color:var(--text);text-decoration:none;line-height:1.3;margin-bottom:8px;">${escapeHtml(r.sample_title)}</a>
+              <div style="font-size:0.76rem;color:var(--muted);background:rgba(148,163,184,0.08);border:1px solid var(--border);border-radius:8px;padding:8px 10px;margin-bottom:10px;line-height:1.4;">
+                ✅ <strong>${r.new_ch_pct}%</strong> of top channels are under 6 months old · <strong>${r.room_pct}%</strong> have no 1M+ giants · Demand <strong>${r.demand_score}/100</strong>
               </div>
-              <a href="${escapeHtml(r.sample_url)}" target="_blank" rel="noopener noreferrer" style="display:block;font-size:0.76rem;color:var(--muted);text-decoration:none;margin-bottom:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Example: <span style="color:var(--text);">${escapeHtml(r.sample_title)}</span></a>
-              <button class="pill-btn active" type="button" onclick="switchTab('intel'); const ni=document.getElementById('nicheAuditInput'); if(ni){ni.value='${escapeHtml(r.niche_query)}';} document.getElementById('btnNicheAudit')?.click(); window.scrollTo({top:0,behavior:'smooth'});">🔍 Open Full 50-Video Audit</button>
+              <button class="pill-btn active" type="button" style="width:100%;" onclick="switchTab('intel'); const ni=document.getElementById('nicheAuditInput'); if(ni){ni.value='${escapeHtml(r.niche_query)}';} document.getElementById('btnNicheAudit')?.click(); window.scrollTo({top:0,behavior:'smooth'});">🔍 Open Full 50-Video Audit</button>
             </div>
-          </article>`).join("");
+          </article>`;
+        }).join("");
       } else if (pivotSubView === "pivots") {
         const list = pivotDataCache.pivot_breakouts || [];
         if (meta) meta.textContent = `🔄 ${list.length} Pivot Breakouts — old/existing channels that switched to a NEW topic & exploded (5x+, 8+ min, last 45d)`;
