@@ -3956,5 +3956,565 @@
     "language": "Spanish",
     "country": "MX",
     "enabled": true
+  },
+  {
+    "name": "Age of Legends",
+    "handle": "@ageoflegends-ggg",
+    "channel_id": "UCIiRbPKPGl3YP1telmoQDbg",
+    "url": "https://www.youtube.com/@ageoflegends-ggg/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "DRAEVORY FILMS",
+    "handle": "@draevoryfilms",
+    "channel_id": "UCL7x-uraux5ojN1BjzmIY_Q",
+    "url": "https://www.youtube.com/@draevoryfilms/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Lost Archives Films",
+    "handle": "@lostarchivesfilms",
+    "channel_id": "UCtXqNmjRtgWmzPriadWOi8Q",
+    "url": "https://www.youtube.com/@lostarchivesfilms/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Neon Ridge Media",
+    "handle": "@neonridgemedia",
+    "channel_id": "UCzTjt1RygyphJggF3kaURIQ",
+    "url": "https://www.youtube.com/@neonridgemedia/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "WUFO TV",
+    "handle": "@wufotv",
+    "channel_id": "UCaSfbjZReHoweptNU3XiIUw",
+    "url": "https://www.youtube.com/@wufotv/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "ZOVEN STUDIOS",
+    "handle": "@zovenstudios",
+    "channel_id": "UCvoi4RQVuitA1uidi4F8hug",
+    "url": "https://www.youtube.com/@zovenstudios/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Dark Age Datacore",
+    "handle": "@wanyousheng",
+    "channel_id": "UCF-yHmXbMKxxTPD9gD4o8zw",
+    "url": "https://www.youtube.com/@wanyousheng/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Aethernal Pictures",
+    "handle": "@aethernalpictures",
+    "channel_id": "UCjghl0DE_o66MMof7t7LO-g",
+    "url": "https://www.youtube.com/@aethernalpictures/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "English",
+    "country": "PL",
+    "enabled": true
+  },
+  {
+    "name": "NULL HOUR",
+    "handle": "@dnullhour-w9i",
+    "channel_id": "UCKQ4qZ6izMf6y_nOMZIVOUw",
+    "url": "https://www.youtube.com/@dnullhour-w9i/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "MYRIAD FRAME",
+    "handle": "@myriadframe",
+    "channel_id": "UCBRZ0aFCXLttEydvEAWz4Dw",
+    "url": "https://www.youtube.com/@myriadframe/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "AI로봤소",
+    "handle": "@ai로봤소",
+    "channel_id": "UCAOIKC4db1GVOLRCZkqxLbw",
+    "url": "https://www.youtube.com/@ai로봤소/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "Korean",
+    "country": "KR",
+    "enabled": true
+  },
+  {
+    "name": "AI단편극장",
+    "handle": "@ai단편극장",
+    "channel_id": "UCXF8-h55_5y1IX0qfepvlYw",
+    "url": "https://www.youtube.com/@ai단편극장/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "Korean",
+    "country": "KR",
+    "enabled": true
+  },
+  {
+    "name": "전조 INDEX",
+    "handle": "@전조index",
+    "channel_id": "UCKnv_2-6K3F5BB8fXup8hfA",
+    "url": "https://www.youtube.com/@전조index/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "Korean",
+    "country": "KR",
+    "enabled": true
+  },
+  {
+    "name": "ROUNDY FILM (라운디필름)",
+    "handle": "@roundyfilm",
+    "channel_id": "UCod-hmmeBxs4bl_BIjSag5A",
+    "url": "https://www.youtube.com/@roundyfilm/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "Korean",
+    "country": "KR",
+    "enabled": true
+  },
+  {
+    "name": "미완성",
+    "handle": "@untold-storium",
+    "channel_id": "UC1XX7DdB9RX5UhRNH77iXig",
+    "url": "https://www.youtube.com/@untold-storium/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "Korean",
+    "country": "KR",
+    "enabled": true
+  },
+  {
+    "name": "JSBR STUDIO",
+    "handle": "@jsbrstudio",
+    "channel_id": "UCerfOCMEEa6t3gaUv53SD_g",
+    "url": "https://www.youtube.com/@jsbrstudio/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "Korean",
+    "country": "KR",
+    "enabled": true
+  },
+  {
+    "name": "Marik and Ramsey",
+    "handle": "@marikandramsey",
+    "channel_id": "UCcagqgncJpqXUX45oDNlAXQ",
+    "url": "https://www.youtube.com/@marikandramsey/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "Russian",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Realframe Estudios ",
+    "handle": "@realframeyt",
+    "channel_id": "UCSLd6SWVt9t5bQALTakyehg",
+    "url": "https://www.youtube.com/@realframeyt/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "Spanish",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Hidden Dossier",
+    "handle": "@hidden-k6y",
+    "channel_id": "UC2CraKw1PWyzcoLv-vR7MWw",
+    "url": "https://www.youtube.com/@hidden-k6y/videos",
+    "category": "True Crime",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Final Trace",
+    "handle": "@finaltracedocumentaries",
+    "channel_id": "UC1Ts1y5XprQQc8ZgNRRL9oQ",
+    "url": "https://www.youtube.com/@finaltracedocumentaries/videos",
+    "category": "True Crime",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "DOCS 187",
+    "handle": "@docs187s",
+    "channel_id": "UCYOfoV7p5AK_fOFqBDRWk_g",
+    "url": "https://www.youtube.com/@docs187s/videos",
+    "category": "True Crime",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Real Crime Cam",
+    "handle": "@therealcrimecam",
+    "channel_id": "UCIQDtDTyYLZ6y9IpsBK3k-g",
+    "url": "https://www.youtube.com/@therealcrimecam/videos",
+    "category": "True Crime",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Crimen en Accion ",
+    "handle": "@crimennnenaccionn",
+    "channel_id": "UCFgM0LWHYF0TzBKfpBpZVLw",
+    "url": "https://www.youtube.com/@crimennnenaccionn/videos",
+    "category": "True Crime",
+    "language": "Spanish",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Testimonios",
+    "handle": "@testimonioscolombia",
+    "channel_id": "UC4OtMvUugZmqI4LxIwZTHfA",
+    "url": "https://www.youtube.com/@testimonioscolombia/videos",
+    "category": "True Crime",
+    "language": "Spanish",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Misterios del Pantano",
+    "handle": "@pretty3875",
+    "channel_id": "UCdyIa409dAUy_2z7LDVyecQ",
+    "url": "https://www.youtube.com/@pretty3875/videos",
+    "category": "True Crime",
+    "language": "Spanish",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Don Javier ",
+    "handle": "@archivocriminalconjavier",
+    "channel_id": "UCCUFTEo5VEddw8HL_zfNGJg",
+    "url": "https://www.youtube.com/@archivocriminalconjavier/videos",
+    "category": "True Crime",
+    "language": "Spanish",
+    "country": "MX",
+    "enabled": true
+  },
+  {
+    "name": "Detective de Crímenes Reales",
+    "handle": "@detectivecrimenesreales",
+    "channel_id": "UCKLhZDjKRvWDRymwvKuj7ww",
+    "url": "https://www.youtube.com/@detectivecrimenesreales/videos",
+    "category": "True Crime",
+    "language": "Spanish",
+    "country": "ES",
+    "enabled": true
+  },
+  {
+    "name": "Estudio Criminal",
+    "handle": "@estudiocriminal1",
+    "channel_id": "UC93DGRH41IJfn_zzqcapcwA",
+    "url": "https://www.youtube.com/@estudiocriminal1/videos",
+    "category": "True Crime",
+    "language": "Spanish",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Alex Explains",
+    "handle": "@alexexplainsofficial78",
+    "channel_id": "UCdWFQ0K3xhPogAQGgq-Sg2g",
+    "url": "https://www.youtube.com/@alexexplainsofficial78/videos",
+    "category": "Finance & Business",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Social Security Daily",
+    "handle": "@socialsecuritydailyus",
+    "channel_id": "UCWz4a3VqbTLWY7dvhjgQJQQ",
+    "url": "https://www.youtube.com/@socialsecuritydailyus/videos",
+    "category": "Finance & Business",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Haul Drive",
+    "handle": "@hauldrive",
+    "channel_id": "UCGbhpUoQyhO2XnsU-wt9NnA",
+    "url": "https://www.youtube.com/@hauldrive/videos",
+    "category": "Finance & Business",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Jake Morrison",
+    "handle": "@jake.morrison",
+    "channel_id": "UCmqYjbmE9AMAzJQplTVq1UA",
+    "url": "https://www.youtube.com/@jake.morrison/videos",
+    "category": "Finance & Business",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "The Frank Brief ",
+    "handle": "@frankbrief",
+    "channel_id": "UCDxyOg_OQfTfgv-0gWN7YoA",
+    "url": "https://www.youtube.com/@frankbrief/videos",
+    "category": "Finance & Business",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Simple Ways of Life",
+    "handle": "@simplewaysoflife",
+    "channel_id": "UCw6V3rYVDmRgNZ3mSB22szg",
+    "url": "https://www.youtube.com/@simplewaysoflife/videos",
+    "category": "Finance & Business",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "After the Crown",
+    "handle": "@afterthecrown-j6q",
+    "channel_id": "UCPaAQ4i3kxGiH161WmhD-xQ",
+    "url": "https://www.youtube.com/@afterthecrown-j6q/videos",
+    "category": "Finance & Business",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Nimbus",
+    "handle": "@nimbusv1",
+    "channel_id": "UCdRYgA67zNquco7wEO0p07g",
+    "url": "https://www.youtube.com/@nimbusv1/videos",
+    "category": "Finance & Business",
+    "language": "English",
+    "country": "DE",
+    "enabled": true
+  },
+  {
+    "name": "BushTalks",
+    "handle": "@bushtalksau",
+    "channel_id": "UCb7mKEpsLlWH7XoMgDgZS1Q",
+    "url": "https://www.youtube.com/@bushtalksau/videos",
+    "category": "Finance & Business",
+    "language": "English",
+    "country": "AU",
+    "enabled": true
+  },
+  {
+    "name": "Panda Films",
+    "handle": "@finalyearsd",
+    "channel_id": "UCXiYojwBKXANNv8GMa8Qp8A",
+    "url": "https://www.youtube.com/@finalyearsd/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "36 Drakenhart Studio",
+    "handle": "@dragonforgestudious",
+    "channel_id": "UC_Sv0FuVrT3kUD7_r2ZH61g",
+    "url": "https://www.youtube.com/@dragonforgestudious/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "MEGAR AI Film",
+    "handle": "@megarfilm",
+    "channel_id": "UC1ZfqhrB_VEp_LrPIonq0MQ",
+    "url": "https://www.youtube.com/@megarfilm/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "nyth oria",
+    "handle": "@nythoria-l4n",
+    "channel_id": "UCmDNYF-ThH69PFfzJSYZ3RQ",
+    "url": "https://www.youtube.com/@nythoria-l4n/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Redolto Studios",
+    "handle": "@redoltostudios",
+    "channel_id": "UCiRVTqaCjgdtz8SW2VPVppw",
+    "url": "https://www.youtube.com/@redoltostudios/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Diego del Río",
+    "handle": "@diegodelriofilms",
+    "channel_id": "UC6SAvtYzXPWoPSw02RkqqmQ",
+    "url": "https://www.youtube.com/@diegodelriofilms/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "French",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Schlaf durch die Zeit",
+    "handle": "@schlaf-durch-die-zeit",
+    "channel_id": "UCEkeXAZZsNaOfsNI0YqmXXw",
+    "url": "https://www.youtube.com/@schlaf-durch-die-zeit/videos",
+    "category": "Sleep History",
+    "language": "German",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Zeitherberge",
+    "handle": "@zeitherberge",
+    "channel_id": "UCnC5vgUFCtNGHb2hHshMKuA",
+    "url": "https://www.youtube.com/@zeitherberge/videos",
+    "category": "Sleep History",
+    "language": "German",
+    "country": "DE",
+    "enabled": true
+  },
+  {
+    "name": "동녘비디오프로덕숀",
+    "handle": "@동녘비디오프로덕숀",
+    "channel_id": "UCMjJ-ltFPGWwBvmWmGVJtGg",
+    "url": "https://www.youtube.com/@동녘비디오프로덕숀/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "Korean",
+    "country": "KR",
+    "enabled": true
+  },
+  {
+    "name": "Fronteira Econômica",
+    "handle": "@fronteiraeconomicabr",
+    "channel_id": "UC8cup-A5DEuxhOngDgpSXDQ",
+    "url": "https://www.youtube.com/@fronteiraeconomicabr/videos",
+    "category": "Tech & AI",
+    "language": "Portuguese",
+    "country": "BR",
+    "enabled": true
+  },
+  {
+    "name": "Código Longevo",
+    "handle": "@codigolongevo888",
+    "channel_id": "UCoXxUiCuQ1iPTMso7bzthiQ",
+    "url": "https://www.youtube.com/@codigolongevo888/videos",
+    "category": "Health & Longevity",
+    "language": "Portuguese",
+    "country": "BR",
+    "enabled": true
+  },
+  {
+    "name": "Secretos de la Vitalidad",
+    "handle": "@secretosdelavitalidad",
+    "channel_id": "UClsu5RmNuV-sEWUJXBfS81Q",
+    "url": "https://www.youtube.com/@secretosdelavitalidad/videos",
+    "category": "Health & Longevity",
+    "language": "Spanish",
+    "country": "ES",
+    "enabled": true
+  },
+  {
+    "name": "Longevidad Descifrada",
+    "handle": "@longevidaddescifrada",
+    "channel_id": "UCmT0pe-q1x8SDRn8HX8xb-Q",
+    "url": "https://www.youtube.com/@longevidaddescifrada/videos",
+    "category": "Health & Longevity",
+    "language": "Spanish",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Dr. Álvaro Valdés",
+    "handle": "@besahoxha-n5j",
+    "channel_id": "UCAJJ-Yj5M906phDMrjp8_GA",
+    "url": "https://www.youtube.com/@besahoxha-n5j/videos",
+    "category": "Health & Longevity",
+    "language": "Spanish",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Potencia Eléctrica",
+    "handle": "@potenciaelectrica-v8k",
+    "channel_id": "UCXqXf0NMI69Peto0LDUCmkg",
+    "url": "https://www.youtube.com/@potenciaelectrica-v8k/videos",
+    "category": "Tech & AI",
+    "language": "Spanish",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "MENTE AJENA",
+    "handle": "@eldocumentaldelfuturo",
+    "channel_id": "UC4O2qs_Q1n0bciYfNh-PADQ",
+    "url": "https://www.youtube.com/@eldocumentaldelfuturo/videos",
+    "category": "Tech & AI",
+    "language": "Spanish",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "OJO AL FUTURO",
+    "handle": "@ojoalfuturo",
+    "channel_id": "UC2uHXtzgU68p89e2_L4OA7Q",
+    "url": "https://www.youtube.com/@ojoalfuturo/videos",
+    "category": "Tech & AI",
+    "language": "Spanish",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "DESPERTAR ESTOICO",
+    "handle": "@despertarestoico-2",
+    "channel_id": "UCDPsC9wVAs3Ji8AHu0uef_w",
+    "url": "https://www.youtube.com/@despertarestoico-2/videos",
+    "category": "Stoicism & Wisdom",
+    "language": "Spanish",
+    "country": "MX",
+    "enabled": true
+  },
+  {
+    "name": "HeNi Mundo Increíble",
+    "handle": "@henimundoincreible",
+    "channel_id": "UCOGRvV-B4ZU5qdoBExdo4cw",
+    "url": "https://www.youtube.com/@henimundoincreible/videos",
+    "category": "Tech & AI",
+    "language": "Spanish",
+    "country": "MX",
+    "enabled": true
   }
 ]
