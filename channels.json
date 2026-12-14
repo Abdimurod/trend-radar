@@ -4756,5 +4756,133 @@
     "language": "Spanish",
     "country": "",
     "enabled": true
+  },
+  {
+    "name": "Vein Foundry",
+    "handle": "@veinfoundry",
+    "category": "Micro-Niches",
+    "language": "English",
+    "country": "US",
+    "channel_id": "UCog10t7qCGy0jYznOkqRMZg"
+  },
+  {
+    "name": "StarCine AI",
+    "handle": "@starcineai",
+    "channel_id": "UCGR30bJCdUuLlETP_Kw3Mcw",
+    "url": "https://www.youtube.com/@starcineai/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "ILE ITAN YORUBA",
+    "handle": "@funmifolktales",
+    "channel_id": "UCfb5Wz_R8f5Mu-Fs6-0g4yw",
+    "url": "https://www.youtube.com/@funmifolktales/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "DOHA Studios",
+    "handle": "@dohastudios",
+    "channel_id": "UCMcab36SQkdj0eCblXB6pjw",
+    "url": "https://www.youtube.com/@dohastudios/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Alayotech",
+    "handle": "@alayotech",
+    "channel_id": "UCd0KXBQv72cExL6b4v6_pzw",
+    "url": "https://www.youtube.com/@alayotech/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Secret of Soul Love",
+    "handle": "@secretofsoullove",
+    "channel_id": "UCQRSfOktVm8rYEVHl3G-5SA",
+    "url": "https://www.youtube.com/@secretofsoullove/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "MX",
+    "enabled": true
+  },
+  {
+    "name": "History Hit Deutschland",
+    "handle": "@historyhitde",
+    "channel_id": "UCPtykl8L4AATiCDmE3Ye5Ow",
+    "url": "https://www.youtube.com/@historyhitde/videos",
+    "category": "Documentary / History",
+    "language": "German",
+    "country": "DE",
+    "enabled": true
+  },
+  {
+    "name": "Wunderkammer 2.0",
+    "handle": "@wunderkammer2.0",
+    "channel_id": "UCqykXZcCPbPNWXsgUrzvWsg",
+    "url": "https://www.youtube.com/@wunderkammer2.0/videos",
+    "category": "Mystery / UFO",
+    "language": "German",
+    "country": "DE",
+    "enabled": true
+  },
+  {
+    "name": "AI再検証【未解決事件3D検証】",
+    "handle": "@ai再捜査",
+    "channel_id": "UCOcClPnr72NwZxhUrvda9dw",
+    "url": "https://www.youtube.com/@ai再捜査/videos",
+    "category": "Gaming Lore & 3D Stories",
+    "language": "Japanese",
+    "country": "JP",
+    "enabled": true
+  },
+  {
+    "name": "La Historia Completa",
+    "handle": "@lahistoriacompletaes",
+    "channel_id": "UCiZ4RjXfieyNgmfiIb04q_g",
+    "url": "https://www.youtube.com/@lahistoriacompletaes/videos",
+    "category": "Military & Geopolitics",
+    "language": "Spanish",
+    "country": "ES",
+    "enabled": true
+  },
+  {
+    "name": "Rastros de la Humanidad",
+    "handle": "@rastrosdelahumanidad-yt",
+    "channel_id": "UCUKtYMaOL6ziPDYRGXhj5Mg",
+    "url": "https://www.youtube.com/@rastrosdelahumanidad-yt/videos",
+    "category": "Documentary / History",
+    "language": "Spanish",
+    "country": "BR",
+    "enabled": true
+  },
+  {
+    "name": "Razones del Pasado",
+    "handle": "@razonesdelpasado",
+    "channel_id": "UCJ88qfiQxSA8HfwfOLnYkhQ",
+    "url": "https://www.youtube.com/@razonesdelpasado/videos",
+    "category": "Military & Geopolitics",
+    "language": "Spanish",
+    "country": "ES",
+    "enabled": true
+  },
+  {
+    "name": "Consejo De Guerra",
+    "handle": "@consejodeguerra1",
+    "channel_id": "UCxDVq8HAcRxXwjVyF4KrqoA",
+    "url": "https://www.youtube.com/@consejodeguerra1/videos",
+    "category": "Military & Geopolitics",
+    "language": "Spanish",
+    "country": "CO",
+    "enabled": true
   }
 ]
