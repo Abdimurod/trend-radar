@@ -2198,12 +2198,71 @@
       btn.addEventListener("click", () => switchTab(btn.dataset.tab));
     });
 
+    function renderNicheFocusBanner(catName) {
+      const banner = document.getElementById("nicheFocusBanner");
+      const metaEl = document.getElementById("resultsMeta");
+      if (!banner) return;
+      banner.style.display = "flex";
+      const isEng = state.language === "English";
+      const isMon = !!state.monetizedOnly;
+      const isLong = state.preset === "long8";
+      banner.innerHTML = `
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <button class="pill-btn active" id="btnBackToNiches" type="button" style="font-weight:700;">← Back to Niche Finder</button>
+          <span class="filter-dot dot-live"></span>
+          <strong style="font-size:0.95rem;">Niche: ${escapeHtml(catName)}</strong>
+          <span style="color:var(--muted);font-size:0.82rem;">${metaEl ? escapeHtml(metaEl.textContent) : ""}</span>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <button class="pill-btn ${isEng ? "active" : ""}" id="btnFocusEng" type="button">${isEng ? "✓ English Only" : "English Only"}</button>
+          <button class="pill-btn ${isMon ? "active" : ""}" id="btnFocusMon" type="button">${isMon ? "✓ $ Monetized" : "$ Monetized"}</button>
+          <button class="pill-btn ${isLong ? "active" : ""}" id="btnFocusLong" type="button">${isLong ? "✓ 8+ Min" : "8+ Min"}</button>
+          <button class="pill-btn" id="btnClearNicheFocus" type="button">Show All Niches</button>
+        </div>
+      `;
+      document.getElementById("btnBackToNiches")?.addEventListener("click", () => {
+        switchTab("niches");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      document.getElementById("btnFocusEng")?.addEventListener("click", () => {
+        state.language = state.language === "English" ? "All" : "English";
+        setActive("#langPills", "lang", state.language);
+        renderVideos();
+        renderNicheFocusBanner(catName);
+      });
+      document.getElementById("btnFocusMon")?.addEventListener("click", () => {
+        state.monetizedOnly = !state.monetizedOnly;
+        document.getElementById("btnMonetizedOnly")?.classList.toggle("active", state.monetizedOnly);
+        renderVideos();
+        renderNicheFocusBanner(catName);
+      });
+      document.getElementById("btnFocusLong")?.addEventListener("click", () => {
+        state.preset = state.preset === "long8" ? "all" : "long8";
+        setActive("#nichePresetPills", "preset", state.preset);
+        renderVideos();
+        renderNicheFocusBanner(catName);
+      });
+      document.getElementById("btnClearNicheFocus")?.addEventListener("click", () => {
+        state.category = "All";
+        setActive("#categoryPills", "cat", "All");
+        banner.style.display = "none";
+        renderVideos();
+      });
+    }
+
     function focusNicheFromIntel(catName) {
       state.category = catName;
       state.window = "all";
       state.tier = "all";
       state.preset = "all";
       state.monetizedOnly = false;
+      const hasEng = (state.data?.videos || []).some(
+        (v) => v.category === catName && (v.language || "English") === "English"
+      );
+      if (state.language === "All" && hasEng) {
+        state.language = "English";
+        setActive("#langPills", "lang", "English");
+      }
       setActive("#categoryPills", "cat", catName);
       setActive("#windowPills", "window", "all");
       setActive("#tierPills", "tier", "all");
@@ -2212,30 +2271,8 @@
       document.querySelectorAll(".quick-btn").forEach((b) => b.classList.remove("active"));
       switchTab("videos");
       renderVideos();
-      const banner = document.getElementById("nicheFocusBanner");
-      const metaEl = document.getElementById("resultsMeta");
-      if (banner) {
-        banner.style.display = "flex";
-        banner.innerHTML = `
-          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-            <span class="filter-dot dot-live"></span>
-            <strong style="font-size:0.95rem;color:#fff;">Selected Niche: ${escapeHtml(catName)}</strong>
-            <span style="color:#94a3b8;font-size:0.82rem;">${metaEl ? escapeHtml(metaEl.textContent) : ""}</span>
-          </div>
-          <div style="display:flex;gap:8px;align-items:center;">
-            <button class="pill-btn" id="btnBackToNiches" type="button">← Niche Finder</button>
-            <button class="pill-btn" id="btnClearNicheFocus" type="button">Show All Niches</button>
-          </div>
-        `;
-        document.getElementById("btnBackToNiches")?.addEventListener("click", () => switchTab("niches"));
-        document.getElementById("btnClearNicheFocus")?.addEventListener("click", () => {
-          state.category = "All";
-          setActive("#categoryPills", "cat", "All");
-          banner.style.display = "none";
-          renderVideos();
-        });
-        banner.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
+      renderNicheFocusBanner(catName);
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function renderNicheIntel() {
