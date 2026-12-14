@@ -3533,7 +3533,7 @@
               <div style="font-size:0.76rem;color:var(--muted);background:rgba(148,163,184,0.08);border:1px solid var(--border);border-radius:8px;padding:8px 10px;margin-bottom:10px;line-height:1.4;">
                 ✅ <strong>${r.new_ch_pct}%</strong> of top channels are under 6 months old · <strong>${r.room_pct}%</strong> have no 1M+ giants · Demand <strong>${r.demand_score}/100</strong>
               </div>
-              <button class="pill-btn active" type="button" style="width:100%;" onclick="switchTab('intel'); const ni=document.getElementById('nicheAuditInput'); if(ni){ni.value='${escapeHtml(r.niche_query)}';} document.getElementById('btnNicheAudit')?.click(); window.scrollTo({top:0,behavior:'smooth'});">🔍 Open Full 50-Video Audit</button>
+              <button class="pill-btn active" type="button" style="width:100%;" onclick="switchTab('niches'); const ni=document.getElementById('nicheAnalyzerInput'); if(ni){ni.value='${escapeHtml(r.niche_query)}';} document.getElementById('btnAnalyzeNiche')?.click(); window.scrollTo({top:0,behavior:'smooth'});">🔍 Open Full 50-Video Audit</button>
             </div>
           </article>`;
         }).join("");
@@ -3589,7 +3589,7 @@
                 <div style="color:#4ade80;font-weight:600;margin-bottom:4px;">Ready Video Ideas:</div>
                 ${(n.ideas || []).map(i => `<div style="margin-bottom:3px;">• ${escapeHtml(i)}</div>`).join("")}
               </div>
-              <button class="pill-btn active" type="button" onclick="switchTab('intel'); const ni=document.getElementById('nicheAuditInput'); if(ni){ni.value='${escapeHtml(n.search_query)}';} document.getElementById('btnNicheAudit')?.click();">🔍 Live Audit This Niche</button>
+              <button class="pill-btn active" type="button" onclick="switchTab('niches'); const ni=document.getElementById('nicheAnalyzerInput'); if(ni){ni.value='${escapeHtml(n.search_query)}';} document.getElementById('btnAnalyzeNiche')?.click(); window.scrollTo({top:0,behavior:'smooth'});">🔍 Live Audit This Niche</button>
             </div>
           </article>`).join("");
       }
