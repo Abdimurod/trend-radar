@@ -1154,6 +1154,131 @@
       z-index: 20 !important;
       transition: none !important;
     }
+
+    .app-shell {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (min-width: 960px) {
+      .app-shell {
+        grid-template-columns: 215px minmax(0, 1fr);
+      }
+      .sidebar-nav {
+        position: sticky;
+        top: 16px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 12px;
+      }
+      .main-nav {
+        display: flex !important;
+        flex-direction: column;
+        background: transparent !important;
+        border: 0 !important;
+        padding: 0 !important;
+        margin-bottom: 12px !important;
+      }
+      .nav-tab {
+        text-align: left;
+        width: 100%;
+      }
+    }
+
+    .sidebar-section-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin: 12px 6px 6px;
+    }
+
+    .sidebar-shortcuts {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    @media (max-width: 959px) {
+      .sidebar-extra { display: none; }
+    }
+
+    .ch-card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 480px), 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .ch-showcase {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .ch-showcase-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .ch-outlier-box {
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(20, 184, 166, 0.35);
+      background: rgba(20, 184, 166, 0.08);
+      text-align: center;
+      min-width: 88px;
+    }
+
+    .ch-showcase-body {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 560px) {
+      .ch-showcase-body {
+        grid-template-columns: 1fr 1.15fr;
+      }
+    }
+
+    .ch-kv-box {
+      background: rgba(139, 146, 165, 0.06);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.8rem;
+    }
+
+    .ch-kv-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .ch-spark-box {
+      background: rgba(139, 146, 165, 0.06);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
   </style>
 </head>
 <body class="light-theme">
@@ -1201,11 +1326,24 @@
       </div>
     </header>
 
-    <nav class="main-nav" id="mainNavTabs">
-      <button class="nav-tab active" data-tab="niches" type="button">🎯 Niche Finder</button>
-      <button class="nav-tab" data-tab="videos" type="button">🎬 Viral Videos</button>
-      <button class="nav-tab" data-tab="channels" type="button">📊 Channels</button>
-    </nav>
+    <div class="app-shell">
+      <aside class="sidebar-nav">
+        <nav class="main-nav" id="mainNavTabs">
+          <button class="nav-tab active" data-tab="niches" type="button">🎯 Niche Finder</button>
+          <button class="nav-tab" data-tab="channels" type="button">📊 Channel Finder</button>
+          <button class="nav-tab" data-tab="videos" type="button">🎬 Viral Videos</button>
+        </nav>
+        <div class="sidebar-extra">
+          <div class="sidebar-section-label">Quick Filters</div>
+          <div class="sidebar-shortcuts">
+            <button class="pill-btn" onclick="switchTab('videos'); applyQuick('best');" type="button">✨ Top Picks</button>
+            <button class="pill-btn" onclick="switchTab('videos'); document.querySelector('[data-preset=fresh20]')?.click();" type="button">🌱 Fresh (≤20 Vids)</button>
+            <button class="pill-btn" onclick="switchTab('videos'); document.querySelector('[data-preset=long8]')?.click();" type="button">⏱️ 8+ Min Long</button>
+            <button class="pill-btn" onclick="switchTab('channels'); document.getElementById('btnChMonetized')?.click();" type="button">💵 Monetized Ch</button>
+          </div>
+        </div>
+      </aside>
+      <div class="app-main">
 
     <div id="tab-videos" class="tab-panel">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
@@ -1338,7 +1476,8 @@
         <input type="search" id="chSearchInput" placeholder="Search channel name or @handle..." />
         <button class="pill-btn pill-live" id="btnChMonetized" type="button">$ Monetized Only</button>
         <div class="view-toggle" id="chGroupPills">
-          <button class="pill-btn active" data-chg="category" type="button">By Category</button>
+          <button class="pill-btn active" data-chg="cards" type="button">Channel Cards</button>
+          <button class="pill-btn" data-chg="category" type="button">By Category</button>
           <button class="pill-btn" data-chg="language" type="button">By Language</button>
           <button class="pill-btn" data-chg="flat" type="button">All List</button>
         </div>
@@ -1353,6 +1492,8 @@
       </div>
     </section>
     <div id="channelsContainer"></div>
+    </div>
+      </div>
     </div>
   </div>
 
@@ -1457,8 +1598,87 @@
       category: "All",
       language: "All",
       monetizedOnly: false,
-      groupBy: "category",
+      groupBy: "cards",
     };
+
+    function buildSparklineSvg(vids) {
+      if (!vids || vids.length < 2) {
+        return `<div style="color:var(--muted);font-size:0.75rem;padding:20px 0;text-align:center;">Not enough videos for chart</div>`;
+      }
+      const ordered = [...vids].sort((a, b) => (b.age_days ?? 0) - (a.age_days ?? 0)).slice(-12);
+      const vals = ordered.map((v) => v.view_count || 0);
+      const maxV = Math.max(1, ...vals);
+      const w = 240, h = 72, pad = 6;
+      const pts = vals.map((val, i) => {
+        const x = pad + (i / Math.max(1, vals.length - 1)) * (w - pad * 2);
+        const y = h - pad - (val / maxV) * (h - pad * 2);
+        return `${x.toFixed(1)},${y.toFixed(1)}`;
+      });
+      const area = `${pad},${h - pad} ${pts.join(" ")} ${w - pad},${h - pad}`;
+      const peak = Math.max(...vals);
+      return `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+          <span style="font-size:0.7rem;font-weight:700;color:var(--muted);text-transform:uppercase;">Video Growth</span>
+          <span style="font-size:0.74rem;font-weight:700;color:#14b8a6;">Peak ${fmtNum(peak)}</span>
+        </div>
+        <svg viewBox="0 0 ${w} ${h}" style="width:100%;height:72px;display:block;">
+          <polygon points="${area}" fill="rgba(20,184,166,0.16)" />
+          <polyline points="${pts.join(" ")}" fill="none" stroke="#14b8a6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <div style="display:flex;justify-content:space-between;font-size:0.68rem;color:var(--muted);margin-top:2px;">
+          <span>${ordered.length} recent videos</span>
+          <span>Latest: ${fmtNum(vals[vals.length - 1])}</span>
+        </div>`;
+    }
+
+    function renderChannelShowcaseCard(c, chVids) {
+      const topV = [...chVids].sort((a, b) => (b.view_count || 0) - (a.view_count || 0))[0];
+      const maxMult = topV ? topV.multiplier : 0;
+      const avgDur = chVids.length ? Math.round(chVids.reduce((s, v) => s + (v.duration || 0), 0) / chVids.length) : 0;
+      const chUrl = c.channel_id ? `https://www.youtube.com/channel/${escapeHtml(c.channel_id)}` : `https://www.youtube.com/${escapeHtml(c.handle || "")}`;
+      const monPill = c.monetization === "monetized"
+        ? `<span class="cat-tag" style="color:#14b8a6;border-color:rgba(20,184,166,0.45)">$ Monetized</span>`
+        : c.monetization === "growing"
+          ? `<span class="cat-tag">&lt;1K Subs</span>`
+          : `<span class="cat-tag" style="color:#f59e0b">No Ads</span>`;
+      return `
+        <div class="ch-showcase">
+          <div class="ch-showcase-head">
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <a href="${chUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--text);text-decoration:none;font-weight:800;font-size:1.08rem;">${escapeHtml(c.name)}</a>
+                <span style="color:var(--muted);font-size:0.8rem;">${escapeHtml(c.handle)}</span>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
+                <span class="cat-tag">${c.subscriber_count != null ? fmtNum(c.subscriber_count) + " subs" : "-"}</span>
+                ${monPill}
+                <span class="cat-tag">${escapeHtml(c.language || "English")}</span>
+                <span class="cat-tag">${escapeHtml(c.category)}</span>
+              </div>
+            </div>
+            <div class="ch-outlier-box">
+              <div style="font-size:0.65rem;font-weight:700;color:var(--muted);letter-spacing:0.06em;">OUTLIER</div>
+              <div style="font-size:1.15rem;font-weight:800;color:#14b8a6;">${maxMult ? maxMult.toFixed(0) + "x" : "-"}</div>
+            </div>
+          </div>
+          <div class="ch-showcase-body">
+            <div class="ch-kv-box">
+              <div class="ch-kv-row"><span style="color:var(--muted);">Channel age</span><strong>${c.channel_age_days != null ? fmtAge(c.channel_age_days) : "-"}</strong></div>
+              <div class="ch-kv-row"><span style="color:var(--muted);">Videos</span><strong>${c.video_count || 0}</strong></div>
+              <div class="ch-kv-row"><span style="color:var(--muted);">Median views</span><strong>${fmtNum(c.median_views)}</strong></div>
+              <div class="ch-kv-row"><span style="color:var(--muted);">Top video</span><strong>${topV ? fmtNum(topV.view_count) : "-"}</strong></div>
+              <div class="ch-kv-row"><span style="color:var(--muted);">Avg. length</span><strong>${fmtDuration(avgDur)}</strong></div>
+            </div>
+            <div class="ch-spark-box">
+              ${buildSparklineSvg(chVids)}
+              <div style="display:flex;gap:6px;margin-top:8px;">
+                <button class="pill-btn" data-open-ch-vids="${escapeHtml(c.name)}" type="button" style="flex:1;font-size:0.74rem;">View Videos</button>
+                <button class="pill-btn" data-analyze-ch="${escapeHtml(chUrl)}" type="button" style="flex:1;font-size:0.74rem;">Analyze</button>
+              </div>
+            </div>
+          </div>
+        </div>`;
+    }
 
     function renderChannelRow(c) {
       const statusHtml =
@@ -1556,6 +1776,38 @@
 
       if (!filtered.length) {
         container.innerHTML = `<div class="empty">No channels match your filters.</div>`;
+        return;
+      }
+
+      if (chState.groupBy === "cards") {
+        const vidsByCh = new Map();
+        for (const v of (state.data?.videos || [])) {
+          if (!vidsByCh.has(v.channel_id)) vidsByCh.set(v.channel_id, []);
+          vidsByCh.get(v.channel_id).push(v);
+        }
+        const sortedCards = [...filtered].sort((a, b) => {
+          const ma = Math.max(0, ...(vidsByCh.get(a.channel_id) || []).map((v) => v.multiplier || 0));
+          const mb = Math.max(0, ...(vidsByCh.get(b.channel_id) || []).map((v) => v.multiplier || 0));
+          return mb - ma;
+        });
+        container.innerHTML = `<div class="ch-card-grid">${sortedCards.slice(0, 60).map((c) => renderChannelShowcaseCard(c, vidsByCh.get(c.channel_id) || [])).join("")}</div>`;
+        container.querySelectorAll("[data-open-ch-vids]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.search = btn.dataset.openChVids;
+            const si = document.getElementById("searchInput");
+            if (si) si.value = state.search;
+            switchTab("videos");
+            renderVideos();
+          });
+        });
+        container.querySelectorAll("[data-analyze-ch]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const si = document.getElementById("searchInput");
+            if (si) si.value = btn.dataset.analyzeCh;
+            switchTab("videos");
+            runUrlAnalysis(btn.dataset.analyzeCh);
+          });
+        });
         return;
       }
 
