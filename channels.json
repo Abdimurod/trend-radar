@@ -3176,5 +3176,175 @@
     "language": "English",
     "country": "",
     "enabled": true
+  },
+  {
+    "name": "rumiverse",
+    "handle": "@rumiverse_77",
+    "channel_id": "UC32xfR8dOAMI_7o4T4uBIVg",
+    "url": "https://www.youtube.com/@rumiverse_77/videos",
+    "category": "Micro-Niches",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Talesbybryan",
+    "handle": "@talesbybryan",
+    "channel_id": "UCAjuOp7rP-JGZUWXLWpC9lQ",
+    "url": "https://www.youtube.com/@talesbybryan/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Zuriwood Studios",
+    "handle": "@zuriwoodstudios",
+    "channel_id": "UCq6Ze9e93S6xVuaYUhFgu1Q",
+    "url": "https://www.youtube.com/@zuriwoodstudios/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Obsidian Grace",
+    "handle": "@obsidiangrace-e2z",
+    "channel_id": "UC580HlkKXrNb30vzNTk4bGA",
+    "url": "https://www.youtube.com/@obsidiangrace-e2z/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "SoulVantan",
+    "handle": "@soulvanta-q2v",
+    "channel_id": "UCEwFVPws9Vkb4W0qkT3ICrg",
+    "url": "https://www.youtube.com/@soulvanta-q2v/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Caught In The Act",
+    "handle": "@caughtintheact-1",
+    "channel_id": "UCrMNSQwUQ-EnOhWbWojgI_g",
+    "url": "https://www.youtube.com/@caughtintheact-1/videos",
+    "category": "True Crime",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Abysses",
+    "handle": "@abyssesocean",
+    "channel_id": "UCXkc0D6wYYHgNpf9Jkj17sg",
+    "url": "https://www.youtube.com/@abyssesocean/videos",
+    "category": "Science & Space",
+    "language": "French",
+    "country": "FR",
+    "enabled": true
+  },
+  {
+    "name": "Historique !",
+    "handle": "@historique_tv",
+    "channel_id": "UCYaQGVVtHnw_X-fCXinN7Sw",
+    "url": "https://www.youtube.com/@historique_tv/videos",
+    "category": "Military & Geopolitics",
+    "language": "French",
+    "country": "FR",
+    "enabled": true
+  },
+  {
+    "name": "À la Seconde Près",
+    "handle": "@alasecondepres",
+    "channel_id": "UCuoBQoNs9wP5TOwhk4tYWwA",
+    "url": "https://www.youtube.com/@alasecondepres/videos",
+    "category": "Disasters",
+    "language": "French",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "DDR Geheimnisse",
+    "handle": "@ddrgeheimnisse",
+    "channel_id": "UCRFgtTASavixjW38W8FgyXA",
+    "url": "https://www.youtube.com/@ddrgeheimnisse/videos",
+    "category": "Disasters",
+    "language": "German",
+    "country": "DE",
+    "enabled": true
+  },
+  {
+    "name": "Historia Oculta Latinoamerica",
+    "handle": "@lahistoriaocultanew",
+    "channel_id": "UCrpsC3fc-ebL04UfReyXW5Q",
+    "url": "https://www.youtube.com/@lahistoriaocultanew/videos",
+    "category": "Documentary / History",
+    "language": "Spanish",
+    "country": "MX",
+    "enabled": true
+  },
+  {
+    "name": "Olvido Absoluto",
+    "handle": "@olvidoabsoluto",
+    "channel_id": "UCDISkF-IUvTbECOaO7vANeg",
+    "url": "https://www.youtube.com/@olvidoabsoluto/videos",
+    "category": "Documentary / History",
+    "language": "Spanish",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Hstoria Oculta con Carlos",
+    "handle": "@hstoriaocultaconcarlos",
+    "channel_id": "UC4_XRzW5C4mAOP3xGNQzu3w",
+    "url": "https://www.youtube.com/@hstoriaocultaconcarlos/videos",
+    "category": "Documentary / History",
+    "language": "Spanish",
+    "country": "ES",
+    "enabled": true
+  },
+  {
+    "name": "El Origen",
+    "handle": "@elorigen-h2t",
+    "channel_id": "UCQs5Cozg8Ssj6T04oSQFOUA",
+    "url": "https://www.youtube.com/@elorigen-h2t/videos",
+    "category": "Finance & Business",
+    "language": "Spanish",
+    "country": "ES",
+    "enabled": true
+  },
+  {
+    "name": "Aguja y Neón",
+    "handle": "@agujayneon",
+    "channel_id": "UC3e7Lu66Xu6X0JMcGrelHrQ",
+    "url": "https://www.youtube.com/@agujayneon/videos",
+    "category": "Documentary / History",
+    "language": "Spanish",
+    "country": "ES",
+    "enabled": true
+  },
+  {
+    "name": "Planeta Diferente TV",
+    "handle": "@planetadiferentetv",
+    "channel_id": "UCGbJ2s_h6hMs3X6KhgKHuOw",
+    "url": "https://www.youtube.com/@planetadiferentetv/videos",
+    "category": "Disasters & Survival",
+    "language": "Spanish",
+    "country": "ES",
+    "enabled": true
+  },
+  {
+    "name": "Relieve Ibérico",
+    "handle": "@relieveiberico",
+    "channel_id": "UCc6eR6JRairx-RHBKrbSoig",
+    "url": "https://www.youtube.com/@relieveiberico/videos",
+    "category": "Documentary / History",
+    "language": "Spanish",
+    "country": "ES",
+    "enabled": true
   }
 ]
