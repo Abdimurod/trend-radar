@@ -1913,12 +1913,18 @@
           ${(() => {
             const top3 = [...chVids].sort((a, b) => (b.view_count || 0) - (a.view_count || 0)).slice(0, 3);
             if (!top3.length) return "";
-            return `<div style="display:flex;flex-direction:column;gap:5px;margin-top:8px;">` + top3.map((tv, idx) => `
-              <a href="${escapeHtml(tv.url || ('https://www.youtube.com/watch?v=' + tv.id))}" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;gap:8px;padding:5px 7px;border-radius:7px;background:rgba(148,163,184,0.08);border:1px solid var(--border);color:var(--text);text-decoration:none;font-size:0.75rem;line-height:1.25;" title="${escapeHtml(tv.title || '')}">
-                <img src="${escapeHtml(tv.thumbnail || ('https://i.ytimg.com/vi/' + tv.id + '/mqdefault.jpg'))}" alt="" loading="lazy" style="width:56px;height:32px;object-fit:cover;border-radius:5px;flex-shrink:0;border:1px solid var(--border);" />
-                <span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"><strong style="color:#16a34a;">#${idx + 1}</strong> ${escapeHtml(tv.title || '')}</span>
-                <span style="color:var(--muted);font-weight:700;font-size:0.72rem;flex-shrink:0;">${fmtNum(tv.view_count)}</span>
-              </a>`).join("") + `</div>`;
+            return `<div style="display:flex;flex-direction:column;gap:5px;margin-top:8px;">` + top3.map((tv, idx) => {
+              const vUrl = tv.url || ('https://www.youtube.com/watch?v=' + tv.id);
+              return `
+              <div style="display:flex;align-items:center;gap:6px;padding:5px 7px;border-radius:7px;background:rgba(148,163,184,0.08);border:1px solid var(--border);font-size:0.75rem;line-height:1.25;">
+                <a href="${escapeHtml(vUrl)}" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;gap:8px;flex:1;min-width:0;color:var(--text);text-decoration:none;" title="${escapeHtml(tv.title || '')}">
+                  <img src="${escapeHtml(tv.thumbnail || ('https://i.ytimg.com/vi/' + tv.id + '/mqdefault.jpg'))}" alt="" loading="lazy" style="width:56px;height:32px;object-fit:cover;border-radius:5px;flex-shrink:0;border:1px solid var(--border);" />
+                  <span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"><strong style="color:#16a34a;">#${idx + 1}</strong> ${escapeHtml(tv.title || '')}</span>
+                  <span style="color:var(--muted);font-weight:700;font-size:0.72rem;flex-shrink:0;">${fmtNum(tv.view_count)}</span>
+                </a>
+                <button class="pill-btn" type="button" style="padding:2px 6px;font-size:0.7rem;flex-shrink:0;" title="Analyze this video" onclick="const csi=document.getElementById('chSearchInput'); if(csi){csi.value='${escapeHtml(vUrl)}';} runUrlAnalysis('${escapeHtml(vUrl)}','chUrlAnalysisBox'); window.scrollTo({top:0,behavior:'smooth'});">🧬</button>
+              </div>`;
+            }).join("") + `</div>`;
           })()}
         </div>`;
     }
