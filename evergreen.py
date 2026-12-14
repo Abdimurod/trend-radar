@@ -14,6 +14,18 @@ BASE_DIR = Path(__file__).resolve().parent
 OUT_PATH = BASE_DIR / "evergreen_data.json"
 
 EVERGREEN_QUERIES = [
+    ("Open / Any Niche", "explained in 15 minutes", "Modern 2.5D + Motion Graphics"),
+    ("Open / Any Niche", "what happens if documentary", "3D Simulation + 4K AI Visuals"),
+    ("Open / Any Niche", "full documentary untold story", "4K AI Cinema + 2.5D Parallax"),
+    ("Open / Any Niche", "how it actually works explained", "3D Cutaway + Clean Animation"),
+    ("Survival & Expeditions", "survived alone true story documentary", "4K Cinematic AI + Map Route"),
+    ("Nature & Wildlife", "evolution animals documentary full", "Photoreal 2.5D + Time-Jump"),
+    ("Human Body & Health", "what happens to your body explained", "3D Anatomy + Clean Motion"),
+    ("Architecture & Megaprojects", "abandoned megaproject engineering failure", "3D Blueprint + 2.5D Parallax"),
+    ("Brand & Object Origins", "how this brand took over the world", "Motion Graphics + Archival"),
+    ("Geography & Borders", "weirdest border geography explained map", "3D Map Route + Data Viz"),
+    ("Tech & Internet History", "rise and fall internet tech documentary", "Evidence-Board + Screen Motion"),
+    ("Philosophy & Wisdom", "stoicism philosophy life lessons explained", "Minimalist Cinematic AI"),
     ("Disasters", "worst engineering disaster documentary", "2.5D Parallax + 3D Blueprint"),
     ("Disasters", "aviation plane crash documentary full", "3D Flight Path + Evidence-Board"),
     ("Documentary / History", "ancient civilization mystery documentary", "4K AI Cinema + 2.5D Parallax"),
@@ -59,7 +71,7 @@ def main() -> int:
 
     now_utc = datetime.now(timezone.utc)
     published_before = (now_utc - timedelta(days=365 * 3)).strftime("%Y-%m-%dT%H:%M:%SZ")
-    published_after = (now_utc - timedelta(days=365 * 15)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    published_after = (now_utc - timedelta(days=365 * 20)).strftime("%Y-%m-%dT%H:%M:%SZ")
 
     seen_ids: set[str] = set()
     candidates: list[tuple[str, str, str]] = []  # (vid_id, category, remake_fmt)
@@ -72,7 +84,7 @@ def main() -> int:
                     "part": "snippet",
                     "type": "video",
                     "order": "viewCount",
-                    "maxResults": "10",
+                    "maxResults": "25",
                     "publishedAfter": published_after,
                     "publishedBefore": published_before,
                     "q": q,
