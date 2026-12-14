@@ -5102,5 +5102,55 @@
     "language": "Spanish",
     "country": "",
     "enabled": true
+  },
+  {
+    "name": "The Vegas Fallout",
+    "handle": "@thevegasfallout",
+    "channel_id": "UCeagmIWmkpdLQ8uw1qCArow",
+    "url": "https://www.youtube.com/@thevegasfallout/videos",
+    "category": "Business Collapses",
+    "language": "English",
+    "country": "BR",
+    "enabled": true
+  },
+  {
+    "name": "Monaco Soul Love Stories",
+    "handle": "@monaco-soul-stories",
+    "channel_id": "UCLEYjAjtmKZgjfEZvNGLmSw",
+    "url": "https://www.youtube.com/@monaco-soul-stories/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "CA",
+    "enabled": true
+  },
+  {
+    "name": "The Silent Verdict",
+    "handle": "@thesilentverdict68",
+    "channel_id": "UCHp8b0gLsh1SN53eXanaOlw",
+    "url": "https://www.youtube.com/@thesilentverdict68/videos",
+    "category": "Bodycam",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "John promo ",
+    "handle": "@jhonpromo12",
+    "channel_id": "UCVeTa3Okxq5jCzpAE_yeBjA",
+    "url": "https://www.youtube.com/@jhonpromo12/videos",
+    "category": "AI Drama",
+    "language": "French",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "RELATOS CRIMINALES",
+    "handle": "@relatocriminales",
+    "channel_id": "UCfcmItDi5gH-xLb5eNtxdkw",
+    "url": "https://www.youtube.com/@relatocriminales/videos",
+    "category": "True Crime",
+    "language": "Spanish",
+    "country": "MX",
+    "enabled": true
   }
 ]
