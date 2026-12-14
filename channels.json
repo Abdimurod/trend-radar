@@ -4556,5 +4556,205 @@
     "language": "Spanish",
     "country": "",
     "enabled": true
+  },
+  {
+    "name": "Code Blue Files",
+    "handle": "@codebluefiles",
+    "channel_id": "UC1vPqm0U7SlqoHHy0V1CLeg",
+    "url": "https://www.youtube.com/@codebluefiles/videos",
+    "category": "Bodycam",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Hidden Worth",
+    "handle": "@hiddenworthyoutube",
+    "channel_id": "UCOmHc2IVNGG-wZVowhm0SEw",
+    "url": "https://www.youtube.com/@hiddenworthyoutube/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "DE",
+    "enabled": true
+  },
+  {
+    "name": "CIVILDETECTIVE",
+    "handle": "@civildetective",
+    "channel_id": "UCMx2SGcXHp4FrNe5BOmHfwA",
+    "url": "https://www.youtube.com/@civildetective/videos",
+    "category": "Finance & Business",
+    "language": "English",
+    "country": "NL",
+    "enabled": true
+  },
+  {
+    "name": "AksLegacy",
+    "handle": "@akslegacy",
+    "channel_id": "UCdTBTb8_S0gEdDl_8P2NWhA",
+    "url": "https://www.youtube.com/@akslegacy/videos",
+    "category": "Micro-Niches",
+    "language": "German",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "DOKU ÜBER |",
+    "handle": "@dokuueber",
+    "channel_id": "UCiiAyI3BUHDWR9aRSttj6Sg",
+    "url": "https://www.youtube.com/@dokuueber/videos",
+    "category": "Micro-Niches",
+    "language": "German",
+    "country": "DE",
+    "enabled": true
+  },
+  {
+    "name": "Letzter Rückweg",
+    "handle": "@letzter_ruckweg",
+    "channel_id": "UCPeEJtfNTOC8sdh-nuYxcgw",
+    "url": "https://www.youtube.com/@letzter_ruckweg/videos",
+    "category": "Micro-Niches",
+    "language": "German",
+    "country": "DE",
+    "enabled": true
+  },
+  {
+    "name": "Schatten der Oberschicht",
+    "handle": "@schattenderoberschicht",
+    "channel_id": "UCEcvSNPB75nxtxedotPn-_g",
+    "url": "https://www.youtube.com/@schattenderoberschicht/videos",
+    "category": "Micro-Niches",
+    "language": "German",
+    "country": "DE",
+    "enabled": true
+  },
+  {
+    "name": "L'Italia Costruita a Mano",
+    "handle": "@italiacostruita",
+    "channel_id": "UCiEDYsO6xcoSRV4v8F8EjdQ",
+    "url": "https://www.youtube.com/@italiacostruita/videos",
+    "category": "Documentary / History",
+    "language": "Italian",
+    "country": "IT",
+    "enabled": true
+  },
+  {
+    "name": "Así Se Vivía",
+    "handle": "@asivivianmx",
+    "channel_id": "UC68HgmjOZn_yaFpxKPdwhNw",
+    "url": "https://www.youtube.com/@asivivianmx/videos",
+    "category": "Documentary / History",
+    "language": "Spanish",
+    "country": "MX",
+    "enabled": true
+  },
+  {
+    "name": "DentrodelAceroYT",
+    "handle": "@dentrodelacero7",
+    "channel_id": "UC2JpbXgDWScA_-NYXB9h_Vg",
+    "url": "https://www.youtube.com/@dentrodelacero7/videos",
+    "category": "Documentary / History",
+    "language": "Spanish",
+    "country": "ES",
+    "enabled": true
+  },
+  {
+    "name": "Café y Fe con Daniel",
+    "handle": "@cafe-y-fe-con-daniel",
+    "channel_id": "UC261HKwlclLW66ZG0koZYCQ",
+    "url": "https://www.youtube.com/@cafe-y-fe-con-daniel/videos",
+    "category": "Documentary / History",
+    "language": "Spanish",
+    "country": "BR",
+    "enabled": true
+  },
+  {
+    "name": "Mørketal",
+    "handle": "@moerketal",
+    "channel_id": "UCrCevFsFK6i-wJS9HhQnhWw",
+    "url": "https://www.youtube.com/@moerketal/videos",
+    "category": "Documentary / History",
+    "language": "Danish",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Vergeten Sterren",
+    "handle": "@vergetensterren",
+    "channel_id": "UCX-Vq7aRp5aR2MxvdD4qr6w",
+    "url": "https://www.youtube.com/@vergetensterren/videos",
+    "category": "Documentary / History",
+    "language": "Dutch",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Thriveton Studios",
+    "handle": "@stonechannelofficial",
+    "channel_id": "UCXmi5MSzjLcTLW2TmAxbnwA",
+    "url": "https://www.youtube.com/@stonechannelofficial/videos",
+    "category": "Disasters & Survival",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Piston TV",
+    "handle": "@pistonttv4k",
+    "channel_id": "UC8Qfgv0uLScIH_VIItlYdwA",
+    "url": "https://www.youtube.com/@pistonttv4k/videos",
+    "category": "Disasters",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Hardy Humans",
+    "handle": "@hardyhumans",
+    "channel_id": "UCxBUAJj39JCIQrkjWF--YcQ",
+    "url": "https://www.youtube.com/@hardyhumans/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "English",
+    "country": "IT",
+    "enabled": true
+  },
+  {
+    "name": "Motorcycle Origins Française",
+    "handle": "@motorcycleoriginsfrancaise",
+    "channel_id": "UCHiSa3oL2V5C5GVmL2v49eg",
+    "url": "https://www.youtube.com/@motorcycleoriginsfrancaise/videos",
+    "category": "Micro-Niches",
+    "language": "French",
+    "country": "LU",
+    "enabled": true
+  },
+  {
+    "name": "Coups de Légende",
+    "handle": "@coupsdelegende",
+    "channel_id": "UCSXUG_zbuh-7ByrfCZVB4Jg",
+    "url": "https://www.youtube.com/@coupsdelegende/videos",
+    "category": "Micro-Niches",
+    "language": "French",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "지식챔프",
+    "handle": "@지식챔프",
+    "channel_id": "UCGYocB46gJC6Q4XvD4WfrfQ",
+    "url": "https://www.youtube.com/@지식챔프/videos",
+    "category": "Documentary / History",
+    "language": "Korean",
+    "country": "KR",
+    "enabled": true
+  },
+  {
+    "name": "Curiosidades para Dormir",
+    "handle": "@curiosidadesparadormir1",
+    "channel_id": "UCfc8ENR5DCY76rZ-UrRtR5A",
+    "url": "https://www.youtube.com/@curiosidadesparadormir1/videos",
+    "category": "Human History",
+    "language": "Spanish",
+    "country": "",
+    "enabled": true
   }
 ]
