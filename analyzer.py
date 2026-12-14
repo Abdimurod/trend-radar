@@ -111,8 +111,9 @@ def _demand_competition_audit(topic_query: str) -> dict[str, Any]:
             {
                 "part": "snippet",
                 "type": "video",
-                "order": "viewCount",
-                "maxResults": "20",
+                "videoDuration": "medium",
+                "order": "relevance",
+                "maxResults": "25",
                 "publishedAfter": published_after,
                 "q": topic_query,
             },
@@ -124,7 +125,12 @@ def _demand_competition_audit(topic_query: str) -> dict[str, Any]:
             "videos",
             {"part": "snippet,statistics,contentDetails", "id": ",".join(vids_ids)},
         )
-        vitems = vdata.get("items") or []
+        vitems = [
+            v for v in (vdata.get("items") or [])
+            if (fetch.parse_iso_duration(v.get("contentDetails", {}).get("duration", "")) or 0) >= 240
+        ]
+        if not vitems:
+            return {"topic": topic_query, "sample_videos": 0}
         cids = list({v["snippet"]["channelId"] for v in vitems if v.get("snippet", {}).get("channelId")})
         subs_map: dict[str, int] = {}
         if cids:
@@ -146,6 +152,7 @@ def _demand_competition_audit(topic_query: str) -> dict[str, Any]:
         n = len(vitems)
         median_topic_views = int(statistics.median(views_list)) if views_list else 0
         hits_50k = sum(1 for x in views_list if x >= 50_000)
+        under_1k = sum(1 for x in views_list if x < 1_000)
         small_pct = round(100 * small_hits / n) if n else 0
         demand_score = min(100, round((hits_50k / max(1, n)) * 60 + min(40, median_topic_views / 5000)))
         openness_score = min(100, round(small_pct * 0.7 + min(30, breakout_hits * 8)))
@@ -156,6 +163,7 @@ def _demand_competition_audit(topic_query: str) -> dict[str, Any]:
             "sample_videos": n,
             "median_topic_views": median_topic_views,
             "hits_50k": hits_50k,
+            "under_1k": under_1k,
             "small_ch_pct": small_pct,
             "breakout_5x_count": breakout_hits,
             "demand_score": demand_score,
@@ -368,13 +376,25 @@ def analyze_url(raw_url: str) -> dict[str, Any]:
         except Exception:
             pass
 
-    # Demand & Competition audit on the channel's top video topic
-    topic_words = []
-    if top_videos:
-        raw_t = re.sub(r"[^A-Za-z0-9\s]", " ", top_videos[0]["title"])
-        topic_words = [w for w in raw_t.split() if len(w) > 2][:5]
-    elif target["kind"] == "query":
-        topic_words = target["value"].split()[:5]
+    # Demand & Competition audit using meaningful non-stopword niche terms across top titles
+    stop_w = {
+        "what", "happens", "when", "where", "which", "who", "whom", "whose", "why", "how",
+        "the", "and", "for", "with", "from", "into", "onto", "that", "this", "these", "those",
+        "are", "was", "were", "have", "has", "had", "will", "would", "could", "should", "been",
+        "you", "your", "they", "their", "them", "our", "out", "all", "one", "two", "part",
+        "always", "never", "every", "about", "after", "before", "instead", "people", "things",
+        "truths", "traits", "full", "movie", "video", "spent", "back", "same", "lost", "went",
+    }
+    word_counts: dict[str, int] = {}
+    for v in top_videos[:5]:
+        cleaned = re.sub(r"[^A-Za-z0-9\s]", " ", v.get("title", "")).lower()
+        for w in set(cleaned.split()):
+            if len(w) > 3 and w not in stop_w and not w.isdigit():
+                word_counts[w] = word_counts.get(w, 0) + 1
+    ranked_w = sorted(word_counts.items(), key=lambda x: (-x[1], x[0]))
+    topic_words = [w for w, _ in ranked_w[:4]]
+    if not topic_words and target["kind"] == "query":
+        topic_words = target["value"].split()[:4]
     market = _demand_competition_audit(" ".join(topic_words)) if topic_words else {}
 
     return {
