@@ -2061,10 +2061,10 @@
         });
         container.querySelectorAll("[data-analyze-ch]").forEach((btn) => {
           btn.addEventListener("click", () => {
-            const si = document.getElementById("searchInput");
-            if (si) si.value = btn.dataset.analyzeCh;
-            switchTab("videos");
-            runUrlAnalysis(btn.dataset.analyzeCh);
+            const csi = document.getElementById("chSearchInput");
+            if (csi) csi.value = btn.dataset.analyzeCh;
+            runUrlAnalysis(btn.dataset.analyzeCh, "chUrlAnalysisBox");
+            window.scrollTo({ top: 0, behavior: "smooth" });
           });
         });
         return;
