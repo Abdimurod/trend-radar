@@ -652,6 +652,7 @@ def main() -> int:
     total_vids_by_cid: dict[str, int] = {}
     created_by_cid: dict[str, str] = {}
     age_by_cid: dict[str, int | None] = {}
+    avatar_by_cid: dict[str, str] = {}
     if api_key:
         cids = sorted({c["channel_id"] for c in channel_summaries if c.get("channel_id")})
         for i in range(0, len(cids), 50):
@@ -675,6 +676,10 @@ def main() -> int:
                     if created_at:
                         created_by_cid[cid] = created_at
                         age_by_cid[cid] = compute_age_days(created_at, now_utc)
+                    thumbs = item.get("snippet", {}).get("thumbnails") or {}
+                    av_url = (thumbs.get("medium") or thumbs.get("default") or thumbs.get("high") or {}).get("url")
+                    if av_url:
+                        avatar_by_cid[cid] = av_url
             except Exception:
                 pass
 
@@ -684,6 +689,7 @@ def main() -> int:
         c["total_video_count"] = total_vids_by_cid.get(cid)
         c["channel_created_at"] = created_by_cid.get(cid)
         c["channel_age_days"] = age_by_cid.get(cid)
+        c["avatar"] = avatar_by_cid.get(cid)
 
     best_vid_by_cid: dict[str, str] = {}
     best_views_by_cid: dict[str, int] = {}
