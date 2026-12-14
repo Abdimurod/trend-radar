@@ -2756,5 +2756,315 @@
     "language": "Spanish",
     "country": "ES",
     "enabled": true
+  },
+  {
+    "name": "Shield Roar",
+    "handle": "@shieldroar",
+    "channel_id": "UCsLxqUP6XirjlCQIV96fTMg",
+    "url": "https://www.youtube.com/@shieldroar/videos",
+    "category": "Nature & Wildlife",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Nana Drama Studio",
+    "handle": "@nanadramastudio",
+    "channel_id": "UC9hZxWPeg2l60BQd0KuDU3Q",
+    "url": "https://www.youtube.com/@nanadramastudio/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Kindlemoor Stories",
+    "handle": "@kindlemoorstories",
+    "channel_id": "UCszQPOangG5EHVuiMQDxKRQ",
+    "url": "https://www.youtube.com/@kindlemoorstories/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "AfriSaga Studios",
+    "handle": "@afrisagastudios",
+    "channel_id": "UCjLNAC9fhnn9u2otlPIOs2A",
+    "url": "https://www.youtube.com/@afrisagastudios/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Luna Drama Stories",
+    "handle": "@lunadramastories-l7u",
+    "channel_id": "UCH0K8EJz5OUq9kkvIUHxYzg",
+    "url": "https://www.youtube.com/@lunadramastories-l7u/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Parallel",
+    "handle": "@parallel_beyond_reality",
+    "channel_id": "UC45qlIaCPiCvN7uSsZpX2TQ",
+    "url": "https://www.youtube.com/@parallel_beyond_reality/videos",
+    "category": "Mystery / UFO",
+    "language": "French",
+    "country": "FR",
+    "enabled": true
+  },
+  {
+    "name": "Mémoires de l’Hexagone",
+    "handle": "@memoiresdehexagone",
+    "channel_id": "UClnqrCT6EzJSftCXyXzOVTw",
+    "url": "https://www.youtube.com/@memoiresdehexagone/videos",
+    "category": "Documentary / History",
+    "language": "French",
+    "country": "FR",
+    "enabled": true
+  },
+  {
+    "name": "Faune Brute",
+    "handle": "@faunebrute360",
+    "channel_id": "UCSYPqPpLDttonqpRu620FjA",
+    "url": "https://www.youtube.com/@faunebrute360/videos",
+    "category": "Nature & Wildlife",
+    "language": "French",
+    "country": "FR",
+    "enabled": true
+  },
+  {
+    "name": "Lyes Raconte",
+    "handle": "@lyesraconte",
+    "channel_id": "UCcy-knANZPV3BwS1gsnBw1Q",
+    "url": "https://www.youtube.com/@lyesraconte/videos",
+    "category": "Mystery / UFO",
+    "language": "French",
+    "country": "FR",
+    "enabled": true
+  },
+  {
+    "name": "Aufstieg & Absturz",
+    "handle": "@aufstiegabsturz",
+    "channel_id": "UCtuIGcPd-UkJ2nTdOMRAOvA",
+    "url": "https://www.youtube.com/@aufstiegabsturz/videos",
+    "category": "Documentary / History",
+    "language": "German",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Der Mathelehrer",
+    "handle": "@dermathelehrer.online",
+    "channel_id": "UCw73Gi4y77BkbQ8Fa60Z65Q",
+    "url": "https://www.youtube.com/@dermathelehrer.online/videos",
+    "category": "Mystery / UFO",
+    "language": "German",
+    "country": "DE",
+    "enabled": true
+  },
+  {
+    "name": "KYO-MEI ミステリーツアー【ゆっくり解説】",
+    "handle": "@kyo-mei-tour",
+    "channel_id": "UCU-rv93X1-3D6IaHUpgOOvg",
+    "url": "https://www.youtube.com/@kyo-mei-tour/videos",
+    "category": "Documentary / History",
+    "language": "Japanese",
+    "country": "JP",
+    "enabled": true
+  },
+  {
+    "name": "묘한구석",
+    "handle": "@looklookthis",
+    "channel_id": "UCOpyNw6Y-YHDmLdFOEFKgqg",
+    "url": "https://www.youtube.com/@looklookthis/videos",
+    "category": "Documentary / History",
+    "language": "Korean",
+    "country": "KR",
+    "enabled": true
+  },
+  {
+    "name": "얼굴저장소",
+    "handle": "@faces-zip",
+    "channel_id": "UCJiD85MxUez5xYgCfFW8ytA",
+    "url": "https://www.youtube.com/@faces-zip/videos",
+    "category": "Documentary / History",
+    "language": "Korean",
+    "country": "KR",
+    "enabled": true
+  },
+  {
+    "name": "Mundo Animal Brasil",
+    "handle": "@mundoanimal-brasil",
+    "channel_id": "UCWujeU9b8QdEuJqSu1zGfWA",
+    "url": "https://www.youtube.com/@mundoanimal-brasil/videos",
+    "category": "Nature & Wildlife",
+    "language": "Portuguese",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Império Brutal",
+    "handle": "@imperiobrutal",
+    "channel_id": "UCC_1tBOMNnzeCbxAelbEWxA",
+    "url": "https://www.youtube.com/@imperiobrutal/videos",
+    "category": "Nature & Wildlife",
+    "language": "Portuguese",
+    "country": "BR",
+    "enabled": true
+  },
+  {
+    "name": "Falcão Selvagem — Natureza Selvagem",
+    "handle": "@falcaoselvagem_br",
+    "channel_id": "UCFS85w_tbZ5rG9LP6dEWmfA",
+    "url": "https://www.youtube.com/@falcaoselvagem_br/videos",
+    "category": "Nature & Wildlife",
+    "language": "Portuguese",
+    "country": "BR",
+    "enabled": true
+  },
+  {
+    "name": "El Genio de la Guerra",
+    "handle": "@elgeniodelaguerra",
+    "channel_id": "UCJDv5DTnGN3I3BlO3X2Zc5w",
+    "url": "https://www.youtube.com/@elgeniodelaguerra/videos",
+    "category": "Military & Geopolitics",
+    "language": "Spanish",
+    "country": "ES",
+    "enabled": true
+  },
+  {
+    "name": "Estrato Once",
+    "handle": "@estratooncexi",
+    "channel_id": "UCXD6uWVlum60bK_mGapKrVw",
+    "url": "https://www.youtube.com/@estratooncexi/videos",
+    "category": "Micro-Niches",
+    "language": "Spanish",
+    "country": "MX",
+    "enabled": true
+  },
+  {
+    "name": "MISTERIOS ENTRE SUEÑOS",
+    "handle": "@misteriosentresuenos",
+    "channel_id": "UCkZvZzL3Lt1Z9dYrG6zbdCA",
+    "url": "https://www.youtube.com/@misteriosentresuenos/videos",
+    "category": "Mystery / UFO",
+    "language": "Spanish",
+    "country": "CO",
+    "enabled": true
+  },
+  {
+    "name": "Crónicas de Acero",
+    "handle": "@cronicas-de-acero-0",
+    "channel_id": "UCVNOJfeLwnHoK7LdtfRHsPw",
+    "url": "https://www.youtube.com/@cronicas-de-acero-0/videos",
+    "category": "Military & Geopolitics",
+    "language": "Spanish",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "El Sueño Americano Olvidado",
+    "handle": "@elsuenoamericanoolvidado",
+    "channel_id": "UChSsYJJpWtqivdmTmhJuojw",
+    "url": "https://www.youtube.com/@elsuenoamericanoolvidado/videos",
+    "category": "Disasters",
+    "language": "Spanish",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Verdad Inesperada",
+    "handle": "@verdadinesperadaa",
+    "channel_id": "UC0CUP-M0FX7H7QsQirYS1kw",
+    "url": "https://www.youtube.com/@verdadinesperadaa/videos",
+    "category": "Mystery / UFO",
+    "language": "Spanish",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "RenalMenteYT",
+    "handle": "@renalmenteyt",
+    "channel_id": "UC0WF3sv4YqcI74uxQg8EkxA",
+    "url": "https://www.youtube.com/@renalmenteyt/videos",
+    "category": "Health & Longevity",
+    "language": "Spanish",
+    "country": "AR",
+    "enabled": true
+  },
+  {
+    "name": "Pólvora y Tinta",
+    "handle": "@polvoraytinta",
+    "channel_id": "UCRDO3o8u-qIi2yH5WGwCDLA",
+    "url": "https://www.youtube.com/@polvoraytinta/videos",
+    "category": "Military & Geopolitics",
+    "language": "Spanish",
+    "country": "ES",
+    "enabled": true
+  },
+  {
+    "name": "Pau - Historias Militares",
+    "handle": "@pauhistoria",
+    "channel_id": "UCVDPtlHhcv3rHhWxA2SbUWg",
+    "url": "https://www.youtube.com/@pauhistoria/videos",
+    "category": "Military & Geopolitics",
+    "language": "Spanish",
+    "country": "ES",
+    "enabled": true
+  },
+  {
+    "name": "El Archivo del Cosmos",
+    "handle": "@archivodelcosmos00",
+    "channel_id": "UCMxNed1FAsbrUzfuNhfrsug",
+    "url": "https://www.youtube.com/@archivodelcosmos00/videos",
+    "category": "Mystery / UFO",
+    "language": "Spanish",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "TEMPUS HISTORIA",
+    "handle": "@tempus-r8h",
+    "channel_id": "UCIZ5LEum0OwM1LIQUq2jCHQ",
+    "url": "https://www.youtube.com/@tempus-r8h/videos",
+    "category": "Military & Geopolitics",
+    "language": "Spanish",
+    "country": "ES",
+    "enabled": true
+  },
+  {
+    "name": "Factor Bélico",
+    "handle": "@factorbelico",
+    "channel_id": "UCKNwVoem4veb59LejBSf3sQ",
+    "url": "https://www.youtube.com/@factorbelico/videos",
+    "category": "Military & Geopolitics",
+    "language": "Spanish",
+    "country": "CL",
+    "enabled": true
+  },
+  {
+    "name": "Greast Places Travel Español",
+    "handle": "@greastplacestraveles",
+    "channel_id": "UC8x2bkoK_wug9HUzY_tR0EA",
+    "url": "https://www.youtube.com/@greastplacestraveles/videos",
+    "category": "Mystery / UFO",
+    "language": "Spanish",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Memoria de la Historia",
+    "handle": "@memoriadelahistoria",
+    "channel_id": "UCrz6NX_Kk_tk0SVL5U4vrGg",
+    "url": "https://www.youtube.com/@memoriadelahistoria/videos",
+    "category": "Military & Geopolitics",
+    "language": "Spanish",
+    "country": "ES",
+    "enabled": true
   }
 ]
