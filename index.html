@@ -1653,6 +1653,8 @@
         <button id="btnChAnalyzeUrl" class="analyze-btn" type="button">Analyze URL</button>
         <button class="pill-btn pill-live" id="btnChMonetized" type="button">$ Monetized Only</button>
         <button class="pill-btn" id="btnChConsistent" type="button">🔥 Consistent (10K+ Median)</button>
+        <button class="pill-btn" id="btnChMultiOutlier" type="button">🎯 3+ Outliers</button>
+        <button class="pill-btn" id="btnChNewest" type="button">🆕 Newest First</button>
         <div class="view-toggle" id="chGroupPills">
           <button class="pill-btn active" data-chg="cards" type="button">Channel Cards</button>
           <button class="pill-btn" data-chg="category" type="button">By Category</button>
@@ -1816,6 +1818,8 @@
       language: "All",
       monetizedOnly: false,
       consistentOnly: false,
+      multiOutlierOnly: false,
+      newestFirst: false,
       groupBy: "cards",
     };
 
@@ -1992,12 +1996,21 @@
         });
       }
 
+      const vidsByChAll = new Map();
+      for (const v of (state.data?.videos || [])) {
+        if (!vidsByChAll.has(v.channel_id)) vidsByChAll.set(v.channel_id, []);
+        vidsByChAll.get(v.channel_id).push(v);
+      }
       const q = chState.search.trim().toLowerCase();
       const filtered = channels.filter((c) => {
         if (chState.category !== "All" && (c.category || "Other") !== chState.category) return false;
         if (chState.language !== "All" && (c.language || "English") !== chState.language) return false;
         if (chState.monetizedOnly && !c.is_monetized) return false;
         if (chState.consistentOnly && (c.median_views || 0) < 10000) return false;
+        if (chState.multiOutlierOnly) {
+          const hitCnt = (vidsByChAll.get(c.channel_id) || []).filter((v) => (v.multiplier || 0) >= 5).length;
+          if (hitCnt < 3) return false;
+        }
         if (q && !`${c.name} ${c.handle} ${c.category}`.toLowerCase().includes(q)) return false;
         return true;
       });
@@ -2014,6 +2027,9 @@
           vidsByCh.get(v.channel_id).push(v);
         }
         const sortedCards = [...filtered].sort((a, b) => {
+          if (chState.newestFirst) {
+            return (a.channel_age_days ?? 99999) - (b.channel_age_days ?? 99999);
+          }
           const ca = (a.median_views || 0) >= 5000 ? 1 : 0;
           const cb = (b.median_views || 0) >= 5000 ? 1 : 0;
           if (cb !== ca) return cb - ca;
@@ -2097,6 +2113,16 @@
     document.getElementById("btnChConsistent")?.addEventListener("click", (e) => {
       chState.consistentOnly = !chState.consistentOnly;
       e.currentTarget.classList.toggle("active", chState.consistentOnly);
+      if (state.data) renderBaselines(state.data.channels || []);
+    });
+    document.getElementById("btnChMultiOutlier")?.addEventListener("click", (e) => {
+      chState.multiOutlierOnly = !chState.multiOutlierOnly;
+      e.currentTarget.classList.toggle("active", chState.multiOutlierOnly);
+      if (state.data) renderBaselines(state.data.channels || []);
+    });
+    document.getElementById("btnChNewest")?.addEventListener("click", (e) => {
+      chState.newestFirst = !chState.newestFirst;
+      e.currentTarget.classList.toggle("active", chState.newestFirst);
       if (state.data) renderBaselines(state.data.channels || []);
     });
     document.querySelectorAll("#chGroupPills button").forEach((b) => {
