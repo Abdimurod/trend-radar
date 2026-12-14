@@ -625,6 +625,21 @@ def analyze_url(raw_url: str) -> dict[str, Any]:
         if topic_words
         else {}
     )
+    if not market or not market.get("sample_videos"):
+        fallback_q = " ".join(topic_words[:2]) if len(topic_words) >= 2 else title
+        market = _demand_competition_audit(
+            fallback_q or title,
+            avg_dur,
+            top0.get("title", ""),
+            top0.get("thumbnail", ""),
+        )
+    if not market or not market.get("sample_videos"):
+        market = _demand_competition_audit(
+            title,
+            avg_dur,
+            top0.get("title", ""),
+            top0.get("thumbnail", ""),
+        )
 
     return {
         "ok": True,
