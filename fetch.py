@@ -649,6 +649,7 @@ def main() -> int:
         save_channel_cache(cache)
 
     subs_by_cid: dict[str, int] = {}
+    total_vids_by_cid: dict[str, int] = {}
     created_by_cid: dict[str, str] = {}
     age_by_cid: dict[str, int | None] = {}
     if api_key:
@@ -667,6 +668,9 @@ def main() -> int:
                     raw_subs = item.get("statistics", {}).get("subscriberCount")
                     if raw_subs is not None:
                         subs_by_cid[cid] = int(raw_subs)
+                    raw_vids = item.get("statistics", {}).get("videoCount")
+                    if raw_vids is not None:
+                        total_vids_by_cid[cid] = int(raw_vids)
                     created_at = item.get("snippet", {}).get("publishedAt")
                     if created_at:
                         created_by_cid[cid] = created_at
@@ -677,6 +681,7 @@ def main() -> int:
     for c in channel_summaries:
         cid = c.get("channel_id")
         c["subscriber_count"] = subs_by_cid.get(cid)
+        c["total_video_count"] = total_vids_by_cid.get(cid)
         c["channel_created_at"] = created_by_cid.get(cid)
         c["channel_age_days"] = age_by_cid.get(cid)
 

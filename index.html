@@ -1668,7 +1668,7 @@
           <div class="ch-showcase-body">
             <div class="ch-kv-box">
               <div class="ch-kv-row"><span style="color:var(--muted);">Channel age</span><strong>${c.channel_age_days != null ? fmtAge(c.channel_age_days) : "-"}</strong></div>
-              <div class="ch-kv-row"><span style="color:var(--muted);">Videos</span><strong>${c.video_count || 0}</strong></div>
+              <div class="ch-kv-row"><span style="color:var(--muted);">Videos</span><strong>${c.total_video_count || c.video_count || 0}</strong></div>
               <div class="ch-kv-row"><span style="color:var(--muted);">Median views</span><strong>${fmtNum(c.median_views)}</strong></div>
               <div class="ch-kv-row"><span style="color:var(--muted);">Top video</span><strong>${topV ? fmtNum(topV.view_count) : "-"}</strong></div>
               <div class="ch-kv-row"><span style="color:var(--muted);">Avg. length</span><strong>${fmtDuration(avgDur)}</strong></div>
@@ -1879,7 +1879,7 @@
       if (!state.data) return;
       const q = state.search.trim().toLowerCase();
 
-      const chVidCount = new Map((state.data.channels || []).map((c) => [c.channel_id, c.video_count || 0]));
+      const chVidCount = new Map((state.data.channels || []).map((c) => [c.channel_id, c.total_video_count || 999999]));
       let list = state.data.videos.filter((v) => {
         if (state.category !== "All" && v.category !== state.category) return false;
         if (state.language !== "All" && (v.language || "English") !== state.language) return false;
