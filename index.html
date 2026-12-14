@@ -2695,8 +2695,8 @@
             el,
             x: parseFloat(el.style.left) || 50,
             y: parseFloat(el.style.top) || 50,
-            vx: ((i % 2 === 0 ? 1 : -1) * (0.014 + (i % 5) * 0.004)),
-            vy: (((i % 3 === 0) ? 1 : -1) * (0.010 + (i % 4) * 0.003)),
+            vx: ((i % 2 === 0 ? 1 : -1) * (0.0025 + (i % 5) * 0.0006)),
+            vy: (((i % 3 === 0) ? 1 : -1) * (0.0030 + (i % 4) * 0.0007)),
             hovered: false,
           }));
           driftMeta.forEach((m) => {
