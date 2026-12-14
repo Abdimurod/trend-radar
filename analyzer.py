@@ -297,7 +297,7 @@ def _demand_competition_audit(
 
 
 def analyze_niche(niche_query: str, lang_code: str = "en") -> dict[str, Any]:
-    """Live YouTube Niche Analyzer: search recent 60d videos for any niche keyword and score Demand vs Competition."""
+    """NicheLix-grade Live YouTube Niche Analyzer: 50 recent videos, 5 core bars, 4 subscriber-tier breakdown + risks."""
     q = (niche_query or "").strip()
     if not q:
         return {"ok": False, "error": "Please enter a niche keyword."}
@@ -306,12 +306,13 @@ def analyze_niche(niche_query: str, lang_code: str = "en") -> dict[str, Any]:
         return {"ok": False, "error": "No YouTube API keys configured."}
     try:
         from datetime import timedelta
-        published_after = (datetime.now(timezone.utc) - timedelta(days=60)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        now_utc = datetime.now(timezone.utc)
+        published_after = (now_utc - timedelta(days=30)).strftime("%Y-%m-%dT%H:%M:%SZ")
         params: dict[str, str] = {
             "part": "snippet",
             "type": "video",
             "order": "viewCount",
-            "maxResults": "20",
+            "maxResults": "50",
             "publishedAfter": published_after,
             "q": q,
         }
@@ -321,51 +322,129 @@ def analyze_niche(niche_query: str, lang_code: str = "en") -> dict[str, Any]:
         vids_ids = [i["id"]["videoId"] for i in (sdata.get("items") or []) if i.get("id", {}).get("videoId")]
         if not vids_ids:
             return {"ok": True, "topic": q, "sample_videos": 0, "verdict": "NO DATA", "top_videos": []}
-        vdata = fetch.api_get_json("videos", {"part": "snippet,statistics,contentDetails", "id": ",".join(vids_ids)})
-        vitems = vdata.get("items") or []
+        vdata = fetch.api_get_json("videos", {"part": "snippet,statistics,contentDetails", "id": ",".join(vids_ids[:50])})
+        vitems = [
+            v for v in (vdata.get("items") or [])
+            if (fetch.parse_iso_duration(v.get("contentDetails", {}).get("duration", "")) or 0) >= 240
+        ]
+        if not vitems:
+            vitems = vdata.get("items") or []
         cids = list({v["snippet"]["channelId"] for v in vitems if v.get("snippet", {}).get("channelId")})
-        subs_map: dict[str, int] = {}
-        if cids:
-            cdata = fetch.api_get_json("channels", {"part": "statistics", "id": ",".join(cids[:50])})
+        ch_meta: dict[str, dict[str, Any]] = {}
+        for i in range(0, len(cids), 50):
+            cdata = fetch.api_get_json("channels", {"part": "snippet,statistics", "id": ",".join(cids[i:i+50])})
             for c in cdata.get("items") or []:
-                subs_map[c["id"]] = int(c.get("statistics", {}).get("subscriberCount") or 0)
+                created = c.get("snippet", {}).get("publishedAt", "")
+                age_d = 9999
+                if created:
+                    try:
+                        age_d = max(0, (now_utc - datetime.fromisoformat(created.replace("Z", "+00:00"))).days)
+                    except Exception:
+                        pass
+                ch_meta[c["id"]] = {
+                    "subs": int(c.get("statistics", {}).get("subscriberCount") or 0),
+                    "age_days": age_d,
+                }
 
-        views_list = []
-        small_hits = 0
-        breakout_hits = 0
+        tiers = [
+            ("Under 10K", 0, 10_000),
+            ("10K–100K", 10_000, 100_000),
+            ("100K–1M", 100_000, 1_000_000),
+            ("1M+", 1_000_000, 10**12),
+        ]
+        tier_buckets: dict[str, list[dict[str, Any]]] = {name: [] for name, _, _ in tiers}
+
+        views_list, daily_list, small_daily_list, dur_list = [], [], [], []
+        new_ch_hits = under_1m_hits = under_50d_hits = small_hits = breakout_hits = 0
         top_vids = []
         for v in vitems:
             vs = v.get("snippet", {})
             vc = int(v.get("statistics", {}).get("viewCount") or 0)
             dur = fetch.parse_iso_duration(v.get("contentDetails", {}).get("duration", "")) or 0
+            pub = vs.get("publishedAt", "")
+            v_age_d = 1
+            if pub:
+                try:
+                    v_age_d = max(1, (now_utc - datetime.fromisoformat(pub.replace("Z", "+00:00"))).days)
+                except Exception:
+                    pass
+            daily = round(vc / v_age_d)
             cid = vs.get("channelId", "")
-            subs = subs_map.get(cid, 0)
+            cm = ch_meta.get(cid, {"subs": 0, "age_days": 9999})
+            subs = cm["subs"]
             vps = round(vc / max(1, subs), 1) if subs else 0
             views_list.append(vc)
+            daily_list.append(daily)
+            if dur > 0:
+                dur_list.append(dur)
+            if cm["age_days"] <= 180:
+                new_ch_hits += 1
+            if subs < 1_000_000:
+                under_1m_hits += 1
+            if daily < 50:
+                under_50d_hits += 1
+            if subs < 10_000:
+                small_daily_list.append(daily)
             if subs <= 50_000:
                 small_hits += 1
                 if subs > 0 and (vc / subs) >= 5.0:
                     breakout_hits += 1
-            top_vids.append({
+            rec = {
                 "id": v["id"],
                 "title": vs.get("title", ""),
                 "channel": vs.get("channelTitle", ""),
+                "channel_id": cid,
                 "url": f"https://www.youtube.com/watch?v={v['id']}",
                 "thumbnail": f"https://i.ytimg.com/vi/{v['id']}/mqdefault.jpg",
                 "duration": dur,
                 "views": vc,
+                "daily": daily,
+                "age_days": v_age_d,
                 "subs": subs,
                 "views_per_sub": vps,
-            })
+            }
+            top_vids.append(rec)
+            for tname, lo, hi in tiers:
+                if lo <= subs < hi:
+                    tier_buckets[tname].append(rec)
+                    break
 
         n = len(vitems)
         median_views = int(statistics.median(views_list)) if views_list else 0
+        median_daily = int(statistics.median(daily_list)) if daily_list else 0
+        small_median_daily = int(statistics.median(small_daily_list)) if small_daily_list else 0
+        typical_min = round((statistics.median(dur_list) if dur_list else 0) / 60)
         hits_50k = sum(1 for x in views_list if x >= 50_000)
-        small_pct = round(100 * small_hits / n) if n else 0
-        demand_score = min(100, round((hits_50k / max(1, n)) * 60 + min(40, median_views / 5000)))
-        openness_score = min(100, round(small_pct * 0.7 + min(30, breakout_hits * 8)))
-        overall = round(demand_score * 0.5 + openness_score * 0.5)
-        verdict = "ENTER NOW" if overall >= 65 else ("GOOD" if overall >= 45 else "CROWDED")
+
+        new_ch_pct = round(100 * new_ch_hits / max(1, n))
+        room_pct = round(100 * under_1m_hits / max(1, n))
+        under_50d_pct = round(100 * under_50d_hits / max(1, n))
+        find_views_score = max(0, 100 - under_50d_pct)
+        small_pct = round(100 * small_hits / max(1, n))
+
+        demand_score = min(100, round(min(60, (median_daily / 250)) + (hits_50k / max(1, n)) * 40))
+        small_ch_score = min(100, round(min(100, small_median_daily / 5)))
+        openness_score = min(100, round(room_pct * 0.4 + new_ch_pct * 0.4 + min(20, breakout_hits * 4)))
+        overall = round(demand_score * 0.35 + new_ch_pct * 0.25 + room_pct * 0.20 + find_views_score * 0.20)
+        verdict = "Go for it" if overall >= 65 else ("Worth testing" if overall >= 45 else "Crowded / Hard")
+
+        tier_table = []
+        for tname, _, _ in tiers:
+            items_t = tier_buckets[tname]
+            if not items_t:
+                tier_table.append({"tier": tname, "channels": 0, "videos": 0, "typical_views": 0, "daily": 0, "sub_ratio": 0, "best_video": None})
+                continue
+            best_v = max(items_t, key=lambda x: x["views"])
+            tier_table.append({
+                "tier": tname,
+                "channels": len({x["channel_id"] for x in items_t}),
+                "videos": len(items_t),
+                "typical_views": int(statistics.median([x["views"] for x in items_t])),
+                "daily": int(statistics.median([x["daily"] for x in items_t])),
+                "sub_ratio": round(statistics.median([x["views_per_sub"] for x in items_t]), 1),
+                "best_video": best_v,
+            })
+
         top_vids.sort(key=lambda x: x["views"], reverse=True)
         top6 = top_vids[:6]
         detected_fmt = ""
@@ -381,14 +460,24 @@ def analyze_niche(niche_query: str, lang_code: str = "en") -> dict[str, Any]:
             "lang": lang_code,
             "detected_visual_format": detected_fmt,
             "sample_videos": n,
+            "unique_channels": len(cids),
+            "typical_min": typical_min,
             "median_views": median_views,
+            "median_daily": median_daily,
+            "small_median_daily": small_median_daily,
             "hits_50k": hits_50k,
             "small_ch_pct": small_pct,
+            "new_ch_pct": new_ch_pct,
+            "room_pct": room_pct,
+            "under_50d_pct": under_50d_pct,
+            "find_views_score": find_views_score,
+            "small_ch_score": small_ch_score,
             "breakout_5x_count": breakout_hits,
             "demand_score": demand_score,
             "openness_score": openness_score,
             "overall_score": overall,
             "verdict": verdict,
+            "tier_table": tier_table,
             "top_videos": top6,
         }
     except Exception as exc:

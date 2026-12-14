@@ -3074,18 +3074,72 @@
           box.innerHTML = `<div style="color:#f87171;font-size:0.86rem;">${escapeHtml(d.error || "Analysis failed.")}</div>`;
           return;
         }
-        const vCol = d.overall_score >= 65 ? "#14b8a6" : d.overall_score >= 45 ? "#6366f1" : "#f43f5e";
+        const vCol = d.overall_score >= 65 ? "#22c55e" : d.overall_score >= 45 ? "#f59e0b" : "#f43f5e";
+        const barRow = (label, score, sub) => `
+          <div style="margin-bottom:10px;">
+            <div style="display:flex;justify-content:space-between;font-size:0.8rem;font-weight:600;margin-bottom:4px;">
+              <span>${label}</span>
+              <span style="color:${score >= 70 ? "#22c55e" : score >= 45 ? "#f59e0b" : "#f43f5e"};">${score}</span>
+            </div>
+            <div style="height:6px;border-radius:999px;background:rgba(148,163,184,0.2);overflow:hidden;">
+              <div style="height:100%;width:${Math.min(100, Math.max(2, score))}%;background:${score >= 70 ? "#22c55e" : score >= 45 ? "#f59e0b" : "#f43f5e"};border-radius:999px;"></div>
+            </div>
+            <div style="font-size:0.72rem;color:var(--muted);margin-top:3px;">${sub}</div>
+          </div>`;
+        const tierRows = (d.tier_table || []).map((t) => `
+          <tr style="border-bottom:1px solid var(--border);">
+            <td style="padding:8px 6px;font-weight:700;white-space:nowrap;">${escapeHtml(t.tier)}</td>
+            <td style="padding:8px 6px;">${t.channels}</td>
+            <td style="padding:8px 6px;">${t.videos}</td>
+            <td style="padding:8px 6px;font-weight:600;">${t.typical_views ? fmtNum(t.typical_views) : "—"}</td>
+            <td style="padding:8px 6px;color:#22c55e;font-weight:600;">${t.daily ? fmtNum(t.daily) + "/d" : "—"}</td>
+            <td style="padding:8px 6px;">${t.sub_ratio ? t.sub_ratio + "x" : "—"}</td>
+            <td style="padding:8px 6px;max-width:340px;">
+              ${t.best_video ? `<a href="${escapeHtml(t.best_video.url)}" target="_blank" rel="noopener noreferrer" style="color:var(--text);text-decoration:none;font-weight:600;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(t.best_video.title)}</a><span style="font-size:0.7rem;color:var(--muted);">${escapeHtml(t.best_video.channel)} · ${fmtNum(t.best_video.subs)} subs · ${fmtNum(t.best_video.views)} views · ${t.best_video.age_days}d</span>` : "—"}
+            </td>
+          </tr>`).join("");
         box.innerHTML = `
-          <div class="url-analysis-head">
-            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-              <strong style="font-size:1.05rem;">Niche: ${escapeHtml(d.topic)}</strong>
-              <span class="cat-tag" style="color:${vCol};border-color:${vCol}66;font-weight:700;">${d.overall_score}/100 · ${d.verdict}</span>
-              <span class="cat-tag" style="color:#f59e0b;">Demand: ${d.demand_score}/100 (${d.hits_50k}/${d.sample_videos} hits 50K+)</span>
-              <span class="cat-tag" style="color:#14b8a6;">Openness: ${d.openness_score}/100 (${d.small_ch_pct}% &lt;50K ch · ${d.breakout_5x_count} breakouts)</span>
-              <span class="cat-tag">Median ${fmtNum(d.median_views)}</span>
+          <div class="url-analysis-head" style="margin-bottom:12px;">
+            <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+              <div style="width:54px;height:54px;border-radius:50%;border:4px solid ${vCol};display:flex;align-items:center;justify-content:center;font-size:1.15rem;font-weight:800;color:${vCol};flex-shrink:0;">${d.overall_score}</div>
+              <div>
+                <div style="font-size:1.1rem;font-weight:800;">“${escapeHtml(d.topic)}” <span style="color:${vCol};font-size:0.9rem;margin-left:6px;">${escapeHtml(d.verdict)}</span></div>
+                <div style="font-size:0.78rem;color:var(--muted);margin-top:2px;">
+                  Measured <strong>${d.sample_videos}</strong> top videos from <strong>${d.unique_channels || "-"}</strong> channels (last 30d) · Typical length <strong>~${d.typical_min || "-"} min</strong> · ${d.detected_visual_format ? `🎨 ${escapeHtml(d.detected_visual_format)}` : `Lang: ${escapeHtml((d.lang || "en").toUpperCase())}`}
+                </div>
+              </div>
             </div>
             <button class="pill-btn" id="btnCloseNicheBox" type="button">Close</button>
           </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;padding:12px 14px;border-radius:10px;background:rgba(148,163,184,0.06);border:1px solid var(--border);margin-bottom:14px;">
+            <div>
+              ${barRow("Demand", d.demand_score, `Typical top videos get ${fmtNum(d.median_daily || 0)} views/day (${d.hits_50k}/${d.sample_videos} hits 50K+)`)}
+              ${barRow("New channels at the top", d.new_ch_pct ?? d.small_ch_pct, `${d.new_ch_pct ?? d.small_ch_pct}% of top channels are under 6 months old`)}
+              ${barRow("Do videos find views", d.find_views_score ?? 75, `${d.under_50d_pct ?? 0}% of this month's uploads get under 50 views/day`)}
+            </div>
+            <div>
+              ${barRow("What an ordinary small channel gets", d.small_ch_score ?? 50, `Ordinary channels under 10K subs get ${fmtNum(d.small_median_daily || 0)} views/day`)}
+              ${barRow("Room (No 1M+ giants)", d.room_pct ?? 80, `${d.room_pct ?? 80}% of top videos come from channels under 1M subs`)}
+            </div>
+          </div>
+          ${tierRows ? `
+            <div style="margin-bottom:14px;overflow-x:auto;border:1px solid var(--border);border-radius:10px;">
+              <div style="padding:9px 12px;font-size:0.8rem;font-weight:700;border-bottom:1px solid var(--border);">At the top: this month's ${d.sample_videos} most viewed videos by subscriber tier</div>
+              <table style="width:100%;border-collapse:collapse;font-size:0.78rem;text-align:left;">
+                <thead>
+                  <tr style="border-bottom:1px solid var(--border);color:var(--muted);font-size:0.7rem;text-transform:uppercase;">
+                    <th style="padding:8px 6px;">Subscribers</th>
+                    <th style="padding:8px 6px;">Channels</th>
+                    <th style="padding:8px 6px;">Videos</th>
+                    <th style="padding:8px 6px;">Views (typical)</th>
+                    <th style="padding:8px 6px;">Daily</th>
+                    <th style="padding:8px 6px;">Sub ratio</th>
+                    <th style="padding:8px 6px;">Best video</th>
+                  </tr>
+                </thead>
+                <tbody>${tierRows}</tbody>
+              </table>
+            </div>` : ""}
           <div class="url-analysis-vids">
             ${(d.top_videos || []).map((v) => `
               <a class="url-mini-card" href="${escapeHtml(v.url)}" target="_blank" rel="noopener noreferrer">
