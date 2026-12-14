@@ -131,7 +131,6 @@
       box-shadow: 0 6px 18px rgba(37, 99, 235, 0.08);
     }
 
-    body.light-theme .intel-name,
     body.light-theme .card-title,
     body.light-theme .quick-title,
     body.light-theme .niche-intel summary,
@@ -2069,12 +2068,15 @@
       } else {
         container.className = "intel-grid";
         container.style.marginTop = "";
+        const cardAccents = ["#059669", "#7c3aed", "#d97706", "#0284c7", "#e11d48", "#0d9488", "#db2777"];
         container.innerHTML = rows
           .map(
-            (r) => `
-            <div class="intel-card ${state.category === r.cat ? "active-intel-card" : ""}" data-intel-cat="${escapeHtml(r.cat)}">
+            (r, idx) => {
+              const acc = cardAccents[idx % cardAccents.length];
+              return `
+            <div class="intel-card ${state.category === r.cat ? "active-intel-card" : ""}" data-intel-cat="${escapeHtml(r.cat)}" style="border-top:3px solid ${acc};">
               <div class="intel-head">
-                <span class="intel-name">${escapeHtml(r.cat)}</span>
+                <span class="intel-name" style="color:${acc};">${escapeHtml(r.cat)}</span>
                 <span class="intel-score" style="background:${r.scoreBg};color:${r.scoreCol}">${r.score}/100 · ${r.verdict}</span>
               </div>
               <div class="intel-stat-strip">
@@ -2082,9 +2084,10 @@
                 <div class="intel-stat-pill" style="color:${r.compBadge[1]};background:${r.compBadge[1]}18">${r.compBadge[0]} · ${r.smallPct}%</div>
                 <div class="intel-stat-pill" style="color:${r.demBadge[1]};background:${r.demBadge[1]}18">${r.hot30} Hot</div>
               </div>
-              <div class="intel-meta">${r.totalCh} ch · <span style="color:#059669;font-weight:600;">${r.monPct}% monetized</span> · ${r.longPct}% 8m+ · <strong style="color:#d97706;">${r.avgVps}x</strong> v/sub</div>
-              <div class="intel-meta" style="margin-top:2px;color:#2563eb;font-weight:500;">Top: ${escapeHtml(r.topChName)}</div>
-            </div>`
+              <div class="intel-meta">${r.totalCh} ch · <span style="color:#059669;font-weight:600;">${r.monPct}% monetized</span> · <span style="color:#4f46e5;font-weight:600;">${r.longPct}% 8m+</span> · <strong style="color:#d97706;">${r.avgVps}x</strong> v/sub</div>
+              <div class="intel-meta" style="margin-top:2px;color:${acc};font-weight:600;">Top: ${escapeHtml(r.topChName)}</div>
+            </div>`;
+            }
           )
           .join("");
       }
