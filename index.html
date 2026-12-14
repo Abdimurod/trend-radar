@@ -1282,91 +1282,133 @@
       justify-content: space-between;
     }
 
-    /* === STEP 1: UNIFIED SAAS DESIGN DNA (NexLev / TubeLab Calm Palette) === */
+    /* === NICHELIX / NEXLEV SIGNATURE OBSIDIAN + EMERALD DESIGN DNA === */
     :root {
-      --bg: #0b0c10;
-      --surface: #12141a;
-      --surface-hover: #181b23;
-      --border: rgba(255, 255, 255, 0.08);
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --accent: #3b82f6;
+      --bg: #09090b;
+      --surface: #111214;
+      --surface-hover: #17181c;
+      --border: rgba(255, 255, 255, 0.075);
+      --text: #fafafa;
+      --muted: #8a8f98;
+      --accent: #22c55e;
     }
     body.light-theme {
-      --bg: #eef2f6;
-      --surface: #f8fafc;
-      --surface-hover: #f1f5f9;
-      --border: #d8e0ea;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-hover: #f8fafc;
+      --border: #e2e8f0;
       --text: #0f172a;
-      --muted: #475569;
-      --accent: #2563eb;
+      --muted: #64748b;
+      --accent: #16a34a;
+    }
+    .brand h1 {
+      background: linear-gradient(135deg, #ffffff 0%, #4ade80 100%) !important;
+      -webkit-background-clip: text !important;
+      -webkit-text-fill-color: transparent !important;
+      filter: none !important;
+    }
+    body.light-theme .brand h1 {
+      background: linear-gradient(135deg, #0f172a 0%, #16a34a 100%) !important;
+      -webkit-background-clip: text !important;
+      -webkit-text-fill-color: transparent !important;
+    }
+    .brand-pulse-dot {
+      background: #22c55e !important;
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.7) !important;
     }
     .sidebar-nav {
-      background: var(--surface) !important;
+      background: #0d0e10 !important;
       border: 1px solid var(--border) !important;
+      border-radius: 14px !important;
       box-shadow: none !important;
     }
+    body.light-theme .sidebar-nav {
+      background: #ffffff !important;
+    }
     .nav-tab {
-      border-radius: 10px !important;
-      font-weight: 600 !important;
+      border-radius: 9px !important;
+      font-weight: 500 !important;
+      color: var(--muted) !important;
+      border: 1px solid transparent !important;
       box-shadow: none !important;
       transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease !important;
     }
+    .nav-tab:hover {
+      background: rgba(255, 255, 255, 0.04) !important;
+      color: var(--text) !important;
+    }
     .nav-tab.active {
-      background: rgba(59, 130, 246, 0.16) !important;
-      color: #60a5fa !important;
-      border: 1px solid rgba(59, 130, 246, 0.38) !important;
-      box-shadow: inset 3px 0 0 #3b82f6 !important;
+      background: rgba(34, 197, 94, 0.13) !important;
+      color: #4ade80 !important;
+      border: 1px solid rgba(34, 197, 94, 0.28) !important;
+      box-shadow: none !important;
+      font-weight: 600 !important;
     }
     body.light-theme .nav-tab.active {
-      background: rgba(37, 99, 235, 0.1) !important;
-      color: #1d4ed8 !important;
-      border-color: rgba(37, 99, 235, 0.3) !important;
-      box-shadow: inset 3px 0 0 #2563eb !important;
+      background: rgba(22, 163, 74, 0.1) !important;
+      color: #15803d !important;
+      border-color: rgba(22, 163, 74, 0.3) !important;
     }
     .card, .ch-showcase, .filter-block, .niche-intel, .kpi-pill, .quick-btn {
       background: var(--surface) !important;
       border: 1px solid var(--border) !important;
+      border-radius: 12px !important;
       box-shadow: none !important;
     }
     .card:hover, .ch-showcase:hover {
-      border-color: rgba(148, 163, 184, 0.28) !important;
+      border-color: rgba(34, 197, 94, 0.32) !important;
       transform: translateY(-2px) !important;
     }
-    /* Calm monochrome metadata badges — eliminate rainbow clutter */
+    /* Primary green CTA buttons (NicheLix style) */
+    #btnAnalyzeUrl, #btnAnalyzeNiche, #btnChAnalyzeUrl {
+      background: #22c55e !important;
+      color: #052e16 !important;
+      font-weight: 700 !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+    #btnAnalyzeUrl:hover, #btnAnalyzeNiche:hover, #btnChAnalyzeUrl:hover {
+      background: #4ade80 !important;
+    }
+    /* Calm monochrome metadata badges — NicheLix obsidian style */
     .cat-badge, .lang-badge, .vps-badge, .pill-cat, .pill-lang, .ch-badge-neutral {
-      background: rgba(148, 163, 184, 0.1) !important;
-      color: var(--muted) !important;
-      border: 1px solid var(--border) !important;
+      background: rgba(255, 255, 255, 0.05) !important;
+      color: #a1a1aa !important;
+      border: 1px solid rgba(255, 255, 255, 0.08) !important;
       font-weight: 500 !important;
     }
+    body.light-theme .cat-badge, body.light-theme .lang-badge, body.light-theme .vps-badge {
+      background: #f1f5f9 !important;
+      color: #475569 !important;
+      border-color: #e2e8f0 !important;
+    }
     .monetized-yes, .badge-mon {
-      background: rgba(16, 185, 129, 0.12) !important;
-      color: #34d399 !important;
-      border: 1px solid rgba(16, 185, 129, 0.32) !important;
+      background: rgba(34, 197, 94, 0.13) !important;
+      color: #4ade80 !important;
+      border: 1px solid rgba(34, 197, 94, 0.3) !important;
     }
     body.light-theme .monetized-yes, body.light-theme .badge-mon {
-      color: #059669 !important;
+      color: #15803d !important;
     }
     .monetized-no, .badge-noads {
-      background: rgba(245, 158, 11, 0.08) !important;
-      color: #d97706 !important;
-      border: 1px solid rgba(245, 158, 11, 0.25) !important;
+      background: rgba(255, 255, 255, 0.04) !important;
+      color: #a1a1aa !important;
+      border: 1px solid rgba(255, 255, 255, 0.1) !important;
     }
     .pill-btn.active {
-      background: rgba(59, 130, 246, 0.18) !important;
-      color: #60a5fa !important;
-      border-color: rgba(59, 130, 246, 0.45) !important;
+      background: rgba(34, 197, 94, 0.15) !important;
+      color: #4ade80 !important;
+      border-color: rgba(34, 197, 94, 0.38) !important;
       box-shadow: none !important;
     }
     body.light-theme .pill-btn.active {
-      background: #2563eb !important;
+      background: #16a34a !important;
       color: #ffffff !important;
-      border-color: #2563eb !important;
+      border-color: #16a34a !important;
     }
     .niche-focus-banner {
       background: var(--surface) !important;
-      border: 1px solid rgba(59, 130, 246, 0.35) !important;
+      border: 1px solid rgba(34, 197, 94, 0.35) !important;
       box-shadow: none !important;
     }
     /* Full-width modern SaaS layout — eliminate wasted side margins */
