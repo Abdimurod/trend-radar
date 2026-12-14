@@ -104,7 +104,79 @@ CORPORATE_GIANTS = (
     "history", "kurzgesagt", "melodysheep", "arte", "cnn", "fox", "nbc", "cbs",
 )
 
-def _demand_competition_audit(topic_query: str, target_dur_sec: int = 600) -> dict[str, Any]:
+def _match_visual_format_gemini(
+    target_title: str,
+    target_thumb_url: str,
+    peers: list[dict[str, Any]],
+) -> tuple[str, list[dict[str, Any]]]:
+    """Use Gemini 2.5 Flash Vision to inspect actual thumbnails + titles and score true visual/format similarity."""
+    import os
+    import urllib.request
+    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not api_key or not target_thumb_url or not peers:
+        return "", peers
+    try:
+        import base64
+        def _fetch_b64(url: str) -> str | None:
+            req = urllib.request.Request(url, headers={"User-Agent": "NichePulse/1.0"})
+            with urllib.request.urlopen(req, timeout=8) as r:
+                return base64.b64encode(r.read()).decode("ascii")
+
+        parts: list[dict[str, Any]] = [
+            {
+                "text": (
+                    "You are a YouTube visual format analyst. First image is the TARGET channel's top video thumbnail.\n"
+                    f"TARGET title: {target_title}\n"
+                    "Next images are CANDIDATE competitor videos (numbered 1..N). Inspect their visual style "
+                    "(e.g. AI photoreal dark documentary, 3D simulation, 2D cartoon, stock footage, whiteboard, map animation, talking head) "
+                    "and content format. Return STRICT JSON only:\n"
+                    '{"target_visual_format": "short 3-6 word style label", '
+                    '"scores": [{"index": 1, "visual_match_pct": 85, "style": "short style label"}]}\n'
+                )
+            }
+        ]
+        tb64 = _fetch_b64(target_thumb_url)
+        if not tb64:
+            return "", peers
+        parts.append({"inline_data": {"mime_type": "image/jpeg", "data": tb64}})
+
+        valid_peers = peers[:6]
+        for idx, p in enumerate(valid_peers, 1):
+            turl = p.get("thumbnail") or f"https://i.ytimg.com/vi/{p['url'].split('v=')[-1]}/mqdefault.jpg"
+            pb64 = _fetch_b64(turl)
+            if pb64:
+                parts.append({"text": f"Candidate {idx}: {p.get('channel','')} - {p.get('title','')}"})
+                parts.append({"inline_data": {"mime_type": "image/jpeg", "data": pb64}})
+
+        payload = json.dumps({
+            "contents": [{"parts": parts}],
+            "generationConfig": {"temperature": 0.1, "responseMimeType": "application/json"},
+        }).encode("utf-8")
+        endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
+        req = urllib.request.Request(endpoint, data=payload, headers={"Content-Type": "application/json"}, method="POST")
+        with urllib.request.urlopen(req, timeout=25) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        raw_txt = data["candidates"][0]["content"]["parts"][0]["text"]
+        parsed = json.loads(raw_txt)
+        target_fmt = parsed.get("target_visual_format", "")
+        score_map = {int(s["index"]): s for s in parsed.get("scores", []) if "index" in s}
+        for idx, p in enumerate(valid_peers, 1):
+            sc = score_map.get(idx)
+            if sc:
+                p["visual_match_pct"] = int(sc.get("visual_match_pct", 0))
+                p["visual_style"] = sc.get("style", "")
+        valid_peers.sort(key=lambda x: -(x.get("visual_match_pct") or 0))
+        return target_fmt, valid_peers
+    except Exception:
+        return "", peers
+
+
+def _demand_competition_audit(
+    topic_query: str,
+    target_dur_sec: int = 600,
+    target_title: str = "",
+    target_thumb_url: str = "",
+) -> dict[str, Any]:
     """Measure live YouTube Demand vs Competition strictly matched to the SAME duration/format tier."""
     if not topic_query.strip():
         return {}
@@ -181,6 +253,9 @@ def _demand_competition_audit(topic_query: str, target_dur_sec: int = 600) -> di
                     "duration_min": dur_m,
                     "url": f"https://www.youtube.com/watch?v={v['id']}",
                 })
+        target_visual_fmt, same_format_peers = _match_visual_format_gemini(
+            target_title, target_thumb_url, same_format_peers
+        )
         n = len(peer_items)
         median_topic_views = int(statistics.median(views_list)) if views_list else 0
         hits_50k = sum(1 for x in views_list if x >= 50_000)
@@ -193,6 +268,7 @@ def _demand_competition_audit(topic_query: str, target_dur_sec: int = 600) -> di
         return {
             "topic": topic_query,
             "format_tier": "20m+ Long Documentary" if is_super_long else "4-20m Mid Long-Form",
+            "detected_visual_format": target_visual_fmt,
             "sample_videos": n,
             "median_topic_views": median_topic_views,
             "hits_50k": hits_50k,
@@ -429,7 +505,17 @@ def analyze_url(raw_url: str) -> dict[str, Any]:
     topic_words = [w for w, _ in ranked_w[:4]]
     if not topic_words and target["kind"] == "query":
         topic_words = target["value"].split()[:4]
-    market = _demand_competition_audit(" ".join(topic_words), avg_dur) if topic_words else {}
+    top0 = top_videos[0] if top_videos else {}
+    market = (
+        _demand_competition_audit(
+            " ".join(topic_words),
+            avg_dur,
+            top0.get("title", ""),
+            top0.get("thumbnail", ""),
+        )
+        if topic_words
+        else {}
+    )
 
     return {
         "ok": True,
