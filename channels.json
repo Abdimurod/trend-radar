@@ -678,16 +678,6 @@
     "enabled": true
   },
   {
-    "name": "KERNEN",
-    "handle": "@kernendk",
-    "channel_id": "UCRx8qEnpiHuRC31ZUt6BXPw",
-    "url": "https://www.youtube.com/@kernendk/videos",
-    "category": "Documentary / History",
-    "language": "Danish",
-    "country": "DK",
-    "enabled": true
-  },
-  {
     "name": "Top 5 Unknowns På dansk",
     "handle": "@top5unknowns_da",
     "channel_id": "UCJOqaiTd-6zYPMhthYBzV6Q",
