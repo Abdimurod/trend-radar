@@ -1476,6 +1476,7 @@
           <button class="nav-tab" data-tab="channels" type="button">📊 Channel Finder</button>
           <button class="nav-tab" data-tab="videos" type="button">🎬 Viral Videos</button>
           <button class="nav-tab" data-tab="evergreen" type="button">🏛️ Evergreen (3y+)</button>
+          <button class="nav-tab" data-tab="baby" type="button">🚀 Baby (&lt;30d)</button>
         </nav>
         <div class="sidebar-extra">
           <div class="sidebar-section-label">Quick Filters</div>
@@ -1674,6 +1675,11 @@
       </div>
       <div class="results-meta" id="egMeta">Loading Evergreen Goldmine (3–15y 1M+ alive hits)...</div>
       <div id="evergreenGrid" class="grid"></div>
+    </div>
+
+    <div id="tab-baby" class="tab-panel">
+      <div class="results-meta" id="babyMeta">Loading brand-new ≤35-day-old English 8+ min breakout channels...</div>
+      <div id="babyGrid" class="grid"></div>
     </div>
       </div>
     </div>
@@ -3184,7 +3190,44 @@
       renderEvergreen();
     });
 
+    async function loadBabyBreakouts() {
+      const meta = document.getElementById("babyMeta");
+      const grid = document.getElementById("babyGrid");
+      if (!grid) return;
+      try {
+        const res = await fetch(`baby_breakouts.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error("No baby_breakouts.json yet");
+        const data = await res.json();
+        const list = data.channels || [];
+        if (meta) meta.textContent = `Showing ${list.length} brand-new channels (≤35 days old, 8+ min, 10K+ views, zero AI-Drama/Bodycam spam)`;
+        if (!list.length) {
+          grid.innerHTML = `<div class="empty">No ≤35d breakout channels found yet.</div>`;
+          return;
+        }
+        grid.innerHTML = list.map((b) => `
+          <article class="card">
+            <div class="card-body" style="padding:14px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+                <span class="monetized-yes" style="padding:3px 8px;border-radius:999px;font-size:0.75rem;font-weight:700;">🚀 ${b.age_days}d old</span>
+                <span class="cat-badge" style="padding:3px 8px;border-radius:999px;font-size:0.75rem;">${b.video_count} vids · ${b.top_video_min}m</span>
+              </div>
+              <a class="card-title" href="${escapeHtml(b.top_video_url)}" target="_blank" rel="noopener noreferrer" style="margin-bottom:6px;display:block;">${escapeHtml(b.top_video_title)}</a>
+              <div style="font-size:0.82rem;color:var(--muted);margin-bottom:10px;">
+                <strong style="color:var(--text);">${escapeHtml(b.channel_name)}</strong> · ${fmtNum(b.subs)} subs · <strong style="color:#4ade80;">${fmtNum(b.top_video_views)} views</strong>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="pill-btn active" type="button" onclick="switchTab('videos'); const inp=document.getElementById('searchInput'); if(inp){inp.value='${escapeHtml(b.channel_url)}';} document.getElementById('btnAnalyzeUrl')?.click();">🔍 Full Market Audit</button>
+                <a class="pill-btn" href="${escapeHtml(b.channel_url)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Open Channel ↗</a>
+              </div>
+            </div>
+          </article>`).join("");
+      } catch (err) {
+        if (meta) meta.textContent = "Run baby_hunter.py to populate ≤35d breakout channels.";
+      }
+    }
+
     init();
+    loadBabyBreakouts();
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("sw.js").catch(() => {});
     }
