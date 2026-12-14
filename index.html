@@ -3238,11 +3238,18 @@
           grid.innerHTML = `<div class="empty">No ≤35d breakout channels found yet.</div>`;
           return;
         }
-        grid.innerHTML = list.map((b) => `
+        grid.innerHTML = list.map((b) => {
+          const vidId = (b.top_video_url || "").split("v=")[1]?.split("&")[0] || "";
+          const thumbUrl = vidId ? `https://i.ytimg.com/vi/${vidId}/hqdefault.jpg` : "";
+          return `
           <article class="card">
+            ${thumbUrl ? `<a class="thumb-wrap" href="${escapeHtml(b.top_video_url)}" target="_blank" rel="noopener noreferrer">
+              <img class="thumb" src="${thumbUrl}" alt="" loading="lazy" />
+              <span class="outlier-badge" style="background:rgba(34,197,94,0.92);color:#052e16;">🚀 ${b.age_days}d old</span>
+              <span class="dur-badge">${b.top_video_min}m</span>
+            </a>` : ""}
             <div class="card-body" style="padding:14px;">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
-                <span class="monetized-yes" style="padding:3px 8px;border-radius:999px;font-size:0.75rem;font-weight:700;">🚀 ${b.age_days}d old</span>
                 ${b.format_signal ? `<span class="cat-badge" style="padding:3px 8px;border-radius:999px;font-size:0.74rem;color:#4ade80;border-color:rgba(34,197,94,0.35);">⚡ ${escapeHtml(b.format_signal)}</span>` : ''}
                 <span class="cat-badge" style="padding:3px 8px;border-radius:999px;font-size:0.75rem;">${b.video_count} vids · ${b.top_video_min}m</span>
               </div>
@@ -3256,7 +3263,8 @@
                 <a class="pill-btn" href="${escapeHtml(b.channel_url)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Channel ↗</a>
               </div>
             </div>
-          </article>`).join("");
+          </article>`;
+        }).join("");
       } catch (err) {
         if (meta) meta.textContent = "Run baby_hunter.py to populate ≤35d breakout channels.";
       }
