@@ -241,11 +241,19 @@ def _demand_competition_audit(
         if not peer_items:
             peer_items = vitems
 
-        views_list = [int(v.get("statistics", {}).get("viewCount") or 0) for v in peer_items]
+        # Deduplicate strictly by channel_id (1 channel = 1 best video) so one channel never inflates Openness
+        dedup_by_ch: dict[str, dict[str, Any]] = {}
+        for v in sorted(peer_items, key=lambda x: -int(x.get("statistics", {}).get("viewCount") or 0)):
+            cid = v.get("snippet", {}).get("channelId", "")
+            if cid and cid not in dedup_by_ch:
+                dedup_by_ch[cid] = v
+        unique_peers = list(dedup_by_ch.values()) or peer_items
+
+        views_list = [int(v.get("statistics", {}).get("viewCount") or 0) for v in unique_peers]
         small_hits = 0
         breakout_hits = 0
         same_format_peers = []
-        for v in sorted(peer_items, key=lambda x: -int(x.get("statistics", {}).get("viewCount") or 0)):
+        for v in unique_peers:
             vc = int(v.get("statistics", {}).get("viewCount") or 0)
             cid = v.get("snippet", {}).get("channelId", "")
             subs = subs_map.get(cid, 0)
@@ -267,14 +275,18 @@ def _demand_competition_audit(
         target_visual_fmt, same_format_peers = _match_visual_format_gemini(
             target_title, target_thumb_url, same_format_peers
         )
-        n = len(peer_items)
+        n = len(unique_peers)
         median_topic_views = int(statistics.median(views_list)) if views_list else 0
         hits_50k = sum(1 for x in views_list if x >= 50_000)
         under_1k = sum(1 for x in views_list if x < 1_000)
         small_pct = round(100 * small_hits / n) if n else 0
         demand_score = min(100, round((hits_50k / max(1, n)) * 60 + min(40, median_topic_views / 5000)))
         openness_score = min(100, round(small_pct * 0.7 + min(30, breakout_hits * 8)))
-        overall = round(demand_score * 0.5 + openness_score * 0.5)
+        # Penalize low-RPM / clone-heavy formats (satisfying loops, ASMR, ambient, music) so they don't show fake ENTER NOW
+        low_rpm_kw = ("satisfying", "asmr", "ambient", "relaxing", "loop", "music", "3dcg", "shorts")
+        is_low_rpm = any(k in (topic_query + " " + target_title).lower() for k in low_rpm_kw)
+        overall = round(demand_score * 0.5 + openness_score * 0.5) - (15 if is_low_rpm else 0)
+        overall = max(0, min(100, overall))
         verdict = "ENTER NOW" if overall >= 65 else ("GOOD" if overall >= 45 else "CROWDED")
         return {
             "topic": topic_query,
