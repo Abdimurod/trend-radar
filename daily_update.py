@@ -67,7 +67,7 @@ def main() -> int:
                 "--days",
                 "30",
                 "--max-subs",
-                "35000",
+                "250000",
                 "--min-views-per-sub",
                 "5.0",
                 "--max-seed-views",

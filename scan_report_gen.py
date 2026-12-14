@@ -93,7 +93,7 @@ def main() -> int:
         "admission_rules": [
             "All 21+ Global Languages — Faceless long-form (8+ min / 480s+)",
             "Published within last 30 days (120 rotated queries / 2h across 10 API keys)",
-            "Channel size ≤ 35,000 subscribers (fresh / growing)",
+            "Channel size ≤ 250,000 subscribers (catches both Baby channels & Mid/Old Pivot breakouts)",
             "Breakout ratio ≥ 5.0x views per subscriber",
             "Strict Faceless-only (TV, news, podcasts, vlogs, gaming blocked)",
         ],
