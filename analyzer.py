@@ -438,7 +438,7 @@ def analyze_url(raw_url: str) -> dict[str, Any]:
     if uploads_pl:
         pl_data = fetch.api_get_json(
             "playlistItems",
-            {"part": "contentDetails", "playlistId": uploads_pl, "maxResults": "12"},
+            {"part": "contentDetails", "playlistId": uploads_pl, "maxResults": "35"},
         )
         vids_ids = [i["contentDetails"]["videoId"] for i in (pl_data.get("items") or []) if i.get("contentDetails")]
         if vids_ids:
