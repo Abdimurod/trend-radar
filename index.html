@@ -2249,6 +2249,11 @@
                     <div class="stat-val">${fmtNum(v.channel_median)}</div>
                   </div>
                 </div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.06);">
+                  <button class="pill-btn active" type="button" style="font-size:0.74rem;padding:4px 9px;" onclick="event.preventDefault(); const inp=document.getElementById('searchInput'); if(inp){inp.value='${escapeHtml(v.url || ('https://www.youtube.com/watch?v=' + v.id))}';} document.getElementById('btnAnalyzeUrl')?.click(); window.scrollTo({top:0,behavior:'smooth'});">🧬 Video Audit</button>
+                  <button class="pill-btn" type="button" style="font-size:0.74rem;padding:4px 9px;" onclick="event.preventDefault(); const inp=document.getElementById('searchInput'); if(inp){inp.value='https://www.youtube.com/channel/${escapeHtml(v.channel_id || '')}';} document.getElementById('btnAnalyzeUrl')?.click(); window.scrollTo({top:0,behavior:'smooth'});">🔍 Channel Audit</button>
+                  <a class="pill-btn" href="https://www.youtube.com/channel/${escapeHtml(v.channel_id || '')}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;font-size:0.74rem;padding:4px 9px;margin-left:auto;">Channel ↗</a>
+                </div>
               </div>
             </article>
           `;
@@ -3240,8 +3245,9 @@
                 <strong style="color:var(--text);">${escapeHtml(b.channel_name)}</strong> · ${fmtNum(b.subs)} subs · <strong style="color:#4ade80;">${fmtNum(b.top_video_views)} views</strong>
               </div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <button class="pill-btn active" type="button" onclick="switchTab('videos'); const inp=document.getElementById('searchInput'); if(inp){inp.value='${escapeHtml(b.channel_url)}';} document.getElementById('btnAnalyzeUrl')?.click();">🔍 Full Market Audit</button>
-                <a class="pill-btn" href="${escapeHtml(b.channel_url)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Open Channel ↗</a>
+                <button class="pill-btn active" type="button" onclick="switchTab('videos'); const inp=document.getElementById('searchInput'); if(inp){inp.value='${escapeHtml(b.top_video_url)}';} document.getElementById('btnAnalyzeUrl')?.click(); window.scrollTo({top:0,behavior:'smooth'});">🧬 Video Audit</button>
+                <button class="pill-btn" type="button" onclick="switchTab('videos'); const inp=document.getElementById('searchInput'); if(inp){inp.value='${escapeHtml(b.channel_url)}';} document.getElementById('btnAnalyzeUrl')?.click(); window.scrollTo({top:0,behavior:'smooth'});">🔍 Channel Audit</button>
+                <a class="pill-btn" href="${escapeHtml(b.channel_url)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Channel ↗</a>
               </div>
             </div>
           </article>`).join("");
@@ -3293,7 +3299,8 @@
                 <span style="color:var(--text);opacity:0.85;">${escapeHtml(p.previous_topic_example)}</span>
               </div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <button class="pill-btn active" type="button" onclick="switchTab('videos'); const inp=document.getElementById('searchInput'); if(inp){inp.value='https://www.youtube.com/channel/${escapeHtml(p.channel_id)}';} document.getElementById('btnAnalyzeUrl')?.click();">🔍 Live Market Audit</button>
+                <button class="pill-btn active" type="button" onclick="switchTab('videos'); const inp=document.getElementById('searchInput'); if(inp){inp.value='${escapeHtml(p.url)}';} document.getElementById('btnAnalyzeUrl')?.click(); window.scrollTo({top:0,behavior:'smooth'});">🧬 Video Audit</button>
+                <button class="pill-btn" type="button" onclick="switchTab('videos'); const inp=document.getElementById('searchInput'); if(inp){inp.value='https://www.youtube.com/channel/${escapeHtml(p.channel_id)}';} document.getElementById('btnAnalyzeUrl')?.click(); window.scrollTo({top:0,behavior:'smooth'});">🔍 Channel Audit</button>
                 <a class="pill-btn" href="https://www.youtube.com/channel/${escapeHtml(p.channel_id)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Channel ↗</a>
               </div>
             </div>
