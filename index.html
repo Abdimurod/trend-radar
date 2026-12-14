@@ -1911,9 +1911,9 @@
             </div>
           </div>
           ${(() => {
-            const top3 = [...chVids].sort((a, b) => (b.view_count || 0) - (a.view_count || 0)).slice(0, 3);
-            if (!top3.length) return "";
-            return `<div style="display:flex;flex-direction:column;gap:5px;margin-top:8px;">` + top3.map((tv, idx) => {
+            const top5 = [...chVids].sort((a, b) => (b.view_count || 0) - (a.view_count || 0)).slice(0, 5);
+            if (!top5.length) return "";
+            return `<div style="display:flex;flex-direction:column;gap:5px;margin-top:8px;">` + top5.map((tv, idx) => {
               const vUrl = tv.url || ('https://www.youtube.com/watch?v=' + tv.id);
               return `
               <div style="display:flex;align-items:center;gap:6px;padding:5px 7px;border-radius:7px;background:rgba(148,163,184,0.08);border:1px solid var(--border);font-size:0.75rem;line-height:1.25;">
