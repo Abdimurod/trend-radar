@@ -1489,6 +1489,7 @@
           <button class="nav-tab" data-tab="evergreen" type="button">🏛️ Evergreen (3y+)</button>
           <button class="nav-tab" data-tab="baby" type="button">🚀 Baby (&lt;30d)</button>
           <button class="nav-tab" data-tab="pivots" type="button">🔮 Pivots &amp; Next</button>
+          <button class="nav-tab" data-tab="scanlog" type="button">📋 Scan Log</button>
         </nav>
         <div class="sidebar-extra">
           <div class="sidebar-section-label">Quick Filters</div>
@@ -1703,6 +1704,11 @@
         </div>
       </div>
       <div id="pivotsGrid" class="grid"></div>
+    </div>
+
+    <div id="tab-scanlog" class="tab-panel">
+      <div class="results-meta" id="scanLogMeta">Loading hourly &amp; daily automated scan report...</div>
+      <div id="scanLogBody"></div>
     </div>
       </div>
     </div>
@@ -3337,9 +3343,56 @@
       } catch (e) {}
     }
 
+    async function loadScanReport() {
+      const meta = document.getElementById("scanLogMeta");
+      const body = document.getElementById("scanLogBody");
+      if (!body) return;
+      try {
+        const res = await fetch(`scan_report.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) return;
+        const r = await res.json();
+        if (meta) {
+          meta.innerHTML = `✅ Today (${escapeHtml(r.today_date)}): <strong>${r.today_runs} automated runs</strong> · <strong style="color:#4ade80;">+${r.today_added_channels} new channels added</strong> · Next auto-scan: <strong>${escapeHtml(r.next_scheduled_run || "in 2h")}</strong>`;
+        }
+        const rulesHtml = (r.admission_rules || []).map(x => `<span class="cat-badge" style="padding:3px 9px;border-radius:999px;font-size:0.74rem;">✓ ${escapeHtml(x)}</span>`).join(" ");
+        const rowsHtml = (r.runs || []).map(x => `
+          <tr style="border-bottom:1px solid rgba(255,255,255,0.06);">
+            <td style="padding:9px 10px;font-weight:600;">${escapeHtml(x.date)} ${escapeHtml(x.time)}</td>
+            <td style="padding:9px 10px;color:#4ade80;font-weight:700;">+${x.added}</td>
+            <td style="padding:9px 10px;">${x.evaluated}</td>
+            <td style="padding:9px 10px;">${x.total_channels}</td>
+            <td style="padding:9px 10px;">${fmtNum(x.total_videos)}</td>
+            <td style="padding:9px 10px;">${x.duration_sec}s</td>
+            <td style="padding:9px 10px;"><span class="${x.status === 'OK' ? 'monetized-yes' : 'cat-badge'}" style="padding:2px 8px;border-radius:999px;font-size:0.72rem;">${escapeHtml(x.status)}</span></td>
+          </tr>`).join("");
+        body.innerHTML = `
+          <div style="background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:14px;">
+            <div style="font-size:0.84rem;font-weight:700;margin-bottom:8px;">Why channels were added (Strict Admission Rules):</div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">${rulesHtml}</div>
+          </div>
+          <div style="background:var(--panel);border:1px solid var(--border);border-radius:12px;overflow-x:auto;">
+            <table style="width:100%;border-collapse:collapse;font-size:0.84rem;text-align:left;">
+              <thead>
+                <tr style="border-bottom:1px solid var(--border);color:var(--muted);font-size:0.76rem;text-transform:uppercase;">
+                  <th style="padding:10px;">Run Time</th>
+                  <th style="padding:10px;">Added</th>
+                  <th style="padding:10px;">Evaluated</th>
+                  <th style="padding:10px;">Total Ch</th>
+                  <th style="padding:10px;">Total Videos</th>
+                  <th style="padding:10px;">Duration</th>
+                  <th style="padding:10px;">Status</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>`;
+      } catch (e) {}
+    }
+
     init();
     loadBabyBreakouts();
     loadPivotsAndNext();
+    loadScanReport();
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("sw.js").catch(() => {});
     }
