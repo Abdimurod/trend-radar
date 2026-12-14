@@ -3140,7 +3140,13 @@
               }),
             });
             const resJson = await r.json();
-            addBtn.textContent = resJson.ok ? "Added! Refreshing..." : "Error";
+            if (resJson.ok) {
+              addBtn.textContent = "✓ Added to Radar";
+              addBtn.style.background = "#16a34a";
+            } else {
+              addBtn.textContent = resJson.error || "Error";
+              addBtn.disabled = false;
+            }
           });
         }
       } catch (err) {
