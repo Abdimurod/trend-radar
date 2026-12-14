@@ -117,7 +117,7 @@ def main():
             "publishedAfter": pub_after,
             "relevanceLanguage": "en",
             "order": "viewCount",
-            "maxResults": 15,
+            "maxResults": 50,
         })
         for it in res.get("items", []):
             vid = it.get("id", {}).get("videoId")

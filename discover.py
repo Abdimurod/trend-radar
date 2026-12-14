@@ -282,7 +282,7 @@ def scan_candidate_channel(
             {
                 "part": "contentDetails",
                 "playlistId": uploads_id,
-                "maxResults": "35",
+                "maxResults": "50",
                 "key": api_key,
             },
         )
