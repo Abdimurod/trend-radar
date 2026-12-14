@@ -27,6 +27,7 @@ BLOCK_TITLE_WORDS = (
     "full movie", "short film", "sci-fi film", "executes", "killer", "murder",
     "murdered", "killed her", "killed his", "deadly trap", "attacks lion",
     "vs ", " versus ", "fight for survival", "episode ", "season ",
+    "crush", "on your lap", "bus ride", "girlfriend", "boyfriend",
 )
 
 def detect_format_tag(title: str) -> str:

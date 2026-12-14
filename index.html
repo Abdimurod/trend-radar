@@ -1525,15 +1525,6 @@
           <button class="nav-tab" data-tab="pivots" type="button">🔮 Pivots &amp; Next</button>
           <button class="nav-tab" data-tab="scanlog" type="button">📋 Scan Log</button>
         </nav>
-        <div class="sidebar-extra">
-          <div class="sidebar-section-label">Quick Filters</div>
-          <div class="sidebar-shortcuts" id="sidebarQuickBtns">
-            <button class="pill-btn" onclick="applySidebarQuick('best', this)" type="button">✨ Top Picks</button>
-            <button class="pill-btn" onclick="applySidebarQuick('fresh20', this)" type="button">🌱 Fresh (≤20 Vids)</button>
-            <button class="pill-btn" onclick="applySidebarQuick('long8', this)" type="button">⏱️ 8+ Min Long</button>
-            <button class="pill-btn" onclick="applySidebarQuick('monch', this)" type="button">💵 Monetized Ch</button>
-          </div>
-        </div>
       </aside>
       <div class="app-main">
 
@@ -1688,6 +1679,7 @@
         <button id="btnChAnalyzeUrl" class="analyze-btn" type="button">Analyze URL</button>
         <button class="pill-btn pill-live" id="btnChMonetized" type="button">$ Monetized Only</button>
         <button class="pill-btn" id="btnChConsistent" type="button">🔥 Consistent (10K+ Median)</button>
+        <button class="pill-btn active" id="btnChLongOnly" type="button">⏱️ 8+ Min Long</button>
         <button class="pill-btn" id="btnChMultiOutlier" type="button">🎯 3+ Outliers</button>
         <button class="pill-btn" id="btnChNewest" type="button">🆕 Newest First</button>
         <div class="view-toggle" id="chGroupPills">
@@ -1854,6 +1846,7 @@
       language: "All",
       monetizedOnly: false,
       consistentOnly: false,
+      longOnly: true,
       multiOutlierOnly: false,
       newestFirst: false,
       groupBy: "cards",
@@ -2061,6 +2054,12 @@
         if (chState.language !== "All" && (c.language || "English") !== chState.language) return false;
         if (chState.monetizedOnly && !c.is_monetized) return false;
         if (chState.consistentOnly && (c.median_views || 0) < 10000) return false;
+        if (chState.longOnly) {
+          const cv = vidsByChAll.get(c.channel_id) || [];
+          const durs = cv.map((v) => v.duration || 0).filter((x) => x > 0);
+          const avgD = durs.length ? durs.reduce((a, b) => a + b, 0) / durs.length : 0;
+          if (avgD > 0 && avgD < 480) return false;
+        }
         if (chState.multiOutlierOnly) {
           const hitCnt = (vidsByChAll.get(c.channel_id) || []).filter((v) => (v.multiplier || 0) >= 5).length;
           if (hitCnt < 3) return false;
@@ -2186,6 +2185,11 @@
     document.getElementById("btnChConsistent")?.addEventListener("click", (e) => {
       chState.consistentOnly = !chState.consistentOnly;
       e.currentTarget.classList.toggle("active", chState.consistentOnly);
+      if (state.data) renderBaselines(state.data.channels || []);
+    });
+    document.getElementById("btnChLongOnly")?.addEventListener("click", (e) => {
+      chState.longOnly = !chState.longOnly;
+      e.currentTarget.classList.toggle("active", chState.longOnly);
       if (state.data) renderBaselines(state.data.channels || []);
     });
     document.getElementById("btnChMultiOutlier")?.addEventListener("click", (e) => {
@@ -2615,12 +2619,13 @@
         const newPct = Math.round((newCh / totalCh) * 100);
         const smallPct = Math.round((smallCh / totalCh) * 100);
         const monPct = Math.round((monCh / totalCh) * 100);
-        const score = Math.min(100, Math.round(newPct * 0.3 + smallPct * 0.3 + Math.min(100, hot30 * 12) * 0.25 + monPct * 0.15));
+        const rawScore = Math.min(100, Math.round(newPct * 0.3 + smallPct * 0.3 + Math.min(100, hot30 * 12) * 0.25 + monPct * 0.15));
+        const score = totalCh < 3 ? Math.min(55, rawScore) : rawScore;
 
         const freshBadge = newPct >= 40 ? ["NEW", "#4f46e5"] : newPct >= 15 ? ["GROWING", "#7c3aed"] : ["MATURE", "#64748b"];
         const compBadge = smallPct >= 60 ? ["OPEN", "#059669"] : smallPct >= 35 ? ["MEDIUM", "#d97706"] : ["CROWDED", "#e11d48"];
         const demBadge = hot30 >= 5 ? ["HIGH DEMAND", "#d97706"] : hot30 >= 2 ? ["ACTIVE", "#9333ea"] : ["QUIET", "#64748b"];
-        const verdict = score >= 65 ? "ENTER NOW" : score >= 45 ? "GOOD" : "COMPETITIVE";
+        const verdict = totalCh < 3 ? "SMALL SAMPLE" : (score >= 65 ? "ENTER NOW" : score >= 45 ? "GOOD" : "COMPETITIVE");
         const scoreBg = score >= 65 ? "rgba(16,185,129,0.16)" : score >= 45 ? "rgba(79,70,229,0.14)" : "rgba(225,29,72,0.14)";
         const scoreCol = score >= 65 ? "#059669" : score >= 45 ? "#4f46e5" : "#e11d48";
 
