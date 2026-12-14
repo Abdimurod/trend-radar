@@ -1334,6 +1334,7 @@
           <button class="nav-tab active" data-tab="niches" type="button">🎯 Niche Finder</button>
           <button class="nav-tab" data-tab="channels" type="button">📊 Channel Finder</button>
           <button class="nav-tab" data-tab="videos" type="button">🎬 Viral Videos</button>
+          <button class="nav-tab" data-tab="evergreen" type="button">🏛️ Evergreen (3y+)</button>
         </nav>
         <div class="sidebar-extra">
           <div class="sidebar-section-label">Quick Filters</div>
@@ -1524,6 +1525,18 @@
       </details>
     </section>
     <div id="channelsContainer"></div>
+    </div>
+
+    <div id="tab-evergreen" class="tab-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
+        <button class="pill-btn" onclick="switchTab('niches')" type="button">← Back to Home (Niche Finder)</button>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <button class="pill-btn active" id="btnEgAlive7d" type="button">🔥 Active Last 7d</button>
+          <div class="pill-group" id="egCatPills"></div>
+        </div>
+      </div>
+      <div class="results-meta" id="egMeta">Loading Evergreen Goldmine (3–15y 1M+ alive hits)...</div>
+      <div id="evergreenGrid" class="grid"></div>
     </div>
       </div>
     </div>
@@ -2139,6 +2152,8 @@
       });
       if (tabName === "niches") {
         renderNicheIntel();
+      } else if (tabName === "evergreen") {
+        loadEvergreen();
       }
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -2876,6 +2891,79 @@
       const isLight = document.body.classList.toggle("light-theme");
       localStorage.setItem("np_theme", isLight ? "light" : "dark");
       themeBtn.textContent = isLight ? "🌙 Dark" : "☀️ Light";
+    });
+
+    const egState = { data: null, cat: "All", alive7d: true };
+
+    async function loadEvergreen() {
+      if (egState.data) {
+        renderEvergreen();
+        return;
+      }
+      try {
+        const res = await fetch(`evergreen_data.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        egState.data = await res.json();
+        const cats = ["All", ...Array.from(new Set((egState.data.videos || []).map((v) => v.category))).sort()];
+        const box = document.getElementById("egCatPills");
+        if (box) {
+          box.innerHTML = cats.map((c) => `<button class="pill-btn ${egState.cat === c ? "active" : ""}" data-egc="${escapeHtml(c)}" type="button">${escapeHtml(c)}</button>`).join("");
+          box.querySelectorAll("button").forEach((b) => {
+            b.addEventListener("click", () => {
+              egState.cat = b.dataset.egc;
+              box.querySelectorAll("button").forEach((x) => x.classList.toggle("active", x === b));
+              renderEvergreen();
+            });
+          });
+        }
+        renderEvergreen();
+      } catch (err) {
+        const meta = document.getElementById("egMeta");
+        if (meta) meta.textContent = "Run evergreen.py to populate 3–15y 1M+ alive hits.";
+      }
+    }
+
+    function renderEvergreen() {
+      const grid = document.getElementById("evergreenGrid");
+      const meta = document.getElementById("egMeta");
+      if (!grid || !egState.data) return;
+      const list = (egState.data.videos || []).filter((v) => {
+        if (egState.cat !== "All" && v.category !== egState.cat) return false;
+        if (egState.alive7d && (v.last_comment_days_ago ?? 999) > 7) return false;
+        return true;
+      });
+      if (meta) meta.textContent = `Showing ${list.length} alive 3–15y 1M+ Evergreen hits ready for modern 4K faceless remake`;
+      if (!list.length) {
+        grid.innerHTML = `<div class="empty">No Evergreen hits match this filter. Try turning off Active Last 7d or choosing All.</div>`;
+        return;
+      }
+      grid.innerHTML = list.map((v) => `
+        <article class="card">
+          <a class="thumb-wrap" href="${escapeHtml(v.url)}" target="_blank" rel="noopener noreferrer">
+            <img src="${escapeHtml(v.thumbnail)}" alt="${escapeHtml(v.title)}" loading="lazy" />
+            <span class="badge-mult tier-monster">${fmtNum(v.views)}</span>
+            <span class="badge-dur">${fmtDuration(v.duration)}</span>
+          </a>
+          <div class="card-body">
+            <a class="card-title" href="${escapeHtml(v.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(v.title)}</a>
+            <div class="card-channel">
+              <span>${escapeHtml(v.channel_name)} · <strong>${v.age_years}y old</strong></span>
+              <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                <span class="cat-tag" style="color:#14b8a6;border-color:rgba(20,184,166,0.45);font-weight:700;">🔥 Alive (${v.last_comment_days_ago === 0 ? "today" : v.last_comment_days_ago + "d ago"})</span>
+                <span class="cat-tag">${escapeHtml(v.category)}</span>
+              </div>
+            </div>
+            <div style="margin-top:6px;padding:7px 10px;border-radius:8px;background:rgba(91,110,245,0.1);border:1px solid rgba(91,110,245,0.25);font-size:0.76rem;">
+              <strong style="color:#6366f1;">Remake Format:</strong> ${escapeHtml(v.remake_format)}
+            </div>
+          </div>
+        </article>`).join("");
+    }
+
+    document.getElementById("btnEgAlive7d")?.addEventListener("click", (e) => {
+      egState.alive7d = !egState.alive7d;
+      e.currentTarget.classList.toggle("active", egState.alive7d);
+      renderEvergreen();
     });
 
     init();
