@@ -91,8 +91,8 @@ def main() -> int:
         "today_runs": len(today_runs),
         "today_added_channels": today_added,
         "admission_rules": [
-            "English / Global Faceless long-form (8+ min / 480s+)",
-            "Published within last 30 days",
+            "All 21+ Global Languages — Faceless long-form (8+ min / 480s+)",
+            "Published within last 30 days (120 rotated queries / 2h across 10 API keys)",
             "Channel size ≤ 35,000 subscribers (fresh / growing)",
             "Breakout ratio ≥ 5.0x views per subscriber",
             "Strict Faceless-only (TV, news, podcasts, vlogs, gaming blocked)",

@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-14T19:40:40",
+  "updated_at": "2026-12-14T19:46:43",
   "next_scheduled_run": "2026-12-14 21:28",
   "today_date": "2026-12-14",
   "today_runs": 7,
   "today_added_channels": 118,
   "admission_rules": [
-    "English / Global Faceless long-form (8+ min / 480s+)",
-    "Published within last 30 days",
+    "All 21+ Global Languages — Faceless long-form (8+ min / 480s+)",
+    "Published within last 30 days (120 rotated queries / 2h across 10 API keys)",
     "Channel size ≤ 35,000 subscribers (fresh / growing)",
     "Breakout ratio ≥ 5.0x views per subscriber",
     "Strict Faceless-only (TV, news, podcasts, vlogs, gaming blocked)"

@@ -63,7 +63,7 @@ def main() -> int:
                 py_exe,
                 str(BASE_DIR / "discover.py"),
                 "--rotate",
-                "40",
+                "120",
                 "--days",
                 "30",
                 "--max-subs",
