@@ -99,19 +99,27 @@ def _resolve_channel(target: dict[str, str]) -> dict[str, Any] | None:
     return items[0] if items else None
 
 
-def _demand_competition_audit(topic_query: str) -> dict[str, Any]:
-    """Measure live YouTube Demand (recent views/velocity) vs Competition (small-channel share) for a topic."""
+CORPORATE_GIANTS = (
+    "bbc", "national geographic", "natgeo", "pbs", "dw documentary", "discovery",
+    "history", "kurzgesagt", "melodysheep", "arte", "cnn", "fox", "nbc", "cbs",
+)
+
+def _demand_competition_audit(topic_query: str, target_dur_sec: int = 600) -> dict[str, Any]:
+    """Measure live YouTube Demand vs Competition strictly matched to the SAME duration/format tier."""
     if not topic_query.strip():
         return {}
     try:
         from datetime import timedelta
+        is_super_long = (target_dur_sec or 0) >= 1200
+        dur_bucket = "long" if is_super_long else "medium"
+        min_dur = 1200 if is_super_long else 240
         published_after = (datetime.now(timezone.utc) - timedelta(days=60)).strftime("%Y-%m-%dT%H:%M:%SZ")
         sdata = fetch.api_get_json(
             "search",
             {
                 "part": "snippet",
                 "type": "video",
-                "videoDuration": "medium",
+                "videoDuration": dur_bucket,
                 "order": "relevance",
                 "maxResults": "25",
                 "publishedAfter": published_after,
@@ -120,17 +128,17 @@ def _demand_competition_audit(topic_query: str) -> dict[str, Any]:
         )
         vids_ids = [i["id"]["videoId"] for i in (sdata.get("items") or []) if i.get("id", {}).get("videoId")]
         if not vids_ids:
-            return {"topic": topic_query, "sample_videos": 0}
+            return {"topic": topic_query, "format_tier": dur_bucket, "sample_videos": 0}
         vdata = fetch.api_get_json(
             "videos",
             {"part": "snippet,statistics,contentDetails", "id": ",".join(vids_ids)},
         )
         vitems = [
             v for v in (vdata.get("items") or [])
-            if (fetch.parse_iso_duration(v.get("contentDetails", {}).get("duration", "")) or 0) >= 240
+            if (fetch.parse_iso_duration(v.get("contentDetails", {}).get("duration", "")) or 0) >= min_dur
         ]
         if not vitems:
-            return {"topic": topic_query, "sample_videos": 0}
+            return {"topic": topic_query, "format_tier": dur_bucket, "sample_videos": 0}
         cids = list({v["snippet"]["channelId"] for v in vitems if v.get("snippet", {}).get("channelId")})
         subs_map: dict[str, int] = {}
         if cids:
@@ -138,18 +146,42 @@ def _demand_competition_audit(topic_query: str) -> dict[str, Any]:
             for c in cdata.get("items") or []:
                 subs_map[c["id"]] = int(c.get("statistics", {}).get("subscriberCount") or 0)
 
-        views_list = [int(v.get("statistics", {}).get("viewCount") or 0) for v in vitems]
+        # Exclude corporate TV giants / >1M studios so we audit TRUE same-format faceless peers
+        peer_items = []
+        for v in vitems:
+            ch_t = (v.get("snippet", {}).get("channelTitle") or "").lower()
+            cid = v.get("snippet", {}).get("channelId", "")
+            subs = subs_map.get(cid, 0)
+            if subs > 1_000_000 or any(g in ch_t for g in CORPORATE_GIANTS):
+                continue
+            peer_items.append(v)
+        if not peer_items:
+            peer_items = vitems
+
+        views_list = [int(v.get("statistics", {}).get("viewCount") or 0) for v in peer_items]
         small_hits = 0
         breakout_hits = 0
-        for v in vitems:
+        same_format_peers = []
+        for v in sorted(peer_items, key=lambda x: -int(x.get("statistics", {}).get("viewCount") or 0)):
             vc = int(v.get("statistics", {}).get("viewCount") or 0)
             cid = v.get("snippet", {}).get("channelId", "")
             subs = subs_map.get(cid, 0)
+            dur_m = round((fetch.parse_iso_duration(v.get("contentDetails", {}).get("duration", "")) or 0) / 60, 1)
             if subs <= 50_000:
                 small_hits += 1
                 if subs > 0 and (vc / subs) >= 5.0:
                     breakout_hits += 1
-        n = len(vitems)
+            if len(same_format_peers) < 6:
+                same_format_peers.append({
+                    "channel": v.get("snippet", {}).get("channelTitle", ""),
+                    "channel_id": cid,
+                    "subs": subs,
+                    "title": v.get("snippet", {}).get("title", ""),
+                    "views": vc,
+                    "duration_min": dur_m,
+                    "url": f"https://www.youtube.com/watch?v={v['id']}",
+                })
+        n = len(peer_items)
         median_topic_views = int(statistics.median(views_list)) if views_list else 0
         hits_50k = sum(1 for x in views_list if x >= 50_000)
         under_1k = sum(1 for x in views_list if x < 1_000)
@@ -160,6 +192,7 @@ def _demand_competition_audit(topic_query: str) -> dict[str, Any]:
         verdict = "ENTER NOW" if overall >= 65 else ("GOOD" if overall >= 45 else "CROWDED")
         return {
             "topic": topic_query,
+            "format_tier": "20m+ Long Documentary" if is_super_long else "4-20m Mid Long-Form",
             "sample_videos": n,
             "median_topic_views": median_topic_views,
             "hits_50k": hits_50k,
@@ -170,6 +203,7 @@ def _demand_competition_audit(topic_query: str) -> dict[str, Any]:
             "openness_score": openness_score,
             "overall_score": overall,
             "verdict": verdict,
+            "same_format_competitors": same_format_peers,
         }
     except Exception:
         return {}
@@ -395,7 +429,7 @@ def analyze_url(raw_url: str) -> dict[str, Any]:
     topic_words = [w for w, _ in ranked_w[:4]]
     if not topic_words and target["kind"] == "query":
         topic_words = target["value"].split()[:4]
-    market = _demand_competition_audit(" ".join(topic_words)) if topic_words else {}
+    market = _demand_competition_audit(" ".join(topic_words), avg_dur) if topic_words else {}
 
     return {
         "ok": True,
