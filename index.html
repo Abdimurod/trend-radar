@@ -1488,6 +1488,7 @@
           <button class="nav-tab" data-tab="videos" type="button">🎬 Viral Videos</button>
           <button class="nav-tab" data-tab="evergreen" type="button">🏛️ Evergreen (3y+)</button>
           <button class="nav-tab" data-tab="baby" type="button">🚀 Baby (&lt;30d)</button>
+          <button class="nav-tab" data-tab="pivots" type="button">🔮 Pivots &amp; Next</button>
         </nav>
         <div class="sidebar-extra">
           <div class="sidebar-section-label">Quick Filters</div>
@@ -1691,6 +1692,17 @@
     <div id="tab-baby" class="tab-panel">
       <div class="results-meta" id="babyMeta">Loading brand-new ≤35-day-old English 8+ min breakout channels...</div>
       <div id="babyGrid" class="grid"></div>
+    </div>
+
+    <div id="tab-pivots" class="tab-panel">
+      <div class="results-meta" id="pivotsMeta" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <span id="pivotsMetaText">Loading Pivot Breakouts &amp; Next-Wave Niche Predictions...</span>
+        <div style="display:flex;gap:8px;">
+          <button class="pill-btn active" id="btnShowPivots" type="button" onclick="setPivotSubView('pivots')">🔄 Pivot Breakouts</button>
+          <button class="pill-btn" id="btnShowPredicted" type="button" onclick="setPivotSubView('predicted')">🔮 Next-Wave Niches</button>
+        </div>
+      </div>
+      <div id="pivotsGrid" class="grid"></div>
     </div>
       </div>
     </div>
@@ -3237,8 +3249,89 @@
       }
     }
 
+    let pivotDataCache = null;
+    let pivotSubView = "pivots";
+
+    function setPivotSubView(mode) {
+      pivotSubView = mode;
+      document.getElementById("btnShowPivots")?.classList.toggle("active", mode === "pivots");
+      document.getElementById("btnShowPredicted")?.classList.toggle("active", mode === "predicted");
+      renderPivotsAndNext();
+    }
+
+    function renderPivotsAndNext() {
+      const meta = document.getElementById("pivotsMetaText");
+      const grid = document.getElementById("pivotsGrid");
+      if (!grid || !pivotDataCache) return;
+      if (pivotSubView === "pivots") {
+        const list = pivotDataCache.pivot_breakouts || [];
+        if (meta) meta.textContent = `🔄 ${list.length} Pivot Breakouts — old/existing channels that switched to a NEW topic & exploded (5x+, 8+ min, last 45d)`;
+        if (!list.length) {
+          grid.innerHTML = `<div class="empty">No pivot breakouts detected yet.</div>`;
+          return;
+        }
+        grid.innerHTML = list.map((p) => `
+          <article class="card">
+            <a class="thumb-wrap" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">
+              <img class="thumb" src="${escapeHtml(p.thumbnail)}" alt="" loading="lazy" />
+              <span class="outlier-badge" style="background:rgba(34,197,94,0.92);color:#052e16;">${p.outlier}x PIVOT</span>
+              <span class="dur-badge">${p.duration_min}m</span>
+            </a>
+            <div class="card-body" style="padding:14px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap;">
+                <span class="monetized-yes" style="padding:2px 8px;border-radius:999px;font-size:0.72rem;font-weight:700;">🔄 ${p.topic_novelty_pct}% New Topic</span>
+                ${p.monetized ? '<span class="monetized-yes" style="padding:2px 8px;border-radius:999px;font-size:0.72rem;">$ Monetized</span>' : ''}
+                <span class="cat-badge" style="padding:2px 8px;border-radius:999px;font-size:0.72rem;">ch ${Math.round((p.channel_age_days || 0)/30)}mo · ${p.age_days}d ago</span>
+              </div>
+              <a class="card-title" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer" style="margin-bottom:6px;display:block;">${escapeHtml(p.title)}</a>
+              <div style="font-size:0.8rem;color:var(--muted);margin-bottom:8px;">
+                <strong style="color:var(--text);">${escapeHtml(p.channel_name)}</strong> · ${fmtNum(p.subscribers)} subs · <strong style="color:#4ade80;">${fmtNum(p.views)} views</strong> (${fmtNum(p.velocity)}/d)
+              </div>
+              <div style="font-size:0.75rem;color:var(--muted);background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:8px;padding:7px 9px;margin-bottom:10px;">
+                <span style="opacity:0.75;">Before pivot (${fmtNum(p.previous_views)} views):</span><br/>
+                <span style="color:var(--text);opacity:0.85;">${escapeHtml(p.previous_topic_example)}</span>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="pill-btn active" type="button" onclick="switchTab('videos'); const inp=document.getElementById('searchInput'); if(inp){inp.value='https://www.youtube.com/channel/${escapeHtml(p.channel_id)}';} document.getElementById('btnAnalyzeUrl')?.click();">🔍 Live Market Audit</button>
+                <a class="pill-btn" href="https://www.youtube.com/channel/${escapeHtml(p.channel_id)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Channel ↗</a>
+              </div>
+            </div>
+          </article>`).join("");
+      } else {
+        const list = pivotDataCache.predicted_niches || [];
+        if (meta) meta.textContent = `🔮 ${list.length} Next-Wave Micro-Niches — predicted from live 90-day velocity & baby-channel signals`;
+        grid.innerHTML = list.map((n) => `
+          <article class="card">
+            <div class="card-body" style="padding:16px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
+                <span class="monetized-yes" style="padding:3px 9px;border-radius:999px;font-size:0.74rem;font-weight:700;">Signal ${n.signal_score}/100</span>
+                <span class="cat-badge" style="padding:3px 9px;border-radius:999px;font-size:0.74rem;">Comp: ${escapeHtml(n.competition)} · ${n.live_signals_90d} signals</span>
+              </div>
+              <div style="font-size:1.02rem;font-weight:700;color:var(--text);margin-bottom:6px;">${escapeHtml(n.niche)}</div>
+              <div style="font-size:0.8rem;color:var(--muted);margin-bottom:8px;">${escapeHtml(n.why_now)}</div>
+              <div style="font-size:0.76rem;color:var(--muted);margin-bottom:10px;"><strong style="color:var(--text);">DNA:</strong> ${escapeHtml(n.format_dna)}</div>
+              <div style="font-size:0.78rem;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:8px;padding:8px 10px;margin-bottom:12px;">
+                <div style="color:#4ade80;font-weight:600;margin-bottom:4px;">Ready Video Ideas:</div>
+                ${(n.ideas || []).map(i => `<div style="margin-bottom:3px;">• ${escapeHtml(i)}</div>`).join("")}
+              </div>
+              <button class="pill-btn active" type="button" onclick="switchTab('intel'); const ni=document.getElementById('nicheAuditInput'); if(ni){ni.value='${escapeHtml(n.search_query)}';} document.getElementById('btnNicheAudit')?.click();">🔍 Live Audit This Niche</button>
+            </div>
+          </article>`).join("");
+      }
+    }
+
+    async function loadPivotsAndNext() {
+      try {
+        const res = await fetch(`predicted_niches.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) return;
+        pivotDataCache = await res.json();
+        renderPivotsAndNext();
+      } catch (e) {}
+    }
+
     init();
     loadBabyBreakouts();
+    loadPivotsAndNext();
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("sw.js").catch(() => {});
     }

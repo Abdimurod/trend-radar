@@ -79,10 +79,17 @@ def main() -> int:
         )
 
         fetch_rc = run_step("fetch.py", [py_exe, str(BASE_DIR / "fetch.py")], log_fh)
+        run_step("baby_hunter.py", [py_exe, str(BASE_DIR / "baby_hunter.py")], log_fh)
+        run_step("niche_predictor.py", [py_exe, str(BASE_DIR / "niche_predictor.py")], log_fh)
         if fetch_rc == 0:
             run_step(
                 "git add",
-                ["git", "add", "channels.json", "data.json", "monetization_cache.json", "rotation_state.json", "query_bank.json", "rejected_cache.json"],
+                [
+                    "git", "add",
+                    "channels.json", "data.json", "monetization_cache.json",
+                    "rotation_state.json", "query_bank.json", "rejected_cache.json",
+                    "baby_breakouts.json", "predicted_niches.json",
+                ],
                 log_fh,
             )
             diff_rc = subprocess.run(
