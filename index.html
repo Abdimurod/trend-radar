@@ -1338,11 +1338,11 @@
         </nav>
         <div class="sidebar-extra">
           <div class="sidebar-section-label">Quick Filters</div>
-          <div class="sidebar-shortcuts">
-            <button class="pill-btn" onclick="switchTab('videos'); applyQuick('best');" type="button">✨ Top Picks</button>
-            <button class="pill-btn" onclick="switchTab('videos'); document.querySelector('[data-preset=fresh20]')?.click();" type="button">🌱 Fresh (≤20 Vids)</button>
-            <button class="pill-btn" onclick="switchTab('videos'); document.querySelector('[data-preset=long8]')?.click();" type="button">⏱️ 8+ Min Long</button>
-            <button class="pill-btn" onclick="switchTab('channels'); document.getElementById('btnChMonetized')?.click();" type="button">💵 Monetized Ch</button>
+          <div class="sidebar-shortcuts" id="sidebarQuickBtns">
+            <button class="pill-btn" onclick="applySidebarQuick('best', this)" type="button">✨ Top Picks</button>
+            <button class="pill-btn" onclick="applySidebarQuick('fresh20', this)" type="button">🌱 Fresh (≤20 Vids)</button>
+            <button class="pill-btn" onclick="applySidebarQuick('long8', this)" type="button">⏱️ 8+ Min Long</button>
+            <button class="pill-btn" onclick="applySidebarQuick('monch', this)" type="button">💵 Monetized Ch</button>
           </div>
         </div>
       </aside>
@@ -2140,6 +2140,42 @@
         });
       } else {
         loadMoreWrap.innerHTML = "";
+      }
+    }
+
+    function applySidebarQuick(kind, btnEl) {
+      document.querySelectorAll("#sidebarQuickBtns button").forEach((b) => b.classList.toggle("active", b === btnEl));
+      if (kind === "monch") {
+        chState.category = "All";
+        chState.language = "All";
+        chState.search = "";
+        chState.monetizedOnly = true;
+        document.getElementById("btnChMonetized")?.classList.add("active");
+        switchTab("channels");
+        if (state.data) renderBaselines(state.data.channels || []);
+        return;
+      }
+      state.category = "All";
+      state.language = "All";
+      state.window = "all";
+      state.tier = "all";
+      state.search = "";
+      setActive("#categoryPills", "cat", "All");
+      setActive("#languagePills", "lang", "All");
+      setActive("#windowPills", "window", "all");
+      setActive("#tierPills", "tier", "all");
+      const si = document.getElementById("searchInput");
+      if (si) si.value = "";
+      switchTab("videos");
+      if (kind === "best") {
+        applyQuick("best");
+      } else {
+        state.preset = kind;
+        state.monetizedOnly = false;
+        document.getElementById("btnMonetizedOnly")?.classList.remove("active");
+        setActive("#nichePresetPills", "preset", kind);
+        document.querySelectorAll(".quick-btn").forEach((b) => b.classList.remove("active"));
+        renderVideos();
       }
     }
 
