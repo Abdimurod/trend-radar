@@ -367,10 +367,19 @@ def analyze_niche(niche_query: str, lang_code: str = "en") -> dict[str, Any]:
         overall = round(demand_score * 0.5 + openness_score * 0.5)
         verdict = "ENTER NOW" if overall >= 65 else ("GOOD" if overall >= 45 else "CROWDED")
         top_vids.sort(key=lambda x: x["views"], reverse=True)
+        top6 = top_vids[:6]
+        detected_fmt = ""
+        if top6:
+            detected_fmt, top6 = _match_visual_format_gemini(
+                top6[0].get("title", ""),
+                top6[0].get("thumbnail", ""),
+                top6,
+            )
         return {
             "ok": True,
             "topic": q,
             "lang": lang_code,
+            "detected_visual_format": detected_fmt,
             "sample_videos": n,
             "median_views": median_views,
             "hits_50k": hits_50k,
@@ -380,7 +389,7 @@ def analyze_niche(niche_query: str, lang_code: str = "en") -> dict[str, Any]:
             "openness_score": openness_score,
             "overall_score": overall,
             "verdict": verdict,
-            "top_videos": top_vids[:6],
+            "top_videos": top6,
         }
     except Exception as exc:
         return {"ok": False, "error": str(exc)}
