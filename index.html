@@ -1903,6 +1903,7 @@
               </div>
             </div>
           </div>
+          ${topV ? `<a href="${escapeHtml(topV.url || ('https://www.youtube.com/watch?v=' + topV.id))}" target="_blank" rel="noopener noreferrer" style="display:block;margin-top:8px;padding:7px 9px;border-radius:8px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);color:#e2e8f0;text-decoration:none;font-size:0.78rem;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="${escapeHtml(topV.title || '')}"><span style="color:#4ade80;font-weight:700;">🔥 Top:</span> ${escapeHtml(topV.title || '')}</a>` : ""}
         </div>`;
     }
 
