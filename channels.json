@@ -4884,5 +4884,223 @@
     "language": "Spanish",
     "country": "CO",
     "enabled": true
+  },
+  {
+    "name": "Pajama Theory",
+    "handle": "@pajamatheory",
+    "channel_id": "UCiiF-l-zaQqrYIoQRW3Enww",
+    "url": "https://www.youtube.com/@pajamatheory/videos",
+    "category": "Human History",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "DramaNeste",
+    "handle": "@dramanest-q6y",
+    "channel_id": "UC1bxSdYr49qwXS3zLMWX7Mg",
+    "url": "https://www.youtube.com/@dramanest-q6y/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "GB",
+    "enabled": true
+  },
+  {
+    "name": "Hopeforge Studios",
+    "handle": "@hopeforgestudios",
+    "channel_id": "UCG9HLB-QgQiWda9aG7_b8pA",
+    "url": "https://www.youtube.com/@hopeforgestudios/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Destins Secrets",
+    "handle": "@destinssecrets-s3z",
+    "channel_id": "UCRSTXaEE7kLJlHJGS_Mu8hg",
+    "url": "https://www.youtube.com/@destinssecrets-s3z/videos",
+    "category": "Micro-Niches",
+    "language": "French",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Ein ruhiger Erzähler",
+    "handle": "@deuhistorymittelalter",
+    "channel_id": "UCSbUYDH5aZGiG487UXtqaSg",
+    "url": "https://www.youtube.com/@deuhistorymittelalter/videos",
+    "category": "Documentary / History",
+    "language": "German",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "AYERIO",
+    "handle": "@soyayerio",
+    "channel_id": "UCgk-DNzjL8nEG1ZajKo-9qQ",
+    "url": "https://www.youtube.com/@soyayerio/videos",
+    "category": "Ancient & Medieval Life",
+    "language": "Spanish",
+    "country": "KZ",
+    "enabled": true
+  },
+  {
+    "name": "Voces de Ultratumba oficial",
+    "handle": "@vocesultratumbaoficial",
+    "channel_id": "UCiZIxtvOxE3JJj7gTCXOAmA",
+    "url": "https://www.youtube.com/@vocesultratumbaoficial/videos",
+    "category": "Micro-Niches",
+    "language": "Spanish",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "SECRETOS DEL MUNDO",
+    "handle": "@secretosdelmundo-q6j",
+    "channel_id": "UCc_EhqvRapHfYqmw4g8uO8Q",
+    "url": "https://www.youtube.com/@secretosdelmundo-q6j/videos",
+    "category": "Micro-Niches",
+    "language": "Spanish",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Te lo Cuento | Roma",
+    "handle": "@telocuentoroma",
+    "channel_id": "UC9fr_yRHymrswMOeSnTlEjQ",
+    "url": "https://www.youtube.com/@telocuentoroma/videos",
+    "category": "Documentary / History",
+    "language": "Spanish",
+    "country": "MX",
+    "enabled": true
+  },
+  {
+    "name": "Simulation exe",
+    "handle": "@simulationexe3d",
+    "category": "Micro-Niches",
+    "language": "English",
+    "country": "US",
+    "channel_id": "UCt2RtdLAdf8c1YuDB_T9Zzw"
+  },
+  {
+    "name": "Daily Stories Cash",
+    "handle": "@dailystoriescash-s1z",
+    "channel_id": "UCWLmtp6NOFeP02PConCRzwQ",
+    "url": "https://www.youtube.com/@dailystoriescash-s1z/videos",
+    "category": "Nature & Wildlife",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Moxi Movie English Official",
+    "handle": "@moxieng",
+    "channel_id": "UCEycVhEfW8HdZo0MqPa7BrA",
+    "url": "https://www.youtube.com/@moxieng/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Exploded Works",
+    "handle": "@explodedworks",
+    "channel_id": "UCbtcMFuRIpCfgLI9rHwRCXw",
+    "url": "https://www.youtube.com/@explodedworks/videos",
+    "category": "AI & Code Explainers",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Hineni",
+    "handle": "@hinenimedia",
+    "channel_id": "UCVp8tXGVS5p2tnIdBUfBCQw",
+    "url": "https://www.youtube.com/@hinenimedia/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "지구인의 교양",
+    "handle": "@지구인의교양",
+    "channel_id": "UCYIAaY78_UyeHFacyPgu7RA",
+    "url": "https://www.youtube.com/@지구인의교양/videos",
+    "category": "Nature & Wildlife",
+    "language": "Korean",
+    "country": "KR",
+    "enabled": true
+  },
+  {
+    "name": "Wild Nature - Português",
+    "handle": "@wildnature-portugues",
+    "channel_id": "UCPW7IlOd6y1QHZa4ShrQAzw",
+    "url": "https://www.youtube.com/@wildnature-portugues/videos",
+    "category": "Nature & Wildlife",
+    "language": "Portuguese",
+    "country": "BR",
+    "enabled": true
+  },
+  {
+    "name": "Засекречено",
+    "handle": "@zasekrecenoliudi",
+    "channel_id": "UCK1jSTEv1wEiPsf8Tx7s4NQ",
+    "url": "https://www.youtube.com/@zasekrecenoliudi/videos",
+    "category": "Micro-Niches",
+    "language": "Russian",
+    "country": "IT",
+    "enabled": true
+  },
+  {
+    "name": "Клепсидра",
+    "handle": "@клепсидра",
+    "channel_id": "UC0PaNAnEhgCgB2IVAbYMopg",
+    "url": "https://www.youtube.com/@клепсидра/videos",
+    "category": "Micro-Niches",
+    "language": "Russian",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Aventura Salvaje - Español",
+    "handle": "@aventurasalvajedocumentales",
+    "channel_id": "UC4ds3GmD88Mj4uRg7jU0Ylw",
+    "url": "https://www.youtube.com/@aventurasalvajedocumentales/videos",
+    "category": "Nature & Wildlife",
+    "language": "Spanish",
+    "country": "MX",
+    "enabled": true
+  },
+  {
+    "name": "La Ley Salvaje",
+    "handle": "@laleysalvaje1",
+    "channel_id": "UCzNL0vJ6Xo5utuZrQGxiNzg",
+    "url": "https://www.youtube.com/@laleysalvaje1/videos",
+    "category": "Nature & Wildlife",
+    "language": "Spanish",
+    "country": "ES",
+    "enabled": true
+  },
+  {
+    "name": "Pececito Dramas",
+    "handle": "@pececitodramas",
+    "channel_id": "UCGF-6oCpXmrMdkQcBBIJdBw",
+    "url": "https://www.youtube.com/@pececitodramas/videos",
+    "category": "AI Drama",
+    "language": "Spanish",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Abiertamente",
+    "handle": "@abiertamente05",
+    "channel_id": "UCT_ry89QVCLGzUv9EC8THEQ",
+    "url": "https://www.youtube.com/@abiertamente05/videos",
+    "category": "Tech & AI",
+    "language": "Spanish",
+    "country": "",
+    "enabled": true
   }
 ]
