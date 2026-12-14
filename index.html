@@ -1369,6 +1369,17 @@
       border: 1px solid rgba(59, 130, 246, 0.35) !important;
       box-shadow: none !important;
     }
+    /* Full-width modern SaaS layout — eliminate wasted side margins */
+    .container {
+      max-width: 100% !important;
+      padding: 18px 28px 48px !important;
+    }
+    .grid {
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)) !important;
+    }
+    .intel-grid {
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)) !important;
+    }
   </style>
 </head>
 <body class="light-theme">
