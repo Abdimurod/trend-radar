@@ -2676,5 +2676,85 @@
     "language": "Spanish",
     "country": "US",
     "enabled": true
+  },
+  {
+    "name": "Fine Futures",
+    "handle": "@finefutures-1",
+    "channel_id": "UCPS25UImspnjrBE2yLALYDQ",
+    "url": "https://www.youtube.com/@finefutures-1/videos",
+    "category": "Micro-Niches",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Big Rock Insights",
+    "handle": "@bigrockinsights",
+    "channel_id": "UCKGR_GTPh7t99GYo0wd2pGQ",
+    "url": "https://www.youtube.com/@bigrockinsights/videos",
+    "category": "Micro-Niches",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "The Quiet Reckoning",
+    "handle": "@thequietreckoning0",
+    "channel_id": "UCKZtfkEzaPjrikQ2SlUZL_w",
+    "url": "https://www.youtube.com/@thequietreckoning0/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Love in Little Scenes",
+    "handle": "@loveinlittlescenes",
+    "channel_id": "UCa9xlk93897-U-nQcRrF5Rw",
+    "url": "https://www.youtube.com/@loveinlittlescenes/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Jack Mercer",
+    "handle": "@jack-mercer10",
+    "channel_id": "UCMuZHQ6PM15uMbiLLZkdBxQ",
+    "url": "https://www.youtube.com/@jack-mercer10/videos",
+    "category": "Micro-Niches",
+    "language": "English",
+    "country": "GB",
+    "enabled": true
+  },
+  {
+    "name": "Kiwi Explique",
+    "handle": "@kiwiexplique",
+    "channel_id": "UCeSsjSp6Y6ryPBO-L_zfjWg",
+    "url": "https://www.youtube.com/@kiwiexplique/videos",
+    "category": "Human History",
+    "language": "French",
+    "country": "FR",
+    "enabled": true
+  },
+  {
+    "name": "BBA - Doc Vida Sal",
+    "handle": "@docvidasal",
+    "channel_id": "UCrQuyos7iwPZBYtBaaTspAw",
+    "url": "https://www.youtube.com/@docvidasal/videos",
+    "category": "Nature & Wildlife",
+    "language": "Spanish",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Tablillas Silenciosas",
+    "handle": "@tablillas_silenciosas",
+    "channel_id": "UCgNab9syz9XgAUMv_HGJFWQ",
+    "url": "https://www.youtube.com/@tablillas_silenciosas/videos",
+    "category": "Micro-Niches",
+    "language": "Spanish",
+    "country": "ES",
+    "enabled": true
   }
 ]
