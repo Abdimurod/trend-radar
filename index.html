@@ -1288,6 +1288,7 @@
           <div class="pill-group" id="nichePresetPills">
             <button class="pill-btn active" data-preset="all">All Sizes</button>
             <button class="pill-btn pill-live" data-preset="new5xsubs">New Ch 5x+ Subs</button>
+            <button class="pill-btn pill-live" data-preset="fresh20">Fresh Start (≤20 Vids)</button>
             <button class="pill-btn" data-preset="v5xsubs">5x+ Subs (Any Age)</button>
             <button class="pill-btn pill-live" data-preset="live7d">Live 7d (&lt;10K Subs)</button>
             <button class="pill-btn" data-preset="small10k">Small (&lt;10K Subs)</button>
@@ -1607,6 +1608,7 @@
       if (!state.data) return;
       const q = state.search.trim().toLowerCase();
 
+      const chVidCount = new Map((state.data.channels || []).map((c) => [c.channel_id, c.video_count || 0]));
       let list = state.data.videos.filter((v) => {
         if (state.category !== "All" && v.category !== state.category) return false;
         if (state.language !== "All" && (v.language || "English") !== state.language) return false;
@@ -1625,6 +1627,9 @@
           ) {
             return false;
           }
+        } else if (state.preset === "fresh20") {
+          const vc = chVidCount.get(v.channel_id) || 0;
+          if (!vc || vc > 20 || (v.views_per_sub || 0) < 5.0) return false;
         } else if (state.preset === "v5xsubs") {
           if (v.views_per_sub === null || v.views_per_sub === undefined || v.views_per_sub < 5.0) {
             return false;
