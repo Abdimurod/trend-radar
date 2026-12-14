@@ -2725,6 +2725,7 @@
           const cH = Math.max(240, rect0.height || 300);
           const orbNodes = Array.from(canvas.querySelectorAll(".bubble-orb"));
           const driftMeta = orbNodes.map((el, i) => {
+            el.style.animation = "none";
             el.style.transition = "box-shadow 0.2s ease, border-color 0.2s ease";
             el.style.willChange = "transform";
             const baseX = ((parseFloat(el.style.left) || 50) / 100) * cW;
@@ -2763,36 +2764,6 @@
           window._orbDriftRaf = requestAnimationFrame(stepOrbDrift);
         }
 
-        // Gentle mouse-reactive repel when hovering across the map
-        if (canvas) {
-          canvas.addEventListener("mousemove", (e) => {
-            if (activeDragOrb) return;
-            const rect = canvas.getBoundingClientRect();
-            const mx = e.clientX - rect.left;
-            const my = e.clientY - rect.top;
-            canvas.querySelectorAll(".bubble-orb").forEach((orb) => {
-              const ox = (parseFloat(orb.style.left) / 100) * rect.width;
-              const oy = (parseFloat(orb.style.top) / 100) * rect.height;
-              const dx = ox - mx;
-              const dy = oy - my;
-              const dist = Math.hypot(dx, dy);
-              if (dist < 110 && dist > 1) {
-                const push = ((110 - dist) / 110) * 6;
-                orb.style.marginLeft = `${((dx / dist) * push).toFixed(1)}px`;
-                orb.style.marginTop = `${((dy / dist) * push).toFixed(1)}px`;
-              } else {
-                orb.style.marginLeft = "0px";
-                orb.style.marginTop = "0px";
-              }
-            });
-          });
-          canvas.addEventListener("mouseleave", () => {
-            canvas.querySelectorAll(".bubble-orb").forEach((orb) => {
-              orb.style.marginLeft = "0px";
-              orb.style.marginTop = "0px";
-            });
-          });
-        }
       }
 
       const banner = document.getElementById("nicheFocusBanner");
