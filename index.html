@@ -1478,6 +1478,7 @@
         <input type="search" id="chSearchInput" placeholder="Search channel name, @handle, or paste YouTube URL..." />
         <button id="btnChAnalyzeUrl" class="analyze-btn" type="button">Analyze URL</button>
         <button class="pill-btn pill-live" id="btnChMonetized" type="button">$ Monetized Only</button>
+        <button class="pill-btn" id="btnChConsistent" type="button">🔥 Consistent (10K+ Median)</button>
         <div class="view-toggle" id="chGroupPills">
           <button class="pill-btn active" data-chg="cards" type="button">Channel Cards</button>
           <button class="pill-btn" data-chg="category" type="button">By Category</button>
@@ -1602,6 +1603,7 @@
       category: "All",
       language: "All",
       monetizedOnly: false,
+      consistentOnly: false,
       groupBy: "cards",
     };
 
@@ -1645,6 +1647,13 @@
         : c.monetization === "growing"
           ? `<span class="cat-tag">&lt;1K Subs</span>`
           : `<span class="cat-tag" style="color:#f59e0b">No Ads</span>`;
+      const med = c.median_views || 0;
+      const topViews = topV ? (topV.view_count || 0) : 0;
+      const sigBadge = med >= 10000
+        ? `<span class="cat-tag" style="color:#14b8a6;border-color:rgba(20,184,166,0.45);font-weight:700;">🔥 Consistent</span>`
+        : (med < 2000 && topViews >= 50000)
+          ? `<span class="cat-tag" style="color:#f59e0b;border-color:rgba(245,158,11,0.45);font-weight:700;" title="Only 1 video spiked; median views are low">⚠️ 1-Hit Spike</span>`
+          : `<span class="cat-tag" style="color:#818cf8;border-color:rgba(129,140,248,0.4);">📈 Rising</span>`;
       return `
         <div class="ch-showcase">
           <div class="ch-showcase-head">
@@ -1654,6 +1663,7 @@
                 <span style="color:var(--muted);font-size:0.8rem;">${escapeHtml(c.handle)}</span>
               </div>
               <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
+                ${sigBadge}
                 <span class="cat-tag">${c.subscriber_count != null ? fmtNum(c.subscriber_count) + " subs" : "-"}</span>
                 ${monPill}
                 <span class="cat-tag">${escapeHtml(c.language || "English")}</span>
@@ -1774,6 +1784,7 @@
         if (chState.category !== "All" && (c.category || "Other") !== chState.category) return false;
         if (chState.language !== "All" && (c.language || "English") !== chState.language) return false;
         if (chState.monetizedOnly && !c.is_monetized) return false;
+        if (chState.consistentOnly && (c.median_views || 0) < 10000) return false;
         if (q && !`${c.name} ${c.handle} ${c.category}`.toLowerCase().includes(q)) return false;
         return true;
       });
@@ -1790,6 +1801,9 @@
           vidsByCh.get(v.channel_id).push(v);
         }
         const sortedCards = [...filtered].sort((a, b) => {
+          const ca = (a.median_views || 0) >= 5000 ? 1 : 0;
+          const cb = (b.median_views || 0) >= 5000 ? 1 : 0;
+          if (cb !== ca) return cb - ca;
           const ma = Math.max(0, ...(vidsByCh.get(a.channel_id) || []).map((v) => v.multiplier || 0));
           const mb = Math.max(0, ...(vidsByCh.get(b.channel_id) || []).map((v) => v.multiplier || 0));
           return mb - ma;
@@ -1865,6 +1879,11 @@
     document.getElementById("btnChMonetized")?.addEventListener("click", (e) => {
       chState.monetizedOnly = !chState.monetizedOnly;
       e.currentTarget.classList.toggle("active", chState.monetizedOnly);
+      if (state.data) renderBaselines(state.data.channels || []);
+    });
+    document.getElementById("btnChConsistent")?.addEventListener("click", (e) => {
+      chState.consistentOnly = !chState.consistentOnly;
+      e.currentTarget.classList.toggle("active", chState.consistentOnly);
       if (state.data) renderBaselines(state.data.channels || []);
     });
     document.querySelectorAll("#chGroupPills button").forEach((b) => {
