@@ -56,25 +56,46 @@ def parse_iso_dur(s):
     return int(m.group(1) or 0) * 3600 + int(m.group(2) or 0) * 60 + int(m.group(3) or 0)
 
 QUERIES = [
+    # Code / 3D Simulation / Data & Levels
+    "simulation 10 million years",
+    "what happens if simulation",
+    "3d animation explained",
+    "how different levels of",
+    "every level of explained",
+    "map animation explained",
+    "stickman explained",
+    "how it works 3d",
+    "timeline of the future",
+    # AI Cinematic / POV / Speculative
+    "pov you wake up in",
+    "day in the life of ancient",
+    "what if humans disappeared",
+    "what happens if you",
+    "ai documentary",
+    # High-Retention Faceless Long-Form
     "explained in 15 minutes",
-    "full documentary 2026",
     "why nobody talks about",
     "the hidden truth about",
-    "what happens if you",
-    "how different levels of",
-    "after 60 you should never",
-    "social security retirement 2026",
-    "ancient civilization nobody",
-    "survived alone for",
-    "why this country is",
     "how this company collapsed",
-    "the dark side of",
-    "inside the world's most",
-    "forgotten history documentary",
+    "engineering disaster explained",
     "science explained animation",
     "psychology of why people",
-    "engineering disaster explained",
+    "forgotten history documentary",
 ]
+
+def detect_visual_signal(title: str) -> str:
+    tl = (title or "").lower()
+    if re.search(r"\b(simulation|3d|million years|evolv|island|physics|blender|animation)\b", tl):
+        return "Code / 3D Sim"
+    if re.search(r"\b(level|levels|iq |tier|ranked|spectrum|timeline|comparison)\b", tl):
+        return "Levels / Data Viz"
+    if re.search(r"\b(pov|wake up|day in the life|ancient|medieval|roman|ai |future)\b", tl):
+        return "AI Cinematic"
+    if re.search(r"\b(map|border|country|geopolit|route|war|economy)\b", tl):
+        return "Map / Explainer"
+    if re.search(r"\b(collapse|disaster|engineering|company|bankrupt|failed)\b", tl):
+        return "Forensic / Collapse"
+    return "Faceless Long-Form"
 
 BLOCK_WORDS = [
     "billionaire", "waitress", "beggar", "ceo ", "bride", "husband", "wife",
@@ -107,6 +128,9 @@ def main():
             if not vid or not cid:
                 continue
             if any(b in tl for b in BLOCK_WORDS):
+                continue
+            # Strictly reject non-Latin / Bengali / Hindi / Arabic / Cyrillic titles
+            if re.search(r"[^\x00-\x7F\u2010-\u2027\u00C0-\u024F]", title):
                 continue
             if vid not in cand_vids:
                 cand_vids[vid] = {"video_id": vid, "channel_id": cid, "title": title, "channel_title": sn.get("channelTitle", ""), "published_at": sn.get("publishedAt", "")}
@@ -170,6 +194,7 @@ def main():
             "top_video_views": vi["views"],
             "top_video_min": round(vi["dur"] / 60, 1),
             "published_at": cv["published_at"][:10],
+            "format_signal": detect_visual_signal(cv["title"]),
         })
 
     babies.sort(key=lambda x: -x["top_video_views"])

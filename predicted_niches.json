@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-14T12:54:15+00:00",
+  "updated_at": "2026-12-14T13:04:30+00:00",
   "summary": {
     "predicted_niches": 9,
     "pivot_breakouts": 25,
     "old_channel_new_breakouts": 30,
-    "baby_channels_35d": 16
+    "baby_channels_35d": 11
   },
   "pivot_breakouts": [
     {
@@ -624,34 +624,98 @@
       ]
     },
     {
-      "niche": "Extreme Human Body Limits (Minute-by-Minute)",
-      "parent_format": "Human Body & Everyday Science Explained",
+      "niche": "Hidden Global Chokepoints & Supply-Chain Geography",
+      "parent_format": "Geopolitics, Borders & Logistics Maps",
       "signal_score": 99,
-      "live_signals_90d": 13,
-      "max_outlier_seen": 1354.8,
+      "live_signals_90d": 15,
+      "max_outlier_seen": 336.8,
       "competition": "LOW-MED",
-      "format_dna": "Clean 3D/2.5D anatomical visuals + hour-by-hour countdown + real medical case",
-      "why_now": "Broad health channels face YMYL limits, while pure curiosity 'what happens to your body in extreme environments' stays 100% advertiser-safe with huge global reach.",
-      "search_query": "what happens to your body explained animation",
+      "format_dna": "Clean 3D map routes + trade numbers + 'what if it closes for 7 days' scenario",
+      "why_now": "Standard war news is noisy and demonetized; calm geographic/economic chokepoint explainers (straits, cables, rare earth mines, ports) stay green-dollar and evergreen.",
+      "search_query": "why this geography chokepoint controls the world map",
       "ideas": [
-        "What Happens to Your Body After 72 Hours in Total Darkness",
-        "What Happens Inside Your Lungs at 29,000 Feet Without Oxygen",
-        "Why Your Brain Deletes 90% of Your Memories While You Sleep"
+        "The 12-Mile Strip of Water That Controls 40% of World Trade",
+        "Why Undersea Internet Cables All Pass Through One Tiny Town",
+        "The Landlocked Country Building a Secret Ocean Port"
       ],
       "proof_examples": [
         {
-          "title": "15 Visual Riddles for Sharp Minds!🤒 | Brain Quiz",
-          "views": 956456,
-          "outlier": 1354.8,
-          "channel": "Brain Quiz",
-          "video_id": "g4jg9RNG0NI"
+          "title": "The Deadliest Allied Fighter Aces of World War II",
+          "views": 67535,
+          "outlier": 31.5,
+          "channel": "FORGOTTEN HISTORY",
+          "video_id": "mFHQLKPGMGk"
         },
         {
-          "title": "18-Year-Old Girl Stabs Best Friend, Then Goes Home to Sleep , Unaware It Was Caught on Camera",
-          "views": 466929,
-          "outlier": 375.9,
-          "channel": "CASEVEX",
-          "video_id": "E0Lyvb36azM"
+          "title": "FBI Raids Mississippi Sheriffs at 5 AM — The \"Cartel\" They Protected Was an FBI Agent | US Military",
+          "views": 554798,
+          "outlier": 20.1,
+          "channel": "WARRANT DAY",
+          "video_id": "-sn-o_5GaU0"
+        }
+      ]
+    },
+    {
+      "niche": "Post-Human Ecosystem & Infrastructure Evolution",
+      "parent_format": "Time-Jump / Evolution Simulation",
+      "signal_score": 99,
+      "live_signals_90d": 12,
+      "max_outlier_seen": 336.8,
+      "competition": "LOW",
+      "format_dna": "Named subjects + strict time-jump ladder (Day 1 -> 10M Years) + real biology parallels",
+      "why_now": "Island-animal clones are getting crowded, while macro-scale post-human & biome evolution has huge 2M+ demand with almost zero dedicated 10-min channels.",
+      "search_query": "what if humans disappeared animals evolved",
+      "ideas": [
+        "What If Humans Disappeared and Farm Animals Evolved for 10 Million Years?",
+        "What If the Amazon Rainforest Became an Island for 5 Million Years?",
+        "What If Antarctica Became Tropical for 10 Million Years?"
+      ],
+      "proof_examples": [
+        {
+          "title": "Earth Without Humans: The World 1 Million Years After Our Disappearance | Full Documentary",
+          "views": 1150433,
+          "outlier": 38.5,
+          "channel": "WUFO Earth",
+          "video_id": "lWcCuzIVPGI"
+        },
+        {
+          "title": "He Was Left Behind on a Deserted Island for 4 Years",
+          "views": 883825,
+          "outlier": 12.7,
+          "channel": "Atlas One",
+          "video_id": "7fITksqadlA"
+        }
+      ]
+    },
+    {
+      "niche": "Deep-Ocean & Extreme-Biome Speculative Biology",
+      "parent_format": "Time-Jump / Evolution Simulation",
+      "signal_score": 99,
+      "live_signals_90d": 12,
+      "max_outlier_seen": 336.8,
+      "competition": "VERY LOW",
+      "format_dna": "3D/photoreal marine simulation + depth-zone chapters + real deep-sea fossil evidence",
+      "why_now": "Same high-retention evolution curiosity, shifted underwater where 95% of competitors haven't gone yet.",
+      "search_query": "what if ocean animals evolved 10 million years",
+      "ideas": [
+        "What If the Mariana Trench Opened to Surface Sharks for 5 Million Years?",
+        "What If Earth's Oceans Froze Over Except One Thermal Vent?",
+        "What If Freshwater Fish Were Dropped Into the Deep Ocean?"
+      ],
+      "proof_examples": [
+        {
+          "title": "Earth Without Humans: The World 1 Million Years After Our Disappearance | Full Documentary",
+          "views": 1150433,
+          "outlier": 38.5,
+          "channel": "WUFO Earth",
+          "video_id": "lWcCuzIVPGI"
+        },
+        {
+          "title": "He Was Left Behind on a Deserted Island for 4 Years",
+          "views": 883825,
+          "outlier": 12.7,
+          "channel": "Atlas One",
+          "video_id": "7fITksqadlA"
         }
       ]
     },
@@ -688,98 +752,34 @@
       ]
     },
     {
-      "niche": "Hidden Global Chokepoints & Supply-Chain Geography",
-      "parent_format": "Geopolitics, Borders & Logistics Maps",
-      "signal_score": 99,
-      "live_signals_90d": 11,
-      "max_outlier_seen": 335.8,
+      "niche": "Extreme Human Body Limits (Minute-by-Minute)",
+      "parent_format": "Human Body & Everyday Science Explained",
+      "signal_score": 97,
+      "live_signals_90d": 9,
+      "max_outlier_seen": 1354.8,
       "competition": "LOW-MED",
-      "format_dna": "Clean 3D map routes + trade numbers + 'what if it closes for 7 days' scenario",
-      "why_now": "Standard war news is noisy and demonetized; calm geographic/economic chokepoint explainers (straits, cables, rare earth mines, ports) stay green-dollar and evergreen.",
-      "search_query": "why this geography chokepoint controls the world map",
+      "format_dna": "Clean 3D/2.5D anatomical visuals + hour-by-hour countdown + real medical case",
+      "why_now": "Broad health channels face YMYL limits, while pure curiosity 'what happens to your body in extreme environments' stays 100% advertiser-safe with huge global reach.",
+      "search_query": "what happens to your body explained animation",
       "ideas": [
-        "The 12-Mile Strip of Water That Controls 40% of World Trade",
-        "Why Undersea Internet Cables All Pass Through One Tiny Town",
-        "The Landlocked Country Building a Secret Ocean Port"
+        "What Happens to Your Body After 72 Hours in Total Darkness",
+        "What Happens Inside Your Lungs at 29,000 Feet Without Oxygen",
+        "Why Your Brain Deletes 90% of Your Memories While You Sleep"
       ],
       "proof_examples": [
         {
-          "title": "The Deadliest Allied Fighter Aces of World War II",
-          "views": 67535,
-          "outlier": 31.5,
-          "channel": "FORGOTTEN HISTORY",
-          "video_id": "mFHQLKPGMGk"
+          "title": "15 Visual Riddles for Sharp Minds!🤒 | Brain Quiz",
+          "views": 956456,
+          "outlier": 1354.8,
+          "channel": "Brain Quiz",
+          "video_id": "g4jg9RNG0NI"
         },
         {
-          "title": "FBI Raids Mississippi Sheriffs at 5 AM — The \"Cartel\" They Protected Was an FBI Agent | US Military",
-          "views": 554798,
-          "outlier": 20.1,
-          "channel": "WARRANT DAY",
-          "video_id": "-sn-o_5GaU0"
-        }
-      ]
-    },
-    {
-      "niche": "Post-Human Ecosystem & Infrastructure Evolution",
-      "parent_format": "Time-Jump / Evolution Simulation",
-      "signal_score": 94,
-      "live_signals_90d": 8,
-      "max_outlier_seen": 335.8,
-      "competition": "LOW",
-      "format_dna": "Named subjects + strict time-jump ladder (Day 1 -> 10M Years) + real biology parallels",
-      "why_now": "Island-animal clones are getting crowded, while macro-scale post-human & biome evolution has huge 2M+ demand with almost zero dedicated 10-min channels.",
-      "search_query": "what if humans disappeared animals evolved",
-      "ideas": [
-        "What If Humans Disappeared and Farm Animals Evolved for 10 Million Years?",
-        "What If the Amazon Rainforest Became an Island for 5 Million Years?",
-        "What If Antarctica Became Tropical for 10 Million Years?"
-      ],
-      "proof_examples": [
-        {
-          "title": "Earth Without Humans: The World 1 Million Years After Our Disappearance | Full Documentary",
-          "views": 1150433,
-          "outlier": 38.5,
-          "channel": "WUFO Earth",
-          "video_id": "lWcCuzIVPGI"
-        },
-        {
-          "title": "He Was Left Behind on a Deserted Island for 4 Years",
-          "views": 883825,
-          "outlier": 12.7,
-          "channel": "Atlas One",
-          "video_id": "7fITksqadlA"
-        }
-      ]
-    },
-    {
-      "niche": "Deep-Ocean & Extreme-Biome Speculative Biology",
-      "parent_format": "Time-Jump / Evolution Simulation",
-      "signal_score": 94,
-      "live_signals_90d": 8,
-      "max_outlier_seen": 335.8,
-      "competition": "VERY LOW",
-      "format_dna": "3D/photoreal marine simulation + depth-zone chapters + real deep-sea fossil evidence",
-      "why_now": "Same high-retention evolution curiosity, shifted underwater where 95% of competitors haven't gone yet.",
-      "search_query": "what if ocean animals evolved 10 million years",
-      "ideas": [
-        "What If the Mariana Trench Opened to Surface Sharks for 5 Million Years?",
-        "What If Earth's Oceans Froze Over Except One Thermal Vent?",
-        "What If Freshwater Fish Were Dropped Into the Deep Ocean?"
-      ],
-      "proof_examples": [
-        {
-          "title": "Earth Without Humans: The World 1 Million Years After Our Disappearance | Full Documentary",
-          "views": 1150433,
-          "outlier": 38.5,
-          "channel": "WUFO Earth",
-          "video_id": "lWcCuzIVPGI"
-        },
-        {
-          "title": "He Was Left Behind on a Deserted Island for 4 Years",
-          "views": 883825,
-          "outlier": 12.7,
-          "channel": "Atlas One",
-          "video_id": "7fITksqadlA"
+          "title": "18-Year-Old Girl Stabs Best Friend, Then Goes Home to Sleep , Unaware It Was Caught on Camera",
+          "views": 466929,
+          "outlier": 375.9,
+          "channel": "CASEVEX",
+          "video_id": "E0Lyvb36azM"
         }
       ]
     },
