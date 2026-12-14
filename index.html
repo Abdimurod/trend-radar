@@ -2535,6 +2535,23 @@
     }
 
     function focusNicheFromIntel(catName) {
+      chState.category = catName;
+      chState.language = "All";
+      chState.monetizedOnly = false;
+      chState.consistentOnly = false;
+      chState.multiOutlierOnly = false;
+      chState.search = "";
+      const csi = document.getElementById("chSearchInput");
+      if (csi) csi.value = "";
+      document.getElementById("btnChMonetized")?.classList.remove("active");
+      document.getElementById("btnChConsistent")?.classList.remove("active");
+      document.getElementById("btnChMultiOutlier")?.classList.remove("active");
+      setActive("#chCatPills", "chcat", catName);
+      setActive("#chLangPills", "chlang", "All");
+      switchTab("channels");
+      if (state.data) renderBaselines(state.data.channels || []);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
       state.category = catName;
       state.window = "all";
       state.tier = "all";
@@ -2736,8 +2753,8 @@
               baseY,
               dx: 0,
               dy: 0,
-              vx: ((i % 2 === 0 ? 1 : -1) * (0.08 + (i % 5) * 0.025)),
-              vy: (((i % 3 === 0) ? 1 : -1) * (0.06 + (i % 4) * 0.02)),
+              vx: ((i % 2 === 0 ? 1 : -1) * (0.024 + (i % 5) * 0.008)),
+              vy: (((i % 3 === 0) ? 1 : -1) * (0.018 + (i % 4) * 0.006)),
               hovered: false,
             };
           });
