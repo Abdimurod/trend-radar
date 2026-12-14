@@ -125,27 +125,38 @@ def _match_visual_format_gemini(
         parts: list[dict[str, Any]] = [
             {
                 "text": (
-                    "You are a YouTube visual format analyst. First image is the TARGET channel's top video thumbnail.\n"
+                    "You are a YouTube video production analyst. The first 2 images are ACTUAL INSIDE FRAMES (start & middle) "
+                    "extracted from inside the TARGET video.\n"
                     f"TARGET title: {target_title}\n"
-                    "Next images are CANDIDATE competitor videos (numbered 1..N). Inspect their visual style "
-                    "(e.g. AI photoreal dark documentary, 3D simulation, 2D cartoon, stock footage, whiteboard, map animation, talking head) "
-                    "and content format. Return STRICT JSON only:\n"
-                    '{"target_visual_format": "short 3-6 word style label", '
-                    '"scores": [{"index": 1, "visual_match_pct": 85, "style": "short style label"}]}\n'
+                    "The next images are ACTUAL INSIDE FRAMES from CANDIDATE competitor videos (numbered 1..N). "
+                    "Inspect HOW the video is actually made inside (e.g. AI photoreal scenes, 3D Blender/code simulation, "
+                    "2D cartoon/stickman, stock footage compilation, maps/data charts, talking head). "
+                    "Return STRICT JSON only:\n"
+                    '{"target_visual_format": "how target video is made (3-6 words)", '
+                    '"scores": [{"index": 1, "visual_match_pct": 85, "style": "how candidate video is made"}]}\n'
                 )
             }
         ]
-        tb64 = _fetch_b64(target_thumb_url)
-        if not tb64:
+        # Extract actual inside-video frames (1.jpg = ~25%, 2.jpg = ~50% of video) instead of only thumbnail
+        t_vid = target_thumb_url.split("/vi/")[1].split("/")[0] if "/vi/" in target_thumb_url else ""
+        t_urls = [f"https://i.ytimg.com/vi/{t_vid}/1.jpg", f"https://i.ytimg.com/vi/{t_vid}/2.jpg"] if t_vid else [target_thumb_url]
+        added_target = 0
+        for tu in t_urls:
+            tb64 = _fetch_b64(tu)
+            if tb64:
+                parts.append({"inline_data": {"mime_type": "image/jpeg", "data": tb64}})
+                added_target += 1
+        if not added_target:
             return "", peers
-        parts.append({"inline_data": {"mime_type": "image/jpeg", "data": tb64}})
 
         valid_peers = peers[:6]
         for idx, p in enumerate(valid_peers, 1):
-            turl = p.get("thumbnail") or f"https://i.ytimg.com/vi/{p['url'].split('v=')[-1]}/mqdefault.jpg"
+            p_vid = p["url"].split("v=")[-1].split("&")[0]
+            # Use inside-video middle frame (2.jpg) to inspect actual video production style
+            turl = f"https://i.ytimg.com/vi/{p_vid}/2.jpg"
             pb64 = _fetch_b64(turl)
             if pb64:
-                parts.append({"text": f"Candidate {idx}: {p.get('channel','')} - {p.get('title','')}"})
+                parts.append({"text": f"Candidate {idx} (inside frame): {p.get('channel','')} - {p.get('title','')}"})
                 parts.append({"inline_data": {"mime_type": "image/jpeg", "data": pb64}})
 
         payload = json.dumps({
