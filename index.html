@@ -2930,11 +2930,38 @@
           </div>
           <div style="font-size:0.8rem;color:#94a3b8;">AI Audit: ${escapeHtml(d.faceless_reason || "")}</div>
           ${d.market_audit && d.market_audit.sample_videos ? `
-            <div style="margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(8,12,20,0.75);border:1px solid rgba(56,189,248,0.25);display:flex;gap:12px;flex-wrap:wrap;align-items:center;font-size:0.8rem;">
-              <strong style="color:#fff;">Demand &amp; Competition (${escapeHtml(d.market_audit.topic)}):</strong>
-              <span class="cat-tag" style="color:${d.market_audit.overall_score >= 65 ? "#34d399" : d.market_audit.overall_score >= 45 ? "#38bdf8" : "#fb7185"}">${d.market_audit.overall_score}/100 · ${d.market_audit.verdict}</span>
-              <span style="color:#f59e0b;">Demand: ${d.market_audit.demand_score}/100 (${d.market_audit.hits_50k}/${d.market_audit.sample_videos} hits 50K+)</span>
-              <span style="color:#34d399;">Openness: ${d.market_audit.openness_score}/100 (${d.market_audit.small_ch_pct}% &lt;50K ch · ${d.market_audit.breakout_5x_count} breakouts)</span>
+            <div style="margin-top:10px;padding:12px 14px;border-radius:10px;background:rgba(17,18,20,0.95);border:1px solid rgba(34,197,94,0.3);font-size:0.82rem;">
+              <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:8px;">
+                <strong style="color:#fff;">📊 Market Audit (${escapeHtml(d.market_audit.topic)} · ${escapeHtml(d.market_audit.format_tier || "Long-Form")}):</strong>
+                <span class="cat-tag" style="color:${d.market_audit.overall_score >= 65 ? "#4ade80" : d.market_audit.overall_score >= 45 ? "#38bdf8" : "#fb7185"};font-weight:700;">${d.market_audit.overall_score}/100 · ${d.market_audit.verdict}</span>
+                ${d.market_audit.detected_visual_format ? `<span class="cat-tag" style="color:#c084fc;">🎨 ${escapeHtml(d.market_audit.detected_visual_format)}</span>` : ""}
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:10px;">
+                <div style="background:rgba(255,255,255,0.03);padding:8px 10px;border-radius:8px;">
+                  <div style="color:#94a3b8;font-size:0.72rem;">DEMAND (TALAB)</div>
+                  <div style="color:#4ade80;font-weight:700;">${d.market_audit.demand_score}/100 · ${d.market_audit.hits_50k}/${d.market_audit.sample_videos} hits 50K+</div>
+                </div>
+                <div style="background:rgba(255,255,255,0.03);padding:8px 10px;border-radius:8px;">
+                  <div style="color:#94a3b8;font-size:0.72rem;">MEDIAN VIEWS</div>
+                  <div style="color:#fff;font-weight:700;">${fmtNum(d.market_audit.median_topic_views)} views · ${d.market_audit.under_1k ?? "-"} under 1K</div>
+                </div>
+                <div style="background:rgba(255,255,255,0.03);padding:8px 10px;border-radius:8px;">
+                  <div style="color:#94a3b8;font-size:0.72rem;">OPENNESS (RAQOBAT)</div>
+                  <div style="color:#38bdf8;font-weight:700;">${d.market_audit.openness_score}/100 · ${d.market_audit.small_ch_pct}% &lt;50K ch · ${d.market_audit.breakout_5x_count} breakouts</div>
+                </div>
+              </div>
+              ${(d.market_audit.same_format_competitors || []).length ? `
+                <div style="font-size:0.76rem;color:#94a3b8;margin-bottom:6px;font-weight:600;">⚔️ Same-Format Competitors (Non-Corporate Peers):</div>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:6px;">
+                  ${d.market_audit.same_format_competitors.map((c) => `
+                    <a href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer" style="display:block;text-decoration:none;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:8px;padding:7px 9px;color:#e2e8f0;">
+                      <div style="font-weight:600;font-size:0.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(c.title)}</div>
+                      <div style="font-size:0.72rem;color:#94a3b8;margin-top:3px;">
+                        <strong style="color:#fff;">${escapeHtml(c.channel)}</strong> (${fmtNum(c.subs)} subs) · <strong style="color:#4ade80;">${fmtNum(c.views)} views</strong> · ${c.duration_min}m ${c.visual_match_pct ? `· 🎨 ${c.visual_match_pct}% match` : ""}
+                      </div>
+                    </a>
+                  `).join("")}
+                </div>` : ""}
             </div>` : ""}
           <div class="url-analysis-vids">
             ${(d.top_videos || []).map((v) => `

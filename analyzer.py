@@ -154,7 +154,7 @@ def _match_visual_format_gemini(
         }).encode("utf-8")
         endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
         req = urllib.request.Request(endpoint, data=payload, headers={"Content-Type": "application/json"}, method="POST")
-        with urllib.request.urlopen(req, timeout=25) as resp:
+        with urllib.request.urlopen(req, timeout=8) as resp:
             data = json.loads(resp.read().decode("utf-8"))
         raw_txt = data["candidates"][0]["content"]["parts"][0]["text"]
         parsed = json.loads(raw_txt)
