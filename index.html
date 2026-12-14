@@ -1475,7 +1475,8 @@
     </div>
     <section class="filters" style="margin-bottom:16px;">
       <div class="filter-block search-bar-block">
-        <input type="search" id="chSearchInput" placeholder="Search channel name or @handle..." />
+        <input type="search" id="chSearchInput" placeholder="Search channel name, @handle, or paste YouTube URL..." />
+        <button id="btnChAnalyzeUrl" class="analyze-btn" type="button">Analyze URL</button>
         <button class="pill-btn pill-live" id="btnChMonetized" type="button">$ Monetized Only</button>
         <div class="view-toggle" id="chGroupPills">
           <button class="pill-btn active" data-chg="cards" type="button">Channel Cards</button>
@@ -1484,6 +1485,7 @@
           <button class="pill-btn" data-chg="flat" type="button">All List</button>
         </div>
       </div>
+      <div id="chUrlAnalysisBox" class="url-analysis-box" style="display:none;"></div>
       <div class="filter-block">
         <div class="filter-block-head"><span class="filter-dot dot-cat"></span> Category</div>
         <div class="pill-group" id="chCategoryPills"></div>
@@ -1841,8 +1843,23 @@
         .join("");
     }
 
+    document.getElementById("chSearchInput")?.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && isYouTubeTarget(e.target.value)) {
+        e.preventDefault();
+        runUrlAnalysis(e.target.value, "chUrlAnalysisBox");
+      }
+    });
+    document.getElementById("btnChAnalyzeUrl")?.addEventListener("click", () => {
+      const val = document.getElementById("chSearchInput")?.value || "";
+      runUrlAnalysis(val, "chUrlAnalysisBox");
+    });
     document.getElementById("chSearchInput")?.addEventListener("input", (e) => {
-      chState.search = e.target.value;
+      const val = e.target.value;
+      if (isYouTubeTarget(val)) {
+        chState.search = "";
+      } else {
+        chState.search = val;
+      }
       if (state.data) renderBaselines(state.data.channels || []);
     });
     document.getElementById("btnChMonetized")?.addEventListener("click", (e) => {
@@ -2538,11 +2555,12 @@
       return "http://127.0.0.1:8080";
     }
 
-    async function runUrlAnalysis(rawVal) {
-      const box = document.getElementById("urlAnalysisBox");
-      const btn = document.getElementById("btnAnalyzeUrl");
-      const val = (rawVal || document.getElementById("searchInput").value || "").trim();
-      if (!val) return;
+    async function runUrlAnalysis(rawVal, targetBoxId) {
+      const box = document.getElementById(targetBoxId || "urlAnalysisBox");
+      const btn = document.getElementById(targetBoxId === "chUrlAnalysisBox" ? "btnChAnalyzeUrl" : "btnAnalyzeUrl");
+      const inputId = targetBoxId === "chUrlAnalysisBox" ? "chSearchInput" : "searchInput";
+      const val = (rawVal || document.getElementById(inputId)?.value || "").trim();
+      if (!val || !box) return;
       box.style.display = "block";
       box.innerHTML = `<div style="color:#94a3b8;font-size:0.88rem;">Analyzing <strong>${escapeHtml(val)}</strong> via YouTube API + Gemini Vision...</div>`;
       btn.disabled = true;
