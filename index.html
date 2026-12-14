@@ -146,8 +146,8 @@
     }
 
     body.light-theme .pill-btn.active {
-      background: #2563eb !important;
-      border-color: #2563eb !important;
+      background: #4f46e5 !important;
+      border-color: #4f46e5 !important;
       color: #ffffff !important;
     }
 
@@ -1876,12 +1876,12 @@
         const monPct = Math.round((monCh / totalCh) * 100);
         const score = Math.min(100, Math.round(newPct * 0.3 + smallPct * 0.3 + Math.min(100, hot30 * 12) * 0.25 + monPct * 0.15));
 
-        const freshBadge = newPct >= 40 ? ["NEW", "#38bdf8"] : newPct >= 15 ? ["GROWING", "#818cf8"] : ["MATURE", "#94a3b8"];
-        const compBadge = smallPct >= 60 ? ["OPEN", "#34d399"] : smallPct >= 35 ? ["MEDIUM", "#fbbf24"] : ["CROWDED", "#fb7185"];
-        const demBadge = hot30 >= 5 ? ["HIGH DEMAND", "#f59e0b"] : hot30 >= 2 ? ["ACTIVE", "#c084fc"] : ["QUIET", "#64748b"];
+        const freshBadge = newPct >= 40 ? ["NEW", "#4f46e5"] : newPct >= 15 ? ["GROWING", "#7c3aed"] : ["MATURE", "#64748b"];
+        const compBadge = smallPct >= 60 ? ["OPEN", "#059669"] : smallPct >= 35 ? ["MEDIUM", "#d97706"] : ["CROWDED", "#e11d48"];
+        const demBadge = hot30 >= 5 ? ["HIGH DEMAND", "#d97706"] : hot30 >= 2 ? ["ACTIVE", "#9333ea"] : ["QUIET", "#64748b"];
         const verdict = score >= 65 ? "ENTER NOW" : score >= 45 ? "GOOD" : "COMPETITIVE";
-        const scoreBg = score >= 65 ? "rgba(16,185,129,0.2)" : score >= 45 ? "rgba(56,189,248,0.2)" : "rgba(148,163,184,0.18)";
-        const scoreCol = score >= 65 ? "#34d399" : score >= 45 ? "#38bdf8" : "#cbd5e1";
+        const scoreBg = score >= 65 ? "rgba(16,185,129,0.16)" : score >= 45 ? "rgba(79,70,229,0.14)" : "rgba(225,29,72,0.14)";
+        const scoreCol = score >= 65 ? "#059669" : score >= 45 ? "#4f46e5" : "#e11d48";
 
         rows.push({ cat, totalCh, newPct, smallPct, monPct, hot30, longPct, avgDur, avgVps, topChName, score, freshBadge, compBadge, demBadge, verdict, scoreBg, scoreCol });
       }
@@ -1927,22 +1927,20 @@
             n.y = Math.max(n.rad + 28, Math.min(stageH - n.rad - 28, n.y));
           }
         }
+        const orbPalettes = [
+          ["radial-gradient(circle at 32% 30%, rgba(16,185,129,0.44), rgba(5,150,105,0.24))", "0 4px 14px rgba(16,185,129,0.18)"],
+          ["radial-gradient(circle at 32% 30%, rgba(139,92,246,0.44), rgba(109,40,217,0.24))", "0 4px 14px rgba(139,92,246,0.18)"],
+          ["radial-gradient(circle at 32% 30%, rgba(245,158,11,0.44), rgba(217,119,6,0.24))", "0 4px 14px rgba(245,158,11,0.18)"],
+          ["radial-gradient(circle at 32% 30%, rgba(14,165,233,0.44), rgba(2,132,199,0.24))", "0 4px 14px rgba(14,165,233,0.18)"],
+          ["radial-gradient(circle at 32% 30%, rgba(244,63,94,0.42), rgba(225,29,72,0.22))", "0 4px 14px rgba(244,63,94,0.18)"],
+          ["radial-gradient(circle at 32% 30%, rgba(20,184,166,0.44), rgba(13,148,136,0.24))", "0 4px 14px rgba(20,184,166,0.18)"],
+          ["radial-gradient(circle at 32% 30%, rgba(236,72,153,0.40), rgba(190,24,93,0.22))", "0 4px 14px rgba(236,72,153,0.18)"],
+        ];
         const orbs = nodes
           .map(({ r, idx, size, x, y }) => {
             const xPct = (x / stageW) * 100;
             const yPct = (y / stageH) * 100;
-            const bg =
-              r.score >= 65
-                ? "radial-gradient(circle at 32% 30%, rgba(52,211,153,0.42), rgba(5,150,105,0.22))"
-                : r.score >= 45
-                ? "radial-gradient(circle at 32% 30%, rgba(56,189,248,0.40), rgba(2,132,199,0.20))"
-                : "radial-gradient(circle at 32% 30%, rgba(251,146,60,0.38), rgba(220,38,38,0.20))";
-            const glow =
-              r.score >= 65
-                ? "0 0 8px rgba(16,185,129,0.16), inset 0 0 6px rgba(255,255,255,0.08)"
-                : r.score >= 45
-                ? "0 0 8px rgba(56,189,248,0.14), inset 0 0 6px rgba(255,255,255,0.08)"
-                : "0 0 8px rgba(248,113,113,0.14), inset 0 0 6px rgba(255,255,255,0.06)";
+            const [bg, glow] = orbPalettes[idx % orbPalettes.length];
             const shortName = r.cat.split(" / ")[0];
             const isAct = state.category === r.cat ? "active-orb" : "";
             const durSec = (6.5 + (idx % 4) * 0.9).toFixed(1);
@@ -2411,7 +2409,9 @@
         setTimeout(pollJobStatus, 2500);
       } catch (err) {
         setJobButtons(false);
-        statusEl.textContent = `Failed to start ${label}: ${err.message}`;
+        statusEl.textContent = isLocalServer
+          ? `Failed to start ${label}: ${err.message}`
+          : "Live Refresh works on PC (127.0.0.1:8080) · Auto-syncs every 2h";
       }
     }
 
