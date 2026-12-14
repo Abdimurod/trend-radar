@@ -1281,6 +1281,94 @@
       flex-direction: column;
       justify-content: space-between;
     }
+
+    /* === STEP 1: UNIFIED SAAS DESIGN DNA (NexLev / TubeLab Calm Palette) === */
+    :root {
+      --bg: #0b0c10;
+      --surface: #12141a;
+      --surface-hover: #181b23;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #3b82f6;
+    }
+    body.light-theme {
+      --bg: #eef2f6;
+      --surface: #f8fafc;
+      --surface-hover: #f1f5f9;
+      --border: #d8e0ea;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #2563eb;
+    }
+    .sidebar-nav {
+      background: var(--surface) !important;
+      border: 1px solid var(--border) !important;
+      box-shadow: none !important;
+    }
+    .nav-tab {
+      border-radius: 10px !important;
+      font-weight: 600 !important;
+      box-shadow: none !important;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease !important;
+    }
+    .nav-tab.active {
+      background: rgba(59, 130, 246, 0.16) !important;
+      color: #60a5fa !important;
+      border: 1px solid rgba(59, 130, 246, 0.38) !important;
+      box-shadow: inset 3px 0 0 #3b82f6 !important;
+    }
+    body.light-theme .nav-tab.active {
+      background: rgba(37, 99, 235, 0.1) !important;
+      color: #1d4ed8 !important;
+      border-color: rgba(37, 99, 235, 0.3) !important;
+      box-shadow: inset 3px 0 0 #2563eb !important;
+    }
+    .card, .ch-showcase, .filter-block, .niche-intel, .kpi-pill, .quick-btn {
+      background: var(--surface) !important;
+      border: 1px solid var(--border) !important;
+      box-shadow: none !important;
+    }
+    .card:hover, .ch-showcase:hover {
+      border-color: rgba(148, 163, 184, 0.28) !important;
+      transform: translateY(-2px) !important;
+    }
+    /* Calm monochrome metadata badges — eliminate rainbow clutter */
+    .cat-badge, .lang-badge, .vps-badge, .pill-cat, .pill-lang, .ch-badge-neutral {
+      background: rgba(148, 163, 184, 0.1) !important;
+      color: var(--muted) !important;
+      border: 1px solid var(--border) !important;
+      font-weight: 500 !important;
+    }
+    .monetized-yes, .badge-mon {
+      background: rgba(16, 185, 129, 0.12) !important;
+      color: #34d399 !important;
+      border: 1px solid rgba(16, 185, 129, 0.32) !important;
+    }
+    body.light-theme .monetized-yes, body.light-theme .badge-mon {
+      color: #059669 !important;
+    }
+    .monetized-no, .badge-noads {
+      background: rgba(245, 158, 11, 0.08) !important;
+      color: #d97706 !important;
+      border: 1px solid rgba(245, 158, 11, 0.25) !important;
+    }
+    .pill-btn.active {
+      background: rgba(59, 130, 246, 0.18) !important;
+      color: #60a5fa !important;
+      border-color: rgba(59, 130, 246, 0.45) !important;
+      box-shadow: none !important;
+    }
+    body.light-theme .pill-btn.active {
+      background: #2563eb !important;
+      color: #ffffff !important;
+      border-color: #2563eb !important;
+    }
+    .niche-focus-banner {
+      background: var(--surface) !important;
+      border: 1px solid rgba(59, 130, 246, 0.35) !important;
+      box-shadow: none !important;
+    }
   </style>
 </head>
 <body class="light-theme">
