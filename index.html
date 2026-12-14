@@ -1729,8 +1729,9 @@
     <div id="tab-pivots" class="tab-panel">
       <div class="results-meta" id="pivotsMeta" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
         <span id="pivotsMetaText">Loading Pivot Breakouts &amp; Next-Wave Niche Predictions...</span>
-        <div style="display:flex;gap:8px;">
-          <button class="pill-btn active" id="btnShowPivots" type="button" onclick="setPivotSubView('pivots')">🔄 Pivot Breakouts</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="pill-btn active" id="btnShowVerified" type="button" onclick="setPivotSubView('verified')">🎯 Verified to Enter</button>
+          <button class="pill-btn" id="btnShowPivots" type="button" onclick="setPivotSubView('pivots')">🔄 Pivot Breakouts</button>
           <button class="pill-btn" id="btnShowPredicted" type="button" onclick="setPivotSubView('predicted')">🔮 Next-Wave Niches</button>
         </div>
       </div>
@@ -2127,10 +2128,29 @@
                 <span>${escapeHtml(name)} <span style="color:#94a3b8;font-weight:500;">(${items.length} channels)</span></span>
                 <span style="font-size:0.78rem;color:#34d399;font-weight:600;">${monPct}% monetized</span>
               </summary>
-              ${renderChannelTableHtml(items)}
+              <div class="ch-card-grid" style="margin-top:12px;">
+                ${items.slice(0, 48).map((c) => renderChannelShowcaseCard(c, vidsByChAll.get(c.channel_id) || [])).join("")}
+              </div>
             </details>`;
         })
         .join("");
+      container.querySelectorAll("[data-open-ch-vids]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.search = btn.dataset.openChVids;
+          const si = document.getElementById("searchInput");
+          if (si) si.value = state.search;
+          switchTab("videos");
+          renderVideos();
+        });
+      });
+      container.querySelectorAll("[data-analyze-ch]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const csi = document.getElementById("chSearchInput");
+          if (csi) csi.value = btn.dataset.analyzeCh;
+          runUrlAnalysis(btn.dataset.analyzeCh, "chUrlAnalysisBox");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
     }
 
     document.getElementById("chSearchInput")?.addEventListener("keydown", (e) => {
@@ -3475,10 +3495,11 @@
     }
 
     let pivotDataCache = null;
-    let pivotSubView = "pivots";
+    let pivotSubView = "verified";
 
     function setPivotSubView(mode) {
       pivotSubView = mode;
+      document.getElementById("btnShowVerified")?.classList.toggle("active", mode === "verified");
       document.getElementById("btnShowPivots")?.classList.toggle("active", mode === "pivots");
       document.getElementById("btnShowPredicted")?.classList.toggle("active", mode === "predicted");
       renderPivotsAndNext();
@@ -3488,7 +3509,32 @@
       const meta = document.getElementById("pivotsMetaText");
       const grid = document.getElementById("pivotsGrid");
       if (!grid || !pivotDataCache) return;
-      if (pivotSubView === "pivots") {
+      if (pivotSubView === "verified") {
+        const list = pivotDataCache.verified_recommendations || [];
+        if (meta) meta.textContent = `🎯 ${list.length} Verified Micro-Niches Recommended to Enter — auto-audited via live 50-video YouTube market check`;
+        if (!list.length) {
+          grid.innerHTML = `<div class="empty">No verified 55+ micro-niches in this cycle yet. Switch to Pivot Breakouts or Next-Wave Niches.</div>`;
+          return;
+        }
+        grid.innerHTML = list.map((r) => `
+          <article class="card">
+            <div class="card-body" style="padding:16px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
+                <span class="monetized-yes" style="padding:3px 10px;border-radius:999px;font-size:0.78rem;font-weight:800;">🎯 ${r.overall_score}/100 · ${escapeHtml(r.verdict || 'Go for it')}</span>
+                <span class="cat-badge" style="padding:3px 9px;border-radius:999px;font-size:0.74rem;">⚡ ${escapeHtml(r.format || 'Long-Form')} · ~${r.typical_min || '-'}m</span>
+              </div>
+              <div style="font-size:1.05rem;font-weight:800;color:var(--text);margin-bottom:6px;text-transform:capitalize;">${escapeHtml(r.niche_query)}</div>
+              <div style="font-size:0.78rem;color:var(--muted);margin-bottom:10px;">Signal: <strong style="color:var(--text);">${escapeHtml(r.source_signal)}</strong></div>
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px;font-size:0.74rem;">
+                <div style="background:rgba(148,163,184,0.08);padding:6px 8px;border-radius:7px;"><div style="color:var(--muted);">Demand</div><strong style="color:#16a34a;">${r.demand_score}/100</strong></div>
+                <div style="background:rgba(148,163,184,0.08);padding:6px 8px;border-radius:7px;"><div style="color:var(--muted);">New &lt;6mo</div><strong>${r.new_ch_pct}%</strong></div>
+                <div style="background:rgba(148,163,184,0.08);padding:6px 8px;border-radius:7px;"><div style="color:var(--muted);">Room &lt;1M</div><strong>${r.room_pct}%</strong></div>
+              </div>
+              <a href="${escapeHtml(r.sample_url)}" target="_blank" rel="noopener noreferrer" style="display:block;font-size:0.76rem;color:var(--muted);text-decoration:none;margin-bottom:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Example: <span style="color:var(--text);">${escapeHtml(r.sample_title)}</span></a>
+              <button class="pill-btn active" type="button" onclick="switchTab('intel'); const ni=document.getElementById('nicheAuditInput'); if(ni){ni.value='${escapeHtml(r.niche_query)}';} document.getElementById('btnNicheAudit')?.click(); window.scrollTo({top:0,behavior:'smooth'});">🔍 Open Full 50-Video Audit</button>
+            </div>
+          </article>`).join("");
+      } else if (pivotSubView === "pivots") {
         const list = pivotDataCache.pivot_breakouts || [];
         if (meta) meta.textContent = `🔄 ${list.length} Pivot Breakouts — old/existing channels that switched to a NEW topic & exploded (5x+, 8+ min, last 45d)`;
         if (!list.length) {

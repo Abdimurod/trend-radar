@@ -396,14 +396,60 @@ def main() -> int:
 
     predictions.sort(key=lambda x: (x["signal_score"], x["live_signals_90d"]), reverse=True)
 
+    # Auto-verify top emerging Baby & Pivot topics with live 50-video YouTube market audit
+    verified_recs = []
+    try:
+        import analyzer
+        cand_topics = []
+        seen_q = set()
+        for b in baby_channels[:5]:
+            t = (b.get("top_video_title") or "").strip()
+            words = [w for w in re.findall(r"[A-Za-z]{4,}", t) if w.lower() not in STOP][:4]
+            q = " ".join(words)
+            if len(words) >= 2 and q.lower() not in seen_q:
+                seen_q.add(q.lower())
+                cand_topics.append({"query": q, "source": f"Baby ({b.get('age_days')}d): {b.get('channel_name')}", "sample_title": t, "sample_url": b.get("top_video_url"), "format": b.get("format_signal") or "Faceless Long-Form"})
+        for p in pivot_breakouts[:4]:
+            t = (p.get("title") or "").strip()
+            words = [w for w in re.findall(r"[A-Za-z]{4,}", t) if w.lower() not in STOP][:4]
+            q = " ".join(words)
+            if len(words) >= 2 and q.lower() not in seen_q:
+                seen_q.add(q.lower())
+                cand_topics.append({"query": q, "source": f"Pivot ({p.get('outlier')}x): {p.get('channel_name')}", "sample_title": t, "sample_url": p.get("url"), "format": p.get("format_tag") or "Long-Form"})
+
+        for ct in cand_topics[:6]:
+            aud = analyzer.analyze_niche(ct["query"], "en")
+            if aud.get("ok") and (aud.get("sample_videos") or 0) >= 8 and (aud.get("overall_score") or 0) >= 55:
+                verified_recs.append({
+                    "niche_query": ct["query"],
+                    "format": ct["format"],
+                    "source_signal": ct["source"],
+                    "sample_title": ct["sample_title"],
+                    "sample_url": ct["sample_url"],
+                    "overall_score": aud.get("overall_score"),
+                    "verdict": aud.get("verdict"),
+                    "demand_score": aud.get("demand_score"),
+                    "new_ch_pct": aud.get("new_ch_pct"),
+                    "room_pct": aud.get("room_pct"),
+                    "median_daily": aud.get("median_daily"),
+                    "typical_min": aud.get("typical_min"),
+                    "sample_videos": aud.get("sample_videos"),
+                    "hits_50k": aud.get("hits_50k"),
+                })
+        verified_recs.sort(key=lambda x: -(x.get("overall_score") or 0))
+    except Exception:
+        pass
+
     out = {
         "updated_at": now.isoformat(timespec="seconds"),
         "summary": {
+            "verified_recommendations": len(verified_recs),
             "predicted_niches": len(predictions),
             "pivot_breakouts": len(pivot_breakouts[:30]),
             "old_channel_new_breakouts": len(old_channel_breakouts[:30]),
             "baby_channels_35d": len(baby_channels),
         },
+        "verified_recommendations": verified_recs,
         "pivot_breakouts": pivot_breakouts[:30],
         "predicted_niches": predictions,
         "old_channel_breakouts": old_channel_breakouts[:30],
@@ -412,9 +458,9 @@ def main() -> int:
     out_path = BASE / "predicted_niches.json"
     out_path.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
     print(
-        f"Saved {out_path.name}: {len(pivot_breakouts[:30])} pivot breakouts, "
+        f"Saved {out_path.name}: {len(verified_recs)} verified recs, "
+        f"{len(pivot_breakouts[:30])} pivot breakouts, "
         f"{len(predictions)} predicted niches, "
-        f"{len(old_channel_breakouts[:30])} old-channel new breakouts, "
         f"{len(baby_channels)} baby channels."
     )
     return 0
