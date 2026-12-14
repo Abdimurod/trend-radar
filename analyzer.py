@@ -167,6 +167,96 @@ def _demand_competition_audit(topic_query: str) -> dict[str, Any]:
         return {}
 
 
+def analyze_niche(niche_query: str, lang_code: str = "en") -> dict[str, Any]:
+    """Live YouTube Niche Analyzer: search recent 60d videos for any niche keyword and score Demand vs Competition."""
+    q = (niche_query or "").strip()
+    if not q:
+        return {"ok": False, "error": "Please enter a niche keyword."}
+    keys = fetch.load_api_keys()
+    if not keys:
+        return {"ok": False, "error": "No YouTube API keys configured."}
+    try:
+        from datetime import timedelta
+        published_after = (datetime.now(timezone.utc) - timedelta(days=60)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        params: dict[str, str] = {
+            "part": "snippet",
+            "type": "video",
+            "order": "viewCount",
+            "maxResults": "20",
+            "publishedAfter": published_after,
+            "q": q,
+        }
+        if lang_code and lang_code != "all":
+            params["relevanceLanguage"] = lang_code
+        sdata = fetch.api_get_json("search", params)
+        vids_ids = [i["id"]["videoId"] for i in (sdata.get("items") or []) if i.get("id", {}).get("videoId")]
+        if not vids_ids:
+            return {"ok": True, "topic": q, "sample_videos": 0, "verdict": "NO DATA", "top_videos": []}
+        vdata = fetch.api_get_json("videos", {"part": "snippet,statistics,contentDetails", "id": ",".join(vids_ids)})
+        vitems = vdata.get("items") or []
+        cids = list({v["snippet"]["channelId"] for v in vitems if v.get("snippet", {}).get("channelId")})
+        subs_map: dict[str, int] = {}
+        if cids:
+            cdata = fetch.api_get_json("channels", {"part": "statistics", "id": ",".join(cids[:50])})
+            for c in cdata.get("items") or []:
+                subs_map[c["id"]] = int(c.get("statistics", {}).get("subscriberCount") or 0)
+
+        views_list = []
+        small_hits = 0
+        breakout_hits = 0
+        top_vids = []
+        for v in vitems:
+            vs = v.get("snippet", {})
+            vc = int(v.get("statistics", {}).get("viewCount") or 0)
+            dur = fetch.parse_iso_duration(v.get("contentDetails", {}).get("duration", "")) or 0
+            cid = vs.get("channelId", "")
+            subs = subs_map.get(cid, 0)
+            vps = round(vc / max(1, subs), 1) if subs else 0
+            views_list.append(vc)
+            if subs <= 50_000:
+                small_hits += 1
+                if subs > 0 and (vc / subs) >= 5.0:
+                    breakout_hits += 1
+            top_vids.append({
+                "id": v["id"],
+                "title": vs.get("title", ""),
+                "channel": vs.get("channelTitle", ""),
+                "url": f"https://www.youtube.com/watch?v={v['id']}",
+                "thumbnail": f"https://i.ytimg.com/vi/{v['id']}/mqdefault.jpg",
+                "duration": dur,
+                "views": vc,
+                "subs": subs,
+                "views_per_sub": vps,
+            })
+
+        n = len(vitems)
+        median_views = int(statistics.median(views_list)) if views_list else 0
+        hits_50k = sum(1 for x in views_list if x >= 50_000)
+        small_pct = round(100 * small_hits / n) if n else 0
+        demand_score = min(100, round((hits_50k / max(1, n)) * 60 + min(40, median_views / 5000)))
+        openness_score = min(100, round(small_pct * 0.7 + min(30, breakout_hits * 8)))
+        overall = round(demand_score * 0.5 + openness_score * 0.5)
+        verdict = "ENTER NOW" if overall >= 65 else ("GOOD" if overall >= 45 else "CROWDED")
+        top_vids.sort(key=lambda x: x["views"], reverse=True)
+        return {
+            "ok": True,
+            "topic": q,
+            "lang": lang_code,
+            "sample_videos": n,
+            "median_views": median_views,
+            "hits_50k": hits_50k,
+            "small_ch_pct": small_pct,
+            "breakout_5x_count": breakout_hits,
+            "demand_score": demand_score,
+            "openness_score": openness_score,
+            "overall_score": overall,
+            "verdict": verdict,
+            "top_videos": top_vids[:6],
+        }
+    except Exception as exc:
+        return {"ok": False, "error": str(exc)}
+
+
 def analyze_url(raw_url: str) -> dict[str, Any]:
     """Fetch live YouTube stats, long-form ratio, monetization, and faceless audit for any URL."""
     target = parse_youtube_target(raw_url)

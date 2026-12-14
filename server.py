@@ -118,6 +118,16 @@ class TrendRadarHandler(SimpleHTTPRequestHandler):
                 snapshot = dict(JOB_STATE)
             self._send_json(200, snapshot)
             return
+        if route == "/api/analyze-niche":
+            qs = urllib.parse.parse_qs(parsed.query)
+            q_str = (qs.get("q") or [""])[0]
+            lang_code = (qs.get("lang") or ["en"])[0]
+            try:
+                result = analyzer.analyze_niche(q_str, lang_code)
+                self._send_json(200 if result.get("ok") else 400, result)
+            except Exception as exc:
+                self._send_json(500, {"ok": False, "error": str(exc)})
+            return
         if route == "/api/analyze":
             qs = urllib.parse.parse_qs(parsed.query)
             target_url = (qs.get("url") or [""])[0]
