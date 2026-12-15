@@ -5900,5 +5900,25 @@
     "language": "English",
     "country": "US",
     "enabled": true
+  },
+  {
+    "name": "Midnight tales",
+    "handle": "@midnighttales-r4v",
+    "channel_id": "UCNV9_rCFaxPMrt0DJPyNRCA",
+    "url": "https://www.youtube.com/@midnighttales-r4v/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Code Unmasked",
+    "handle": "@codeunmasked-e3r",
+    "channel_id": "UCMAeIO2U1xtwwu7jP2PkOVA",
+    "url": "https://www.youtube.com/@codeunmasked-e3r/videos",
+    "category": "Bodycam",
+    "language": "English",
+    "country": "US",
+    "enabled": true
   }
 ]
