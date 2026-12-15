@@ -5250,5 +5250,95 @@
     "language": "English",
     "country": "AU",
     "enabled": true
+  },
+  {
+    "name": "Brutal Nature",
+    "handle": "@brutalnature-360",
+    "channel_id": "UCzDYSbIxLu7Ha364ic1VSaA",
+    "url": "https://www.youtube.com/@brutalnature-360/videos",
+    "category": "Nature & Wildlife",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Golden Hour Hearts",
+    "handle": "@msahreef-o9e",
+    "channel_id": "UCQpHdnlfElVP3ZYhFLPXrGA",
+    "url": "https://www.youtube.com/@msahreef-o9e/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "HeartVanta Stories",
+    "handle": "@heartvantastories",
+    "channel_id": "UCisdBgl9EEtL-4Mcz5qzSRg",
+    "url": "https://www.youtube.com/@heartvantastories/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "AMAZING WILD ANIMALS",
+    "handle": "@amazingwildanimalstv",
+    "channel_id": "UCSwFUus5B0aK7NmmnoBiavQ",
+    "url": "https://www.youtube.com/@amazingwildanimalstv/videos",
+    "category": "Nature & Wildlife",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "One More Scene TV",
+    "handle": "@onemorescenetv7",
+    "channel_id": "UC6BGD4DIB2I_dgXK3YHx-Zw",
+    "url": "https://www.youtube.com/@onemorescenetv7/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Karma Drama TV",
+    "handle": "@karmadrama-tv",
+    "channel_id": "UCzZhL9xRexwjc5jq2-V8u9w",
+    "url": "https://www.youtube.com/@karmadrama-tv/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "하자베 생존기",
+    "handle": "@하자베생존기",
+    "channel_id": "UCAeIHivVSzqDFbTDeZlTcVg",
+    "url": "https://www.youtube.com/@하자베생존기/videos",
+    "category": "Nature & Wildlife",
+    "language": "Korean",
+    "country": "KR",
+    "enabled": true
+  },
+  {
+    "name": "Awe Increíble ESP",
+    "handle": "@aweincreibleesp",
+    "channel_id": "UCIu_DNUK9bdHUVtl2lrd01w",
+    "url": "https://www.youtube.com/@aweincreibleesp/videos",
+    "category": "Nature & Wildlife",
+    "language": "Spanish",
+    "country": "ES",
+    "enabled": true
+  },
+  {
+    "name": "El Abuelo Érase",
+    "handle": "@elabueloerase",
+    "channel_id": "UC9QB2LgJ3A8n8dUXh5kdkHQ",
+    "url": "https://www.youtube.com/@elabueloerase/videos",
+    "category": "Sleep History",
+    "language": "Spanish",
+    "country": "AR",
+    "enabled": true
   }
 ]
