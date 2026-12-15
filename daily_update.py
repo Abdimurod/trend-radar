@@ -63,7 +63,7 @@ def main() -> int:
                 py_exe,
                 str(BASE_DIR / "discover.py"),
                 "--rotate",
-                "120",
+                "55",
                 "--days",
                 "30",
                 "--max-subs",
@@ -81,7 +81,8 @@ def main() -> int:
         fetch_rc = run_step("fetch.py", [py_exe, str(BASE_DIR / "fetch.py")], log_fh)
         run_step("baby_hunter.py", [py_exe, str(BASE_DIR / "baby_hunter.py")], log_fh)
         run_step("niche_predictor.py", [py_exe, str(BASE_DIR / "niche_predictor.py")], log_fh)
-        run_step("evergreen.py", [py_exe, str(BASE_DIR / "evergreen.py")], log_fh)
+        if datetime.now().hour in (13, 14):
+            run_step("evergreen.py", [py_exe, str(BASE_DIR / "evergreen.py")], log_fh)
         run_step("scan_report_gen.py", [py_exe, str(BASE_DIR / "scan_report_gen.py")], log_fh)
         if fetch_rc == 0:
             run_step(
