@@ -5340,5 +5340,35 @@
     "language": "Spanish",
     "country": "AR",
     "enabled": true
+  },
+  {
+    "name": "Police Footage Files",
+    "handle": "@policefootagefiles-t9z",
+    "channel_id": "UCYo6ed2UPlw8Ag21IThX8CQ",
+    "url": "https://www.youtube.com/@policefootagefiles-t9z/videos",
+    "category": "Bodycam",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Ange cuenta",
+    "handle": "@ange_cuenta",
+    "channel_id": "UCpTbLncthlJ_MKCzTJ8U74A",
+    "url": "https://www.youtube.com/@ange_cuenta/videos",
+    "category": "Ancient & Medieval Life",
+    "language": "Spanish",
+    "country": "ES",
+    "enabled": true
+  },
+  {
+    "name": "Hola Futuro",
+    "handle": "@holafuturoofficial",
+    "channel_id": "UCdp8hl8N_0OLuqhP0GgA8Ew",
+    "url": "https://www.youtube.com/@holafuturoofficial/videos",
+    "category": "Tech & AI",
+    "language": "Spanish",
+    "country": "US",
+    "enabled": true
   }
 ]
