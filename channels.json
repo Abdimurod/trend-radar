@@ -5920,5 +5920,55 @@
     "language": "English",
     "country": "US",
     "enabled": true
+  },
+  {
+    "name": " Diamonds & Destiny",
+    "handle": "@diamondsdestiny-w2d",
+    "channel_id": "UCop5oAnIoXVnZmcjZNUYTLg",
+    "url": "https://www.youtube.com/@diamondsdestiny-w2d/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Insaafora Studios",
+    "handle": "@insaaforastudios",
+    "channel_id": "UCfCGKaCUAlYnTQstTKkhwDw",
+    "url": "https://www.youtube.com/@insaaforastudios/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Hanlon Life Tales TV",
+    "handle": "@mosaiclifetales68",
+    "channel_id": "UC1qJqkHtFje7ENwxX_49OAg",
+    "url": "https://www.youtube.com/@mosaiclifetales68/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Drawn Up",
+    "handle": "@sportsdrawnup",
+    "channel_id": "UCXfiZzrmkgH6jgcsS2gZVcA",
+    "url": "https://www.youtube.com/@sportsdrawnup/videos",
+    "category": "Business Collapses",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Hollywood Sin Guion",
+    "handle": "@hollywoodsinguiontv",
+    "channel_id": "UCji6OxhdUboOn9G0AWEzbeA",
+    "url": "https://www.youtube.com/@hollywoodsinguiontv/videos",
+    "category": "Micro-Niches",
+    "language": "Spanish",
+    "country": "ES",
+    "enabled": true
   }
 ]
