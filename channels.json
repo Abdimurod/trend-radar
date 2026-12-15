@@ -5370,5 +5370,125 @@
     "language": "Spanish",
     "country": "US",
     "enabled": true
+  },
+  {
+    "name": "Fablegate Films",
+    "handle": "@dailyprayersofjesus777",
+    "channel_id": "UC0y-aC3iz6roB0PXZLkX90g",
+    "url": "https://www.youtube.com/@dailyprayersofjesus777/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Mom I Told You",
+    "handle": "@momitoldyou",
+    "channel_id": "UCUk__be9WBpdKdf4ZLheZuQ",
+    "url": "https://www.youtube.com/@momitoldyou/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "DE",
+    "enabled": true
+  },
+  {
+    "name": "The Ancestral Mind",
+    "handle": "@theancestral_mind",
+    "channel_id": "UCOH1QXHTx-TzneIyykCCm5A",
+    "url": "https://www.youtube.com/@theancestral_mind/videos",
+    "category": "Documentary / History",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "ReelFate",
+    "handle": "@reelfate-l7w",
+    "channel_id": "UC_J9wEu5T4HLSqfpq5M1llA",
+    "url": "https://www.youtube.com/@reelfate-l7w/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Touching Movies",
+    "handle": "@touchingmovie-j4d",
+    "channel_id": "UCLq4qkEab-RY3QyJshHjk-w",
+    "url": "https://www.youtube.com/@touchingmovie-j4d/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Business Stack",
+    "handle": "@businessstackofficial",
+    "channel_id": "UCuGnUobkFKh0rnG0z1I_U8g",
+    "url": "https://www.youtube.com/@businessstackofficial/videos",
+    "category": "Business Collapses",
+    "language": "English",
+    "country": "GB",
+    "enabled": true
+  },
+  {
+    "name": "Astravon Realms",
+    "handle": "@astravonrealms",
+    "channel_id": "UCXge08nTLvKIYZjhDcW2nsA",
+    "url": "https://www.youtube.com/@astravonrealms/videos",
+    "category": "Disasters & Survival",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "The Kindness Ledger",
+    "handle": "@thekindnessledger01",
+    "channel_id": "UCFGKE97wiLrGlOH40AQRSSA",
+    "url": "https://www.youtube.com/@thekindnessledger01/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "AU",
+    "enabled": true
+  },
+  {
+    "name": "Fight Story",
+    "handle": "@fightstorybyalex",
+    "channel_id": "UC9fHMOaJXWjqFx597YH99sw",
+    "url": "https://www.youtube.com/@fightstorybyalex/videos",
+    "category": "Micro-Niches",
+    "language": "English",
+    "country": "AU",
+    "enabled": true
+  },
+  {
+    "name": "ミステリースナック -アマラカマラ-【骸ママ】",
+    "handle": "@myst.amala-kamala",
+    "channel_id": "UCxP8Soyxj4vgJEZ59Cruqaw",
+    "url": "https://www.youtube.com/@myst.amala-kamala/videos",
+    "category": "Gaming Lore & 3D Stories",
+    "language": "Japanese",
+    "country": "JP",
+    "enabled": true
+  },
+  {
+    "name": "Narrativas Humanas",
+    "handle": "@narrativashumanasyt",
+    "channel_id": "UCqdlVbSAnE6lpRR6dhKsMoA",
+    "url": "https://www.youtube.com/@narrativashumanasyt/videos",
+    "category": "Ancient & Medieval Life",
+    "language": "Spanish",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "ColBeat",
+    "handle": "@colbeat",
+    "channel_id": "UCweF-JlcJsUMCOxPK9aSm3A",
+    "url": "https://www.youtube.com/@colbeat/videos",
+    "category": "Micro-Niches",
+    "language": "Spanish",
+    "country": "US",
+    "enabled": true
   }
 ]
