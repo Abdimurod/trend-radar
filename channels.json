@@ -5490,5 +5490,205 @@
     "language": "Spanish",
     "country": "US",
     "enabled": true
+  },
+  {
+    "name": "封じられた歴史",
+    "handle": "@封じられた歴史",
+    "channel_id": "UCVxiGpfN8DYSuJgezwowurA",
+    "url": "https://www.youtube.com/@封じられた歴史/videos",
+    "category": "Documentary / History",
+    "language": "Japanese",
+    "country": "JP",
+    "enabled": true
+  },
+  {
+    "name": "ノリタケのミステリー解説【最新研究で解き明かす都市伝説】",
+    "handle": "@ノリタケミステリー都市伝説",
+    "channel_id": "UCcNlw8fkYuLNMUxsSqq8qzw",
+    "url": "https://www.youtube.com/@ノリタケミステリー都市伝説/videos",
+    "category": "Documentary / History",
+    "language": "Japanese",
+    "country": "JP",
+    "enabled": true
+  },
+  {
+    "name": "문명의기록",
+    "handle": "@문명의기록",
+    "channel_id": "UC2dhJu2OnY72Cf4H7KQGmxg",
+    "url": "https://www.youtube.com/@문명의기록/videos",
+    "category": "Documentary / History",
+    "language": "Korean",
+    "country": "KR",
+    "enabled": true
+  },
+  {
+    "name": "Glemte Norden",
+    "handle": "@glemtenorden",
+    "channel_id": "UCrXHjqhKMnFxhyPo7IkaTLQ",
+    "url": "https://www.youtube.com/@glemtenorden/videos",
+    "category": "Documentary / History",
+    "language": "Norwegian",
+    "country": "NO",
+    "enabled": true
+  },
+  {
+    "name": "PALEOMIRA ",
+    "handle": "@paleomira26",
+    "channel_id": "UCzqDabzkNb62LYH8naeLaxA",
+    "url": "https://www.youtube.com/@paleomira26/videos",
+    "category": "Human History",
+    "language": "Spanish",
+    "country": "ES",
+    "enabled": true
+  },
+  {
+    "name": "WM Sports",
+    "handle": "@w.msports",
+    "channel_id": "UC497P77sOYVTFM6HRuJneoQ",
+    "url": "https://www.youtube.com/@w.msports/videos",
+    "category": "Documentary / History",
+    "language": "Spanish",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "FFF Escena Del Misterio | Investigación Paranormal",
+    "handle": "@fffescenadelmisterio",
+    "channel_id": "UCdzyJ6NpGnXzutEB7jAPG5w",
+    "url": "https://www.youtube.com/@fffescenadelmisterio/videos",
+    "category": "Mystery / UFO",
+    "language": "Spanish",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Más Allá de la Realidad",
+    "handle": "@masalladelarealidadyt",
+    "channel_id": "UCjZptJmh8OX0heQfU1aHebg",
+    "url": "https://www.youtube.com/@masalladelarealidadyt/videos",
+    "category": "Mystery / UFO",
+    "language": "Spanish",
+    "country": "AR",
+    "enabled": true
+  },
+  {
+    "name": "Misterios del Mundo",
+    "handle": "@misteriosdelmundodoc",
+    "channel_id": "UCd0cpMNeUpAOnZVJ0OwxGBQ",
+    "url": "https://www.youtube.com/@misteriosdelmundodoc/videos",
+    "category": "Mystery / UFO",
+    "language": "Spanish",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Vida Sombría",
+    "handle": "@vidasombria",
+    "channel_id": "UCrZBa-5gY2f045tRQ4bRAqA",
+    "url": "https://www.youtube.com/@vidasombria/videos",
+    "category": "Mystery / UFO",
+    "language": "Spanish",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Earth Fieldworks",
+    "handle": "@earthfieldworks",
+    "channel_id": "UCTzpydWTpHCQqriELjBAHJQ",
+    "url": "https://www.youtube.com/@earthfieldworks/videos",
+    "category": "Nature & Wildlife",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Deep Time Files",
+    "handle": "@deeptime-7t7",
+    "channel_id": "UCqBvP889cuYQKumUkVUbSdw",
+    "url": "https://www.youtube.com/@deeptime-7t7/videos",
+    "category": "Human History",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Company Curator",
+    "handle": "@thecompanycurator",
+    "channel_id": "UCF3-eTyhhQhvGvAJu8Y8IIQ",
+    "url": "https://www.youtube.com/@thecompanycurator/videos",
+    "category": "Finance & Business",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Asher Uncovers",
+    "handle": "@asheruncovers",
+    "channel_id": "UCy8vClntYFH9ChNNw7u3COQ",
+    "url": "https://www.youtube.com/@asheruncovers/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Mythryn Theater",
+    "handle": "@mythryntheater",
+    "channel_id": "UCTuxcXE8fHoXGnk8Wwfj7Rg",
+    "url": "https://www.youtube.com/@mythryntheater/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "skyholic",
+    "handle": "@skyhholic",
+    "channel_id": "UCNbgMHE8XftKmvXIMZxwTkQ",
+    "url": "https://www.youtube.com/@skyhholic/videos",
+    "category": "Finance & Business",
+    "language": "English",
+    "country": "GB",
+    "enabled": true
+  },
+  {
+    "name": "CombatWar Films",
+    "handle": "@combatwarfilms",
+    "channel_id": "UCw6eM7EEpxPWKuPL_18jQmQ",
+    "url": "https://www.youtube.com/@combatwarfilms/videos",
+    "category": "Military & Geopolitics",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Historia Nortti",
+    "handle": "@historianortti",
+    "channel_id": "UCek_ApqXL5GYeFDVYiAWNVw",
+    "url": "https://www.youtube.com/@historianortti/videos",
+    "category": "Documentary / History",
+    "language": "Finnish",
+    "country": "FI",
+    "enabled": true
+  },
+  {
+    "name": "Psicología que Descubre la Mente",
+    "handle": "@psicologiaquedescubrelamente",
+    "channel_id": "UC_FabmhDuVtCxKoRPWh9azw",
+    "url": "https://www.youtube.com/@psicologiaquedescubrelamente/videos",
+    "category": "Psychology & Behavior",
+    "language": "Spanish",
+    "country": "CO",
+    "enabled": true
+  },
+  {
+    "name": "Historia Pasada",
+    "handle": "@eshistoriapasada",
+    "channel_id": "UCaYCKhJHK6ZeyulMW2Yra5g",
+    "url": "https://www.youtube.com/@eshistoriapasada/videos",
+    "category": "Documentary / History",
+    "language": "Spanish",
+    "country": "ES",
+    "enabled": true
   }
 ]
