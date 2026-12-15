@@ -5890,5 +5890,15 @@
     "language": "Spanish",
     "country": "MX",
     "enabled": true
+  },
+  {
+    "name": "Crownrift Studios",
+    "handle": "@crownriftstudios",
+    "channel_id": "UCClfJBIw5T7lW3FKs_il0Rg",
+    "url": "https://www.youtube.com/@crownriftstudios/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "English",
+    "country": "US",
+    "enabled": true
   }
 ]
