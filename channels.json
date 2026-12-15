@@ -5690,5 +5690,205 @@
     "language": "Spanish",
     "country": "ES",
     "enabled": true
+  },
+  {
+    "name": "Lennard Smith",
+    "handle": "@lennardsmith_",
+    "channel_id": "UCLE9WBR_kzt7IdFYVx5TGnA",
+    "url": "https://www.youtube.com/@lennardsmith_/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "CA",
+    "enabled": true
+  },
+  {
+    "name": "The Bible: A Cinematic Series",
+    "handle": "@thebibleacinematicseries",
+    "channel_id": "UCCn8ej8zn_aldxS1B_GN0Rw",
+    "url": "https://www.youtube.com/@thebibleacinematicseries/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "AU",
+    "enabled": true
+  },
+  {
+    "name": "ESA STUDIO",
+    "handle": "@esastudio-f8r",
+    "channel_id": "UCxhpvb7f8ZXHe9hZ1BYQ8iA",
+    "url": "https://www.youtube.com/@esastudio-f8r/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Reverie Lab ☂️",
+    "handle": "@reverielab.umbrella",
+    "channel_id": "UCAVIanEjQdfNe-WMi-oam7g",
+    "url": "https://www.youtube.com/@reverielab.umbrella/videos",
+    "category": "AI Drama",
+    "language": "Portuguese",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Mister Miorlău",
+    "handle": "@mistermiorlau",
+    "channel_id": "UCopF3UCKOSbrjDjoq2ysxeQ",
+    "url": "https://www.youtube.com/@mistermiorlau/videos",
+    "category": "Micro-Niches",
+    "language": "Romanian",
+    "country": "RO",
+    "enabled": true
+  },
+  {
+    "name": "Советская История",
+    "handle": "@советская-история",
+    "channel_id": "UCjDehBHA2l7Khc1tC0cpUqg",
+    "url": "https://www.youtube.com/@советская-история/videos",
+    "category": "Micro-Niches",
+    "language": "Russian",
+    "country": "CA",
+    "enabled": true
+  },
+  {
+    "name": "Тени Военной Истории",
+    "handle": "@тенивоенноиистории",
+    "channel_id": "UCfSCNGJfGtC375wHjshv-vg",
+    "url": "https://www.youtube.com/@тенивоенноиистории/videos",
+    "category": "Documentary / History",
+    "language": "Russian",
+    "country": "RU",
+    "enabled": true
+  },
+  {
+    "name": "Znatok istoriy",
+    "handle": "@znatokistoriy",
+    "channel_id": "UCQWrwst7RouQNdhegAOE-aQ",
+    "url": "https://www.youtube.com/@znatokistoriy/videos",
+    "category": "Micro-Niches",
+    "language": "Russian",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Запретная Секция",
+    "handle": "@zapretsection",
+    "channel_id": "UC_WOiS3BSsO0FtWtW0ovJVQ",
+    "url": "https://www.youtube.com/@zapretsection/videos",
+    "category": "Micro-Niches",
+    "language": "Russian",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Империи Прошлого",
+    "handle": "@империипрошлого",
+    "channel_id": "UCk7CxgQLujA2JxdoN3_pZPw",
+    "url": "https://www.youtube.com/@империипрошлого/videos",
+    "category": "Documentary / History",
+    "language": "Russian",
+    "country": "KZ",
+    "enabled": true
+  },
+  {
+    "name": "Dato Misil",
+    "handle": "@datomisil",
+    "channel_id": "UCbTwyJh7ipT89gRTrKtUlyw",
+    "url": "https://www.youtube.com/@datomisil/videos",
+    "category": "Documentary / History",
+    "language": "Spanish",
+    "country": "AR",
+    "enabled": true
+  },
+  {
+    "name": "Tales by david",
+    "handle": "@talesbydavid01",
+    "channel_id": "UCezDDZc52bdkrEJa4Fji0ig",
+    "url": "https://www.youtube.com/@talesbydavid01/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "HerDramaVerse",
+    "handle": "@herdramaverse",
+    "channel_id": "UCOeh6aHqAM94YybH58qfytw",
+    "url": "https://www.youtube.com/@herdramaverse/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": " Harlan Reveals",
+    "handle": "@harlanreveals",
+    "channel_id": "UCx6s-QzJLTpk2osfXPn4k7A",
+    "url": "https://www.youtube.com/@harlanreveals/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "rooked.",
+    "handle": "@rooked1yt",
+    "channel_id": "UC1bju5oNdtBEod9jBjVgLDw",
+    "url": "https://www.youtube.com/@rooked1yt/videos",
+    "category": "Finance & Business",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Havilah Drama",
+    "handle": "@havilahdrama",
+    "channel_id": "UCfxurRDZhzIYBuWy3BidcNQ",
+    "url": "https://www.youtube.com/@havilahdrama/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Julian Tales",
+    "handle": "@juliantales-tv",
+    "channel_id": "UCPGTK41D3ONzddI3wvFohPw",
+    "url": "https://www.youtube.com/@juliantales-tv/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "知らないと怖い動物図鑑",
+    "handle": "@知らないと怖い動物図鑑",
+    "channel_id": "UCbrJV9bAmHi8sGc-xwLEHig",
+    "url": "https://www.youtube.com/@知らないと怖い動物図鑑/videos",
+    "category": "Nature & Wildlife",
+    "language": "Japanese",
+    "country": "JP",
+    "enabled": true
+  },
+  {
+    "name": "Wild Cut Documentaries",
+    "handle": "@wildcuttt",
+    "channel_id": "UCMwaXg8YOrAAv4R0psdGJoQ",
+    "url": "https://www.youtube.com/@wildcuttt/videos",
+    "category": "Nature & Wildlife",
+    "language": "Russian",
+    "country": "UA",
+    "enabled": true
+  },
+  {
+    "name": "Vida Animal TV",
+    "handle": "@vidaanimal-tv",
+    "channel_id": "UCvaWDX2cA7fyCSz0adzTN4Q",
+    "url": "https://www.youtube.com/@vidaanimal-tv/videos",
+    "category": "Nature & Wildlife",
+    "language": "Spanish",
+    "country": "MX",
+    "enabled": true
   }
 ]
