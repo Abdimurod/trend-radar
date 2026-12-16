@@ -6380,5 +6380,45 @@
     "language": "English",
     "country": "",
     "enabled": true
+  },
+  {
+    "name": "Sparkeology",
+    "handle": "@sparkeology",
+    "channel_id": "UCbtmDYz9-FRwz68ONtc2sAw",
+    "url": "https://www.youtube.com/@sparkeology/videos",
+    "category": "Science & Space",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "The History Archive",
+    "handle": "@thehistoryarchive-s8h",
+    "channel_id": "UCweRZNzDGWfvF7RcxKdu89w",
+    "url": "https://www.youtube.com/@thehistoryarchive-s8h/videos",
+    "category": "Documentary / History",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Mujeres Sin Piedad",
+    "handle": "@mujeressinpiedad",
+    "channel_id": "UCgrm21AArtumR9L69GN0Cug",
+    "url": "https://www.youtube.com/@mujeressinpiedad/videos",
+    "category": "True Crime",
+    "language": "Spanish",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Emi Rom",
+    "handle": "@trancecyberian",
+    "channel_id": "UCB5toWVHnLbgOKeDZ7hWM3A",
+    "url": "https://www.youtube.com/@trancecyberian/videos",
+    "category": "Micro-Niches",
+    "language": "Swedish",
+    "country": "DE",
+    "enabled": true
   }
 ]
