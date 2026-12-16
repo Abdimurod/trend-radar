@@ -5970,5 +5970,85 @@
     "language": "Spanish",
     "country": "ES",
     "enabled": true
+  },
+  {
+    "name": "Beast Builders English",
+    "handle": "@beastbuilderseng",
+    "channel_id": "UCk4b8zcCIKWvjfG3JNfEhVw",
+    "url": "https://www.youtube.com/@beastbuilderseng/videos",
+    "category": "Micro-Niches",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Marcus Explains",
+    "handle": "@marcusexplainshq",
+    "channel_id": "UC3PwuepPoJA-OlFbEFD2hHw",
+    "url": "https://www.youtube.com/@marcusexplainshq/videos",
+    "category": "Micro-Niches",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "nelvox",
+    "handle": "@nelvox",
+    "channel_id": "UCJmSOFcBuiBe-6Hkt6EtDcw",
+    "url": "https://www.youtube.com/@nelvox/videos",
+    "category": "Micro-Niches",
+    "language": "English",
+    "country": "SG",
+    "enabled": true
+  },
+  {
+    "name": "Swaylemc",
+    "handle": "@swaylemc",
+    "channel_id": "UC7DcP-a-17buIuTAHQ-RgIg",
+    "url": "https://www.youtube.com/@swaylemc/videos",
+    "category": "Micro-Niches",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "INDISCRET",
+    "handle": "@indiscret_media",
+    "channel_id": "UC0xd1twpdrgyPjl87ikYBtQ",
+    "url": "https://www.youtube.com/@indiscret_media/videos",
+    "category": "Micro-Niches",
+    "language": "French",
+    "country": "FR",
+    "enabled": true
+  },
+  {
+    "name": "미스테리 탐구소",
+    "handle": "@mysteryquestlab",
+    "channel_id": "UCPkwKyQxBAmfpYIdlRdelQw",
+    "url": "https://www.youtube.com/@mysteryquestlab/videos",
+    "category": "Documentary / History",
+    "language": "Korean",
+    "country": "KR",
+    "enabled": true
+  },
+  {
+    "name": "Latitud Cero",
+    "handle": "@latitudcero-f4o",
+    "channel_id": "UCW72aDRxZBWwaiLNYW-y7JA",
+    "url": "https://www.youtube.com/@latitudcero-f4o/videos",
+    "category": "Documentary / History",
+    "language": "Spanish",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Tiempos Históricos",
+    "handle": "@tiemposhistoricos-rth",
+    "channel_id": "UCdQjTTA7TAGn8U-Dl33PyLg",
+    "url": "https://www.youtube.com/@tiemposhistoricos-rth/videos",
+    "category": "Military & Geopolitics",
+    "language": "Spanish",
+    "country": "US",
+    "enabled": true
   }
 ]
