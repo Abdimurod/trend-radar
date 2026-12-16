@@ -6260,5 +6260,35 @@
     "language": "Spanish",
     "country": "",
     "enabled": true
+  },
+  {
+    "name": "Charles AI Art",
+    "handle": "@charlesaiart",
+    "channel_id": "UC09OjGkeQzJqo9TePo6xMWw",
+    "url": "https://www.youtube.com/@charlesaiart/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Multiverse Exploration",
+    "handle": "@multiverseexplorationai",
+    "channel_id": "UCs-_lqNq-z5MPUdnLbEUcmQ",
+    "url": "https://www.youtube.com/@multiverseexplorationai/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Black Eye Media AB",
+    "handle": "@blackeyemedia70",
+    "channel_id": "UCQWibKv63KN3lPQvrqWrgGA",
+    "url": "https://www.youtube.com/@blackeyemedia70/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "English",
+    "country": "SE",
+    "enabled": true
   }
 ]
