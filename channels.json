@@ -6050,5 +6050,65 @@
     "language": "Spanish",
     "country": "US",
     "enabled": true
+  },
+  {
+    "name": "Mayday Protocol",
+    "handle": "@maydayflightdisasters",
+    "channel_id": "UCHR4lNIyBRn1sz7E3kXRTkQ",
+    "url": "https://www.youtube.com/@maydayflightdisasters/videos",
+    "category": "Disasters",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Megaform Atlas",
+    "handle": "@megaformatlas-d7f",
+    "channel_id": "UCipxcvrtxDN6rNXxgNKJ3yg",
+    "url": "https://www.youtube.com/@megaformatlas-d7f/videos",
+    "category": "Science & Space",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "The Sterling Archive",
+    "handle": "@thesterling.archive",
+    "channel_id": "UCyX6ev3e3JFuZg1NEad8iPg",
+    "url": "https://www.youtube.com/@thesterling.archive/videos",
+    "category": "Military & Geopolitics",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Minuit Cosmos",
+    "handle": "@minuit-cosmos",
+    "channel_id": "UC0z9L3mQ4P7Dm2VPJi-jm9g",
+    "url": "https://www.youtube.com/@minuit-cosmos/videos",
+    "category": "Science & Space",
+    "language": "French",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "人とAIの境界線",
+    "handle": "@人とaiの境界線",
+    "channel_id": "UCVHJ77sW9-EtrrO2onMfVHw",
+    "url": "https://www.youtube.com/@人とaiの境界線/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "Japanese",
+    "country": "JP",
+    "enabled": true
+  },
+  {
+    "name": "裏中国 ",
+    "handle": "@urachina_official",
+    "channel_id": "UCO5XKXB6A8JAm-_orl7QBag",
+    "url": "https://www.youtube.com/@urachina_official/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "Japanese",
+    "country": "JP",
+    "enabled": true
   }
 ]
