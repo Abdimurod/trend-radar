@@ -6290,5 +6290,35 @@
     "language": "English",
     "country": "SE",
     "enabled": true
+  },
+  {
+    "name": "Investigation Files YT",
+    "handle": "@investigationfilesyt",
+    "channel_id": "UCnXtpJv52JD3wum1XECrnTg",
+    "url": "https://www.youtube.com/@investigationfilesyt/videos",
+    "category": "Bodycam",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "RawCam Files",
+    "handle": "@rawcamfiles6",
+    "channel_id": "UC6wH9uHrlc71wC9y4YQai9w",
+    "url": "https://www.youtube.com/@rawcamfiles6/videos",
+    "category": "Bodycam",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Bodycam Rec Core",
+    "handle": "@deadlightarchivesyt",
+    "channel_id": "UCWfmc7v5F5ma-SluxrS-xfA",
+    "url": "https://www.youtube.com/@deadlightarchivesyt/videos",
+    "category": "Bodycam",
+    "language": "English",
+    "country": "US",
+    "enabled": true
   }
 ]
