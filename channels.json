@@ -6430,5 +6430,45 @@
     "language": "English",
     "country": "US",
     "enabled": true
+  },
+  {
+    "name": "Prompt Reels AI",
+    "handle": "@crossborderdramas",
+    "channel_id": "UCgJUym2TpIhO7iseeQloTOA",
+    "url": "https://www.youtube.com/@crossborderdramas/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Fableheart Films",
+    "handle": "@fableheartfilms",
+    "channel_id": "UCidPDZlOGHr-SD9AhNG9-Uw",
+    "url": "https://www.youtube.com/@fableheartfilms/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Lands Apart",
+    "handle": "@landsapart-o1h",
+    "channel_id": "UCrdGDCx3Xmv1PZAnxLWcylA",
+    "url": "https://www.youtube.com/@landsapart-o1h/videos",
+    "category": "Documentary / History",
+    "language": "English",
+    "country": "GB",
+    "enabled": true
+  },
+  {
+    "name": "Marc te cuida",
+    "handle": "@marctecuida",
+    "channel_id": "UChSCfQyknPkD9iMCRQ8Q3XA",
+    "url": "https://www.youtube.com/@marctecuida/videos",
+    "category": "Documentary / History",
+    "language": "Spanish",
+    "country": "ES",
+    "enabled": true
   }
 ]
