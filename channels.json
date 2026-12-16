@@ -6320,5 +6320,65 @@
     "language": "English",
     "country": "US",
     "enabled": true
+  },
+  {
+    "name": "Front Door Pictures",
+    "handle": "@frontdoorpicutres",
+    "channel_id": "UCQ_Aj7k22JBvDR_-uiiCIEQ",
+    "url": "https://www.youtube.com/@frontdoorpicutres/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "BR",
+    "enabled": true
+  },
+  {
+    "name": "Clinzzy folktales ",
+    "handle": "@clinzzyfolktales",
+    "channel_id": "UCJK307CnS4IKsikYjAEr_9Q",
+    "url": "https://www.youtube.com/@clinzzyfolktales/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "LoveBloom Stories",
+    "handle": "@lovebloomstories-h6y",
+    "channel_id": "UCbpvQUxaZykG8A5_IWMG-ow",
+    "url": "https://www.youtube.com/@lovebloomstories-h6y/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Reel Lab",
+    "handle": "@reel-lab-b8i",
+    "channel_id": "UC8u3MZU-g9BoKp5IlWSGuJg",
+    "url": "https://www.youtube.com/@reel-lab-b8i/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "The Viral Vault",
+    "handle": "@theviralvault-s5e",
+    "channel_id": "UCrmOVkmMqlRcM9PahT8nLKg",
+    "url": "https://www.youtube.com/@theviralvault-s5e/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Mr Bright ",
+    "handle": "@mrbrighttt",
+    "channel_id": "UCqGuk_LYIZQ8khQepz_xuYg",
+    "url": "https://www.youtube.com/@mrbrighttt/videos",
+    "category": "Quizzes & Riddles",
+    "language": "English",
+    "country": "",
+    "enabled": true
   }
 ]
