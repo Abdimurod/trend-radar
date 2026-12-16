@@ -6170,5 +6170,95 @@
     "language": "French",
     "country": "FR",
     "enabled": true
+  },
+  {
+    "name": "Happy Hour TV ",
+    "handle": "@happyhourtv20",
+    "channel_id": "UCZXt1-TBZf90XYIipJYDAuQ",
+    "url": "https://www.youtube.com/@happyhourtv20/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "IT",
+    "enabled": true
+  },
+  {
+    "name": "TAD Animals",
+    "handle": "@tadanimals",
+    "channel_id": "UCOJc3ZkCPLMFJ2nQAXa4JMQ",
+    "url": "https://www.youtube.com/@tadanimals/videos",
+    "category": "Nature & Wildlife",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Family Drama",
+    "handle": "@familydrama-g5t",
+    "channel_id": "UC0XlKzCTgdXuapYOnd3Dq3Q",
+    "url": "https://www.youtube.com/@familydrama-g5t/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "OctoLab",
+    "handle": "@octolabyt",
+    "channel_id": "UCuxBXxhBXw9LoPxIIY_APDA",
+    "url": "https://www.youtube.com/@octolabyt/videos",
+    "category": "Nature & Wildlife",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Sans Boussole",
+    "handle": "@sansboussole1",
+    "channel_id": "UCHHQ_fPkiHORdxznCYqxGng",
+    "url": "https://www.youtube.com/@sansboussole1/videos",
+    "category": "Nature & Wildlife",
+    "language": "French",
+    "country": "ES",
+    "enabled": true
+  },
+  {
+    "name": "자연 수첩",
+    "handle": "@자연수첩",
+    "channel_id": "UCp9KWu74UdwLhc7lC76-WHQ",
+    "url": "https://www.youtube.com/@자연수첩/videos",
+    "category": "Nature & Wildlife",
+    "language": "Korean",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Planeta Brutal",
+    "handle": "@planeta.brutal8686",
+    "channel_id": "UCTntPh-F77bxYW7qmTc8uEw",
+    "url": "https://www.youtube.com/@planeta.brutal8686/videos",
+    "category": "Nature & Wildlife",
+    "language": "Portuguese",
+    "country": "PT",
+    "enabled": true
+  },
+  {
+    "name": "Poco a Poco",
+    "handle": "@pocoapoco-e4q",
+    "channel_id": "UCPkfLul4j-ToOBDRvcxHOzQ",
+    "url": "https://www.youtube.com/@pocoapoco-e4q/videos",
+    "category": "Documentary / History",
+    "language": "Spanish",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Fifa Ghjkl",
+    "handle": "@fifaghjkl7834",
+    "channel_id": "UCBwT5JH5FOgi9FBaLddp1Mw",
+    "url": "https://www.youtube.com/@fifaghjkl7834/videos",
+    "category": "Documentary / History",
+    "language": "Spanish",
+    "country": "",
+    "enabled": true
   }
 ]
