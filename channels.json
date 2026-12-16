@@ -6420,5 +6420,15 @@
     "language": "Swedish",
     "country": "DE",
     "enabled": true
+  },
+  {
+    "name": "Forgotten American Weapons",
+    "handle": "@forgottenamericanweapons",
+    "channel_id": "UC5vH3Goef09AUi6sZKtbBng",
+    "url": "https://www.youtube.com/@forgottenamericanweapons/videos",
+    "category": "Micro-Niches",
+    "language": "English",
+    "country": "US",
+    "enabled": true
   }
 ]
