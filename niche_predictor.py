@@ -397,30 +397,42 @@ def main() -> int:
 
     predictions.sort(key=lambda x: (x["signal_score"], x["live_signals_90d"]), reverse=True)
 
-    # Auto-verify top emerging Baby & Pivot topics with live 50-video YouTube market audit
+    # Auto-verify top emerging Baby & Pivot topics with STRICT enterability gates (live 50-video YouTube audit)
     verified_recs = []
     try:
         import analyzer
         cand_topics = []
         seen_q = set()
-        for b in baby_channels[:5]:
+        for b in baby_channels[:10]:
             t = (b.get("top_video_title") or "").strip()
-            words = [w for w in re.findall(r"[A-Za-z]{4,}", t) if w.lower() not in STOP][:4]
+            if is_blocked(t):
+                continue
+            words = [w for w in re.findall(r"[A-Za-z]{4,}", t) if w.lower() not in STOP][:3]
             q = " ".join(words)
             if len(words) >= 2 and q.lower() not in seen_q:
                 seen_q.add(q.lower())
                 cand_topics.append({"query": q, "source": f"Baby ({b.get('age_days')}d): {b.get('channel_name')}", "sample_title": t, "sample_url": b.get("top_video_url"), "format": b.get("format_signal") or "Faceless Long-Form"})
-        for p in pivot_breakouts[:4]:
+        for p in pivot_breakouts[:8]:
             t = (p.get("title") or "").strip()
-            words = [w for w in re.findall(r"[A-Za-z]{4,}", t) if w.lower() not in STOP][:4]
+            if is_blocked(t):
+                continue
+            words = [w for w in re.findall(r"[A-Za-z]{4,}", t) if w.lower() not in STOP][:3]
             q = " ".join(words)
             if len(words) >= 2 and q.lower() not in seen_q:
                 seen_q.add(q.lower())
                 cand_topics.append({"query": q, "source": f"Pivot ({p.get('outlier')}x): {p.get('channel_name')}", "sample_title": t, "sample_url": p.get("url"), "format": p.get("format_tag") or "Long-Form"})
 
-        for ct in cand_topics[:6]:
+        for ct in cand_topics[:12]:
             aud = analyzer.analyze_niche(ct["query"], "en")
-            if aud.get("ok") and (aud.get("sample_videos") or 0) >= 8 and (aud.get("overall_score") or 0) >= 55:
+            # STRICT ENTERABILITY GATES: real demand (4+ 50K hits), new channels winning (>=30%), no 1M+ giants (>=70% room)
+            if (
+                aud.get("ok")
+                and (aud.get("sample_videos") or 0) >= 10
+                and (aud.get("hits_50k") or 0) >= 4
+                and (aud.get("new_ch_pct") or 0) >= 30
+                and (aud.get("room_pct") or 0) >= 70
+                and (aud.get("overall_score") or 0) >= 55
+            ):
                 verified_recs.append({
                     "niche_query": ct["query"],
                     "format": ct["format"],
@@ -437,7 +449,7 @@ def main() -> int:
                     "sample_videos": aud.get("sample_videos"),
                     "hits_50k": aud.get("hits_50k"),
                 })
-        verified_recs.sort(key=lambda x: -(x.get("overall_score") or 0))
+        verified_recs.sort(key=lambda x: (-(x.get("overall_score") or 0), -(x.get("hits_50k") or 0)))
     except Exception:
         pass
 
