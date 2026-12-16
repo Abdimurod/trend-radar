@@ -496,6 +496,57 @@ def analyze_niche(niche_query: str, lang_code: str = "en") -> dict[str, Any]:
         return {"ok": False, "error": str(exc)}
 
 
+def _mine_top_comments(video_id: str) -> dict[str, Any]:
+    """Free YouTube API Comment Mining (1 unit): extract viewer requests, questions & top hooks from #1 video."""
+    if not video_id:
+        return {}
+    try:
+        res = fetch.api_get_json(
+            "commentThreads",
+            {
+                "part": "snippet",
+                "videoId": video_id,
+                "order": "relevance",
+                "maxResults": "25",
+                "textFormat": "plainText",
+            },
+        )
+        items = res.get("items") or []
+        if not items:
+            return {}
+        req_patterns = (
+            "please make", "next video", "do one on", "do a video", "make a video",
+            "what about", "would love to see", "can you do", "part 2", "now do",
+            "how about", "should do", "cover ",
+        )
+        requests_list = []
+        questions_list = []
+        top_hooks = []
+        for it in items:
+            sn = it.get("snippet", {}).get("topLevelComment", {}).get("snippet", {})
+            txt = " ".join((sn.get("textDisplay") or "").split()).strip()
+            likes = int(sn.get("likeCount") or 0)
+            if not txt or len(txt) < 12 or len(txt) > 260:
+                continue
+            tl = txt.lower()
+            rec = {"text": txt, "likes": likes}
+            if any(p in tl for p in req_patterns):
+                requests_list.append(rec)
+            elif "?" in txt:
+                questions_list.append(rec)
+            else:
+                top_hooks.append(rec)
+        return {
+            "video_id": video_id,
+            "total_scanned": len(items),
+            "viewer_requests": requests_list[:4],
+            "viewer_questions": questions_list[:4],
+            "top_reactions": top_hooks[:3],
+        }
+    except Exception:
+        return {}
+
+
 def analyze_url(raw_url: str) -> dict[str, Any]:
     """Fetch live YouTube stats, long-form ratio, monetization, and faceless audit for any URL."""
     target = parse_youtube_target(raw_url)
@@ -653,6 +704,8 @@ def analyze_url(raw_url: str) -> dict[str, Any]:
             top0.get("thumbnail", ""),
         )
 
+    comment_mining = _mine_top_comments(top0.get("id", "")) if top0 else {}
+
     return {
         "ok": True,
         "channel_id": cid,
@@ -673,6 +726,7 @@ def analyze_url(raw_url: str) -> dict[str, Any]:
         "monetized": monetized,
         "faceless_ok": faceless_ok,
         "faceless_reason": faceless_reason,
+        "comment_mining": comment_mining,
         "already_tracked": already_tracked,
         "market_audit": market,
         "top_videos": top_videos,
