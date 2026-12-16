@@ -1649,7 +1649,7 @@
       <div id="nicheAnalyzerBox" class="url-analysis-box" style="display:none;"></div>
     </section>
     <div id="topOneNicheHero" style="margin-bottom:14px;"></div>
-    <details class="niche-intel" id="nicheIntelPanel" open>
+    <details class="niche-intel" id="nicheIntelPanel">
       <summary><span class="filter-dot dot-live"></span> Niche Intelligence — Drag Orbs · Compare, Study &amp; Detect Winning Niches</summary>
       <div class="bubble-stage" id="nicheBubbleStage"></div>
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:14px;">
@@ -3624,29 +3624,51 @@
       const recs = (pivotDataCache.verified_recommendations || []).filter(
         (x) => !/(crush|on your lap|bus ride)/i.test(x.sample_title || "")
       );
+      const nextWave = (pivotDataCache.predicted_niches || []).slice(0, 4);
       const top = recs[0];
-      if (!top) { box.innerHTML = ""; return; }
-      const vidId = (top.sample_url || "").split("v=")[1]?.split("&")[0] || "";
-      const thumb = vidId ? `https://i.ytimg.com/vi/${vidId}/hqdefault.jpg` : "";
-      box.innerHTML = `
-        <div style="background:linear-gradient(135deg, rgba(34,197,94,0.12) 0%, var(--surface) 60%);border:1px solid rgba(34,197,94,0.45);border-radius:14px;padding:16px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;">
-          ${thumb ? `<a href="${escapeHtml(top.sample_url)}" target="_blank" rel="noopener noreferrer" style="flex-shrink:0;display:block;"><img src="${thumb}" alt="" style="width:210px;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid var(--border);display:block;" /></a>` : ""}
-          <div style="flex:1;min-width:240px;">
-            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
-              <span class="monetized-yes" style="padding:3px 10px;border-radius:999px;font-size:0.75rem;font-weight:800;">🏆 #1 NICHE TO LAUNCH TODAY</span>
-              <span class="cat-badge" style="padding:3px 9px;border-radius:999px;font-size:0.74rem;font-weight:700;color:#22c55e;">Score ${top.overall_score}/100 · ${escapeHtml(top.verdict || "Go for it")}</span>
-              <span class="cat-badge" style="padding:3px 9px;border-radius:999px;font-size:0.74rem;">⚡ ${escapeHtml(top.format || "Faceless Long-Form")} · ~${top.typical_min || 10}m</span>
+      let html = "";
+      if (top) {
+        const vidId = (top.sample_url || "").split("v=")[1]?.split("&")[0] || "";
+        const thumb = vidId ? `https://i.ytimg.com/vi/${vidId}/hqdefault.jpg` : "";
+        html += `
+          <div style="background:linear-gradient(135deg, rgba(34,197,94,0.12) 0%, var(--surface) 60%);border:1px solid rgba(34,197,94,0.45);border-radius:14px;padding:16px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:12px;">
+            ${thumb ? `<a href="${escapeHtml(top.sample_url)}" target="_blank" rel="noopener noreferrer" style="flex-shrink:0;display:block;"><img src="${thumb}" alt="" style="width:220px;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid var(--border);display:block;" /></a>` : ""}
+            <div style="flex:1;min-width:240px;">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+                <span class="monetized-yes" style="padding:3px 10px;border-radius:999px;font-size:0.75rem;font-weight:800;">🏆 #1 NICHE TO ENTER TODAY</span>
+                <span class="cat-badge" style="padding:3px 9px;border-radius:999px;font-size:0.74rem;font-weight:700;color:#22c55e;">Score ${top.overall_score}/100 · ${escapeHtml(top.verdict || "Go for it")}</span>
+                <span class="cat-badge" style="padding:3px 9px;border-radius:999px;font-size:0.74rem;">⚡ ${escapeHtml(top.format || "Faceless Long-Form")} · ~${top.typical_min || 10}m</span>
+              </div>
+              <div style="font-size:1.15rem;font-weight:800;color:var(--text);margin-bottom:4px;">${escapeHtml(top.sample_title)}</div>
+              <div style="font-size:0.82rem;color:var(--muted);margin-bottom:10px;">
+                Proof: <strong style="color:var(--text);">${escapeHtml(top.source_signal)}</strong> · <strong>${top.new_ch_pct}%</strong> new channels (&lt;6mo) · <strong>${top.room_pct}%</strong> no 1M+ giants · <strong>${top.hits_50k}/${top.sample_videos}</strong> hits 50K+
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="analyze-btn" type="button" style="height:36px;font-size:0.82rem;background:linear-gradient(135deg,#059669,#10b981);border-color:#10b981;" onclick="const ni=document.getElementById('nicheAnalyzerInput'); if(ni){ni.value='${escapeHtml(top.niche_query)}';} document.getElementById('btnAnalyzeNiche')?.click();">🔍 Open Full 50-Video Audit</button>
+                <a class="pill-btn" href="${escapeHtml(top.sample_url)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-flex;align-items:center;">▶ Watch Example ↗</a>
+              </div>
             </div>
-            <div style="font-size:1.15rem;font-weight:800;color:var(--text);margin-bottom:4px;">${escapeHtml(top.sample_title)}</div>
-            <div style="font-size:0.82rem;color:var(--muted);margin-bottom:10px;">
-              Proof: <strong style="color:var(--text);">${escapeHtml(top.source_signal)}</strong> · <strong>${top.new_ch_pct}%</strong> new channels (&lt;6mo) · <strong>${top.room_pct}%</strong> no 1M+ giants · <strong>${top.hits_50k}/${top.sample_videos}</strong> hits 50K+
-            </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button class="analyze-btn" type="button" style="height:36px;font-size:0.82rem;background:linear-gradient(135deg,#059669,#10b981);border-color:#10b981;" onclick="const ni=document.getElementById('nicheAnalyzerInput'); if(ni){ni.value='${escapeHtml(top.niche_query)}';} document.getElementById('btnAnalyzeNiche')?.click();">🔍 Open Full 50-Video Audit</button>
-              <a class="pill-btn" href="${escapeHtml(top.sample_url)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-flex;align-items:center;">▶ Watch Example ↗</a>
-            </div>
-          </div>
-        </div>`;
+          </div>`;
+      }
+      if (nextWave.length) {
+        html += `
+          <div style="font-size:0.84rem;font-weight:700;color:var(--text);margin-bottom:8px;">🎯 Ready-to-Enter Micro-Niches (Click to Audit Live):</div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;">
+            ${nextWave.map((n, i) => `
+              <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;">
+                <div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:5px;">
+                    <span class="monetized-yes" style="padding:2px 8px;border-radius:999px;font-size:0.72rem;font-weight:700;">#${i + 2} · Signal ${n.signal_score}/100</span>
+                    <span class="cat-badge" style="padding:2px 8px;border-radius:999px;font-size:0.71rem;">Comp: ${escapeHtml(n.competition)}</span>
+                  </div>
+                  <div style="font-size:0.92rem;font-weight:700;color:var(--text);margin-bottom:4px;">${escapeHtml(n.niche)}</div>
+                  <div style="font-size:0.76rem;color:var(--muted);line-height:1.35;">${escapeHtml(n.why_now)}</div>
+                </div>
+                <button class="pill-btn active" type="button" style="width:100%;" onclick="const ni=document.getElementById('nicheAnalyzerInput'); if(ni){ni.value='${escapeHtml(n.search_query)}';} document.getElementById('btnAnalyzeNiche')?.click(); window.scrollTo({top:0,behavior:'smooth'});">🔍 Audit This Niche Live</button>
+              </div>`).join("")}
+          </div>`;
+      }
+      box.innerHTML = html;
     }
 
     async function loadPivotsAndNext() {
