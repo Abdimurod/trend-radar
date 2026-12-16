@@ -6110,5 +6110,65 @@
     "language": "Japanese",
     "country": "JP",
     "enabled": true
+  },
+  {
+    "name": "Аксиомата",
+    "handle": "@аксиомата",
+    "channel_id": "UCMrQjyTk-Rw3TDKmuO6LB2w",
+    "url": "https://www.youtube.com/@аксиомата/videos",
+    "category": "Micro-Niches",
+    "language": "Bulgarian",
+    "country": "BG",
+    "enabled": true
+  },
+  {
+    "name": "Juliet Frank Stories",
+    "handle": "@julietfrankstories",
+    "channel_id": "UCSFWI4EVqjFvltCmbKVloZg",
+    "url": "https://www.youtube.com/@julietfrankstories/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "GB",
+    "enabled": true
+  },
+  {
+    "name": "Little Still Studio",
+    "handle": "@amara__voss",
+    "channel_id": "UCSSgavSfKBPBlcUDVQxut8g",
+    "url": "https://www.youtube.com/@amara__voss/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Heart Secrets",
+    "handle": "@heartsecrets-r5j",
+    "channel_id": "UCJ3kSh3BC1lb6LVMbYvkVhw",
+    "url": "https://www.youtube.com/@heartsecrets-r5j/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Kogare TV",
+    "handle": "@kogaretv",
+    "channel_id": "UCWFGuZENPB0ngF7hMmI0oPA",
+    "url": "https://www.youtube.com/@kogaretv/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "ALAO Cinematic",
+    "handle": "@alaocinematic",
+    "channel_id": "UCmzZjBpVyWRvXpYdtmc9u6g",
+    "url": "https://www.youtube.com/@alaocinematic/videos",
+    "category": "AI Drama",
+    "language": "French",
+    "country": "FR",
+    "enabled": true
   }
 ]
