@@ -6470,5 +6470,75 @@
     "language": "Spanish",
     "country": "ES",
     "enabled": true
+  },
+  {
+    "name": "WildBorn Survivors",
+    "handle": "@wildbornsurvivors",
+    "channel_id": "UCTDgJl75Bcl3tjMT8p9JTcg",
+    "url": "https://www.youtube.com/@wildbornsurvivors/videos",
+    "category": "Nature & Wildlife",
+    "language": "English",
+    "country": "MX",
+    "enabled": true
+  },
+  {
+    "name": "Wild Nature Explorers",
+    "handle": "@wildnatureexplorers",
+    "channel_id": "UCWS8N6ehfv75UfUMrtyNaZg",
+    "url": "https://www.youtube.com/@wildnatureexplorers/videos",
+    "category": "Nature & Wildlife",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Unseen Frontiers TV",
+    "handle": "@unseenfrontierstvtravel",
+    "channel_id": "UCE3U3jBdM1-6gUMCoonSUng",
+    "url": "https://www.youtube.com/@unseenfrontierstvtravel/videos",
+    "category": "Nature & Wildlife",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Wildlife Frontiers",
+    "handle": "@wildlifefrontiers-l6x",
+    "channel_id": "UCdYnTWFVPNdTwLw1wA0i2tQ",
+    "url": "https://www.youtube.com/@wildlifefrontiers-l6x/videos",
+    "category": "Nature & Wildlife",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "O ABISSAL",
+    "handle": "@cn.abissal",
+    "channel_id": "UC7f5v-h747xLU4Qg-MVsnLQ",
+    "url": "https://www.youtube.com/@cn.abissal/videos",
+    "category": "Nature & Wildlife",
+    "language": "Portuguese",
+    "country": "BR",
+    "enabled": true
+  },
+  {
+    "name": "Discover Earth Ru",
+    "handle": "@discoverearth-ru",
+    "channel_id": "UC_50hiJ-TGksPTB0oQpRmpg",
+    "url": "https://www.youtube.com/@discoverearth-ru/videos",
+    "category": "Nature & Wildlife",
+    "language": "Russian",
+    "country": "DE",
+    "enabled": true
+  },
+  {
+    "name": "Ley del Colmillo",
+    "handle": "@leydelcolmillo",
+    "channel_id": "UCqSvPMHDdb7xDj4PHzS7Wig",
+    "url": "https://www.youtube.com/@leydelcolmillo/videos",
+    "category": "Nature & Wildlife",
+    "language": "Spanish",
+    "country": "ES",
+    "enabled": true
   }
 ]
