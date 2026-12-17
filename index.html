@@ -1937,6 +1937,7 @@
               <div style="display:flex;gap:6px;margin-top:8px;">
                 <button class="pill-btn" data-open-ch-vids="${escapeHtml(c.name)}" type="button" style="flex:1;font-size:0.74rem;">View Videos</button>
                 <button class="pill-btn" data-analyze-ch="${escapeHtml(chUrl)}" type="button" style="flex:1;font-size:0.74rem;">Analyze</button>
+                <a class="pill-btn" href="https://www.viewstats.com/${escapeHtml(c.handle && c.handle.startsWith('@') ? c.handle : ('channel/' + (c.channel_id || '')))}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;font-size:0.74rem;padding:4px 8px;" title="Open free Viewstats channel history &amp; thumbnails">Viewstats ↗</a>
               </div>
             </div>
           </div>
@@ -3069,6 +3070,7 @@
               </div>
             </div>
             <div style="display:flex;gap:8px;align-items:center;">
+              <a class="pill-btn" href="https://www.viewstats.com/${escapeHtml(d.handle && d.handle.startsWith('@') ? d.handle : ('channel/' + (d.channel_id || '')))}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;font-size:0.78rem;">Viewstats ↗</a>
               ${addBtnHtml}
               <button id="btnCloseAnalysis" class="pill-btn" type="button">Close</button>
             </div>
