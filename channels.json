@@ -6858,5 +6858,65 @@
     "language": "Spanish",
     "country": "ES",
     "enabled": true
+  },
+  {
+    "name": "Bible Video",
+    "handle": "@biblevideous",
+    "channel_id": "UC8kBhid1BfBrYCsDlKUrpeg",
+    "url": "https://www.youtube.com/@biblevideous/videos",
+    "category": "Nature & Wildlife",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "自然の生命力",
+    "handle": "@自然の生命力",
+    "channel_id": "UCg-bxvxyio-0MmrQRK6OhwA",
+    "url": "https://www.youtube.com/@自然の生命力/videos",
+    "category": "Nature & Wildlife",
+    "language": "Japanese",
+    "country": "JP",
+    "enabled": true
+  },
+  {
+    "name": "서준노트",
+    "handle": "@seojunnote",
+    "channel_id": "UCMqCEK4RBEE7PZpw2pJWR1A",
+    "url": "https://www.youtube.com/@seojunnote/videos",
+    "category": "Nature & Wildlife",
+    "language": "Korean",
+    "country": "KR",
+    "enabled": true
+  },
+  {
+    "name": "Globo Sem Fronteiras",
+    "handle": "@globosemfronteiras",
+    "channel_id": "UCpI9WDn9Tii2XWXPiSALP2g",
+    "url": "https://www.youtube.com/@globosemfronteiras/videos",
+    "category": "Nature & Wildlife",
+    "language": "Portuguese",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "ОДНАЖДЫ СЛУЧИЛОСЬ...",
+    "handle": "@odnazhdy.sluchilos",
+    "channel_id": "UC5ROa7VglbkmVk68gGpz2Fw",
+    "url": "https://www.youtube.com/@odnazhdy.sluchilos/videos",
+    "category": "Micro-Niches",
+    "language": "Russian",
+    "country": "KZ",
+    "enabled": true
+  },
+  {
+    "name": "Track - Animales Salvajes",
+    "handle": "@trackanimalessalvajes",
+    "channel_id": "UCX0leUqT6Zm3-u5wOblTrnA",
+    "url": "https://www.youtube.com/@trackanimalessalvajes/videos",
+    "category": "Nature & Wildlife",
+    "language": "Spanish",
+    "country": "MX",
+    "enabled": true
   }
 ]
