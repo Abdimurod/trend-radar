@@ -6798,5 +6798,65 @@
     "language": "Spanish",
     "country": "US",
     "enabled": true
+  },
+  {
+    "name": "ИСТИНСКА ИСТОРИЯ",
+    "handle": "@petroptol",
+    "channel_id": "UCcrkzIS2fuDdR3r9nm0PVFg",
+    "url": "https://www.youtube.com/@petroptol/videos",
+    "category": "Micro-Niches",
+    "language": "Bulgarian",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "The Drama Vault",
+    "handle": "@thedramavault-x5p",
+    "channel_id": "UC06oTeumdGnL_nyAcJ8T95g",
+    "url": "https://www.youtube.com/@thedramavault-x5p/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Heartfelt-Storiex",
+    "handle": "@heartfeltstories0001",
+    "channel_id": "UC8WOGWY6cCaQ4ni_HMACGFA",
+    "url": "https://www.youtube.com/@heartfeltstories0001/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "ES",
+    "enabled": true
+  },
+  {
+    "name": "This is Drama",
+    "handle": "@thisisdrama-u6u",
+    "channel_id": "UC1758iZTr1iZAGUQPS9i6EQ",
+    "url": "https://www.youtube.com/@thisisdrama-u6u/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "DE",
+    "enabled": true
+  },
+  {
+    "name": "Expedientes del Crimen",
+    "handle": "@expedientesdelcrimen-h9i",
+    "channel_id": "UCz9I2TVxlH36duyXht1zTog",
+    "url": "https://www.youtube.com/@expedientesdelcrimen-h9i/videos",
+    "category": "True crime",
+    "language": "Spanish",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Resumiendo",
+    "handle": "@resumiendo.",
+    "channel_id": "UC8D52AmgD1FrBbbGCTF02hw",
+    "url": "https://www.youtube.com/@resumiendo./videos",
+    "category": "True crime",
+    "language": "Spanish",
+    "country": "ES",
+    "enabled": true
   }
 ]
