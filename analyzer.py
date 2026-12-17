@@ -249,33 +249,41 @@ def _demand_competition_audit(
                 dedup_by_ch[cid] = v
         unique_peers = list(dedup_by_ch.values()) or peer_items
 
-        views_list = [int(v.get("statistics", {}).get("viewCount") or 0) for v in unique_peers]
-        small_hits = 0
-        breakout_hits = 0
-        same_format_peers = []
+        all_candidates = []
         for v in unique_peers:
             vc = int(v.get("statistics", {}).get("viewCount") or 0)
             cid = v.get("snippet", {}).get("channelId", "")
             subs = subs_map.get(cid, 0)
             dur_m = round((fetch.parse_iso_duration(v.get("contentDetails", {}).get("duration", "")) or 0) / 60, 1)
-            if subs <= 50_000:
-                small_hits += 1
-                if subs > 0 and (vc / subs) >= 5.0:
-                    breakout_hits += 1
-            if len(same_format_peers) < 6:
-                same_format_peers.append({
-                    "channel": v.get("snippet", {}).get("channelTitle", ""),
-                    "channel_id": cid,
-                    "subs": subs,
-                    "title": v.get("snippet", {}).get("title", ""),
-                    "views": vc,
-                    "duration_min": dur_m,
-                    "url": f"https://www.youtube.com/watch?v={v['id']}",
-                })
-        target_visual_fmt, same_format_peers = _match_visual_format_gemini(
-            target_title, target_thumb_url, same_format_peers
+            all_candidates.append({
+                "channel": v.get("snippet", {}).get("channelTitle", ""),
+                "channel_id": cid,
+                "subs": subs,
+                "title": v.get("snippet", {}).get("title", ""),
+                "views": vc,
+                "duration_min": dur_m,
+                "url": f"https://www.youtube.com/watch?v={v['id']}",
+            })
+
+        # Inspect inside-video frames (1.jpg & 2.jpg) for top 10 unique peers via Gemini Vision
+        target_visual_fmt, scored_top = _match_visual_format_gemini(
+            target_title, target_thumb_url, all_candidates[:10]
         )
-        n = len(unique_peers)
+        visual_filtered = any(p.get("visual_match_pct") is not None for p in scored_top)
+        excluded_other = []
+        if visual_filtered:
+            matched_peers = [p for p in scored_top if (p.get("visual_match_pct") or 0) >= 60]
+            excluded_other = [p for p in scored_top if (p.get("visual_match_pct") or 0) < 60]
+            eval_pool = matched_peers if matched_peers else scored_top
+            same_format_peers = matched_peers[:6] if matched_peers else scored_top[:6]
+        else:
+            eval_pool = all_candidates
+            same_format_peers = all_candidates[:6]
+
+        views_list = [p["views"] for p in eval_pool]
+        small_hits = sum(1 for p in eval_pool if p["subs"] <= 50_000)
+        breakout_hits = sum(1 for p in eval_pool if p["subs"] > 0 and p["subs"] <= 50_000 and (p["views"] / p["subs"]) >= 5.0)
+        n = len(eval_pool)
         median_topic_views = int(statistics.median(views_list)) if views_list else 0
         hits_50k = sum(1 for x in views_list if x >= 50_000)
         under_1k = sum(1 for x in views_list if x < 1_000)
@@ -292,6 +300,7 @@ def _demand_competition_audit(
             "topic": topic_query,
             "format_tier": "20m+ Long Documentary" if is_super_long else "4-20m Mid Long-Form",
             "detected_visual_format": target_visual_fmt,
+            "visual_filtered": visual_filtered,
             "sample_videos": n,
             "median_topic_views": median_topic_views,
             "hits_50k": hits_50k,
@@ -303,6 +312,7 @@ def _demand_competition_audit(
             "overall_score": overall,
             "verdict": verdict,
             "same_format_competitors": same_format_peers,
+            "excluded_other_format": excluded_other[:4],
         }
     except Exception:
         return {}

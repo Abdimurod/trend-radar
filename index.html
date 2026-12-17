@@ -3099,17 +3099,18 @@
                 </div>
               </div>
               ${(d.market_audit.same_format_competitors || []).length ? `
-                <div style="font-size:0.76rem;color:#94a3b8;margin-bottom:6px;font-weight:600;">⚔️ Same-Format Competitors (Non-Corporate Peers):</div>
+                <div style="font-size:0.76rem;color:#94a3b8;margin-bottom:6px;font-weight:600;">⚔️ ${d.market_audit.visual_filtered ? "Visual-Verified Same-Format Competitors (≥60% inside-frame match):" : "Same-Format Competitors (Non-Corporate Peers):"}</div>
                 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:6px;">
                   ${d.market_audit.same_format_competitors.map((c) => `
                     <a href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer" style="display:block;text-decoration:none;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:8px;padding:7px 9px;color:#e2e8f0;">
                       <div style="font-weight:600;font-size:0.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(c.title)}</div>
                       <div style="font-size:0.72rem;color:#94a3b8;margin-top:3px;">
-                        <strong style="color:#fff;">${escapeHtml(c.channel)}</strong> (${fmtNum(c.subs)} subs) · <strong style="color:#4ade80;">${fmtNum(c.views)} views</strong> · ${c.duration_min}m ${c.visual_match_pct ? `· 🎨 ${c.visual_match_pct}% match` : ""}
+                        <strong style="color:#fff;">${escapeHtml(c.channel)}</strong> (${fmtNum(c.subs)} subs) · <strong style="color:#4ade80;">${fmtNum(c.views)} views</strong> · ${c.duration_min}m ${c.visual_match_pct ? `· 🎨 ${c.visual_match_pct}%` : ""}
                       </div>
                     </a>
                   `).join("")}
-                </div>` : ""}
+                </div>
+                ${(d.market_audit.excluded_other_format || []).length ? `<div style="margin-top:7px;font-size:0.72rem;color:#94a3b8;">🚫 Filtered out ${d.market_audit.excluded_other_format.length} different-format channels (&lt;60% visual match): ${d.market_audit.excluded_other_format.map(x => `${escapeHtml(x.channel)} (${x.visual_match_pct ?? 0}%)`).join(", ")}</div>` : ""}` : ""}
             </div>` : ""}
           <div class="url-analysis-vids">
             ${(d.top_videos || []).map((v) => `
