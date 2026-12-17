@@ -1934,10 +1934,10 @@
             </div>
             <div class="ch-spark-box">
               ${buildSparklineSvg(chVids)}
-              <div style="display:flex;gap:6px;margin-top:8px;">
-                <button class="pill-btn" data-open-ch-vids="${escapeHtml(c.name)}" type="button" style="flex:1;font-size:0.74rem;">View Videos</button>
-                <button class="pill-btn" data-analyze-ch="${escapeHtml(chUrl)}" type="button" style="flex:1;font-size:0.74rem;">Analyze</button>
-                <a class="pill-btn" href="https://www.viewstats.com/${escapeHtml(c.handle && c.handle.startsWith('@') ? c.handle : ('channel/' + (c.channel_id || '')))}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;font-size:0.74rem;padding:4px 8px;" title="Open free Viewstats channel history &amp; thumbnails">Viewstats ↗</a>
+              <div style="display:flex;gap:5px;margin-top:8px;">
+                <button class="pill-btn" data-open-ch-vids="${escapeHtml(c.name)}" type="button" style="flex:1;font-size:0.72rem;padding:4px 6px;white-space:nowrap;">Videos</button>
+                <button class="pill-btn" data-analyze-ch="${escapeHtml(chUrl)}" type="button" style="flex:1;font-size:0.72rem;padding:4px 6px;white-space:nowrap;">Analyze</button>
+                <a class="pill-btn" href="https://www.viewstats.com/${escapeHtml(c.handle && c.handle.startsWith('@') ? c.handle : ('channel/' + (c.channel_id || '')))}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;font-size:0.72rem;padding:4px 7px;white-space:nowrap;" title="Open free Viewstats channel history &amp; thumbnails">Viewstats ↗</a>
               </div>
             </div>
           </div>
