@@ -20,6 +20,8 @@ BASE = Path(__file__).resolve().parent
 STATE_PATH = BASE / "logs" / "tg_watched_seen.json"
 
 PUBLIC_TG_CHANNELS = [
+    "DailyYTNiches",
+    "YouTubeAutomationSecret",
     "stepanets_youtube",
     "youtubeleaders",
     "blackquery",
@@ -54,6 +56,11 @@ def extract_yt_links(text: str) -> list[str]:
         u = u.rstrip(".,);]")
         if u not in clean:
             clean.append(u)
+    # Also extract channel names from "ChannelName has 9.78K subscribers" style posts
+    for m in re.finditer(r"([A-Z][A-Za-z0-9 &'\-]{2,35})\s+has\s+[\d.,]+[KM]?\s+sub", text):
+        name = m.group(1).strip()
+        if name and name not in clean:
+            clean.append(name)
     return clean
 
 
