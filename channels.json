@@ -6620,5 +6620,33 @@
     "language": "English",
     "country": "",
     "enabled": true
+  },
+  {
+    "name": "UC-eK2a1Uhaw1deLQDf4aD3Q",
+    "handle": "@barrenearth",
+    "category": "Mystery / UFO",
+    "language": "English",
+    "country": "US",
+    "channel_id": "UC-eK2a1Uhaw1deLQDf4aD3Q"
+  },
+  {
+    "name": "Pulso Animal",
+    "handle": "@pulsosalvaje-u9c",
+    "channel_id": "UCYUxF3fzPzCCdrBdfJorLvA",
+    "url": "https://www.youtube.com/@pulsosalvaje-u9c/videos",
+    "category": "Nature & Wildlife",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Axis Studio",
+    "handle": "@axisstudio-q3e",
+    "channel_id": "UC65qu2LupcgNS-q0wyTky1g",
+    "url": "https://www.youtube.com/@axisstudio-q3e/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "enabled": true
   }
 ]
