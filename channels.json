@@ -6958,5 +6958,25 @@
     "language": "English",
     "country": "CA",
     "enabled": true
+  },
+  {
+    "name": "LawNerds Unite",
+    "handle": "@lawnerdsunite",
+    "channel_id": "UC1-xkRl7Khvyw0sJcuPaFFw",
+    "url": "https://www.youtube.com/@lawnerdsunite/videos",
+    "category": "Bodycam",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "RED DOCS 187",
+    "handle": "@reddocs187",
+    "channel_id": "UCem2wN7uoE05hpEJhgeyRlw",
+    "url": "https://www.youtube.com/@reddocs187/videos",
+    "category": "Bodycam",
+    "language": "English",
+    "country": "US",
+    "enabled": true
   }
 ]
