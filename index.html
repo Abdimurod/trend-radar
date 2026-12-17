@@ -3194,17 +3194,21 @@
           return;
         }
         const vCol = d.overall_score >= 65 ? "#22c55e" : d.overall_score >= 45 ? "#f59e0b" : "#f43f5e";
-        const barRow = (label, score, sub) => `
+        const barRow = (label, score, sub) => {
+          const col = score >= 70 ? "#22c55e" : score >= 45 ? "#f59e0b" : "#f43f5e";
+          const word = score >= 70 ? "Strong ✅" : score >= 45 ? "Good ⚠️" : "Weak ❌";
+          return `
           <div style="margin-bottom:10px;">
             <div style="display:flex;justify-content:space-between;font-size:0.8rem;font-weight:600;margin-bottom:4px;">
               <span>${label}</span>
-              <span style="color:${score >= 70 ? "#22c55e" : score >= 45 ? "#f59e0b" : "#f43f5e"};">${score}</span>
+              <span style="color:${col};">${word} (${score}%)</span>
             </div>
             <div style="height:6px;border-radius:999px;background:rgba(148,163,184,0.2);overflow:hidden;">
-              <div style="height:100%;width:${Math.min(100, Math.max(2, score))}%;background:${score >= 70 ? "#22c55e" : score >= 45 ? "#f59e0b" : "#f43f5e"};border-radius:999px;"></div>
+              <div style="height:100%;width:${Math.min(100, Math.max(2, score))}%;background:${col};border-radius:999px;"></div>
             </div>
             <div style="font-size:0.72rem;color:var(--muted);margin-top:3px;">${sub}</div>
           </div>`;
+        };
         const tierRows = (d.tier_table || []).map((t) => `
           <tr style="border-bottom:1px solid var(--border);">
             <td style="padding:8px 6px;font-weight:700;white-space:nowrap;">${escapeHtml(t.tier)}</td>
