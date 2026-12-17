@@ -6540,5 +6540,45 @@
     "language": "Spanish",
     "country": "ES",
     "enabled": true
+  },
+  {
+    "name": "HL Apex Drive",
+    "handle": "@hlapexdrive888",
+    "channel_id": "UC-OsEB_W-H2Bw6GpME3xQAw",
+    "url": "https://www.youtube.com/@hlapexdrive888/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "NYS Life Films",
+    "handle": "@nyslifefilms",
+    "channel_id": "UCgTmLiCdi8vosyRrrKJ5zCQ",
+    "url": "https://www.youtube.com/@nyslifefilms/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Cine Drop ",
+    "handle": "@rescuemechanimals",
+    "channel_id": "UC4SxGZTAzPFbllLRL5ANrzw",
+    "url": "https://www.youtube.com/@rescuemechanimals/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "inventions vault",
+    "handle": "@inventionsvault",
+    "channel_id": "UCqEPEDn0JeDhgCQvQuOxNgw",
+    "url": "https://www.youtube.com/@inventionsvault/videos",
+    "category": "Tech & AI",
+    "language": "Spanish",
+    "country": "US",
+    "enabled": true
   }
 ]
