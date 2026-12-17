@@ -6978,5 +6978,35 @@
     "language": "English",
     "country": "US",
     "enabled": true
+  },
+  {
+    "name": "JuliChristar Visuals",
+    "handle": "@julichristar_visuals",
+    "channel_id": "UCe-Va0oZpm8wZA1PavMvrow",
+    "url": "https://www.youtube.com/@julichristar_visuals/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Editorial Series",
+    "handle": "@dreamai-j8q",
+    "channel_id": "UCEe7NtmKHeuHr5e1RiYir5w",
+    "url": "https://www.youtube.com/@dreamai-j8q/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Echoes of Valor",
+    "handle": "@echoesofvalor68",
+    "channel_id": "UCltBelwSdshS7mEsj9QnuhQ",
+    "url": "https://www.youtube.com/@echoesofvalor68/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "enabled": true
   }
 ]
