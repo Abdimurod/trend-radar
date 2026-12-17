@@ -6918,5 +6918,15 @@
     "language": "Spanish",
     "country": "MX",
     "enabled": true
+  },
+  {
+    "name": "True Crime Outcome",
+    "handle": "@truecrimeoutcome",
+    "channel_id": "UCCWCjmlfJe0M14Fy-iwHDBw",
+    "url": "https://www.youtube.com/@truecrimeoutcome/videos",
+    "category": "True Crime",
+    "language": "English",
+    "country": "",
+    "enabled": true
   }
 ]
