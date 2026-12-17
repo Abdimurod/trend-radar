@@ -444,7 +444,9 @@ def analyze_niche(niche_query: str, lang_code: str = "en") -> dict[str, Any]:
         find_views_score = max(0, 100 - under_50d_pct)
         small_pct = round(100 * small_hits / max(1, n))
 
-        demand_score = min(100, round(min(60, (median_daily / 250)) + (hits_50k / max(1, n)) * 40))
+        top5_daily = sorted(daily_list, reverse=True)[:5]
+        top5_median_daily = int(statistics.median(top5_daily)) if top5_daily else 0
+        demand_score = min(100, round(min(70, (hits_50k / max(1, min(15, n))) * 70) + min(30, top5_median_daily / 250)))
         small_ch_score = min(100, round(min(100, small_median_daily / 5)))
         openness_score = min(100, round(room_pct * 0.4 + new_ch_pct * 0.4 + min(20, breakout_hits * 4)))
         overall = round(demand_score * 0.35 + new_ch_pct * 0.25 + room_pct * 0.20 + find_views_score * 0.20)

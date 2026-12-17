@@ -3232,13 +3232,13 @@
           </div>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;padding:12px 14px;border-radius:10px;background:rgba(148,163,184,0.06);border:1px solid var(--border);margin-bottom:14px;">
             <div>
-              ${barRow("Demand", d.demand_score, `Typical top videos get ${fmtNum(d.median_daily || 0)} views/day (${d.hits_50k}/${d.sample_videos} hits 50K+)`)}
-              ${barRow("New channels at the top", d.new_ch_pct ?? d.small_ch_pct, `${d.new_ch_pct ?? d.small_ch_pct}% of top channels are under 6 months old`)}
-              ${barRow("Do videos find views", d.find_views_score ?? 75, `${d.under_50d_pct ?? 0}% of this month's uploads get under 50 views/day`)}
+              ${barRow("🔥 Real Demand (50K+ Hits)", d.demand_score, `${d.hits_50k} of ${d.sample_videos} videos hit 50K+ views · Median ${fmtNum(d.median_daily || 0)} views/day`)}
+              ${barRow("🚀 New Channels Winning (&lt;6mo)", d.new_ch_pct ?? d.small_ch_pct, `${d.new_ch_pct ?? d.small_ch_pct}% of top channels are under 6 months old`)}
+              ${barRow("📈 Videos Getting Traction", d.find_views_score ?? 75, `${d.under_50d_pct ?? 0}% of uploads stuck under 50 views/day`)}
             </div>
             <div>
-              ${barRow("What an ordinary small channel gets", d.small_ch_score ?? 50, `Ordinary channels under 10K subs get ${fmtNum(d.small_median_daily || 0)} views/day`)}
-              ${barRow("Room (No 1M+ giants)", d.room_pct ?? 80, `${d.room_pct ?? 80}% of top videos come from channels under 1M subs`)}
+              ${barRow("🟢 No 1M+ Giants (Open Room)", d.room_pct ?? 80, `${d.room_pct ?? 80}% of top videos come from channels under 1M subs`)}
+              ${barRow("⚠️ Ordinary Copycat Reality (&lt;10K)", d.small_ch_score ?? 50, `Average small upload gets ${fmtNum(d.small_median_daily || 0)} views/day — quality packaging required`)}
             </div>
           </div>
           ${tierRows ? `
