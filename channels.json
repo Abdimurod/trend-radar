@@ -6928,5 +6928,35 @@
     "language": "English",
     "country": "",
     "enabled": true
+  },
+  {
+    "name": "Ifvincible",
+    "handle": "@ifvincible",
+    "channel_id": "UCr0TE7KEc-OFLgKa_bT0KQA",
+    "url": "https://www.youtube.com/@ifvincible/videos",
+    "category": "Micro-Niches",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "1% Mentality ",
+    "handle": "@1.mentality",
+    "channel_id": "UC_AcARYoVNNHu7upm_W-zWA",
+    "url": "https://www.youtube.com/@1.mentality/videos",
+    "category": "Psychology & Behavior",
+    "language": "English",
+    "country": "PT",
+    "enabled": true
+  },
+  {
+    "name": "Gary Guo",
+    "handle": "@thegaryguo",
+    "channel_id": "UCc4tAROUdXaHmXp8vQzVvyQ",
+    "url": "https://www.youtube.com/@thegaryguo/videos",
+    "category": "Micro-Niches",
+    "language": "English",
+    "country": "CA",
+    "enabled": true
   }
 ]
