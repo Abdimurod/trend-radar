@@ -6580,5 +6580,25 @@
     "language": "Spanish",
     "country": "US",
     "enabled": true
+  },
+  {
+    "name": "Tethered Fauna",
+    "handle": "@tetheredfauna",
+    "channel_id": "UCkT6kHJrdFyyIyw4xwCz5Iw",
+    "url": "https://www.youtube.com/@tetheredfauna/videos",
+    "category": "Nature & Wildlife",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Headlamp Guy",
+    "handle": "@guyheadlamp",
+    "channel_id": "UCEwbkI91uCLJnbf9Wf67X9w",
+    "url": "https://www.youtube.com/@guyheadlamp/videos",
+    "category": "Disasters & Survival",
+    "language": "English",
+    "country": "GB",
+    "enabled": true
   }
 ]
