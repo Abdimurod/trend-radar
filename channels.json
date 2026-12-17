@@ -6728,5 +6728,75 @@
     "language": "Spanish",
     "country": "",
     "enabled": true
+  },
+  {
+    "name": "History's Mysteries",
+    "handle": "@historymysteriesgo",
+    "channel_id": "UC68cmWoRP7SRlghZSUZABZg",
+    "url": "https://www.youtube.com/@historymysteriesgo/videos",
+    "category": "Military & Geopolitics",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Wild Animal Journeys",
+    "handle": "@wild.animaljourneys",
+    "channel_id": "UCR3d4Nfu_4t6IC9M9f6RiSg",
+    "url": "https://www.youtube.com/@wild.animaljourneys/videos",
+    "category": "Nature & Wildlife",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Frozen Wildlife MH ",
+    "handle": "@frozenwildlifemh",
+    "channel_id": "UCV1cpAYGZ1bS-AqYl0HcXXQ",
+    "url": "https://www.youtube.com/@frozenwildlifemh/videos",
+    "category": "Nature & Wildlife",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Ship-Yard",
+    "handle": "@ship-yard",
+    "channel_id": "UC9YAfc8Jq3s3TDMu5yt1upw",
+    "url": "https://www.youtube.com/@ship-yard/videos",
+    "category": "Micro-Niches",
+    "language": "English",
+    "country": "HR",
+    "enabled": true
+  },
+  {
+    "name": "Tatort Dossier",
+    "handle": "@tatort_dossier",
+    "channel_id": "UCrN3UjAIEZ8yQZ3iDPEEkVQ",
+    "url": "https://www.youtube.com/@tatort_dossier/videos",
+    "category": "Mystery / UFO",
+    "language": "German",
+    "country": "DE",
+    "enabled": true
+  },
+  {
+    "name": "闇のミステリーガイド【ゆっくり解説・都市伝説】",
+    "handle": "@dark.mystery.guide335",
+    "channel_id": "UC7SZQLb6QucZ9x72lqXluYg",
+    "url": "https://www.youtube.com/@dark.mystery.guide335/videos",
+    "category": "Documentary / History",
+    "language": "Japanese",
+    "country": "JP",
+    "enabled": true
+  },
+  {
+    "name": "Diego Montalbán",
+    "handle": "@ecosguerratv",
+    "channel_id": "UC0LHD_uwq3-g4i-WzGENmYA",
+    "url": "https://www.youtube.com/@ecosguerratv/videos",
+    "category": "Military & Geopolitics",
+    "language": "Spanish",
+    "country": "US",
+    "enabled": true
   }
 ]
