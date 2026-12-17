@@ -6648,5 +6648,85 @@
     "language": "English",
     "country": "US",
     "enabled": true
+  },
+  {
+    "name": "Schmowder",
+    "handle": "@schmowd3r",
+    "channel_id": "UCJrDc4f9VZpk-wP5xwECCww",
+    "url": "https://www.youtube.com/@schmowd3r/videos",
+    "category": "Micro-Niches",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Wavelength Physics",
+    "handle": "@wavelengthphysics",
+    "channel_id": "UCEcXX5__ehcYGqRHtTF_mbg",
+    "url": "https://www.youtube.com/@wavelengthphysics/videos",
+    "category": "Science & Space",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "The Gloves Archives",
+    "handle": "@glovesarchives",
+    "channel_id": "UC14UhkeHt8qTJkadk_9l-JA",
+    "url": "https://www.youtube.com/@glovesarchives/videos",
+    "category": "Micro-Niches",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Cyber Spill",
+    "handle": "@cyberspill",
+    "channel_id": "UCNQtI3m-engMqNdxmRwVKZw",
+    "url": "https://www.youtube.com/@cyberspill/videos",
+    "category": "Micro-Niches",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Ubloo",
+    "handle": "@ubloomysteres",
+    "channel_id": "UCtIqv_Qax7lkjw1K4pZNLkg",
+    "url": "https://www.youtube.com/@ubloomysteres/videos",
+    "category": "Mystery / UFO",
+    "language": "French",
+    "country": "FR",
+    "enabled": true
+  },
+  {
+    "name": "금단의서고",
+    "handle": "@forbiddenarchive_kr",
+    "channel_id": "UCeC90V8wfRtfqMTYmo-SxyQ",
+    "url": "https://www.youtube.com/@forbiddenarchive_kr/videos",
+    "category": "Mystery / UFO",
+    "language": "Korean",
+    "country": "KR",
+    "enabled": true
+  },
+  {
+    "name": "Miralex",
+    "handle": "@miralex-t9o",
+    "channel_id": "UCww4N8x1zKCAj_ChXaldaTA",
+    "url": "https://www.youtube.com/@miralex-t9o/videos",
+    "category": "Science & Space",
+    "language": "Portuguese",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Mundo en Piezas",
+    "handle": "@mundoenpiezastv",
+    "channel_id": "UCCu6AixdwJbGM2iL1_NfR6w",
+    "url": "https://www.youtube.com/@mundoenpiezastv/videos",
+    "category": "Micro-Niches",
+    "language": "Spanish",
+    "country": "",
+    "enabled": true
   }
 ]
