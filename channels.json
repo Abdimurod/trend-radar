@@ -6600,5 +6600,25 @@
     "language": "English",
     "country": "GB",
     "enabled": true
+  },
+  {
+    "name": "Gilded Silence",
+    "handle": "@gildedsilence-v9w",
+    "channel_id": "UChEYlUSVXMAlCFiUpWhRv2g",
+    "url": "https://www.youtube.com/@gildedsilence-v9w/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Olivia Originals",
+    "handle": "@velvetvowsdrama-t3p",
+    "channel_id": "UCmP9gg3NJxZfuG6SBK_Wk4Q",
+    "url": "https://www.youtube.com/@velvetvowsdrama-t3p/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "",
+    "enabled": true
   }
 ]
