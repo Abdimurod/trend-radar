@@ -1,17 +1,33 @@
 {
-  "updated_at": "2026-12-18T21:33:38",
-  "next_scheduled_run": "2026-12-18 23:28",
+  "updated_at": "2026-12-18T23:35:13",
+  "algorithm_version": "2.1-phase1",
+  "next_scheduled_run": "2026-12-19 01:28",
   "today_date": "2026-12-18",
-  "today_runs": 9,
-  "today_added_channels": 34,
+  "today_runs": 10,
+  "today_added_channels": 39,
+  "configured_rotate_queries": 20,
+  "configured_api_keys_count": 10,
   "admission_rules": [
     "All 21+ Global Languages — Faceless long-form (8+ min / 480s+)",
-    "Published within last 30 days (120 rotated queries / 2h across 10 API keys)",
-    "Channel size ≤ 250,000 subscribers (catches both Baby channels & Mid/Old Pivot breakouts)",
+    "Published within last 30 days (20 rotated queries / run across 10 configured API keys)",
+    "Channel size ≤ 250,000 subscribers (catches Baby channels & Mid/Old Pivot breakouts)",
     "Breakout ratio ≥ 5.0x views per subscriber",
-    "Strict Faceless-only (TV, news, podcasts, vlogs, gaming blocked)"
+    "Strict Faceless-only (Gemini CONFIRMED required; TV, news, podcasts, vlogs, and AI errors excluded)"
   ],
   "runs": [
+    {
+      "timestamp": "2026-12-18T23:28:22",
+      "date": "2026-12-18",
+      "time": "23:28",
+      "evaluated": 6,
+      "added": 5,
+      "total_channels": 722,
+      "total_videos": 12350,
+      "duration_sec": 114.6,
+      "baby_count": null,
+      "pivot_count": null,
+      "status": "OK"
+    },
     {
       "timestamp": "2026-12-18T21:28:22",
       "date": "2026-12-18",
@@ -385,19 +401,6 @@
       "total_channels": 552,
       "total_videos": 9651,
       "duration_sec": 85.4,
-      "baby_count": null,
-      "pivot_count": null,
-      "status": "OK"
-    },
-    {
-      "timestamp": "2026-12-15T13:10:26",
-      "date": "2026-12-15",
-      "time": "13:10",
-      "evaluated": 4,
-      "added": 3,
-      "total_channels": 540,
-      "total_videos": 9489,
-      "duration_sec": 85.5,
       "baby_count": null,
       "pivot_count": null,
       "status": "OK"

@@ -7158,5 +7158,55 @@
     "language": "English",
     "country": "US",
     "enabled": true
+  },
+  {
+    "name": "THE NEXUS MOVIE ",
+    "handle": "@the.nexus.movie11",
+    "channel_id": "UCqTaSMsUaP4LwMptlyBGJ8Q",
+    "url": "https://www.youtube.com/@the.nexus.movie11/videos",
+    "category": "AI Horror",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "FL Bodycam",
+    "handle": "@leveltenbruce",
+    "channel_id": "UC-Gt38lCzxZUEp81h0WEGLw",
+    "url": "https://www.youtube.com/@leveltenbruce/videos",
+    "category": "Bodycam",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Real Crime Watch",
+    "handle": "@therealcrimewatch",
+    "channel_id": "UCN1P-rR3O3UaAHK0ZEk_7Ig",
+    "url": "https://www.youtube.com/@therealcrimewatch/videos",
+    "category": "True Crime",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Extinct World",
+    "handle": "@extinctworld2",
+    "channel_id": "UCyxcPk2yk84uSyW3bd1tNFA",
+    "url": "https://www.youtube.com/@extinctworld2/videos",
+    "category": "Nature & Wildlife",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Bodycam Ninja",
+    "handle": "@bodycamninja",
+    "channel_id": "UCaqe8FwSxvplg5sp_tdI3fQ",
+    "url": "https://www.youtube.com/@bodycamninja/videos",
+    "category": "Bodycam",
+    "language": "English",
+    "country": "US",
+    "enabled": true
   }
 ]
