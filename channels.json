@@ -7408,5 +7408,35 @@
     "language": "French",
     "country": "UA",
     "enabled": true
+  },
+  {
+    "name": "Chapapa Animation",
+    "handle": "@chapapapapapapa",
+    "channel_id": "UC7xJDxumhA9Hr9FufpIaycA",
+    "url": "https://www.youtube.com/@chapapapapapapa/videos",
+    "category": "Gaming Lore & 3D Stories",
+    "language": "English",
+    "country": "GB",
+    "enabled": true
+  },
+  {
+    "name": "Rare Wild Bonds",
+    "handle": "@rarewildbonds",
+    "channel_id": "UCIhkTeXHEcXO4tgP40QOQDg",
+    "url": "https://www.youtube.com/@rarewildbonds/videos",
+    "category": "Nature & Wildlife",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "VIDGITA",
+    "handle": "@vidgita_officiel",
+    "channel_id": "UCehfZFE4sGI_LFOywethEVA",
+    "url": "https://www.youtube.com/@vidgita_officiel/videos",
+    "category": "Mystery / UFO",
+    "language": "French",
+    "country": "CH",
+    "enabled": true
   }
 ]
