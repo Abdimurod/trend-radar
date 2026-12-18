@@ -7438,5 +7438,75 @@
     "language": "French",
     "country": "CH",
     "enabled": true
+  },
+  {
+    "name": "Zyzoq",
+    "handle": "@zyzoq",
+    "channel_id": "UCwBu2JkSypEkcAWU06Uh75Q",
+    "url": "https://www.youtube.com/@zyzoq/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Nerfed POV",
+    "handle": "@nerfedpov",
+    "channel_id": "UCqMn_p7pgMG6bwnMy-ArjUQ",
+    "url": "https://www.youtube.com/@nerfedpov/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Suddenly You",
+    "handle": "@suddenlyyoutv",
+    "channel_id": "UCE6bbnPEeHaT8WM9wb05mNw",
+    "url": "https://www.youtube.com/@suddenlyyoutv/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "English",
+    "country": "GB",
+    "enabled": true
+  },
+  {
+    "name": "Ifora",
+    "handle": "@ifora-verse",
+    "channel_id": "UCuaoctJpnwjt0zjg-C44D6w",
+    "url": "https://www.youtube.com/@ifora-verse/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "StickMania",
+    "handle": "@stickmaniaw",
+    "channel_id": "UCHyBPUGGDkdjZp2UuDAyo0Q",
+    "url": "https://www.youtube.com/@stickmaniaw/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Left Alone",
+    "handle": "@leftalone-3",
+    "channel_id": "UCt4mh2-3PZjSgNpoXZRzqxg",
+    "url": "https://www.youtube.com/@leftalone-3/videos",
+    "category": "Science & Space",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Real Aside",
+    "handle": "@realaside",
+    "channel_id": "UCJ8NMY8Rdx46uUdu6F10pOA",
+    "url": "https://www.youtube.com/@realaside/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "English",
+    "country": "US",
+    "enabled": true
   }
 ]
