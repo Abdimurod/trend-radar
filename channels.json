@@ -7138,5 +7138,65 @@
     "language": "French",
     "country": "",
     "enabled": true
+  },
+  {
+    "name": "Unreal Planet Earth",
+    "handle": "@unrealplanetearth68",
+    "channel_id": "UCg1-N_lAAt5JjH6HiryT4XQ",
+    "url": "https://www.youtube.com/@unrealplanetearth68/videos",
+    "category": "Nature & Wildlife",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "H2 Dramas",
+    "handle": "@h2dramas",
+    "channel_id": "UCjxY952ECrOVPuErIif8c_A",
+    "url": "https://www.youtube.com/@h2dramas/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "The Unseen Earth",
+    "handle": "@theunseenearth4k",
+    "channel_id": "UC3BTP2FmssM9YAt2QIe6u4A",
+    "url": "https://www.youtube.com/@theunseenearth4k/videos",
+    "category": "Nature & Wildlife",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Wedding Tales TV",
+    "handle": "@weddingtalestv",
+    "channel_id": "UC8htL3kxkSZhQE1Ep3cW9XQ",
+    "url": "https://www.youtube.com/@weddingtalestv/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Auralis",
+    "handle": "@auralisdocs",
+    "channel_id": "UCgGIpjeMg0xxqBT3wkUfvXA",
+    "url": "https://www.youtube.com/@auralisdocs/videos",
+    "category": "Nature & Wildlife",
+    "language": "English",
+    "country": "GB",
+    "enabled": true
+  },
+  {
+    "name": "Portal dos Dramas",
+    "handle": "@echosight-l7t",
+    "channel_id": "UCMG6MZeo_z52xwjwBnTbMLA",
+    "url": "https://www.youtube.com/@echosight-l7t/videos",
+    "category": "AI Drama",
+    "language": "Portuguese",
+    "country": "PT",
+    "enabled": true
   }
 ]

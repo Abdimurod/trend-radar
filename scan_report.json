@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-18T13:35:27",
-  "next_scheduled_run": "2026-12-18 15:28",
+  "updated_at": "2026-12-18T15:33:03",
+  "next_scheduled_run": "2026-12-18 17:28",
   "today_date": "2026-12-18",
-  "today_runs": 5,
-  "today_added_channels": 16,
+  "today_runs": 6,
+  "today_added_channels": 22,
   "admission_rules": [
     "All 21+ Global Languages — Faceless long-form (8+ min / 480s+)",
     "Published within last 30 days (120 rotated queries / 2h across 10 API keys)",
@@ -12,6 +12,19 @@
     "Strict Faceless-only (TV, news, podcasts, vlogs, gaming blocked)"
   ],
   "runs": [
+    {
+      "timestamp": "2026-12-18T15:28:22",
+      "date": "2026-12-18",
+      "time": "15:28",
+      "evaluated": 6,
+      "added": 6,
+      "total_channels": 723,
+      "total_videos": 12418,
+      "duration_sec": 108.5,
+      "baby_count": null,
+      "pivot_count": null,
+      "status": "OK"
+    },
     {
       "timestamp": "2026-12-18T13:28:23",
       "date": "2026-12-18",
@@ -386,19 +399,6 @@
       "total_videos": 9072,
       "duration_sec": 80.1,
       "baby_count": 22,
-      "pivot_count": 25,
-      "status": "OK"
-    },
-    {
-      "timestamp": "2026-12-14T19:28:22",
-      "date": "2026-12-14",
-      "time": "19:28",
-      "evaluated": 14,
-      "added": 12,
-      "total_channels": 491,
-      "total_videos": 8685,
-      "duration_sec": 78.5,
-      "baby_count": 12,
       "pivot_count": 25,
       "status": "OK"
     }
