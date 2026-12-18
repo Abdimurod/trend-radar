@@ -7008,5 +7008,35 @@
     "language": "English",
     "country": "US",
     "enabled": true
+  },
+  {
+    "name": "Wild Extreme TV",
+    "handle": "@wildextremetv",
+    "channel_id": "UCi09RFXyu_ZcFR-7lYJPNlQ",
+    "url": "https://www.youtube.com/@wildextremetv/videos",
+    "category": "Nature & Wildlife",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Les Maîtres du Crime",
+    "handle": "@lesmaitresducrime",
+    "channel_id": "UCjmszTWA91qfRIwF13cC4nw",
+    "url": "https://www.youtube.com/@lesmaitresducrime/videos",
+    "category": "Micro-Niches",
+    "language": "French",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Narco Fama",
+    "handle": "@narcofama",
+    "channel_id": "UCbf3ZmY5Yadis-XT62Uve2g",
+    "url": "https://www.youtube.com/@narcofama/videos",
+    "category": "Micro-Niches",
+    "language": "Spanish",
+    "country": "",
+    "enabled": true
   }
 ]
