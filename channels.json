@@ -7208,5 +7208,115 @@
     "language": "English",
     "country": "US",
     "enabled": true
+  },
+  {
+    "name": "reci",
+    "handle": "@reci-tv",
+    "channel_id": "UCnvv-sfvCb0gBkb0LwpjDog",
+    "url": "https://www.youtube.com/@reci-tv/videos",
+    "category": "Disasters",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Missplaced Documentry",
+    "handle": "@missplaceddocumentry",
+    "channel_id": "UCDDa3f1jaa-d1EKppIj-UFQ",
+    "url": "https://www.youtube.com/@missplaceddocumentry/videos",
+    "category": "Disasters",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Reconstructed",
+    "handle": "@reconstructednews",
+    "channel_id": "UCdZhRs4wM7SgVXoP9WSW2yA",
+    "url": "https://www.youtube.com/@reconstructednews/videos",
+    "category": "Disasters",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Polarisyn",
+    "handle": "@polarisyn-y8n",
+    "channel_id": "UCKjxfSu21UEnTlxCnzczgmQ",
+    "url": "https://www.youtube.com/@polarisyn-y8n/videos",
+    "category": "Disasters",
+    "language": "English",
+    "country": "FR",
+    "enabled": true
+  },
+  {
+    "name": "Fault Lines Official",
+    "handle": "@faultlinesoficial",
+    "channel_id": "UCB389sx-L4Jiy79-K0kGUiA",
+    "url": "https://www.youtube.com/@faultlinesoficial/videos",
+    "category": "Disasters",
+    "language": "English",
+    "country": "BR",
+    "enabled": true
+  },
+  {
+    "name": "Edward wkl",
+    "handle": "@edwardwkl",
+    "channel_id": "UCvcXIh_NjCcSYpxg4Q1ndHA",
+    "url": "https://www.youtube.com/@edwardwkl/videos",
+    "category": "Disasters",
+    "language": "French",
+    "country": "FR",
+    "enabled": true
+  },
+  {
+    "name": "Letzte Stunden",
+    "handle": "@letztestunden",
+    "channel_id": "UC3TQaJzaQJvNLRKEStm7cqw",
+    "url": "https://www.youtube.com/@letztestunden/videos",
+    "category": "Disasters",
+    "language": "German",
+    "country": "DE",
+    "enabled": true
+  },
+  {
+    "name": "Planeta Antigo",
+    "handle": "@planetaantigo1",
+    "channel_id": "UCozYD0UNPdial6phenC2ouA",
+    "url": "https://www.youtube.com/@planetaantigo1/videos",
+    "category": "Disasters",
+    "language": "Portuguese",
+    "country": "BR",
+    "enabled": true
+  },
+  {
+    "name": "Шёпот Тру Крайм",
+    "handle": "@шепоттрукраим",
+    "channel_id": "UCswpyNdgybRYTmCeiHSL9xw",
+    "url": "https://www.youtube.com/@шепоттрукраим/videos",
+    "category": "Disasters",
+    "language": "Russian",
+    "country": "DE",
+    "enabled": true
+  },
+  {
+    "name": "Ventosa Periodismo",
+    "handle": "@ventosaperiodismo",
+    "channel_id": "UC2jnpSB4pC6Fvd8HvRXdFWA",
+    "url": "https://www.youtube.com/@ventosaperiodismo/videos",
+    "category": "Disasters",
+    "language": "Spanish",
+    "country": "AR",
+    "enabled": true
+  },
+  {
+    "name": "Southern Drawl Law",
+    "handle": "@southerndrawllaw",
+    "channel_id": "UCE_Gq68OrgJMN1UNT9MvEAw",
+    "url": "https://www.youtube.com/@southerndrawllaw/videos",
+    "category": "Bodycam",
+    "language": "English",
+    "country": "US",
+    "enabled": true
   }
 ]
