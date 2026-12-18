@@ -7038,5 +7038,25 @@
     "language": "Spanish",
     "country": "",
     "enabled": true
+  },
+  {
+    "name": "CelebBloop",
+    "handle": "@celebbloop11",
+    "channel_id": "UChrovijF867KFXCM0GbH5DQ",
+    "url": "https://www.youtube.com/@celebbloop11/videos",
+    "category": "Micro-Niches",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "DOCS Histoire & Culture",
+    "handle": "@docshistoireculture",
+    "channel_id": "UCWaFdLxqxYscunr4P7uKxkw",
+    "url": "https://www.youtube.com/@docshistoireculture/videos",
+    "category": "Documentary / History",
+    "language": "French",
+    "country": "FR",
+    "enabled": true
   }
 ]
