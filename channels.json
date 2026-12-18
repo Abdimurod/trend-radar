@@ -7198,5 +7198,25 @@
     "language": "Portuguese",
     "country": "PT",
     "enabled": true
+  },
+  {
+    "name": "Wild Testament",
+    "handle": "@wildtestament1",
+    "channel_id": "UCbYplycuOX6G9THQc_vje0Q",
+    "url": "https://www.youtube.com/@wildtestament1/videos",
+    "category": "Nature & Wildlife",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Survive Frost",
+    "handle": "@survivefrost",
+    "channel_id": "UCoxrTBNM7EYo6Gqxv_COhQg",
+    "url": "https://www.youtube.com/@survivefrost/videos",
+    "category": "Disasters & Survival",
+    "language": "English",
+    "country": "US",
+    "enabled": true
   }
 ]
