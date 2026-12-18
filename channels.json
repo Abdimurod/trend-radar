@@ -7218,5 +7218,25 @@
     "language": "English",
     "country": "US",
     "enabled": true
+  },
+  {
+    "name": "ethan",
+    "handle": "@ethan4785x",
+    "channel_id": "UCYpV1bb8WKEFsWchvpfJjcg",
+    "url": "https://www.youtube.com/@ethan4785x/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "English",
+    "country": "KR",
+    "enabled": true
+  },
+  {
+    "name": "Legado Estoico",
+    "handle": "@legadoestoico-q9m",
+    "channel_id": "UCNDfuNT_ZqYFrNAMCg_xVjg",
+    "url": "https://www.youtube.com/@legadoestoico-q9m/videos",
+    "category": "Stoicism & Wisdom",
+    "language": "Spanish",
+    "country": "MX",
+    "enabled": true
   }
 ]
