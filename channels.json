@@ -7238,5 +7238,35 @@
     "language": "Spanish",
     "country": "MX",
     "enabled": true
+  },
+  {
+    "name": "The Evidence Room Files",
+    "handle": "@theevidenceroomfiles-yttv",
+    "channel_id": "UCxS8EUQnEYZfHLQy7iuFTkw",
+    "url": "https://www.youtube.com/@theevidenceroomfiles-yttv/videos",
+    "category": "True Crime",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Vivid Drama",
+    "handle": "@vividdramahq",
+    "channel_id": "UCOl7QA3nMXxoJg15QCO5Mfw",
+    "url": "https://www.youtube.com/@vividdramahq/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "WhyAlwaysSam",
+    "handle": "@whyalwayssam",
+    "channel_id": "UC9U-QcHNfkMNozF010m8ZLQ",
+    "url": "https://www.youtube.com/@whyalwayssam/videos",
+    "category": "Gaming Lore & 3D Stories",
+    "language": "English",
+    "country": "US",
+    "enabled": true
   }
 ]
