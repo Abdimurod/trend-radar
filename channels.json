@@ -1,113 +1,5 @@
 [
   {
-    "name": "Fern",
-    "handle": "@fern-tv",
-    "url": "https://www.youtube.com/@fern-tv/videos",
-    "category": "Documentary / History",
-    "language": "English",
-    "country": "US",
-    "enabled": true
-  },
-  {
-    "name": "RealLifeLore",
-    "handle": "@RealLifeLore",
-    "url": "https://www.youtube.com/@RealLifeLore/videos",
-    "category": "Documentary / History",
-    "language": "English",
-    "country": "US",
-    "enabled": true
-  },
-  {
-    "name": "MagnatesMedia",
-    "handle": "@MagnatesMedia",
-    "url": "https://www.youtube.com/@MagnatesMedia/videos",
-    "category": "Documentary / History",
-    "language": "English",
-    "country": "US",
-    "enabled": true
-  },
-  {
-    "name": "Knowledgia",
-    "handle": "@Knowledgia",
-    "url": "https://www.youtube.com/@Knowledgia/videos",
-    "category": "Documentary / History",
-    "language": "English",
-    "country": "US",
-    "enabled": true
-  },
-  {
-    "name": "Weird History",
-    "handle": "@WeirdHistory",
-    "url": "https://www.youtube.com/@WeirdHistory/videos",
-    "category": "Documentary / History",
-    "language": "English",
-    "country": "US",
-    "enabled": true
-  },
-  {
-    "name": "The Operations Room",
-    "handle": "@TheOperationsRoom",
-    "url": "https://www.youtube.com/@TheOperationsRoom/videos",
-    "category": "Documentary / History",
-    "language": "English",
-    "country": "GB",
-    "enabled": true
-  },
-  {
-    "name": "LEMMiNO",
-    "handle": "@LEMMiNO",
-    "url": "https://www.youtube.com/@LEMMiNO/videos",
-    "category": "Mystery / UFO",
-    "language": "English",
-    "country": "SE",
-    "enabled": true
-  },
-  {
-    "name": "Bedtime Stories",
-    "handle": "@BedtimeStoriesChannel",
-    "url": "https://www.youtube.com/@BedtimeStoriesChannel/videos",
-    "category": "Mystery / UFO",
-    "language": "English",
-    "country": "GB",
-    "enabled": true
-  },
-  {
-    "name": "Barely Sociable",
-    "handle": "@BarelySociable",
-    "url": "https://www.youtube.com/@BarelySociable/videos",
-    "category": "Mystery / UFO",
-    "language": "English",
-    "country": "US",
-    "enabled": true
-  },
-  {
-    "name": "Nexpo",
-    "handle": "@Nexpo",
-    "url": "https://www.youtube.com/@Nexpo/videos",
-    "category": "Mystery / UFO",
-    "language": "English",
-    "country": "US",
-    "enabled": true
-  },
-  {
-    "name": "Fascinating Horror",
-    "handle": "@FascinatingHorror",
-    "url": "https://www.youtube.com/@FascinatingHorror/videos",
-    "category": "Mystery / UFO",
-    "language": "English",
-    "country": "GB",
-    "enabled": true
-  },
-  {
-    "name": "Neo",
-    "handle": "@neoexplains",
-    "url": "https://www.youtube.com/@neoexplains/videos",
-    "category": "Mystery / UFO",
-    "language": "English",
-    "country": "DE",
-    "enabled": true
-  },
-  {
     "name": "Cryton",
     "handle": "@cryton",
     "channel_id": "UCb9gttCzPcabOnq1nFYPwsw",
@@ -825,78 +717,6 @@
     "category": "Documentary / History",
     "language": "Swedish",
     "country": "US",
-    "enabled": true
-  },
-  {
-    "name": "North 02",
-    "handle": "@NORTH02",
-    "url": "https://www.youtube.com/@NORTH02/videos",
-    "category": "Human History",
-    "language": "English",
-    "country": "",
-    "enabled": true
-  },
-  {
-    "name": "Fall of Civilizations",
-    "handle": "@FallofCivilizations",
-    "url": "https://www.youtube.com/@FallofCivilizations/videos",
-    "category": "Human History",
-    "language": "English",
-    "country": "",
-    "enabled": true
-  },
-  {
-    "name": "History Time",
-    "handle": "@HistoryTime",
-    "url": "https://www.youtube.com/@HistoryTime/videos",
-    "category": "Human History",
-    "language": "English",
-    "country": "",
-    "enabled": true
-  },
-  {
-    "name": "Ancient Americas",
-    "handle": "@AncientAmericas",
-    "url": "https://www.youtube.com/@AncientAmericas/videos",
-    "category": "Human History",
-    "language": "English",
-    "country": "",
-    "enabled": true
-  },
-  {
-    "name": "Kings and Generals",
-    "handle": "@KingsandGenerals",
-    "url": "https://www.youtube.com/@KingsandGenerals/videos",
-    "category": "Human History",
-    "language": "English",
-    "country": "",
-    "enabled": true
-  },
-  {
-    "name": "Voices of the Past",
-    "handle": "@VoicesofthePast",
-    "url": "https://www.youtube.com/@VoicesofthePast/videos",
-    "category": "Human History",
-    "language": "English",
-    "country": "",
-    "enabled": true
-  },
-  {
-    "name": "Historia Civilis",
-    "handle": "@HistoriaCivilis",
-    "url": "https://www.youtube.com/@HistoriaCivilis/videos",
-    "category": "Human History",
-    "language": "English",
-    "country": "",
-    "enabled": true
-  },
-  {
-    "name": "History Dose",
-    "handle": "@HistoryDose",
-    "url": "https://www.youtube.com/@HistoryDose/videos",
-    "category": "Human History",
-    "language": "English",
-    "country": "",
     "enabled": true
   },
   {
@@ -1854,7 +1674,7 @@
     "handle": "@istoriaadevarata",
     "channel_id": "UCfKKnldgIdXzdojOoLUz9Sw",
     "url": "https://www.youtube.com/@istoriaadevarata/videos",
-    "category": "Micro-Niches",
+    "category": "Documentary / History",
     "language": "Romanian",
     "country": "RO",
     "enabled": true
@@ -1884,7 +1704,7 @@
     "handle": "@amprente",
     "channel_id": "UCC6kiPYbhmmJ51flyyVXzGg",
     "url": "https://www.youtube.com/@amprente/videos",
-    "category": "Micro-Niches",
+    "category": "Documentary / History",
     "language": "Romanian",
     "country": "RO",
     "enabled": true
@@ -1894,7 +1714,7 @@
     "handle": "@wingman_sk",
     "channel_id": "UCl38q2ioQRS3RqiCIYMnplA",
     "url": "https://www.youtube.com/@wingman_sk/videos",
-    "category": "Micro-Niches",
+    "category": "Documentary / History",
     "language": "Slovak",
     "country": "SK",
     "enabled": true
@@ -2384,7 +2204,7 @@
     "handle": "@panther_film",
     "channel_id": "UCNezNiDd1tp6t1ZMEsOZIoA",
     "url": "https://www.youtube.com/@panther_film/videos",
-    "category": "Disasters",
+    "category": "Disasters & Survival",
     "language": "English",
     "country": "US",
     "enabled": true
@@ -2404,7 +2224,7 @@
     "handle": "@atlasone-h2b",
     "channel_id": "UCFGbFxED1ZssIePFzToxRxA",
     "url": "https://www.youtube.com/@atlasone-h2b/videos",
-    "category": "Disasters",
+    "category": "Disasters & Survival",
     "language": "English",
     "country": "NL",
     "enabled": true
@@ -2472,7 +2292,7 @@
     "handle": "@demystifyingscience100",
     "channel_id": "UC829k-GFRbRPrhePnRSq30A",
     "url": "https://www.youtube.com/@demystifyingscience100/videos",
-    "category": "AI & Code Explainers",
+    "category": "Science & Space",
     "language": "English",
     "country": "US",
     "enabled": true
@@ -2652,7 +2472,7 @@
     "handle": "@historiadelfuturoia-o5w",
     "channel_id": "UC_29q_d45wYX0rF9gzQP4Qw",
     "url": "https://www.youtube.com/@historiadelfuturoia-o5w/videos",
-    "category": "Tech & AI",
+    "category": "AI Sci-Fi & Fantasy",
     "language": "Spanish",
     "country": "ES",
     "enabled": true
@@ -2962,7 +2782,7 @@
     "handle": "@elsuenoamericanoolvidado",
     "channel_id": "UChSsYJJpWtqivdmTmhJuojw",
     "url": "https://www.youtube.com/@elsuenoamericanoolvidado/videos",
-    "category": "Disasters",
+    "category": "Disasters & Survival",
     "language": "Spanish",
     "country": "",
     "enabled": true
@@ -3262,7 +3082,7 @@
     "handle": "@alasecondepres",
     "channel_id": "UCuoBQoNs9wP5TOwhk4tYWwA",
     "url": "https://www.youtube.com/@alasecondepres/videos",
-    "category": "Disasters",
+    "category": "Disasters & Survival",
     "language": "French",
     "country": "",
     "enabled": true
@@ -3272,7 +3092,7 @@
     "handle": "@ddrgeheimnisse",
     "channel_id": "UCRFgtTASavixjW38W8FgyXA",
     "url": "https://www.youtube.com/@ddrgeheimnisse/videos",
-    "category": "Disasters",
+    "category": "Disasters & Survival",
     "language": "German",
     "country": "DE",
     "enabled": true
@@ -3522,7 +3342,7 @@
     "handle": "@темныисвод",
     "channel_id": "UCWnPWBr6HWfy91KR2_IusMQ",
     "url": "https://www.youtube.com/@темныисвод/videos",
-    "category": "Disasters",
+    "category": "True Crime",
     "language": "Russian",
     "country": "DE",
     "enabled": true
@@ -3532,7 +3352,7 @@
     "handle": "@делобезответа",
     "channel_id": "UCcFZBxTBsPEBDLb10OgnpGw",
     "url": "https://www.youtube.com/@делобезответа/videos",
-    "category": "Disasters",
+    "category": "True Crime",
     "language": "Russian",
     "country": "",
     "enabled": true
@@ -3552,7 +3372,7 @@
     "handle": "@следпреступления",
     "channel_id": "UCfLliuVP6ZAp0-TSNqFmfmg",
     "url": "https://www.youtube.com/@следпреступления/videos",
-    "category": "Disasters",
+    "category": "True Crime",
     "language": "Russian",
     "country": "",
     "enabled": true
@@ -4532,7 +4352,7 @@
     "handle": "@crosswindfiles",
     "channel_id": "UCKMcFjIrqBefXgNffePD9iQ",
     "url": "https://www.youtube.com/@crosswindfiles/videos",
-    "category": "Disasters",
+    "category": "Disasters & Survival",
     "language": "English",
     "country": "",
     "enabled": true
@@ -4542,7 +4362,7 @@
     "handle": "@official-air-borne",
     "channel_id": "UCbuIwamwduCLtuiG2NYVMQw",
     "url": "https://www.youtube.com/@official-air-borne/videos",
-    "category": "Disasters",
+    "category": "Disasters & Survival",
     "language": "English",
     "country": "",
     "enabled": true
@@ -4602,7 +4422,7 @@
     "handle": "@dokuueber",
     "channel_id": "UCiiAyI3BUHDWR9aRSttj6Sg",
     "url": "https://www.youtube.com/@dokuueber/videos",
-    "category": "Micro-Niches",
+    "category": "Documentary / History",
     "language": "German",
     "country": "DE",
     "enabled": true
@@ -4612,7 +4432,7 @@
     "handle": "@letzter_ruckweg",
     "channel_id": "UCPeEJtfNTOC8sdh-nuYxcgw",
     "url": "https://www.youtube.com/@letzter_ruckweg/videos",
-    "category": "Micro-Niches",
+    "category": "Disasters & Survival",
     "language": "German",
     "country": "DE",
     "enabled": true
@@ -4642,7 +4462,7 @@
     "handle": "@asivivianmx",
     "channel_id": "UC68HgmjOZn_yaFpxKPdwhNw",
     "url": "https://www.youtube.com/@asivivianmx/videos",
-    "category": "Documentary / History",
+    "category": "Ancient & Medieval Life",
     "language": "Spanish",
     "country": "MX",
     "enabled": true
@@ -4652,7 +4472,7 @@
     "handle": "@dentrodelacero7",
     "channel_id": "UC2JpbXgDWScA_-NYXB9h_Vg",
     "url": "https://www.youtube.com/@dentrodelacero7/videos",
-    "category": "Documentary / History",
+    "category": "Military & Geopolitics",
     "language": "Spanish",
     "country": "ES",
     "enabled": true
@@ -4672,7 +4492,7 @@
     "handle": "@moerketal",
     "channel_id": "UCrCevFsFK6i-wJS9HhQnhWw",
     "url": "https://www.youtube.com/@moerketal/videos",
-    "category": "Documentary / History",
+    "category": "Business Collapses",
     "language": "Danish",
     "country": "",
     "enabled": true
@@ -4702,7 +4522,7 @@
     "handle": "@pistonttv4k",
     "channel_id": "UC8Qfgv0uLScIH_VIItlYdwA",
     "url": "https://www.youtube.com/@pistonttv4k/videos",
-    "category": "Disasters",
+    "category": "Disasters & Survival",
     "language": "English",
     "country": "",
     "enabled": true
@@ -5966,7 +5786,7 @@
     "handle": "@hollywoodsinguiontv",
     "channel_id": "UCji6OxhdUboOn9G0AWEzbeA",
     "url": "https://www.youtube.com/@hollywoodsinguiontv/videos",
-    "category": "Micro-Niches",
+    "category": "Documentary / History",
     "language": "Spanish",
     "country": "ES",
     "enabled": true
@@ -6016,7 +5836,7 @@
     "handle": "@indiscret_media",
     "channel_id": "UC0xd1twpdrgyPjl87ikYBtQ",
     "url": "https://www.youtube.com/@indiscret_media/videos",
-    "category": "Micro-Niches",
+    "category": "Documentary / History",
     "language": "French",
     "country": "FR",
     "enabled": true
@@ -6036,7 +5856,7 @@
     "handle": "@latitudcero-f4o",
     "channel_id": "UCW72aDRxZBWwaiLNYW-y7JA",
     "url": "https://www.youtube.com/@latitudcero-f4o/videos",
-    "category": "Documentary / History",
+    "category": "True Crime",
     "language": "Spanish",
     "country": "US",
     "enabled": true
@@ -6056,7 +5876,7 @@
     "handle": "@maydayflightdisasters",
     "channel_id": "UCHR4lNIyBRn1sz7E3kXRTkQ",
     "url": "https://www.youtube.com/@maydayflightdisasters/videos",
-    "category": "Disasters",
+    "category": "Disasters & Survival",
     "language": "English",
     "country": "US",
     "enabled": true
@@ -6066,7 +5886,7 @@
     "handle": "@megaformatlas-d7f",
     "channel_id": "UCipxcvrtxDN6rNXxgNKJ3yg",
     "url": "https://www.youtube.com/@megaformatlas-d7f/videos",
-    "category": "Science & Space",
+    "category": "Megaprojects & Engineering",
     "language": "English",
     "country": "US",
     "enabled": true
@@ -6106,7 +5926,7 @@
     "handle": "@urachina_official",
     "channel_id": "UCO5XKXB6A8JAm-_orl7QBag",
     "url": "https://www.youtube.com/@urachina_official/videos",
-    "category": "AI Sci-Fi & Fantasy",
+    "category": "Military & Geopolitics",
     "language": "Japanese",
     "country": "JP",
     "enabled": true
@@ -6116,7 +5936,7 @@
     "handle": "@аксиомата",
     "channel_id": "UCMrQjyTk-Rw3TDKmuO6LB2w",
     "url": "https://www.youtube.com/@аксиомата/videos",
-    "category": "Micro-Niches",
+    "category": "Science & Space",
     "language": "Bulgarian",
     "country": "BG",
     "enabled": true
@@ -6844,7 +6664,7 @@
     "handle": "@expedientesdelcrimen-h9i",
     "channel_id": "UCz9I2TVxlH36duyXht1zTog",
     "url": "https://www.youtube.com/@expedientesdelcrimen-h9i/videos",
-    "category": "True crime",
+    "category": "True Crime",
     "language": "Spanish",
     "country": "",
     "enabled": true
@@ -6854,7 +6674,7 @@
     "handle": "@resumiendo.",
     "channel_id": "UC8D52AmgD1FrBbbGCTF02hw",
     "url": "https://www.youtube.com/@resumiendo./videos",
-    "category": "True crime",
+    "category": "True Crime",
     "language": "Spanish",
     "country": "ES",
     "enabled": true
@@ -7265,6 +7085,76 @@
     "channel_id": "UC9U-QcHNfkMNozF010m8ZLQ",
     "url": "https://www.youtube.com/@whyalwayssam/videos",
     "category": "Gaming Lore & 3D Stories",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "FlickReels Drama Official",
+    "handle": "@flickreelsdramaofficial",
+    "channel_id": "UCGxl3vUl6jXN9gAAbqzrqvA",
+    "url": "https://www.youtube.com/@flickreelsdramaofficial/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Crime Mind Archives",
+    "handle": "@crimemindarchives",
+    "channel_id": "UCNHdE_ZY4wpv64upBM9nXmg",
+    "url": "https://www.youtube.com/@crimemindarchives/videos",
+    "category": "True Crime",
+    "language": "English",
+    "country": "CA",
+    "enabled": true
+  },
+  {
+    "name": "Buried Bodycam Cases",
+    "handle": "@buriedbodycamcases",
+    "channel_id": "UCwKmjLbMyfc2rzemuuqb5vw",
+    "url": "https://www.youtube.com/@buriedbodycamcases/videos",
+    "category": "Bodycam",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Cold Crack",
+    "handle": "@coldcrack001",
+    "channel_id": "UCGGPdQR3KEBlOUrmlnaVXmw",
+    "url": "https://www.youtube.com/@coldcrack001/videos",
+    "category": "Bodycam",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "STORY CROWN",
+    "handle": "@storycrown-c8e",
+    "channel_id": "UC2HyIYidLlMSM4rljSnk_3Q",
+    "url": "https://www.youtube.com/@storycrown-c8e/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "AP Way",
+    "handle": "@ap-way",
+    "channel_id": "UCIZ_UmT2U50YMtU0G-M2zfg",
+    "url": "https://www.youtube.com/@ap-way/videos",
+    "category": "Disasters",
+    "language": "English",
+    "country": "CZ",
+    "enabled": true
+  },
+  {
+    "name": "Really Rich Media",
+    "handle": "@reallyrichmedia",
+    "channel_id": "UCvg_KHTHX8HGC6l0OE8UaMA",
+    "url": "https://www.youtube.com/@reallyrichmedia/videos",
+    "category": "Bodycam",
     "language": "English",
     "country": "US",
     "enabled": true
