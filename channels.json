@@ -7058,5 +7058,85 @@
     "language": "French",
     "country": "FR",
     "enabled": true
+  },
+  {
+    "name": "Best Crime Files",
+    "handle": "@bestcrimefiles",
+    "channel_id": "UC3VNQ8d6Sl9P8kSxPawZWvQ",
+    "url": "https://www.youtube.com/@bestcrimefiles/videos",
+    "category": "Mystery / UFO",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Archenlander",
+    "handle": "@archenlanderr",
+    "channel_id": "UCZJbj4feG7chVClp0PHSpiA",
+    "url": "https://www.youtube.com/@archenlanderr/videos",
+    "category": "Gaming Lore & 3D Stories",
+    "language": "English",
+    "country": "GB",
+    "enabled": true
+  },
+  {
+    "name": "NukeSnippets",
+    "handle": "@nukesnippets",
+    "channel_id": "UCfu9B8R1uex_7Ckq8gF4b8w",
+    "url": "https://www.youtube.com/@nukesnippets/videos",
+    "category": "Gaming Lore & 3D Stories",
+    "language": "English",
+    "country": "FR",
+    "enabled": true
+  },
+  {
+    "name": "Sand for Days",
+    "handle": "@sandfordays",
+    "channel_id": "UCGDef6Q3d8s8dELbhCP-3gA",
+    "url": "https://www.youtube.com/@sandfordays/videos",
+    "category": "Gaming Lore & 3D Stories",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "ALISH ",
+    "handle": "@alish_s1x",
+    "channel_id": "UCKmkJwb5egSoyHIrgdztTDQ",
+    "url": "https://www.youtube.com/@alish_s1x/videos",
+    "category": "Gaming Lore & 3D Stories",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Coordonnées Perdues",
+    "handle": "@coordonneesperdues",
+    "channel_id": "UCUNl-jk6LpNh-u0Wu8oAzVw",
+    "url": "https://www.youtube.com/@coordonneesperdues/videos",
+    "category": "Disasters & Survival",
+    "language": "French",
+    "country": "FR",
+    "enabled": true
+  },
+  {
+    "name": "Karma Nova Drama",
+    "handle": "@karmanovadrama",
+    "channel_id": "UC0ylprK7abP2s6BdyChA0PA",
+    "url": "https://www.youtube.com/@karmanovadrama/videos",
+    "category": "Disasters & Survival",
+    "language": "French",
+    "country": "FR",
+    "enabled": true
+  },
+  {
+    "name": "Personnes Oubliées",
+    "handle": "@personnesoubliees",
+    "channel_id": "UCF_MHQlseWFwjK9Ep1F1Yhw",
+    "url": "https://www.youtube.com/@personnesoubliees/videos",
+    "category": "Disasters & Survival",
+    "language": "French",
+    "country": "",
+    "enabled": true
   }
 ]
