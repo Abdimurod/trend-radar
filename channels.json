@@ -7318,5 +7318,95 @@
     "language": "English",
     "country": "US",
     "enabled": true
+  },
+  {
+    "name": "Jason Spohn",
+    "handle": "@iamevil79",
+    "channel_id": "UCIlAtWzWINdKZFZNQr5Tqsw",
+    "url": "https://www.youtube.com/@iamevil79/videos",
+    "category": "Documentary / History",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Third Eye Tapes",
+    "handle": "@thirdeyetapes",
+    "channel_id": "UC6gCHcIe2FtdeDwnpdkQHqw",
+    "url": "https://www.youtube.com/@thirdeyetapes/videos",
+    "category": "AI Horror",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Mafia Twists ",
+    "handle": "@mafiatwists",
+    "channel_id": "UCbExfYmeggzgKz_xNWqu1gA",
+    "url": "https://www.youtube.com/@mafiatwists/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Heart Drama Fever",
+    "handle": "@heartdramafever-v8o",
+    "channel_id": "UC_tKazI1jNuKroa6rrGMBrQ",
+    "url": "https://www.youtube.com/@heartdramafever-v8o/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Eleanor Finch’s Story Ledger",
+    "handle": "@pulsestories-j4b",
+    "channel_id": "UC5iGBNIITxR16banY7x5TMw",
+    "url": "https://www.youtube.com/@pulsestories-j4b/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "1Dot",
+    "handle": "@1dot-tv",
+    "channel_id": "UCyp7qkWgzYHdJ9kq-EVzsoA",
+    "url": "https://www.youtube.com/@1dot-tv/videos",
+    "category": "Science & Space",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Solved Files - Interrogations",
+    "handle": "@solvedfilesinterrogations",
+    "channel_id": "UC_QhNVKKdfyUfV2wJWyIHbw",
+    "url": "https://www.youtube.com/@solvedfilesinterrogations/videos",
+    "category": "True Crime",
+    "language": "English",
+    "country": "GB",
+    "enabled": true
+  },
+  {
+    "name": "Mémoire de France",
+    "handle": "@memoiredefrance-r1c",
+    "channel_id": "UCgrXR5-8yKSkWJwPopVOqkg",
+    "url": "https://www.youtube.com/@memoiredefrance-r1c/videos",
+    "category": "Ancient & Medieval Life",
+    "language": "French",
+    "country": "BR",
+    "enabled": true
+  },
+  {
+    "name": "FranceLocalHistory",
+    "handle": "@francelocalhistory",
+    "channel_id": "UCO_Ldj01LAaVlXDPwTmUQUg",
+    "url": "https://www.youtube.com/@francelocalhistory/videos",
+    "category": "Documentary / History",
+    "language": "French",
+    "country": "UA",
+    "enabled": true
   }
 ]
