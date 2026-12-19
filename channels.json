@@ -7780,5 +7780,55 @@
     "language": "Spanish",
     "country": "MX",
     "enabled": true
+  },
+  {
+    "name": "Astra Fleet",
+    "handle": "@astraalice",
+    "channel_id": "UCMm21vAt3QIzTMTHgSVzGKw",
+    "url": "https://www.youtube.com/@astraalice/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "visou | Wissen, visualisiert",
+    "handle": "@visou_official",
+    "channel_id": "UC7BFwiku2ttMu1IH-Trc7tQ",
+    "url": "https://www.youtube.com/@visou_official/videos",
+    "category": "AI & Code Explainers",
+    "language": "German",
+    "country": "DE",
+    "enabled": true
+  },
+  {
+    "name": "KASHALOT",
+    "handle": "@kashalotfilm",
+    "channel_id": "UCRV_wXmfM7GiK9jmZGCm27Q",
+    "url": "https://www.youtube.com/@kashalotfilm/videos",
+    "category": "Nature & Wildlife",
+    "language": "Russian",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "REAL PLANET FILMS",
+    "handle": "@real-planet-films",
+    "channel_id": "UC694WLvtkwUBg5Bl8LFsgDQ",
+    "url": "https://www.youtube.com/@real-planet-films/videos",
+    "category": "Nature & Wildlife",
+    "language": "Russian",
+    "country": "BE",
+    "enabled": true
+  },
+  {
+    "name": "ЖИВАЯ ПРИРОДА",
+    "handle": "@zhivayapriroda",
+    "channel_id": "UCsVTkJskFCi1ujj4IJQVA-w",
+    "url": "https://www.youtube.com/@zhivayapriroda/videos",
+    "category": "Nature & Wildlife",
+    "language": "Russian",
+    "country": "US",
+    "enabled": true
   }
 ]
