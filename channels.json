@@ -7610,5 +7610,15 @@
     "language": "English",
     "country": "",
     "enabled": true
+  },
+  {
+    "name": "topfacts EN",
+    "handle": "@topfactsenglish",
+    "channel_id": "UCbNFnKOraNr9_L1v17XwAkw",
+    "url": "https://www.youtube.com/@topfactsenglish/videos",
+    "category": "Mystery / UFO",
+    "language": "English",
+    "country": "",
+    "enabled": true
   }
 ]
