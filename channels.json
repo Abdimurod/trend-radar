@@ -7508,5 +7508,65 @@
     "language": "English",
     "country": "US",
     "enabled": true
+  },
+  {
+    "name": "Born As Them",
+    "handle": "@bornasthemm",
+    "channel_id": "UCZu5HtJ-AoJ73GGeCSYeikA",
+    "url": "https://www.youtube.com/@bornasthemm/videos",
+    "category": "AI Horror",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "WhatWouldYouDo",
+    "handle": "@whatwouldyoudooooo",
+    "channel_id": "UCKqEnBgqyHACPgp_7XA3eIA",
+    "url": "https://www.youtube.com/@whatwouldyoudooooo/videos",
+    "category": "AI Horror",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Wildnexa Animal Survival Chronicles",
+    "handle": "@secretsofthewild-k5b",
+    "channel_id": "UCLFt2rR6DPZh3nMNfAWqwjA",
+    "url": "https://www.youtube.com/@secretsofthewild-k5b/videos",
+    "category": "Nature & Wildlife",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Reino Perdido",
+    "handle": "@reinoperdido",
+    "channel_id": "UChXfr6u0G4E9Y6WKq9JT-cw",
+    "url": "https://www.youtube.com/@reinoperdido/videos",
+    "category": "Nature & Wildlife",
+    "language": "Portuguese",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Urban Legend Dram",
+    "handle": "@urbanlegenddram",
+    "channel_id": "UCr2_8i937RxSS8o5DWkO8Pg",
+    "url": "https://www.youtube.com/@urbanlegenddram/videos",
+    "category": "AI Drama",
+    "language": "Spanish",
+    "country": "ES",
+    "enabled": true
+  },
+  {
+    "name": "Agri Flow TV",
+    "handle": "@mega.fabricas",
+    "channel_id": "UCdd6oRJAmm8cGM7eHBE9WuQ",
+    "url": "https://www.youtube.com/@mega.fabricas/videos",
+    "category": "Disasters & Survival",
+    "language": "Spanish",
+    "country": "US",
+    "enabled": true
   }
 ]
