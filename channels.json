@@ -7970,5 +7970,55 @@
     "language": "French",
     "country": "FR",
     "enabled": true
+  },
+  {
+    "name": "Sunday Evening Tales",
+    "handle": "@sundayeveningtales",
+    "channel_id": "UCws5OIYHWEXpbOU8jCoULag",
+    "url": "https://www.youtube.com/@sundayeveningtales/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Drama SUHO777",
+    "handle": "@dramasuho777",
+    "channel_id": "UCtbppoXXNtHRx1HIBDH-aGA",
+    "url": "https://www.youtube.com/@dramasuho777/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Small Print",
+    "handle": "@smallprint-g2h",
+    "channel_id": "UCVVJwmz-6FO6jZbd3c1-FEw",
+    "url": "https://www.youtube.com/@smallprint-g2h/videos",
+    "category": "Military & Geopolitics",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Stick It Out",
+    "handle": "@stickitoutguides",
+    "channel_id": "UCEIa6uIuby6yeTlaC0dP34Q",
+    "url": "https://www.youtube.com/@stickitoutguides/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "English",
+    "country": "IT",
+    "enabled": true
+  },
+  {
+    "name": "Frontier Heartstrings",
+    "handle": "@frontierheartstrings-o6f",
+    "channel_id": "UCDEd7ke8tVVcXSEhoe0781g",
+    "url": "https://www.youtube.com/@frontierheartstrings-o6f/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "",
+    "enabled": true
   }
 ]
