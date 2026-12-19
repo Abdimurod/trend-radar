@@ -510,16 +510,6 @@
     "enabled": true
   },
   {
-    "name": "ChristendomNL",
-    "handle": "@christendomnl",
-    "channel_id": "UCXCzJNiszpEa1DsMjKCp-yA",
-    "url": "https://www.youtube.com/@christendomnl/videos",
-    "category": "Documentary / History",
-    "language": "Dutch",
-    "country": "",
-    "enabled": true
-  },
-  {
     "name": "The Dream Vault",
     "handle": "@thedreamvault26",
     "channel_id": "UC0cupCjIYMiXcJ70-lc9OKQ",
@@ -2268,14 +2258,6 @@
     "language": "Spanish",
     "country": "",
     "enabled": true
-  },
-  {
-    "name": "Scarffy",
-    "handle": "@scarffyeatsmonkes",
-    "category": "Micro-Niches",
-    "language": "English",
-    "country": "US",
-    "channel_id": "UCqFkbwyV8_ZIeNJHgL3X3WQ"
   },
   {
     "name": "DariVerse Backup Studio ",
@@ -5044,16 +5026,6 @@
     "enabled": true
   },
   {
-    "name": "Yelmo Rojo",
-    "handle": "@yelmorojohistoria",
-    "channel_id": "UCknJUVnwpqcd6trNfCq1_Jg",
-    "url": "https://www.youtube.com/@yelmorojohistoria/videos",
-    "category": "Military & Geopolitics",
-    "language": "Spanish",
-    "country": "ES",
-    "enabled": true
-  },
-  {
     "name": "Satisfying Simulations",
     "handle": "@satisfyingsimm",
     "category": "Micro-Niches",
@@ -5116,16 +5088,6 @@
     "handle": "@onemorescenetv7",
     "channel_id": "UC6BGD4DIB2I_dgXK3YHx-Zw",
     "url": "https://www.youtube.com/@onemorescenetv7/videos",
-    "category": "AI Drama",
-    "language": "English",
-    "country": "US",
-    "enabled": true
-  },
-  {
-    "name": "Karma Drama TV",
-    "handle": "@karmadrama-tv",
-    "channel_id": "UCzZhL9xRexwjc5jq2-V8u9w",
-    "url": "https://www.youtube.com/@karmadrama-tv/videos",
     "category": "AI Drama",
     "language": "English",
     "country": "US",
@@ -5762,16 +5724,6 @@
     "enabled": true
   },
   {
-    "name": "Hanlon Life Tales TV",
-    "handle": "@mosaiclifetales68",
-    "channel_id": "UC1qJqkHtFje7ENwxX_49OAg",
-    "url": "https://www.youtube.com/@mosaiclifetales68/videos",
-    "category": "AI Drama",
-    "language": "English",
-    "country": "US",
-    "enabled": true
-  },
-  {
     "name": "Drawn Up",
     "handle": "@sportsdrawnup",
     "channel_id": "UCXfiZzrmkgH6jgcsS2gZVcA",
@@ -6182,16 +6134,6 @@
     "enabled": true
   },
   {
-    "name": "The Viral Vault",
-    "handle": "@theviralvault-s5e",
-    "channel_id": "UCrmOVkmMqlRcM9PahT8nLKg",
-    "url": "https://www.youtube.com/@theviralvault-s5e/videos",
-    "category": "AI Drama",
-    "language": "English",
-    "country": "US",
-    "enabled": true
-  },
-  {
     "name": "Mr Bright ",
     "handle": "@mrbrighttt",
     "channel_id": "UCqGuk_LYIZQ8khQepz_xuYg",
@@ -6465,16 +6407,6 @@
     "channel_id": "UC65qu2LupcgNS-q0wyTky1g",
     "url": "https://www.youtube.com/@axisstudio-q3e/videos",
     "category": "AI Drama",
-    "language": "English",
-    "country": "US",
-    "enabled": true
-  },
-  {
-    "name": "Schmowder",
-    "handle": "@schmowd3r",
-    "channel_id": "UCJrDc4f9VZpk-wP5xwECCww",
-    "url": "https://www.youtube.com/@schmowd3r/videos",
-    "category": "Micro-Niches",
     "language": "English",
     "country": "US",
     "enabled": true
@@ -6760,16 +6692,6 @@
     "enabled": true
   },
   {
-    "name": "1% Mentality ",
-    "handle": "@1.mentality",
-    "channel_id": "UC_AcARYoVNNHu7upm_W-zWA",
-    "url": "https://www.youtube.com/@1.mentality/videos",
-    "category": "Psychology & Behavior",
-    "language": "English",
-    "country": "PT",
-    "enabled": true
-  },
-  {
     "name": "Gary Guo",
     "handle": "@thegaryguo",
     "channel_id": "UCc4tAROUdXaHmXp8vQzVvyQ",
@@ -6797,16 +6719,6 @@
     "category": "Bodycam",
     "language": "English",
     "country": "US",
-    "enabled": true
-  },
-  {
-    "name": "JuliChristar Visuals",
-    "handle": "@julichristar_visuals",
-    "channel_id": "UCe-Va0oZpm8wZA1PavMvrow",
-    "url": "https://www.youtube.com/@julichristar_visuals/videos",
-    "category": "AI Drama",
-    "language": "English",
-    "country": "",
     "enabled": true
   },
   {
@@ -7596,6 +7508,26 @@
     "url": "https://www.youtube.com/@verdaneyt/videos",
     "category": "Military & Geopolitics",
     "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Ceará Revelado",
+    "handle": "@cearareveladobr",
+    "channel_id": "UC6DDtRz7Oyi1oDeKHtx40NQ",
+    "url": "https://www.youtube.com/@cearareveladobr/videos",
+    "category": "Documentary / History",
+    "language": "Portuguese",
+    "country": "BR",
+    "enabled": true
+  },
+  {
+    "name": "EL TESTIGO",
+    "handle": "@eltestigo11111",
+    "channel_id": "UCATe3TSJR2UdAeb2Ke7_40w",
+    "url": "https://www.youtube.com/@eltestigo11111/videos",
+    "category": "Documentary / History",
+    "language": "Spanish",
     "country": "",
     "enabled": true
   }
