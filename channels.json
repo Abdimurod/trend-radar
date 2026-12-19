@@ -7700,5 +7700,85 @@
     "language": "Spanish",
     "country": "US",
     "enabled": true
+  },
+  {
+    "name": "Untold Habitat",
+    "handle": "@untoldhabitat",
+    "channel_id": "UCE0G3Skv59RL1MtHZ-6CM5Q",
+    "url": "https://www.youtube.com/@untoldhabitat/videos",
+    "category": "Nature & Wildlife",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Natural Wildlife",
+    "handle": "@naturalwildlife-m2q",
+    "channel_id": "UCttAScirqFKtPsiRUdvUPtg",
+    "url": "https://www.youtube.com/@naturalwildlife-m2q/videos",
+    "category": "Nature & Wildlife",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Clearly Established",
+    "handle": "@clearlyestablished",
+    "channel_id": "UCc4QBVKl4uyT-TRTdc8rwqg",
+    "url": "https://www.youtube.com/@clearlyestablished/videos",
+    "category": "True Crime",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Arquivos do Abismo",
+    "handle": "@arquivosdo.abismo",
+    "channel_id": "UCd7Jr3Hxw9gbAgmylQrhGog",
+    "url": "https://www.youtube.com/@arquivosdo.abismo/videos",
+    "category": "True Crime",
+    "language": "Portuguese",
+    "country": "BR",
+    "enabled": true
+  },
+  {
+    "name": "Planeta Pulsante  ",
+    "handle": "@planetapulsante",
+    "channel_id": "UCvzPNqFQwi49ILQLK3XfSWw",
+    "url": "https://www.youtube.com/@planetapulsante/videos",
+    "category": "Nature & Wildlife",
+    "language": "Portuguese",
+    "country": "BR",
+    "enabled": true
+  },
+  {
+    "name": "Mundo Animal Feroz",
+    "handle": "@mundoanimalferoz_es",
+    "channel_id": "UCFxgctAPfK8hIWNxJDzqRow",
+    "url": "https://www.youtube.com/@mundoanimalferoz_es/videos",
+    "category": "Nature & Wildlife",
+    "language": "Spanish",
+    "country": "MX",
+    "enabled": true
+  },
+  {
+    "name": "Reino Vida Salvaje",
+    "handle": "@reinovidasalvaje",
+    "channel_id": "UCRrVZpz-nm9ddUevwD03JfQ",
+    "url": "https://www.youtube.com/@reinovidasalvaje/videos",
+    "category": "Nature & Wildlife",
+    "language": "Spanish",
+    "country": "MX",
+    "enabled": true
+  },
+  {
+    "name": "BuzzBible Español ",
+    "handle": "@buzzbible-espanol",
+    "channel_id": "UC86Ctbl0_bdGybPL1y51HEQ",
+    "url": "https://www.youtube.com/@buzzbible-espanol/videos",
+    "category": "Nature & Wildlife",
+    "language": "Spanish",
+    "country": "MX",
+    "enabled": true
   }
 ]
