@@ -7570,5 +7570,45 @@
     "language": "Japanese",
     "country": "JP",
     "enabled": true
+  },
+  {
+    "name": "BIG WORLD",
+    "handle": "@bigworldanimal",
+    "channel_id": "UChiKipOI1N41boP46DEW42Q",
+    "url": "https://www.youtube.com/@bigworldanimal/videos",
+    "category": "Nature & Wildlife",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Covalence",
+    "handle": "@covalence-tv",
+    "channel_id": "UCfdiZw1E2iOUKjWt4CzILTQ",
+    "url": "https://www.youtube.com/@covalence-tv/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Beyond If",
+    "handle": "@beyondiff",
+    "channel_id": "UC82eheO0FtxqWzJ6ABQe1MQ",
+    "url": "https://www.youtube.com/@beyondiff/videos",
+    "category": "Science & Space",
+    "language": "English",
+    "country": "BR",
+    "enabled": true
+  },
+  {
+    "name": "IFNation",
+    "handle": "@ifnation-f4z",
+    "channel_id": "UCjXCoo0SOXZD8BFgb5ABlMg",
+    "url": "https://www.youtube.com/@ifnation-f4z/videos",
+    "category": "Gaming Lore & 3D Stories",
+    "language": "English",
+    "country": "",
+    "enabled": true
   }
 ]
