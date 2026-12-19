@@ -7890,5 +7890,55 @@
     "language": "Spanish",
     "country": "",
     "enabled": true
+  },
+  {
+    "name": "County File",
+    "handle": "@countyfile",
+    "channel_id": "UCayp0mlqXhXzuOzJUaJohbQ",
+    "url": "https://www.youtube.com/@countyfile/videos",
+    "category": "Bodycam",
+    "language": "English",
+    "country": "GB",
+    "enabled": true
+  },
+  {
+    "name": "Red Case Files",
+    "handle": "@redcasefiles-c6o",
+    "channel_id": "UCqFE7wDla3YEWUdgGVCCB7Q",
+    "url": "https://www.youtube.com/@redcasefiles-c6o/videos",
+    "category": "True Crime",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "HIDDEN CAM",
+    "handle": "@hiddencam_hq",
+    "channel_id": "UCY3GvQhxxmVZ6feoDI-FU2A",
+    "url": "https://www.youtube.com/@hiddencam_hq/videos",
+    "category": "True Crime",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "DEADLY SINS",
+    "handle": "@deadliessins",
+    "channel_id": "UC2a50P5i8JYeAJg2G5RegNQ",
+    "url": "https://www.youtube.com/@deadliessins/videos",
+    "category": "True Crime",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Shadows & Suspects",
+    "handle": "@shadowssuspects-q8j",
+    "channel_id": "UC-FGLWGcGZiFYri-r90rfyA",
+    "url": "https://www.youtube.com/@shadowssuspects-q8j/videos",
+    "category": "True Crime",
+    "language": "English",
+    "country": "US",
+    "enabled": true
   }
 ]
