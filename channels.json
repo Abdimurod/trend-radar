@@ -7660,5 +7660,45 @@
     "language": "Romanian",
     "country": "RO",
     "enabled": true
+  },
+  {
+    "name": "Yinnovate Studio",
+    "handle": "@yinnovatestudio",
+    "channel_id": "UCqKQXzBy9XZ9EPyQdB7Ib5g",
+    "url": "https://www.youtube.com/@yinnovatestudio/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Purrlock Holmes",
+    "handle": "@purrlockquiz-ytb",
+    "channel_id": "UCZfN5V3Ua64Cr89lFq2VRxA",
+    "url": "https://www.youtube.com/@purrlockquiz-ytb/videos",
+    "category": "Quizzes & Riddles",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "ТРИ СТУКА",
+    "handle": "@тристука",
+    "channel_id": "UCIbP2daTZuFGy1vv2b9Z7LA",
+    "url": "https://www.youtube.com/@тристука/videos",
+    "category": "Documentary / History",
+    "language": "Russian",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "CRIMETRAMA",
+    "handle": "@crimetrama_espanol",
+    "channel_id": "UCJBaRQdqeNg1RokVFvtBkJw",
+    "url": "https://www.youtube.com/@crimetrama_espanol/videos",
+    "category": "True Crime",
+    "language": "Spanish",
+    "country": "US",
+    "enabled": true
   }
 ]
