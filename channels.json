@@ -7830,5 +7830,65 @@
     "language": "Russian",
     "country": "US",
     "enabled": true
+  },
+  {
+    "name": "AI Drama Wayens Official ",
+    "handle": "@aidramawayens-d4o",
+    "channel_id": "UCOdpiQw5ScvotSKO0zoUS5w",
+    "url": "https://www.youtube.com/@aidramawayens-d4o/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "AIM Creations",
+    "handle": "@aim-creations-ai",
+    "channel_id": "UC0geqgjZsYmaY-aXe9EcSkA",
+    "url": "https://www.youtube.com/@aim-creations-ai/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Mythos Unchained",
+    "handle": "@mythosunchained-x9s",
+    "channel_id": "UC5XM_-_pCrdPJnWKAbKd-rA",
+    "url": "https://www.youtube.com/@mythosunchained-x9s/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Aelyon",
+    "handle": "@aelyonstudio",
+    "channel_id": "UCsWwpTVUk1Q8dzbw8IK1q9w",
+    "url": "https://www.youtube.com/@aelyonstudio/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "English",
+    "country": "BR",
+    "enabled": true
+  },
+  {
+    "name": "Contra lo Imposible",
+    "handle": "@contraloimposibletv",
+    "channel_id": "UCCaaNMDCuaM1TLcLZl35N8g",
+    "url": "https://www.youtube.com/@contraloimposibletv/videos",
+    "category": "Disasters & Survival",
+    "language": "Spanish",
+    "country": "ES",
+    "enabled": true
+  },
+  {
+    "name": "Bitacora Selvatica",
+    "handle": "@bitacoraselvatica",
+    "channel_id": "UC6C7AvrUqDaHkVQrzbqRyrQ",
+    "url": "https://www.youtube.com/@bitacoraselvatica/videos",
+    "category": "Disasters & Survival",
+    "language": "Spanish",
+    "country": "",
+    "enabled": true
   }
 ]
