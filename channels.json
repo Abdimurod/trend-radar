@@ -7530,5 +7530,45 @@
     "language": "Spanish",
     "country": "",
     "enabled": true
+  },
+  {
+    "name": "Linternet User",
+    "handle": "@linternetuser",
+    "channel_id": "UCd6TiscFnY9yQI96Zar8UoQ",
+    "url": "https://www.youtube.com/@linternetuser/videos",
+    "category": "Micro-Niches",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "もしもシミュレーター",
+    "handle": "@もしもシミュレーター",
+    "channel_id": "UCfMUCQKNRovpYMfVxH2H8cw",
+    "url": "https://www.youtube.com/@もしもシミュレーター/videos",
+    "category": "Science & Space",
+    "language": "Japanese",
+    "country": "JP",
+    "enabled": true
+  },
+  {
+    "name": "SURVILOG",
+    "handle": "@simulator_survilog",
+    "channel_id": "UCJsjEF9olfW2z1ySFhukisQ",
+    "url": "https://www.youtube.com/@simulator_survilog/videos",
+    "category": "Science & Space",
+    "language": "Japanese",
+    "country": "JP",
+    "enabled": true
+  },
+  {
+    "name": "ふくろー部長　【考えるフクロウ🦉】",
+    "handle": "@ふくろー部長",
+    "channel_id": "UCmN_Ff0mJtbAuVUbOHTMGRg",
+    "url": "https://www.youtube.com/@ふくろー部長/videos",
+    "category": "Military & Geopolitics",
+    "language": "Japanese",
+    "country": "JP",
+    "enabled": true
   }
 ]
