@@ -7568,5 +7568,35 @@
     "language": "Spanish",
     "country": "US",
     "enabled": true
+  },
+  {
+    "name": "Vergeten Fabrieken",
+    "handle": "@vergetenfabrieken",
+    "channel_id": "UCTVL38bc4iQfD7LVORIF34g",
+    "url": "https://www.youtube.com/@vergetenfabrieken/videos",
+    "category": "Documentary / History",
+    "language": "Dutch",
+    "country": "ES",
+    "enabled": true
+  },
+  {
+    "name": "Latens",
+    "handle": "@latensmedia",
+    "channel_id": "UC5g8DzkcnTUbagIm8i6-ryg",
+    "url": "https://www.youtube.com/@latensmedia/videos",
+    "category": "Business Collapses",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Verdane",
+    "handle": "@verdaneyt",
+    "channel_id": "UCacz2LP0hJm472luPe0FVYw",
+    "url": "https://www.youtube.com/@verdaneyt/videos",
+    "category": "Military & Geopolitics",
+    "language": "English",
+    "country": "",
+    "enabled": true
   }
 ]
