@@ -7620,5 +7620,45 @@
     "language": "English",
     "country": "",
     "enabled": true
+  },
+  {
+    "name": "Once Upon An Earth",
+    "handle": "@onceuponanearth",
+    "channel_id": "UCqyKdzuzssF0si9GETualMw",
+    "url": "https://www.youtube.com/@onceuponanearth/videos",
+    "category": "Ancient & Medieval Life",
+    "language": "English",
+    "country": "CA",
+    "enabled": true
+  },
+  {
+    "name": "Motorik Signal",
+    "handle": "@motoriksignal",
+    "channel_id": "UCLrI-E00CjqeY2PsRvew3yg",
+    "url": "https://www.youtube.com/@motoriksignal/videos",
+    "category": "Micro-Niches",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "새싹경제학",
+    "handle": "@새싹경제학",
+    "channel_id": "UCErWbbR5conEAOj_i2wUNWQ",
+    "url": "https://www.youtube.com/@새싹경제학/videos",
+    "category": "Megaprojects & Engineering",
+    "language": "Korean",
+    "country": "KR",
+    "enabled": true
+  },
+  {
+    "name": "Dincolo de Glorie",
+    "handle": "@dincolodeglorieyt",
+    "channel_id": "UCbJfe_6CAKzPBG7bXV5ekQA",
+    "url": "https://www.youtube.com/@dincolodeglorieyt/videos",
+    "category": "Documentary / History",
+    "language": "Romanian",
+    "country": "RO",
+    "enabled": true
   }
 ]
