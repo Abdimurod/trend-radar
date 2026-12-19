@@ -7940,5 +7940,35 @@
     "language": "English",
     "country": "US",
     "enabled": true
+  },
+  {
+    "name": "Caught on Bodycam",
+    "handle": "@icaughtonbodycam",
+    "channel_id": "UCm7M0UrExdivNTvxbvPG8-g",
+    "url": "https://www.youtube.com/@icaughtonbodycam/videos",
+    "category": "Bodycam",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Red Crimes",
+    "handle": "@redcrimex",
+    "channel_id": "UC1KyUlYyJpbbuO9Wkh8Jblw",
+    "url": "https://www.youtube.com/@redcrimex/videos",
+    "category": "Bodycam",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Amour en Scène",
+    "handle": "@amourenscene-h8m",
+    "channel_id": "UCdRoPSp9GTwstz5SWrZ_y8A",
+    "url": "https://www.youtube.com/@amourenscene-h8m/videos",
+    "category": "Disasters",
+    "language": "French",
+    "country": "FR",
+    "enabled": true
   }
 ]
