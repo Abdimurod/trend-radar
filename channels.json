@@ -8410,5 +8410,55 @@
     "language": "Portuguese",
     "country": "BR",
     "enabled": true
+  },
+  {
+    "name": "Престъпни Династии",
+    "handle": "@престъпнидинастии",
+    "channel_id": "UC5hjBK7vMco7BKlSDW2Wt3g",
+    "url": "https://www.youtube.com/@престъпнидинастии/videos",
+    "category": "Micro-Niches",
+    "language": "Bulgarian",
+    "country": "BG",
+    "enabled": true
+  },
+  {
+    "name": "Aquatic Haven 4K",
+    "handle": "@james_aquatic",
+    "channel_id": "UCNKr24s4m6piZXts1pZn8aQ",
+    "url": "https://www.youtube.com/@james_aquatic/videos",
+    "category": "Nature & Wildlife",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Juin en Dentelle",
+    "handle": "@juinendentelle",
+    "channel_id": "UC3Gb4EG0sS-rFAKL1RHscsg",
+    "url": "https://www.youtube.com/@juinendentelle/videos",
+    "category": "AI Drama",
+    "language": "French",
+    "country": "FR",
+    "enabled": true
+  },
+  {
+    "name": "Mundo Revelado",
+    "handle": "@mundorevelado1",
+    "channel_id": "UC2aLNvK4GOmWvNgSiZ6_Jbw",
+    "url": "https://www.youtube.com/@mundorevelado1/videos",
+    "category": "Nature & Wildlife",
+    "language": "Portuguese",
+    "country": "BR",
+    "enabled": true
+  },
+  {
+    "name": "След в темноте",
+    "handle": "@следвтемноте",
+    "channel_id": "UCyzOpVDhS9qUDijDYNsYyBA",
+    "url": "https://www.youtube.com/@следвтемноте/videos",
+    "category": "Disasters",
+    "language": "Russian",
+    "country": "",
+    "enabled": true
   }
 ]
