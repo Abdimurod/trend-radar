@@ -8310,5 +8310,45 @@
     "language": "Spanish",
     "country": "",
     "enabled": true
+  },
+  {
+    "name": "Zac V2",
+    "handle": "@zacv2",
+    "channel_id": "UCT40EBaJ607kJ4JvqxHmreA",
+    "url": "https://www.youtube.com/@zacv2/videos",
+    "category": "Micro-Niches",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "sillons",
+    "handle": "@sillonsdefrance",
+    "channel_id": "UCGkCRyUVboJl4_raQTBpZRw",
+    "url": "https://www.youtube.com/@sillonsdefrance/videos",
+    "category": "Micro-Niches",
+    "language": "French",
+    "country": "FR",
+    "enabled": true
+  },
+  {
+    "name": "Laras",
+    "handle": "@laras-v9c",
+    "channel_id": "UC1ke_qpU8Gn6xGC8gq0e6LA",
+    "url": "https://www.youtube.com/@laras-v9c/videos",
+    "category": "Micro-Niches",
+    "language": "French",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "ARCHIVO ROJO",
+    "handle": "@archivorojo12",
+    "channel_id": "UCsq1_PKDbnXNH5sX05hcIpg",
+    "url": "https://www.youtube.com/@archivorojo12/videos",
+    "category": "Micro-Niches",
+    "language": "Spanish",
+    "country": "US",
+    "enabled": true
   }
 ]
