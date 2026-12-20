@@ -8030,5 +8030,45 @@
     "language": "English",
     "country": "US",
     "enabled": true
+  },
+  {
+    "name": "Wild Underdogs",
+    "handle": "@wildunderdogs4k",
+    "channel_id": "UCAvh7Y3PMwij8mXxcDkB6vw",
+    "url": "https://www.youtube.com/@wildunderdogs4k/videos",
+    "category": "Nature & Wildlife",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Wild Earth",
+    "handle": "@wildearth69",
+    "channel_id": "UCPxTdai-I0ZG2iUMgVmJNpg",
+    "url": "https://www.youtube.com/@wildearth69/videos",
+    "category": "Nature & Wildlife",
+    "language": "English",
+    "country": "AU",
+    "enabled": true
+  },
+  {
+    "name": "Mafia Romance Stories",
+    "handle": "@mafiaromancestories-d1d",
+    "channel_id": "UC4VG050p3EP-o-vllEZsOhA",
+    "url": "https://www.youtube.com/@mafiaromancestories-d1d/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "CA",
+    "enabled": true
+  },
+  {
+    "name": "Sagenhaft",
+    "handle": "@sagenh4ft",
+    "channel_id": "UCp4-6eEz9ppgRmIqflLMckQ",
+    "url": "https://www.youtube.com/@sagenh4ft/videos",
+    "category": "Business Collapses",
+    "language": "German",
+    "country": "IT",
+    "enabled": true
   }
 ]
