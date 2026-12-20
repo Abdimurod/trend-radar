@@ -8380,5 +8380,15 @@
     "language": "Spanish",
     "country": "CL",
     "enabled": true
+  },
+  {
+    "name": "CAL1BER SHOW",
+    "handle": "@cal1ber_show",
+    "channel_id": "UCJF0L1tR_P45eZsCffXMdGw",
+    "url": "https://www.youtube.com/@cal1ber_show/videos",
+    "category": "Military & Geopolitics",
+    "language": "English",
+    "country": "US",
+    "enabled": true
   }
 ]
