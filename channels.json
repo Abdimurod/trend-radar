@@ -8350,5 +8350,35 @@
     "language": "Spanish",
     "country": "US",
     "enabled": true
+  },
+  {
+    "name": "Classic Hollywood Secrets",
+    "handle": "@chsus-hd",
+    "channel_id": "UCCVaKyFFHZdSUGPaH2HX6AQ",
+    "url": "https://www.youtube.com/@chsus-hd/videos",
+    "category": "True Crime",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Die Eisenchroniken",
+    "handle": "@dieeisenchroniken",
+    "channel_id": "UCCM8cx7Xakhf5SxnB2J7WOQ",
+    "url": "https://www.youtube.com/@dieeisenchroniken/videos",
+    "category": "Human History",
+    "language": "German",
+    "country": "BR",
+    "enabled": true
+  },
+  {
+    "name": "Novelas Cortas IA",
+    "handle": "@novelascortasai",
+    "channel_id": "UCVjYbwuchiuc157hyQsFL9Q",
+    "url": "https://www.youtube.com/@novelascortasai/videos",
+    "category": "AI Drama",
+    "language": "Spanish",
+    "country": "CL",
+    "enabled": true
   }
 ]
