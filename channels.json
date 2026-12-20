@@ -8390,5 +8390,25 @@
     "language": "English",
     "country": "US",
     "enabled": true
+  },
+  {
+    "name": "Johnny Roads",
+    "handle": "@johnny-roads",
+    "channel_id": "UC8PxT-1rUE1yBqNZxBsHUnA",
+    "url": "https://www.youtube.com/@johnny-roads/videos",
+    "category": "Disasters",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Zona Curiosa",
+    "handle": "@zonacuriosaa1",
+    "channel_id": "UCv2dg6bzqTqKX4zD5AFXbUw",
+    "url": "https://www.youtube.com/@zonacuriosaa1/videos",
+    "category": "Mystery / UFO",
+    "language": "Portuguese",
+    "country": "BR",
+    "enabled": true
   }
 ]
