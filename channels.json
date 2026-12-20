@@ -8290,5 +8290,25 @@
     "language": "English",
     "country": "",
     "enabled": true
+  },
+  {
+    "name": "Vendyr",
+    "handle": "@vendyr200",
+    "channel_id": "UC9eI5UWbAI1GshsxKHy7A6A",
+    "url": "https://www.youtube.com/@vendyr200/videos",
+    "category": "Gaming Lore & 3D Stories",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "El Último Testigo",
+    "handle": "@el.ultimotestigo888",
+    "channel_id": "UCzFaWoqTtKQk_VxLqKnt-4A",
+    "url": "https://www.youtube.com/@el.ultimotestigo888/videos",
+    "category": "True Crime",
+    "language": "Spanish",
+    "country": "",
+    "enabled": true
   }
 ]
