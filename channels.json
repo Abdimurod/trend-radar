@@ -8070,5 +8070,75 @@
     "language": "German",
     "country": "IT",
     "enabled": true
+  },
+  {
+    "name": "Otis Whatnow",
+    "handle": "@otiswhatnow",
+    "channel_id": "UCvoJBSBte08fVh96Bn6wirg",
+    "url": "https://www.youtube.com/@otiswhatnow/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "English",
+    "country": "BR",
+    "enabled": true
+  },
+  {
+    "name": "Just Someone",
+    "handle": "@justttt_someone",
+    "channel_id": "UCM4ej11w9K6Z4bvt0jr_JAw",
+    "url": "https://www.youtube.com/@justttt_someone/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "English",
+    "country": "NL",
+    "enabled": true
+  },
+  {
+    "name": "Main Street Years",
+    "handle": "@mainstreetyears",
+    "channel_id": "UCWaIevxRbiclQiz8Otx-FFw",
+    "url": "https://www.youtube.com/@mainstreetyears/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "English",
+    "country": "BR",
+    "enabled": true
+  },
+  {
+    "name": "What1fy",
+    "handle": "@what1fy",
+    "channel_id": "UCGOm49IO4nPkOmBhNPm84IA",
+    "url": "https://www.youtube.com/@what1fy/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "The Net Explainer",
+    "handle": "@thenetexplainer",
+    "channel_id": "UCywCTTyUWYsLo2-87I6XgkQ",
+    "url": "https://www.youtube.com/@thenetexplainer/videos",
+    "category": "Gaming Lore & 3D Stories",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "NOWBORN",
+    "handle": "@now_born",
+    "channel_id": "UCn80vwp2bckd873-V_WB0Xw",
+    "url": "https://www.youtube.com/@now_born/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "TasteTheSno",
+    "handle": "@tastethesno",
+    "channel_id": "UCam83z4-UXTlOzOl54NfrUQ",
+    "url": "https://www.youtube.com/@tastethesno/videos",
+    "category": "Gaming Lore & 3D Stories",
+    "language": "English",
+    "country": "",
+    "enabled": true
   }
 ]
