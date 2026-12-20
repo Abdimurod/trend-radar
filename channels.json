@@ -8020,5 +8020,15 @@
     "language": "English",
     "country": "",
     "enabled": true
+  },
+  {
+    "name": "EveryDrama4U",
+    "handle": "@everydrama4u",
+    "channel_id": "UCHUjUaJojwvL-SYm0JOqJSg",
+    "url": "https://www.youtube.com/@everydrama4u/videos",
+    "category": "Business Collapses",
+    "language": "English",
+    "country": "US",
+    "enabled": true
   }
 ]
