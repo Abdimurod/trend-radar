@@ -8140,5 +8140,55 @@
     "language": "English",
     "country": "",
     "enabled": true
+  },
+  {
+    "name": "Grayson Remembers",
+    "handle": "@graysonremembers",
+    "channel_id": "UCCc1vGFaLG-d50x-aH5-JEA",
+    "url": "https://www.youtube.com/@graysonremembers/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Mr. Company",
+    "handle": "@mrcompanyofficial",
+    "channel_id": "UCOwywQzlbTTWdZA0Oxwhf9w",
+    "url": "https://www.youtube.com/@mrcompanyofficial/videos",
+    "category": "Business Collapses",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Beyond The Silence ",
+    "handle": "@beyondthesilence3979",
+    "channel_id": "UCt2rqdHhbWlfeGwdyGpj18Q",
+    "url": "https://www.youtube.com/@beyondthesilence3979/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "오늘도 철학합니다",
+    "handle": "@오늘도_철학합니다",
+    "channel_id": "UCogLbC1sRTdrb63sv6PJokA",
+    "url": "https://www.youtube.com/@오늘도_철학합니다/videos",
+    "category": "Stoicism & Wisdom",
+    "language": "Korean",
+    "country": "KR",
+    "enabled": true
+  },
+  {
+    "name": "기적의 마음",
+    "handle": "@기적의마음",
+    "channel_id": "UC7-nkxoHBX6LAgfxVqgNGBg",
+    "url": "https://www.youtube.com/@기적의마음/videos",
+    "category": "Stoicism & Wisdom",
+    "language": "Korean",
+    "country": "KR",
+    "enabled": true
   }
 ]
