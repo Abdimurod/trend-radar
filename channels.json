@@ -8190,5 +8190,65 @@
     "language": "Korean",
     "country": "KR",
     "enabled": true
+  },
+  {
+    "name": "MrHaos",
+    "handle": "@mrvajza",
+    "channel_id": "UCIsS7eRWfSSxg6zA4uQ5HgQ",
+    "url": "https://www.youtube.com/@mrvajza/videos",
+    "category": "Bodycam",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Vance Empire Thrillers",
+    "handle": "@vanceempirethrillers-b8w",
+    "channel_id": "UCWU6Lr78O7xP7LkbmiaBGgw",
+    "url": "https://www.youtube.com/@vanceempirethrillers-b8w/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "AftertheFade",
+    "handle": "@afterthefadee",
+    "channel_id": "UC-FKGvQkgOl2muPEs9doi5A",
+    "url": "https://www.youtube.com/@afterthefadee/videos",
+    "category": "Science & Space",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "game.mp4",
+    "handle": "@game.mp4",
+    "channel_id": "UCoiJkL70naHMQODWx3mL96g",
+    "url": "https://www.youtube.com/@game.mp4/videos",
+    "category": "Gaming Lore & 3D Stories",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "白面の人 / hakumen",
+    "handle": "@hakumenkyo",
+    "channel_id": "UCb1lBV8T3sJjPwT_gGEyHcg",
+    "url": "https://www.youtube.com/@hakumenkyo/videos",
+    "category": "Gaming Lore & 3D Stories",
+    "language": "Japanese",
+    "country": "JP",
+    "enabled": true
+  },
+  {
+    "name": "Traço de Fuga",
+    "handle": "@tracodefuga",
+    "channel_id": "UCZbaKaJ5RolfTSQ6d0R1-uQ",
+    "url": "https://www.youtube.com/@tracodefuga/videos",
+    "category": "Disasters & Survival",
+    "language": "Portuguese",
+    "country": "BR",
+    "enabled": true
   }
 ]
