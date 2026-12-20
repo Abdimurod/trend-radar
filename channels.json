@@ -8250,5 +8250,45 @@
     "language": "Portuguese",
     "country": "BR",
     "enabled": true
+  },
+  {
+    "name": "Veloura Drama",
+    "handle": "@velouradrama-zqy",
+    "channel_id": "UC-ZmfJjlBSc0hjPynTO_ILQ",
+    "url": "https://www.youtube.com/@velouradrama-zqy/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Rome Retold",
+    "handle": "@romeretold1",
+    "channel_id": "UCr_360VzoGQQ78_XzFzH9ww",
+    "url": "https://www.youtube.com/@romeretold1/videos",
+    "category": "Ancient & Medieval Life",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "DRAMORA",
+    "handle": "@dramora-g7b",
+    "channel_id": "UCKh1EX1dpn3ZBgXYCt3vcmA",
+    "url": "https://www.youtube.com/@dramora-g7b/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Roman Notebook",
+    "handle": "@roman_notebook",
+    "channel_id": "UChRlYZYhuxXU6087ey2Fmew",
+    "url": "https://www.youtube.com/@roman_notebook/videos",
+    "category": "Ancient & Medieval Life",
+    "language": "English",
+    "country": "",
+    "enabled": true
   }
 ]
