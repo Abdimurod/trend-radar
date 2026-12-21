@@ -8460,5 +8460,25 @@
     "language": "Russian",
     "country": "",
     "enabled": true
+  },
+  {
+    "name": "Ember & Ivory Stories",
+    "handle": "@zahidgulli-m4v",
+    "channel_id": "UC_XIhWqyRSK78X87BnvcxrQ",
+    "url": "https://www.youtube.com/@zahidgulli-m4v/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "The Bedside Historian",
+    "handle": "@thebedsidehistorian",
+    "channel_id": "UCjZDb3kIxT1sO8EfL9xJ3sQ",
+    "url": "https://www.youtube.com/@thebedsidehistorian/videos",
+    "category": "Sleep History",
+    "language": "English",
+    "country": "US",
+    "enabled": true
   }
 ]
