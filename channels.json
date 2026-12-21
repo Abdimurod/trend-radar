@@ -8480,5 +8480,15 @@
     "language": "English",
     "country": "US",
     "enabled": true
+  },
+  {
+    "name": "Mundoria TV",
+    "handle": "@mundoriatv",
+    "channel_id": "UCS_ei99G9LyI7vKPxwa2DjQ",
+    "url": "https://www.youtube.com/@mundoriatv/videos",
+    "category": "Disasters",
+    "language": "Spanish",
+    "country": "US",
+    "enabled": true
   }
 ]
