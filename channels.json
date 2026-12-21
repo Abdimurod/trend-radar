@@ -8490,5 +8490,25 @@
     "language": "Spanish",
     "country": "US",
     "enabled": true
+  },
+  {
+    "name": "Favorite Drama",
+    "handle": "@favoritedrama-id",
+    "channel_id": "UCSq13FaCrAM0EeapyNBbmUg",
+    "url": "https://www.youtube.com/@favoritedrama-id/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Blackwick Film Studios",
+    "handle": "@blackwickfilm",
+    "channel_id": "UC5qZ6BEd81hYMXHNbrYRO-g",
+    "url": "https://www.youtube.com/@blackwickfilm/videos",
+    "category": "AI Horror",
+    "language": "English",
+    "country": "US",
+    "enabled": true
   }
 ]
