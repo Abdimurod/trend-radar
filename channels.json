@@ -8570,5 +8570,65 @@
     "language": "English",
     "country": "US",
     "enabled": true
+  },
+  {
+    "name": "RestlessDreams",
+    "handle": "@restlessdreams1_1",
+    "channel_id": "UCo4Jfo7rq0le0ZhBdLKTorQ",
+    "url": "https://www.youtube.com/@restlessdreams1_1/videos",
+    "category": "Gaming Lore & 3D Stories",
+    "language": "English",
+    "country": "IE",
+    "enabled": true
+  },
+  {
+    "name": "Uriah",
+    "handle": "@uriahmovies",
+    "channel_id": "UCSQiYUwqoOJdJhn14wXjnzg",
+    "url": "https://www.youtube.com/@uriahmovies/videos",
+    "category": "Gaming Lore & 3D Stories",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Animal Frontier",
+    "handle": "@animalfrontier-yt",
+    "channel_id": "UCdZk-soTMNwHUUxpVgJZaFA",
+    "url": "https://www.youtube.com/@animalfrontier-yt/videos",
+    "category": "Nature & Wildlife",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Food Crisis UK",
+    "handle": "@foodcrisisuk",
+    "channel_id": "UCSYNPRbrhqIOztaoIgf1MxQ",
+    "url": "https://www.youtube.com/@foodcrisisuk/videos",
+    "category": "Business Collapses",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Jako",
+    "handle": "@jako045",
+    "channel_id": "UCHfjNC0eLOyczntwRQu-zSQ",
+    "url": "https://www.youtube.com/@jako045/videos",
+    "category": "Stoicism & Wisdom",
+    "language": "French",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Cande Zambrana",
+    "handle": "@candezambrana",
+    "channel_id": "UCmRjJgNv75lx7g3uWwTbkCg",
+    "url": "https://www.youtube.com/@candezambrana/videos",
+    "category": "True Crime",
+    "language": "Spanish",
+    "country": "AR",
+    "enabled": true
   }
 ]
