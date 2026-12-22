@@ -8630,5 +8630,55 @@
     "language": "Spanish",
     "country": "AR",
     "enabled": true
+  },
+  {
+    "name": "exe.plained",
+    "handle": "@exe.plained",
+    "channel_id": "UCWAsFBdv4YDrT43B0cQwbHg",
+    "url": "https://www.youtube.com/@exe.plained/videos",
+    "category": "Gaming Lore & 3D Stories",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Niko",
+    "handle": "@nikoif",
+    "channel_id": "UCa89WEjvyuE5_TXlUl5Emjw",
+    "url": "https://www.youtube.com/@nikoif/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "English",
+    "country": "PL",
+    "enabled": true
+  },
+  {
+    "name": "EdgeOfEarth",
+    "handle": "@officialedgeofearth",
+    "channel_id": "UCjLsJmyUAAnxUSHS1yn18RQ",
+    "url": "https://www.youtube.com/@officialedgeofearth/videos",
+    "category": "Megaprojects & Engineering",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Le Grand Cadre",
+    "handle": "@legrand_cadre",
+    "channel_id": "UCmhxT5jE53NYAqFSivSTgpg",
+    "url": "https://www.youtube.com/@legrand_cadre/videos",
+    "category": "True Crime",
+    "language": "French",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Honduretro",
+    "handle": "@honduretro",
+    "channel_id": "UCEObo9pLn7-kl2uhB6s3Bbw",
+    "url": "https://www.youtube.com/@honduretro/videos",
+    "category": "Business Collapses",
+    "language": "Spanish",
+    "country": "BR",
+    "enabled": true
   }
 ]
