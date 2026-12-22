@@ -8510,5 +8510,65 @@
     "language": "English",
     "country": "US",
     "enabled": true
+  },
+  {
+    "name": "Willow Bend Stories",
+    "handle": "@willowbendstories",
+    "channel_id": "UCcYy5LPwLa8tfrPIcG8fFhA",
+    "url": "https://www.youtube.com/@willowbendstories/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "DazzleDrama",
+    "handle": "@dazzledrama-3i",
+    "channel_id": "UCz5o8ZNbZ5kJIRRrFJctwjg",
+    "url": "https://www.youtube.com/@dazzledrama-3i/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Stories By Night",
+    "handle": "@storiesbynight-us",
+    "channel_id": "UCQJr3dPcRgw4mwtiqY90MlQ",
+    "url": "https://www.youtube.com/@storiesbynight-us/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Worth More Stories",
+    "handle": "@worthmorestories",
+    "channel_id": "UC_cFY4I1GnJSYo1ZY4a1IvQ",
+    "url": "https://www.youtube.com/@worthmorestories/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Ashes to Gold Stories",
+    "handle": "@ashestogoldstories",
+    "channel_id": "UCvJ8UIbx1WeCpnrqskH8-8w",
+    "url": "https://www.youtube.com/@ashestogoldstories/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "BEAT Vignette",
+    "handle": "@beatvignette",
+    "channel_id": "UCE7HRMsYva8hF9sMgSP9ETg",
+    "url": "https://www.youtube.com/@beatvignette/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "enabled": true
   }
 ]
