@@ -8720,5 +8720,125 @@
     "language": "Spanish",
     "country": "BR",
     "enabled": true
+  },
+  {
+    "name": "KERNEN",
+    "handle": "@kernendk",
+    "channel_id": "UCRx8qEnpiHuRC31ZUt6BXPw",
+    "url": "https://www.youtube.com/@kernendk/videos",
+    "category": "Documentary / History",
+    "language": "Danish",
+    "country": "DK",
+    "enabled": true
+  },
+  {
+    "name": "Sheriff Zhey",
+    "handle": "@sheriffzhey",
+    "channel_id": "UCUj1p9nld642VvT1_kbgMDA",
+    "url": "https://www.youtube.com/@sheriffzhey/videos",
+    "category": "Micro-Niches",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Joan Nfor",
+    "handle": "@nforjoan",
+    "channel_id": "UCSjKjdQqlxypKgYYExW-Gdg",
+    "url": "https://www.youtube.com/@nforjoan/videos",
+    "category": "Quizzes & Riddles",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "16BarsDeep",
+    "handle": "@16barsdeep",
+    "channel_id": "UCh8Bct7Nv7VJJ-FnlXDzrsQ",
+    "url": "https://www.youtube.com/@16barsdeep/videos",
+    "category": "Micro-Niches",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "HiI'mWonder",
+    "handle": "@hiimwonder",
+    "channel_id": "UCI8BZBJ0_wa3dJ9iHy8YDAw",
+    "url": "https://www.youtube.com/@hiimwonder/videos",
+    "category": "Micro-Niches",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "MILO",
+    "handle": "@milo_ytbe",
+    "channel_id": "UCZIKUGrRUlX_sMzBve2QIzg",
+    "url": "https://www.youtube.com/@milo_ytbe/videos",
+    "category": "Micro-Niches",
+    "language": "French",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Biblia original",
+    "handle": "@bibliaoriginal-1",
+    "channel_id": "UCWqPLv2lMwXl2d7SZccjlwA",
+    "url": "https://www.youtube.com/@bibliaoriginal-1/videos",
+    "category": "Micro-Niches",
+    "language": "Spanish",
+    "country": "ES",
+    "enabled": true
+  },
+  {
+    "name": "Arcnha X",
+    "handle": "@arcnhax",
+    "channel_id": "UCy7E8ozELbmYrg1_VYVKpUQ",
+    "url": "https://www.youtube.com/@arcnhax/videos",
+    "category": "Micro-Niches",
+    "language": "Spanish",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Abismo: Crónicas del Mar",
+    "handle": "@abismocronicasdelmar",
+    "channel_id": "UC1K8uh_SmMhSHT98b0cjkSw",
+    "url": "https://www.youtube.com/@abismocronicasdelmar/videos",
+    "category": "Micro-Niches",
+    "language": "Spanish",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Física del Combate",
+    "handle": "@fisicadelcombate",
+    "channel_id": "UC5lWdtghQ5ic0-cfvTJvhSg",
+    "url": "https://www.youtube.com/@fisicadelcombate/videos",
+    "category": "Micro-Niches",
+    "language": "Spanish",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Enigmario",
+    "handle": "@mrhyde-w6j",
+    "channel_id": "UCN-0tWezgaNLZAjO8ZizzcQ",
+    "url": "https://www.youtube.com/@mrhyde-w6j/videos",
+    "category": "Micro-Niches",
+    "language": "Spanish",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Data Suculenta",
+    "handle": "@data.suculenta",
+    "channel_id": "UCqqTOPFiTnIBmcba5sUzjLA",
+    "url": "https://www.youtube.com/@data.suculenta/videos",
+    "category": "Micro-Niches",
+    "language": "Spanish",
+    "country": "AR",
+    "enabled": true
   }
 ]
