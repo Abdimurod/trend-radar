@@ -8840,5 +8840,55 @@
     "language": "Spanish",
     "country": "AR",
     "enabled": true
+  },
+  {
+    "name": "Globe Unwritten",
+    "handle": "@globeunwritten",
+    "channel_id": "UCyjI6HwFYELYjTRn_XgVpXw",
+    "url": "https://www.youtube.com/@globeunwritten/videos",
+    "category": "Micro-Niches",
+    "language": "English",
+    "country": "NL",
+    "enabled": true
+  },
+  {
+    "name": "맨날보는역사",
+    "handle": "@맨날보는역사",
+    "channel_id": "UCEAgJ6Xyz-KfLWpoXMXwbqw",
+    "url": "https://www.youtube.com/@맨날보는역사/videos",
+    "category": "Documentary / History",
+    "language": "Korean",
+    "country": "KR",
+    "enabled": true
+  },
+  {
+    "name": "Guerra Completa",
+    "handle": "@guerracompleta",
+    "channel_id": "UC0x1Iu7xMVm6YIav41wzDQg",
+    "url": "https://www.youtube.com/@guerracompleta/videos",
+    "category": "Military & Geopolitics",
+    "language": "Spanish",
+    "country": "ES",
+    "enabled": true
+  },
+  {
+    "name": "Crónicas a Plumilla",
+    "handle": "@cronicasaplumilla",
+    "channel_id": "UCSUu2qbdd_i1LxRrcbzMD6w",
+    "url": "https://www.youtube.com/@cronicasaplumilla/videos",
+    "category": "Military & Geopolitics",
+    "language": "Spanish",
+    "country": "ES",
+    "enabled": true
+  },
+  {
+    "name": "Historia Que Importa",
+    "handle": "@historiaqueimporta",
+    "channel_id": "UCEdxe1yBVOHYW5tKfGBj2VA",
+    "url": "https://www.youtube.com/@historiaqueimporta/videos",
+    "category": "Military & Geopolitics",
+    "language": "Spanish",
+    "country": "CL",
+    "enabled": true
   }
 ]
