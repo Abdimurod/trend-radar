@@ -8680,5 +8680,45 @@
     "language": "Spanish",
     "country": "BR",
     "enabled": true
+  },
+  {
+    "name": "Lunovyn",
+    "handle": "@lunovyn-j3z",
+    "channel_id": "UCmBg-0AKJIPWw42jtJOFBDw",
+    "url": "https://www.youtube.com/@lunovyn-j3z/videos",
+    "category": "3D What If & Simulations",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Morales",
+    "handle": "@morales611-q9i",
+    "channel_id": "UCDe9XbTO9-tPmrBAAVWCL2A",
+    "url": "https://www.youtube.com/@morales611-q9i/videos",
+    "category": "Quizzes & Riddles",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "ACTION SANS LIMITE",
+    "handle": "@filmdaction-hd",
+    "channel_id": "UCsR6yiuQRqOZHXIt3dCyG7w",
+    "url": "https://www.youtube.com/@filmdaction-hd/videos",
+    "category": "True Crime",
+    "language": "French",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Crónicas de Supervivencia",
+    "handle": "@csupervivencia",
+    "channel_id": "UCfxrJUK7h30gsdHEeE_ccpg",
+    "url": "https://www.youtube.com/@csupervivencia/videos",
+    "category": "Disasters & Survival",
+    "language": "Spanish",
+    "country": "BR",
+    "enabled": true
   }
 ]
