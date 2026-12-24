@@ -9120,5 +9120,35 @@
     "language": "English",
     "country": "US",
     "enabled": true
+  },
+  {
+    "name": "LOSTNODE",
+    "handle": "@lostnodeyt",
+    "channel_id": "UCZ-15KCU1tMpM2OShEBPs8w",
+    "url": "https://www.youtube.com/@lostnodeyt/videos",
+    "category": "Mystery / UFO",
+    "language": "English",
+    "country": "GB",
+    "enabled": true
+  },
+  {
+    "name": "What If Hero",
+    "handle": "@what-if-hero",
+    "channel_id": "UCAKHpKPS8gcxnRu_sR7Rl7g",
+    "url": "https://www.youtube.com/@what-if-hero/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Yesterday DE",
+    "handle": "@yesterdayde",
+    "channel_id": "UCUPrV_evtL7jjiF_u1U3MIw",
+    "url": "https://www.youtube.com/@yesterdayde/videos",
+    "category": "Disasters & Survival",
+    "language": "German",
+    "country": "",
+    "enabled": true
   }
 ]
