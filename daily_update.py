@@ -122,16 +122,15 @@ def main() -> int:
             run_step("evergreen.py", [py_exe, str(BASE_DIR / "evergreen.py")], log_fh)
         run_step("scan_report_gen.py", [py_exe, str(BASE_DIR / "scan_report_gen.py")], log_fh)
         if fetch_rc == 0:
-            run_step(
-                "git add",
-                [
-                    "git", "add",
+            sync_files = [
+                f for f in (
                     "channels.json", "data.json", "monetization_cache.json",
                     "rotation_state.json", "fast_rotation_state.json", "query_bank.json", "fast_query_bank.json", "rejected_cache.json",
                     "baby_breakouts.json", "predicted_niches.json", "early_radar.json", "evergreen_data.json", "scan_report.json",
-                ],
-                log_fh,
-            )
+                )
+                if (BASE_DIR / f).exists()
+            ]
+            run_step("git add", ["git", "add", *sync_files], log_fh)
             diff_rc = subprocess.run(
                 ["git", "diff", "--cached", "--quiet"],
                 cwd=str(BASE_DIR),
