@@ -9060,5 +9060,25 @@
     "language": "Spanish",
     "country": "US",
     "enabled": true
+  },
+  {
+    "name": "PoliceView",
+    "handle": "@policeviewtv",
+    "channel_id": "UCF-FiaUpv91Ec4avgTsZyng",
+    "url": "https://www.youtube.com/@policeviewtv/videos",
+    "category": "Bodycam",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Shoplift Bust",
+    "handle": "@shopliftbust",
+    "channel_id": "UCvL9i8mab0dZHW-P50oW8lA",
+    "url": "https://www.youtube.com/@shopliftbust/videos",
+    "category": "Bodycam",
+    "language": "English",
+    "country": "US",
+    "enabled": true
   }
 ]
