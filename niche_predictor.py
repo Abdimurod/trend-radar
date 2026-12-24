@@ -112,6 +112,7 @@ FORMAT_PATTERNS = [
         "id": "hidden_history_sleep",
         "name": "Immersive / Everyday Ancient History",
         "regex": r"\b(ancient|history|medieval|roman|civilization|century|empire|forgotten|sleep|boring history|daily life)\b",
+        "exclude_regex": r"\b(portal|time travel|sci-fi|scifi|fantasy|magic|dragon|superhero|minecraft|roblox|anime|alien|aliens|ufo|fiction|fictional|creepypasta|ghost|haunted|paranormal)\b",
         "next_niches": [
             {
                 "niche": "Micro-History of Everyday Objects & Survival",
@@ -411,22 +412,34 @@ def main() -> int:
             c_pts = comp_bonus.get(item.get("competition", "MEDIUM"), 0)
             signal_score = max(42, min(96, 34 + vol_pts + out_pts + sub_pts + c_pts))
             scored_proofs = []
+            min_hits = 2 if len(match_terms) >= 3 else 1
             for ex in st["examples"]:
                 vid = ex.get("video_id") or ""
                 if not vid or vid in used_proof_ids:
                     continue
                 ex_tl = (ex.get("title") or "").lower()
+                if re.search(r"\b(portal|time travel|sci-fi|scifi|fantasy|magic|dragon|superhero|minecraft|roblox|anime|alien|aliens|ufo|fiction|fictional|creepypasta)\b", ex_tl):
+                    continue
                 hits = sum(1 for w in match_terms if re.search(rf"\b{re.escape(w)}", ex_tl))
-                if hits >= 1:
+                if hits >= min_hits:
                     scored_proofs.append((hits, float(ex.get("outlier") or 0), int(ex.get("views") or 0), ex))
             scored_proofs.sort(key=lambda t: (t[0], t[1], t[2]), reverse=True)
             chosen_proofs = [t[3] for t in scored_proofs[:2]]
             for ex in chosen_proofs:
                 used_proof_ids.add(ex["video_id"])
+            if len(chosen_proofs) == 0:
+                evidence_status = "unverified"
+                signal_score = min(signal_score, 49)
+            elif len(chosen_proofs) == 1:
+                evidence_status = "partial"
+                signal_score = min(signal_score, 68)
+            else:
+                evidence_status = "supported"
             predictions.append({
                 "niche": item["niche"],
                 "parent_format": pat["name"],
                 "signal_score": signal_score,
+                "evidence_status": evidence_status,
                 "live_signals_90d": st["count"],
                 "sub_niche_matches": sub_hits,
                 "max_outlier_seen": round(st["max_outlier"], 1),
