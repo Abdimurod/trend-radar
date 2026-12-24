@@ -8890,5 +8890,45 @@
     "language": "Spanish",
     "country": "CL",
     "enabled": true
+  },
+  {
+    "name": "The Gnostic Sun",
+    "handle": "@gnostichiddensun",
+    "channel_id": "UCKudD3b4NC8JfRVMFTrtOEg",
+    "url": "https://www.youtube.com/@gnostichiddensun/videos",
+    "category": "Micro-Niches",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Pouvoir & Milliards",
+    "handle": "@pouvoiretmilliards",
+    "channel_id": "UC0NQdZJ8cHJUfxZKiRP4yhA",
+    "url": "https://www.youtube.com/@pouvoiretmilliards/videos",
+    "category": "Micro-Niches",
+    "language": "French",
+    "country": "FR",
+    "enabled": true
+  },
+  {
+    "name": "과학미스터리",
+    "handle": "@과학미스터리e2w",
+    "channel_id": "UCG_MYw7u5f2rJTKWUeVXTSg",
+    "url": "https://www.youtube.com/@과학미스터리e2w/videos",
+    "category": "Science & Space",
+    "language": "Korean",
+    "country": "KR",
+    "enabled": true
+  },
+  {
+    "name": "Loros Documetales",
+    "handle": "@loredocsus",
+    "channel_id": "UCCyoGkxinGbrYF40GUOytyg",
+    "url": "https://www.youtube.com/@loredocsus/videos",
+    "category": "Documentary / History",
+    "language": "Spanish",
+    "country": "US",
+    "enabled": true
   }
 ]
