@@ -10,16 +10,6 @@
     "enabled": true
   },
   {
-    "name": "Documentary Empire",
-    "handle": "@documentaryempire",
-    "channel_id": "UCZ2MWgBwTbdqRPxjDCypRvg",
-    "url": "https://www.youtube.com/@documentaryempire/videos",
-    "category": "Documentary / History",
-    "language": "English",
-    "country": "",
-    "enabled": true
-  },
-  {
     "name": "Owens Bible",
     "handle": "@owensbible",
     "channel_id": "UCyD2hsqSZvBAsrzLGeyupGg",
@@ -2087,16 +2077,6 @@
     "category": "Science & Space",
     "language": "Spanish",
     "country": "",
-    "enabled": true
-  },
-  {
-    "name": "Hushfall Drama",
-    "channel_id": "UClwGdlzDZ1tKykFnXl407Pw",
-    "handle": "@hushfalldrama",
-    "category": "AI Drama",
-    "language": "English",
-    "country": "IN",
-    "url": "https://www.youtube.com/@hushfalldrama/videos",
     "enabled": true
   },
   {
@@ -9029,6 +9009,56 @@
     "category": "Sleep History",
     "language": "Spanish",
     "country": "CO",
+    "enabled": true
+  },
+  {
+    "name": "Ink & Ash",
+    "handle": "@inkandashtv",
+    "channel_id": "UC7cPVQD84UGoA1pzyzKtKAQ",
+    "url": "https://www.youtube.com/@inkandashtv/videos",
+    "category": "True Crime",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Artilleon Films",
+    "handle": "@artilleon",
+    "channel_id": "UCJSmX6LrbKOT67SOQp3oH1Q",
+    "url": "https://www.youtube.com/@artilleon/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Top 10 미스터리",
+    "handle": "@top10미스터리",
+    "channel_id": "UCBQukQxcr51BRhrXOBNUdMQ",
+    "url": "https://www.youtube.com/@top10미스터리/videos",
+    "category": "Mystery / UFO",
+    "language": "Korean",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Zyko Sobrevive",
+    "handle": "@zyko_sobrevive",
+    "channel_id": "UCBJwtsL_J4la-ITJ3JqVV1A",
+    "url": "https://www.youtube.com/@zyko_sobrevive/videos",
+    "category": "Disasters & Survival",
+    "language": "Spanish",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Ecronia",
+    "handle": "@ecronia",
+    "channel_id": "UCi1ltLj5jEZAh1JwQ-bGhHg",
+    "url": "https://www.youtube.com/@ecronia/videos",
+    "category": "Human History",
+    "language": "Spanish",
+    "country": "US",
     "enabled": true
   }
 ]
