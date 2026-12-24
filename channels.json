@@ -8930,5 +8930,115 @@
     "language": "Spanish",
     "country": "US",
     "enabled": true
+  },
+  {
+    "name": "MagiCrime Nights",
+    "handle": "@magicrimenights",
+    "channel_id": "UCRvhB49BgsQ1JUdwFEv2KXw",
+    "url": "https://www.youtube.com/@magicrimenights/videos",
+    "category": "Micro-Niches",
+    "language": "Bulgarian",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Amberveld",
+    "handle": "@amberveld-1",
+    "channel_id": "UC5Ypt_eFa_T5xdlywQP5Wgg",
+    "url": "https://www.youtube.com/@amberveld-1/videos",
+    "category": "Nature & Wildlife",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Cruise Prefect  AI Stories ",
+    "handle": "@cruise_pai-001",
+    "channel_id": "UComPCFsIREHQnXC1Rzr2EnA",
+    "url": "https://www.youtube.com/@cruise_pai-001/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "GB",
+    "enabled": true
+  },
+  {
+    "name": "Goofy Woofy",
+    "handle": "@goofywoofy77",
+    "channel_id": "UCGn00DQmPRF7edvSXbto-BQ",
+    "url": "https://www.youtube.com/@goofywoofy77/videos",
+    "category": "Micro-Niches",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Possiblo",
+    "handle": "@possiblo-pro",
+    "channel_id": "UC-QrclM1b36lLkYO-BTfy0Q",
+    "url": "https://www.youtube.com/@possiblo-pro/videos",
+    "category": "Micro-Niches",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "GRACESTUDIOS ",
+    "handle": "@gracestudios.x",
+    "channel_id": "UC2zhRnmpvbRgbv_bggNNlMA",
+    "url": "https://www.youtube.com/@gracestudios.x/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "GB",
+    "enabled": true
+  },
+  {
+    "name": "Les Secrets des Animaux",
+    "handle": "@les_secretsdesanimaux",
+    "channel_id": "UCWM42C6mggox29yNzzScc1w",
+    "url": "https://www.youtube.com/@les_secretsdesanimaux/videos",
+    "category": "Nature & Wildlife",
+    "language": "French",
+    "country": "FR",
+    "enabled": true
+  },
+  {
+    "name": "Империя Историй",
+    "handle": "@imperiyadrama",
+    "channel_id": "UCUXJ503uazh14_HWyshKdsA",
+    "url": "https://www.youtube.com/@imperiyadrama/videos",
+    "category": "AI Drama",
+    "language": "Russian",
+    "country": "RU",
+    "enabled": true
+  },
+  {
+    "name": "МАЗАЙ",
+    "handle": "@ma3aii",
+    "channel_id": "UCJVEs-ze58tt0nNxnstKYtw",
+    "url": "https://www.youtube.com/@ma3aii/videos",
+    "category": "Micro-Niches",
+    "language": "Russian",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Podrobno",
+    "handle": "@po-drobno",
+    "channel_id": "UCCchLgphRezFqD7JV-5angQ",
+    "url": "https://www.youtube.com/@po-drobno/videos",
+    "category": "Micro-Niches",
+    "language": "Russian",
+    "country": "KZ",
+    "enabled": true
+  },
+  {
+    "name": "La historia en cuclillas",
+    "handle": "@la_historia_en_cuclillas",
+    "channel_id": "UCfaXFczyeAJcAj0x7N4jpeA",
+    "url": "https://www.youtube.com/@la_historia_en_cuclillas/videos",
+    "category": "Ancient & Medieval Life",
+    "language": "Spanish",
+    "country": "DE",
+    "enabled": true
   }
 ]
