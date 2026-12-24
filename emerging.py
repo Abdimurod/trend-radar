@@ -181,11 +181,11 @@ def _count_window(data, aliases, end_date, window_days=7):
     total_views = sum(vals)
     median_views = vals[len(vals) // 2] if vals else 0
     median_mult = round(mvals[len(mvals) // 2], 2) if mvals else None
-    return len(vals), total_views, median_views, median_mult, len(pool)
+    return len(vals), total_views, median_views, median_mult, len(mvals), len(pool)
 
 
 def update(data,previous,live=None):
-    """Freeze daily forecasts. Confirm growth only when breadth, real views, AND channel-baseline outperform (multiplier >= 1.5x) grow on a matched 7-day window."""
+    """Freeze daily forecasts. Confirm growth only when breadth, real views, AND channel-baseline outperform (multiplier >= 1.5x across >=2 distinct channels) grow on a matched 7-day window."""
     end=day(data['generated_at'])
     if previous.get('date','')>=str(end): return previous
     current=live if live is not None else run(data)
@@ -194,7 +194,7 @@ def update(data,previous,live=None):
     prev_end=day(prev_date_str+'T00:00:00Z') if prev_date_str else end
     for r in previous.get('rows',[]):
         aliases=r.get('aliases',[r['query']])
-        base_7d,base_views,base_med,base_mult,base_pool=_count_window(data,aliases,prev_end,window_days=7)
+        base_7d,base_views,base_med,base_mult,base_mult_ch,base_pool=_count_window(data,aliases,prev_end,window_days=7)
         history.append(dict(
             date=prev_date_str,
             query=r['query'],
@@ -204,6 +204,7 @@ def update(data,previous,live=None):
             baseline_views_7d=base_views,
             baseline_median_views_7d=base_med,
             baseline_median_multiplier_7d=base_mult,
+            baseline_multiplier_channels_7d=base_mult_ch,
             baseline_pool_7d=base_pool,
             window_days=7,
             comparison_basis='same_7d_window',
@@ -211,6 +212,7 @@ def update(data,previous,live=None):
             views_results={},
             median_views_results={},
             median_multiplier_results={},
+            multiplier_channels_results={},
             deltas={},
             views_deltas={},
             growth_confirmed=False,
@@ -224,6 +226,7 @@ def update(data,previous,live=None):
         h.setdefault('views_results',{})
         h.setdefault('median_views_results',{})
         h.setdefault('median_multiplier_results',{})
+        h.setdefault('multiplier_channels_results',{})
         h.setdefault('deltas',{})
         h.setdefault('views_deltas',{})
         if 'baseline_7d' not in h or 'baseline_views_7d' not in h:
@@ -233,13 +236,14 @@ def update(data,previous,live=None):
             if due>end:
                 continue
             if str(step) not in h['results']:
-                count,t_views,m_views,m_mult,pool_size=_count_window(data,aliases,due,window_days=7)
+                count,t_views,m_views,m_mult,m_ch,pool_size=_count_window(data,aliases,due,window_days=7)
                 if pool_size<25:
                     continue
                 h['results'][str(step)]=count
                 h['views_results'][str(step)]=t_views
                 h['median_views_results'][str(step)]=m_views
                 h['median_multiplier_results'][str(step)]=m_mult
+                h['multiplier_channels_results'][str(step)]=m_ch
             if h.get('comparison_basis')=='same_7d_window' and h.get('baseline_7d') is not None:
                 h['deltas'][str(step)]=h['results'][str(step)]-h['baseline_7d']
                 if str(step) in h['views_results'] and h.get('baseline_views_7d') is not None:
@@ -256,7 +260,8 @@ def update(data,previous,live=None):
                 v_up=h.get('views_deltas',{}).get(s_key,0)>0
                 m_ok=h.get('median_views_results',{}).get(s_key,0)>=500
                 mult_val=h.get('median_multiplier_results',{}).get(s_key)
-                mult_ok=mult_val is not None and mult_val>=1.5
+                mult_ch=h.get('multiplier_channels_results',{}).get(s_key,0)
+                mult_ok=mult_ch>=2 and mult_val is not None and mult_val>=1.5
                 if ch_up and v_up and m_ok and mult_ok:
                     step_confirmed=True
                     break
@@ -270,6 +275,7 @@ def update(data,previous,live=None):
         comparison_window_days=7,
         min_median_views_required=500,
         min_median_multiplier_required=1.5,
+        min_multiplier_channels_required=2,
         confirmed_growth_count=confirmed_count,
         pending_count=pending_count,
         total_tracked=len(history),
