@@ -50,6 +50,30 @@ def _topic_phrases(title: str) -> list[str]:
     return list(dict.fromkeys(phrases))
 
 
+NON_FACELESS_RE = re.compile(
+    r"\b(podcast|interview|vlog|reaction|reacts to|face reveal|talking head|live stream|q&a|watchmojo|"
+    r"bbc|cnn|pbs|natgeo|national geographic|fox news|discovery|history channel|msnbc|cbs news|abc news|nbc)\b",
+    re.I,
+)
+
+
+def _is_faceless_candidate(v: dict) -> bool:
+    if v.get("faceless") is False or v.get("is_faceless") is False:
+        return False
+    if str(v.get("faceless_status") or "").upper() == "REJECTED":
+        return False
+    text = f"{v.get('channel_name') or ''} {v.get('title') or ''}"
+    return not bool(NON_FACELESS_RE.search(text))
+
+
+def _detect_format_tag(title: str) -> str:
+    try:
+        from niche_predictor import detect_format_tag
+        return detect_format_tag(title)
+    except Exception:
+        return "Long-Form Explainer"
+
+
 def detect_early_signals(videos: list[dict]) -> list[dict]:
     """Detect <=7d old, <=5,000 sub, >=3,000 views/day, 8+ min English faceless videos."""
     signals: list[dict] = []
@@ -63,6 +87,8 @@ def detect_early_signals(videos: list[dict]) -> list[dict]:
             continue
         if not (0 < subs <= 5000) or vpd < 3000:
             continue
+        if not _is_faceless_candidate(v):
+            continue
         signals.append({
             "video_id": v.get("id"),
             "title": v.get("title") or "",
@@ -70,6 +96,8 @@ def detect_early_signals(videos: list[dict]) -> list[dict]:
             "channel_id": v.get("channel_id") or "",
             "channel_name": v.get("channel_name") or "",
             "category": v.get("category") or "",
+            "format_tag": _detect_format_tag(v.get("title") or ""),
+            "channel_age_days": v.get("channel_age_days"),
             "subs": subs,
             "age_days": int(age),
             "duration_min": round(dur / 60.0, 1),
@@ -82,11 +110,12 @@ def detect_early_signals(videos: list[dict]) -> list[dict]:
 
 
 def detect_niche_clusters(videos: list[dict]) -> list[dict]:
-    """Detect topics where 2+ distinct young channels (<=10k subs) break out within 7-14 days."""
-    groups: dict[tuple[str, str], dict[str, dict]] = defaultdict(dict)
+    """Detect topics where 2+ distinct young faceless channels (<=90d old, <=10k subs) break out in the SAME format within 7-14 days."""
+    groups: dict[tuple[str, str, str], dict[str, dict]] = defaultdict(dict)
     for v in videos:
         dur = int(v.get("duration") or 0)
         age = v.get("age_days")
+        ch_age = v.get("channel_age_days")
         subs = int(v.get("channel_subs") or 0)
         vpd = float(v.get("views_per_day") or 0)
         lang = str(v.get("language") or "")
@@ -94,17 +123,22 @@ def detect_niche_clusters(videos: list[dict]) -> list[dict]:
         cat = str(v.get("category") or "Micro-Niches")
         if not cid or lang != "English" or cat == "AI Drama" or dur < 480 or age is None or not (0 <= int(age) <= 14):
             continue
+        if ch_age is None or not (0 <= int(ch_age) <= 90):
+            continue
         if not (0 < subs <= 10000) or vpd < 1000:
             continue
+        if not _is_faceless_candidate(v):
+            continue
+        fmt_tag = _detect_format_tag(v.get("title") or "")
         for phrase in _topic_phrases(v.get("title") or ""):
-            key = (cat, phrase)
+            key = (cat, fmt_tag, phrase)
             cur = groups[key].get(cid)
             if cur is None or vpd > float(cur.get("views_per_day") or 0):
                 groups[key][cid] = v
 
     clusters: list[dict] = []
     seen_video_sets: set[tuple[str, ...]] = set()
-    for (cat, phrase), by_ch in sorted(groups.items(), key=lambda kv: (-len(kv[1]), -sum(float(x.get("views_per_day") or 0) for x in kv[1].values()))):
+    for (cat, fmt_tag, phrase), by_ch in sorted(groups.items(), key=lambda kv: (-len(kv[1]), -sum(float(x.get("views_per_day") or 0) for x in kv[1].values()))):
         if len(by_ch) < 2:
             continue
         vids = sorted(by_ch.values(), key=lambda x: float(x.get("views_per_day") or 0), reverse=True)
@@ -115,6 +149,7 @@ def detect_niche_clusters(videos: list[dict]) -> list[dict]:
         clusters.append({
             "label": "NEW NICHE CLUSTER",
             "category": cat,
+            "format_tag": fmt_tag,
             "phrase": phrase,
             "channel_count": len(by_ch),
             "avg_views_per_day": round(sum(float(x.get("views_per_day") or 0) for x in vids) / len(vids)),
@@ -124,6 +159,7 @@ def detect_niche_clusters(videos: list[dict]) -> list[dict]:
                     "video_id": x.get("id"),
                     "title": x.get("title") or "",
                     "channel_name": x.get("channel_name") or "",
+                    "channel_age_days": int(x.get("channel_age_days") or 0),
                     "subs": int(x.get("channel_subs") or 0),
                     "age_days": int(x.get("age_days") or 0),
                     "views_per_day": round(float(x.get("views_per_day") or 0)),

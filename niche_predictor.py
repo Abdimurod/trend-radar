@@ -648,7 +648,15 @@ def main() -> int:
                     lab["attempt"] = wave["date"]
                 except Exception as err:
                     print("Concept scan unavailable", type(err).__name__, str(err)[:120])
-                    lab = dict(lab, stale=True)
+                    lab = {
+                        "attempt": wave.get("date"),
+                        "date": lab.get("date", ""),
+                        "stale": True,
+                        "status": "unavailable",
+                        "error": f"{type(err).__name__}: {str(err)[:120]}",
+                        "ideas": [],
+                        "previous_ideas_count": len(lab.get("ideas") or []),
+                    }
             wave["concepts"] = lab
             try:
                 import trends_budget, analyzer

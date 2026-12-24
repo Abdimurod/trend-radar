@@ -403,7 +403,7 @@ def _generate_query_rows(key: str, prompt: str, temperature: float) -> list:
             "responseSchema": {"type": "ARRAY", "items": {"type": "ARRAY",
                 "minItems": 5, "maxItems": 5, "items": {"type": "STRING"}}}},
     }).encode("utf-8")
-    for model in ("gemini-2.5-flash-lite", "gemini-2.5-flash", "gemini-flash-lite-latest"):
+    for model in ("gemini-flash-lite-latest", "gemini-3.5-flash-lite"):
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
         req = urllib.request.Request(url, data=payload, headers={
             "Content-Type": "application/json", "x-goog-api-key": key}, method="POST")
@@ -620,7 +620,7 @@ def ai_audit_faceless_channel(item: dict[str, Any], gemini_key: str | None) -> d
     ).encode("utf-8")
 
     last_err: Exception | None = None
-    for model_name in ("gemini-2.5-flash-lite", "gemini-2.5-flash", "gemini-flash-lite-latest"):
+    for model_name in ("gemini-flash-lite-latest", "gemini-3.5-flash-lite"):
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={gemini_key}"
         try:
             req = urllib.request.Request(
@@ -742,6 +742,16 @@ def main() -> int:
         help="Pick the next N queries from the rotating query bank and advance rotation_state.json (0 = disabled)",
     )
     parser.add_argument(
+        "--query-file",
+        default="",
+        help="Optional alternate query bank JSON path (e.g. fast_query_bank.json)",
+    )
+    parser.add_argument(
+        "--rotation-file",
+        default="",
+        help="Optional alternate rotation state JSON path (e.g. fast_rotation_state.json)",
+    )
+    parser.add_argument(
         "--live-niche-preset",
         action="store_true",
         help="Preset for newly opened small-channel breakouts (days=30, max-subs=10000, max-channel-age-days=180, min-views-per-sub=5.0, max-seed-views=700000, min-duration=1200, fresh-days=7, fresh-min-views=20000)",
@@ -758,7 +768,17 @@ def main() -> int:
         args.fresh_min_views = 20_000
     target_codes = {c.strip().lower() for c in args.langs.split(",") if c.strip()}
     target_cats = {c.strip().lower() for c in args.category.split(",") if c.strip()}
-    query_pool = load_query_pool()
+    q_path = Path(args.query_file) if args.query_file else QUERY_BANK_PATH
+    if not q_path.is_absolute():
+        q_path = CHANNELS_PATH.parent / q_path
+    rot_path = Path(args.rotation_file) if args.rotation_file else ROTATION_STATE_PATH
+    if not rot_path.is_absolute():
+        rot_path = CHANNELS_PATH.parent / rot_path
+    if args.query_file and q_path.exists():
+        raw_q = json.loads(q_path.read_text(encoding="utf-8-sig"))
+        query_pool = [tuple(str(x) for x in row) for row in raw_q if isinstance(row, list) and len(row) == 5]
+    else:
+        query_pool = load_query_pool()
     active_queries = [
         q for q in query_pool
         if q[0] in target_codes and (not target_cats or q[3].lower() in target_cats)
@@ -769,9 +789,9 @@ def main() -> int:
 
     if args.rotate > 0 and len(active_queries) > args.rotate:
         rot_state: dict[str, Any] = {}
-        if ROTATION_STATE_PATH.exists():
+        if rot_path.exists():
             try:
-                rot_state = json.loads(ROTATION_STATE_PATH.read_text(encoding="utf-8"))
+                rot_state = json.loads(rot_path.read_text(encoding="utf-8"))
             except Exception:
                 rot_state = {}
         start_offset = int(rot_state.get("offset", 0)) % len(active_queries)
@@ -780,7 +800,7 @@ def main() -> int:
             selected.append(active_queries[(start_offset + idx) % len(active_queries)])
         next_offset = (start_offset + len(selected)) % len(active_queries)
         runs = int(rot_state.get("runs", 0)) + 1
-        ROTATION_STATE_PATH.write_text(
+        rot_path.write_text(
             json.dumps(
                 {
                     "offset": next_offset,
@@ -797,16 +817,17 @@ def main() -> int:
         )
         active_queries = selected
 
-        # Autonomously explore 6 brand-new AI-invented faceless queries during rotating runs
-        gkey_early = load_gemini_key()
-        auto_new = ai_invent_new_queries(gkey_early, query_pool, count=6)
-        if auto_new:
-            filtered_new = [q for q in auto_new if q[0] in target_codes]
-            if filtered_new:
-                print(f"Autonomous AI Explorer: invented {len(filtered_new)} new faceless niche queries:")
-                for q in filtered_new:
-                    print(f"  + [{q[3]}] ({q[0]}) {q[4]}")
-                active_queries = active_queries + filtered_new
+        # Autonomously explore 6 brand-new AI-invented faceless queries during wide rotating runs only
+        if not args.query_file:
+            gkey_early = load_gemini_key()
+            auto_new = ai_invent_new_queries(gkey_early, query_pool, count=6)
+            if auto_new:
+                filtered_new = [q for q in auto_new if q[0] in target_codes]
+                if filtered_new:
+                    print(f"Autonomous AI Explorer: invented {len(filtered_new)} new faceless niche queries:")
+                    for q in filtered_new:
+                        print(f"  + [{q[3]}] ({q[0]}) {q[4]}")
+                    active_queries = active_queries + filtered_new
 
         # Snowball/chain queries from our hottest 8+ min breakout winners
         chain_new = ai_chain_queries_from_winners(gkey_early, count=6)

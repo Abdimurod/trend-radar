@@ -58,7 +58,7 @@ def main() -> int:
         # Disabled destructive `git pull --rebase --autostash` because conflicts silently stashed local UI/code files.
 
         run_hour = datetime.now().hour
-        # Fast lane (every ~4h on odd schedule hours: 1,5,9,13,17,21): 7-day English small-channel breakout hunt
+        # Fast lane (every ~4h on odd schedule hours: 1,5,9,13,17,21): dedicated 32-query bank + separate rotation file
         if run_hour in (1, 5, 9, 13, 17, 21):
             run_step(
                 "discover.py (fast-7d)",
@@ -67,8 +67,12 @@ def main() -> int:
                     str(BASE_DIR / "discover.py"),
                     "--langs",
                     "en",
+                    "--query-file",
+                    "fast_query_bank.json",
+                    "--rotation-file",
+                    "fast_rotation_state.json",
                     "--rotate",
-                    "20",
+                    "16",
                     "--days",
                     "7",
                     "--max-subs",
@@ -87,14 +91,14 @@ def main() -> int:
                 log_fh,
             )
 
-        # Wide lane (cycles full 637-query bank over ~24h)
+        # Wide lane (60 x 12 runs/day = 720 >= 637 queries => full bank covered every 24h)
         run_step(
             "discover.py",
             [
                 py_exe,
                 str(BASE_DIR / "discover.py"),
                 "--rotate",
-                "55",
+                "60",
                 "--days",
                 "30",
                 "--max-subs",
@@ -123,7 +127,7 @@ def main() -> int:
                 [
                     "git", "add",
                     "channels.json", "data.json", "monetization_cache.json",
-                    "rotation_state.json", "query_bank.json", "rejected_cache.json",
+                    "rotation_state.json", "fast_rotation_state.json", "query_bank.json", "fast_query_bank.json", "rejected_cache.json",
                     "baby_breakouts.json", "predicted_niches.json", "early_radar.json", "evergreen_data.json", "scan_report.json",
                 ],
                 log_fh,
