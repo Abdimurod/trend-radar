@@ -9280,5 +9280,125 @@
     "language": "Portuguese",
     "country": "BR",
     "enabled": true
+  },
+  {
+    "name": "Sideline Archive",
+    "handle": "@sideline.archive",
+    "channel_id": "UCDsZclg7o_3jYRdNU_BWd4Q",
+    "url": "https://www.youtube.com/@sideline.archive/videos",
+    "category": "Documentary / History",
+    "language": "English",
+    "country": "GB",
+    "enabled": true
+  },
+  {
+    "name": "時効後捜査室",
+    "handle": "@jikougo-sousa",
+    "channel_id": "UCAxil2aDHpq1WTUGTWxLgsw",
+    "url": "https://www.youtube.com/@jikougo-sousa/videos",
+    "category": "True Crime",
+    "language": "Japanese",
+    "country": "JP",
+    "enabled": true
+  },
+  {
+    "name": "謎の境界線",
+    "handle": "@謎の境界線",
+    "channel_id": "UCBQ2q4pWfD69uVSf9MFli1g",
+    "url": "https://www.youtube.com/@謎の境界線/videos",
+    "category": "Mystery / UFO",
+    "language": "Japanese",
+    "country": "JP",
+    "enabled": true
+  },
+  {
+    "name": "AI解析事件簿・解説",
+    "handle": "@aikaisekizikenbo",
+    "channel_id": "UC-bgbs4AC3trntd-QtCsLxA",
+    "url": "https://www.youtube.com/@aikaisekizikenbo/videos",
+    "category": "True Crime",
+    "language": "Japanese",
+    "country": "JP",
+    "enabled": true
+  },
+  {
+    "name": "あなたの知らないミステリー",
+    "handle": "@あなたの知らないミステリー",
+    "channel_id": "UChoLc2oJpJ-Cc7jiT-JAoFw",
+    "url": "https://www.youtube.com/@あなたの知らないミステリー/videos",
+    "category": "True Crime",
+    "language": "Japanese",
+    "country": "JP",
+    "enabled": true
+  },
+  {
+    "name": "レッドライン",
+    "handle": "@redline_jp",
+    "channel_id": "UCbH-UdR3rVO26PWiD5j5fLg",
+    "url": "https://www.youtube.com/@redline_jp/videos",
+    "category": "True Crime",
+    "language": "Japanese",
+    "country": "JP",
+    "enabled": true
+  },
+  {
+    "name": "AI再捜査【実験検証】",
+    "handle": "@aisaisousa",
+    "channel_id": "UCLFrGquIrL2OD7jpuMbtxeg",
+    "url": "https://www.youtube.com/@aisaisousa/videos",
+    "category": "True Crime",
+    "language": "Japanese",
+    "country": "JP",
+    "enabled": true
+  },
+  {
+    "name": "AI現場検証",
+    "handle": "@ai現場検証",
+    "channel_id": "UCFX90w8unN1QbGP8sMCxWoQ",
+    "url": "https://www.youtube.com/@ai現場検証/videos",
+    "category": "True Crime",
+    "language": "Japanese",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "마지막 페이지",
+    "handle": "@majimakpage",
+    "channel_id": "UCXezBpWAQjDRztObrr_fn8Q",
+    "url": "https://www.youtube.com/@majimakpage/videos",
+    "category": "Mystery / UFO",
+    "language": "Korean",
+    "country": "KR",
+    "enabled": true
+  },
+  {
+    "name": "CODIGO MENTAL",
+    "handle": "@codigomentaldh",
+    "channel_id": "UCorlaVV4SHAqho2qRZYh9ww",
+    "url": "https://www.youtube.com/@codigomentaldh/videos",
+    "category": "Psychology & Behavior",
+    "language": "Spanish",
+    "country": "MX",
+    "enabled": true
+  },
+  {
+    "name": "Científicos Condenados",
+    "handle": "@cesarcurioso",
+    "channel_id": "UChOmkKUzgxv0TfU5F3PQxBw",
+    "url": "https://www.youtube.com/@cesarcurioso/videos",
+    "category": "Science & Space",
+    "language": "Spanish",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Historia de la Tierra",
+    "handle": "@lahistoriadelatierraespanol",
+    "channel_id": "UC6TfiYzK_mhHQMl686WFiig",
+    "url": "https://www.youtube.com/@lahistoriadelatierraespanol/videos",
+    "category": "Documentary / History",
+    "language": "Spanish",
+    "country": "ES",
+    "enabled": true
   }
 ]
