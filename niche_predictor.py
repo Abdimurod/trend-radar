@@ -345,13 +345,14 @@ def main() -> int:
                     st["total_views"] += views
                     if outlier > st["max_outlier"]:
                         st["max_outlier"] = outlier
-                    if len(st["examples"]) < 3:
+                    vid = v.get("id")
+                    if vid and all(ex.get("video_id") != vid for ex in st["examples"]):
                         st["examples"].append({
                             "title": title,
                             "views": views,
                             "outlier": round(outlier, 1),
                             "channel": v.get("channel_name") or "",
-                            "video_id": v.get("id"),
+                            "video_id": vid,
                         })
 
     # Also feed baby_breakouts into pattern stats (double weight because they are brand-new channels)
@@ -367,13 +368,14 @@ def main() -> int:
                 st["total_views"] += views
                 if vps > st["max_outlier"]:
                     st["max_outlier"] = vps
-                if len(st["examples"]) < 3:
+                vid = (b.get("top_video_url") or "").split("v=")[-1]
+                if vid and all(ex.get("video_id") != vid for ex in st["examples"]):
                     st["examples"].append({
                         "title": b.get("top_video_title"),
                         "views": views,
                         "outlier": round(vps, 1),
                         "channel": b.get("channel_name"),
-                        "video_id": (b.get("top_video_url") or "").split("v=")[-1],
+                        "video_id": vid,
                     })
 
     old_channel_breakouts.sort(key=lambda x: (x["outlier"], x["views"]), reverse=True)
@@ -389,12 +391,18 @@ def main() -> int:
     ] + [(b.get("top_video_title") or "").lower() for b in baby_channels]
 
     predictions = []
+    used_proof_ids: set[str] = set()
+    generic_proof_words = STOP | {"documentary", "explained", "story", "stories", "people", "life", "world", "daily", "forgotten", "history"}
     for pat in FORMAT_PATTERNS:
         st = pattern_stats[pat["id"]]
         vol_pts = min(24, int(round(math.log1p(st["count"]) * 6.2)))
         out_pts = min(16, int(round(math.log1p(st["max_outlier"]) * 3.8)))
         for item in pat["next_niches"]:
             q_terms = [w for w in re.findall(r"[a-z]{4,}", item["search_query"].lower()) if w not in STOP]
+            match_terms = set(
+                w for w in re.findall(r"[a-z]{4,}", (item["niche"] + " " + item["search_query"]).lower())
+                if w not in generic_proof_words
+            )
             sub_hits = sum(
                 1 for tl in recent_en_titles
                 if sum(1 for w in q_terms if w in tl) >= 2
@@ -402,6 +410,19 @@ def main() -> int:
             sub_pts = min(12, int(round(math.log1p(sub_hits) * 3.5)))
             c_pts = comp_bonus.get(item.get("competition", "MEDIUM"), 0)
             signal_score = max(42, min(96, 34 + vol_pts + out_pts + sub_pts + c_pts))
+            scored_proofs = []
+            for ex in st["examples"]:
+                vid = ex.get("video_id") or ""
+                if not vid or vid in used_proof_ids:
+                    continue
+                ex_tl = (ex.get("title") or "").lower()
+                hits = sum(1 for w in match_terms if re.search(rf"\b{re.escape(w)}", ex_tl))
+                if hits >= 1:
+                    scored_proofs.append((hits, float(ex.get("outlier") or 0), int(ex.get("views") or 0), ex))
+            scored_proofs.sort(key=lambda t: (t[0], t[1], t[2]), reverse=True)
+            chosen_proofs = [t[3] for t in scored_proofs[:2]]
+            for ex in chosen_proofs:
+                used_proof_ids.add(ex["video_id"])
             predictions.append({
                 "niche": item["niche"],
                 "parent_format": pat["name"],
@@ -414,7 +435,7 @@ def main() -> int:
                 "why_now": item["why_now"],
                 "search_query": item["search_query"],
                 "ideas": item["ideas"],
-                "proof_examples": st["examples"][:2],
+                "proof_examples": chosen_proofs,
             })
 
     predictions.sort(key=lambda x: (x["signal_score"], x["live_signals_90d"], x["sub_niche_matches"]), reverse=True)

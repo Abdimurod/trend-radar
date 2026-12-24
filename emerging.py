@@ -152,24 +152,81 @@ def run(data):
         if len(picked)==3: break
     return dict(date=str(end),rows=picked,totals=totals)
 
+def _count_window(data, aliases, end_date, window_days=7):
+    """Count unique English non-AI-Drama long-form channels matching aliases in [end_date - window_days, end_date - 1]."""
+    pool = [
+        v for v in data['videos']
+        if v.get('language') == 'English'
+        and v.get('category') != 'AI Drama'
+        and ((v.get('duration') or 0) >= 480)
+        and v.get('channel_id')
+        and v.get('published_at')
+        and 1 <= (end_date - day(v['published_at'])).days <= window_days
+    ]
+    count = len({
+        v['channel_id'] for v in pool
+        if any(' ' + q + ' ' in ' ' + ' '.join(words(v['title'])) + ' ' for q in aliases)
+    })
+    return count, len(pool)
+
+
 def update(data,previous,live=None):
-    """Freeze daily forecasts. Measure subsequent weekly creator breadth."""
+    """Freeze daily forecasts. Measure subsequent weekly creator breadth on a matched 7-day window."""
     end=day(data['generated_at'])
     if previous.get('date','')>=str(end): return previous
     current=live if live is not None else run(data)
-    history=previous.get('history',[])
+    history=list(previous.get('history',[]))
+    prev_date_str=previous.get('date','')
+    prev_end=day(prev_date_str+'T00:00:00Z') if prev_date_str else end
     for r in previous.get('rows',[]):
-        history.append(dict(date=previous['date'],query=r['query'],aliases=r.get('aliases',[r['query']]),baseline=r['current'],results={}))
+        aliases=r.get('aliases',[r['query']])
+        base_7d,base_pool=_count_window(data,aliases,prev_end,window_days=7)
+        history.append(dict(
+            date=prev_date_str,
+            query=r['query'],
+            aliases=aliases,
+            baseline=r['current'],
+            baseline_7d=base_7d,
+            baseline_pool_7d=base_pool,
+            window_days=7,
+            comparison_basis='same_7d_window',
+            results={},
+            deltas={},
+            growth_confirmed=False,
+        ))
     history=[h for h in history if (end-day(h['date']+'T00:00:00Z')).days<=60]
+    confirmed_count=0
+    pending_count=0
     for h in history:
+        aliases=h.get('aliases',[h['query']])
+        h.setdefault('results',{})
+        h.setdefault('deltas',{})
+        if 'baseline_7d' not in h:
+            h['comparison_basis']='legacy_14d_baseline'
         for step in (7,14,30):
             due=day(h['date']+'T00:00:00Z')+timedelta(days=step)
-            if due>end or str(step) in h['results']: continue
-            pool=[v for v in data['videos'] if v.get('language')=='English' and ((v.get('duration') or 0)>=480) and v.get('published_at') and 1<=(due-day(v['published_at'])).days<=7]
-            if len(pool)<25:continue
-            count=len({v['channel_id'] for v in pool if any(' '+q+' ' in ' '+' '.join(words(v['title']))+' ' for q in h.get('aliases',[h['query']]))})
-            h['results'][str(step)]=count
+            if due>end:
+                continue
+            if str(step) not in h['results']:
+                count,pool_size=_count_window(data,aliases,due,window_days=7)
+                if pool_size<25:
+                    continue
+                h['results'][str(step)]=count
+            if h.get('comparison_basis')=='same_7d_window' and h.get('baseline_7d') is not None:
+                h['deltas'][str(step)]=h['results'][str(step)]-h['baseline_7d']
+        same_basis=h.get('comparison_basis')=='same_7d_window' and (h.get('baseline_7d') or 0)>=1
+        h['growth_confirmed']=bool(same_basis and any(d>0 for d in h.get('deltas',{}).values()))
+        if h['growth_confirmed']:
+            confirmed_count+=1
+        elif not h.get('results'):
+            pending_count+=1
     current['history']=history
+    current['growth_summary']=dict(
+        comparison_window_days=7,
+        confirmed_growth_count=confirmed_count,
+        pending_count=pending_count,
+        total_tracked=len(history),
+    )
     return current
 
 
