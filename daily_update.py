@@ -13,7 +13,7 @@ LOGS_DIR = BASE_DIR / "logs"
 LOG_PATH = LOGS_DIR / "daily_update.log"
 
 HUNT_CATEGORIES = (
-    "Micro-Niches,Finance & Business,True Crime,Disasters,AI Drama,AI Sci-Fi & Fantasy,"
+    "Micro-Niches,Finance & Business,True Crime,Disasters & Survival,AI Drama,AI Sci-Fi & Fantasy,"
     "Science & Space,Psychology & Behavior,Object & Brand Histories,Military & Geopolitics"
 )
 
@@ -55,8 +55,39 @@ def main() -> int:
     py_exe = resolve_python()
     with open(LOG_PATH, "a", encoding="utf-8") as log_fh:
         log_fh.write(f"\n=== Trend Radar Daily Update {datetime.now().isoformat(timespec='seconds')} ===\n")
-        run_step("git pull", ["git", "pull", "--rebase", "--autostash", "origin", "main"], log_fh)
+        # Disabled destructive `git pull --rebase --autostash` because conflicts silently stashed local UI/code files.
 
+        run_hour = datetime.now().hour
+        # Fast lane (every ~4h on odd schedule hours: 1,5,9,13,17,21): 7-day English small-channel breakout hunt
+        if run_hour in (1, 5, 9, 13, 17, 21):
+            run_step(
+                "discover.py (fast-7d)",
+                [
+                    py_exe,
+                    str(BASE_DIR / "discover.py"),
+                    "--langs",
+                    "en",
+                    "--rotate",
+                    "20",
+                    "--days",
+                    "7",
+                    "--max-subs",
+                    "5000",
+                    "--min-views-per-sub",
+                    "5.0",
+                    "--max-seed-views",
+                    "1000000",
+                    "--min-duration",
+                    "480",
+                    "--fresh-days",
+                    "7",
+                    "--fresh-min-views",
+                    "15000",
+                ],
+                log_fh,
+            )
+
+        # Wide lane (cycles full 637-query bank over ~24h)
         run_step(
             "discover.py",
             [
@@ -93,7 +124,7 @@ def main() -> int:
                     "git", "add",
                     "channels.json", "data.json", "monetization_cache.json",
                     "rotation_state.json", "query_bank.json", "rejected_cache.json",
-                    "baby_breakouts.json", "predicted_niches.json", "evergreen_data.json", "scan_report.json",
+                    "baby_breakouts.json", "predicted_niches.json", "early_radar.json", "evergreen_data.json", "scan_report.json",
                 ],
                 log_fh,
             )

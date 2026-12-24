@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""NichePulse 24/7 Telegram Signal Alerts.
+r"""NichePulse 24/7 Telegram Signal Alerts.
 
 Sends instant, zero-duplicate Telegram alerts when NichePulse detects:
+  - EARLY Breakout videos (<=7d old, <=5,000 subs, >=3,000 views/day, 8+ min, faceless)
+  - NEW NICHE CLUSTER (2+ distinct young channels hitting the same topic within 7-14 days)
   - Brand-new Baby Breakout channels (<=35d old, 8+ min, 50K+ views)
   - High-confidence Pivot Breakouts (sniper_score >= 90, 10x+ outlier, Monetized)
 
@@ -14,12 +16,123 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import urllib.parse
 import urllib.request
+from collections import defaultdict
+from datetime import datetime
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
 SENT_PATH = BASE / "alerts_sent.json"
+EARLY_OUT_PATH = BASE / "early_radar.json"
+
+CLUSTER_STOPWORDS = {
+    "the", "and", "for", "with", "from", "into", "that", "this", "your", "have",
+    "has", "are", "was", "were", "what", "when", "where", "why", "how", "who",
+    "about", "after", "before", "over", "under", "never", "every", "most", "more",
+    "full", "documentary", "explained", "story", "stories", "history", "video",
+    "real", "true", "truth", "life", "people", "world", "years", "year", "days",
+    "day", "part", "episode", "inside", "happened", "nobody", "reason", "collapsed",
+    "not", "her", "his", "him", "she", "own", "old", "new", "man", "woman", "girl",
+    "boy", "they", "their", "them", "our", "out", "but", "just", "one", "two", "got",
+    "did", "will", "can", "all", "get", "make", "made", "only", "even", "ever",
+    "back", "still", "like", "know", "knowing", "found", "turns", "watch", "until",
+}
+
+
+def _topic_phrases(title: str) -> list[str]:
+    words = [w for w in re.findall(r"[a-z]{3,}", (title or "").lower()) if w not in CLUSTER_STOPWORDS]
+    phrases: list[str] = []
+    for a, b in zip(words, words[1:]):
+        if a != b:
+            phrases.append(f"{a} {b}")
+    return list(dict.fromkeys(phrases))
+
+
+def detect_early_signals(videos: list[dict]) -> list[dict]:
+    """Detect <=7d old, <=5,000 sub, >=3,000 views/day, 8+ min English faceless videos."""
+    signals: list[dict] = []
+    for v in videos:
+        dur = int(v.get("duration") or 0)
+        age = v.get("age_days")
+        subs = int(v.get("channel_subs") or 0)
+        vpd = float(v.get("views_per_day") or 0)
+        lang = str(v.get("language") or "")
+        if lang != "English" or dur < 480 or age is None or not (0 <= int(age) <= 7):
+            continue
+        if not (0 < subs <= 5000) or vpd < 3000:
+            continue
+        signals.append({
+            "video_id": v.get("id"),
+            "title": v.get("title") or "",
+            "url": v.get("url") or f"https://www.youtube.com/watch?v={v.get('id')}",
+            "channel_id": v.get("channel_id") or "",
+            "channel_name": v.get("channel_name") or "",
+            "category": v.get("category") or "",
+            "subs": subs,
+            "age_days": int(age),
+            "duration_min": round(dur / 60.0, 1),
+            "views": int(v.get("view_count") or 0),
+            "views_per_day": round(vpd),
+            "multiplier": round(float(v.get("multiplier_8m") or v.get("multiplier") or 0), 2),
+        })
+    signals.sort(key=lambda x: (x["views_per_day"], -x["subs"]), reverse=True)
+    return signals
+
+
+def detect_niche_clusters(videos: list[dict]) -> list[dict]:
+    """Detect topics where 2+ distinct young channels (<=10k subs) break out within 7-14 days."""
+    groups: dict[tuple[str, str], dict[str, dict]] = defaultdict(dict)
+    for v in videos:
+        dur = int(v.get("duration") or 0)
+        age = v.get("age_days")
+        subs = int(v.get("channel_subs") or 0)
+        vpd = float(v.get("views_per_day") or 0)
+        lang = str(v.get("language") or "")
+        cid = str(v.get("channel_id") or "")
+        cat = str(v.get("category") or "Micro-Niches")
+        if not cid or lang != "English" or cat == "AI Drama" or dur < 480 or age is None or not (0 <= int(age) <= 14):
+            continue
+        if not (0 < subs <= 10000) or vpd < 1000:
+            continue
+        for phrase in _topic_phrases(v.get("title") or ""):
+            key = (cat, phrase)
+            cur = groups[key].get(cid)
+            if cur is None or vpd > float(cur.get("views_per_day") or 0):
+                groups[key][cid] = v
+
+    clusters: list[dict] = []
+    seen_video_sets: set[tuple[str, ...]] = set()
+    for (cat, phrase), by_ch in sorted(groups.items(), key=lambda kv: (-len(kv[1]), -sum(float(x.get("views_per_day") or 0) for x in kv[1].values()))):
+        if len(by_ch) < 2:
+            continue
+        vids = sorted(by_ch.values(), key=lambda x: float(x.get("views_per_day") or 0), reverse=True)
+        vid_sig = tuple(sorted(str(x.get("id") or "") for x in vids))
+        if vid_sig in seen_video_sets:
+            continue
+        seen_video_sets.add(vid_sig)
+        clusters.append({
+            "label": "NEW NICHE CLUSTER",
+            "category": cat,
+            "phrase": phrase,
+            "channel_count": len(by_ch),
+            "avg_views_per_day": round(sum(float(x.get("views_per_day") or 0) for x in vids) / len(vids)),
+            "channels": [x.get("channel_name") or "" for x in vids[:5]],
+            "examples": [
+                {
+                    "video_id": x.get("id"),
+                    "title": x.get("title") or "",
+                    "channel_name": x.get("channel_name") or "",
+                    "subs": int(x.get("channel_subs") or 0),
+                    "age_days": int(x.get("age_days") or 0),
+                    "views_per_day": round(float(x.get("views_per_day") or 0)),
+                    "url": x.get("url") or f"https://www.youtube.com/watch?v={x.get('id')}",
+                }
+                for x in vids[:3]
+            ],
+        })
+    return clusters[:20]
 
 
 def load_tg_config() -> tuple[str, str]:
@@ -71,6 +184,52 @@ def main() -> int:
             sent = set()
 
     new_alerts: list[tuple[str, str]] = []
+
+    data_p = BASE / "data.json"
+    if data_p.exists():
+        djson = json.loads(data_p.read_text(encoding="utf-8"))
+        videos = djson.get("videos", [])
+        early_signals = detect_early_signals(videos)
+        clusters = detect_niche_clusters(videos)
+        EARLY_OUT_PATH.write_text(
+            json.dumps(
+                {
+                    "updated_at": datetime.now().isoformat(timespec="seconds"),
+                    "early_count": len(early_signals),
+                    "cluster_count": len(clusters),
+                    "early_signals": early_signals[:30],
+                    "niche_clusters": clusters,
+                },
+                indent=2,
+                ensure_ascii=False,
+            ),
+            encoding="utf-8",
+        )
+        for e in early_signals[:5]:
+            key = f"early:{e.get('video_id')}"
+            if key in sent:
+                continue
+            msg = (
+                f"⚡ <b>EARLY ({e.get('age_days')}d · {e.get('subs'):,} subs)</b>\n"
+                f"<b>{e.get('channel_name')}</b> · {e.get('category')}\n"
+                f"🔥 <b>{e.get('views_per_day'):,} views/day</b> ({e.get('views'):,} total · {e.get('duration_min')}m)\n"
+                f"🎬 {e.get('title')}\n"
+                f"🔗 {e.get('url')}"
+            )
+            new_alerts.append((key, msg))
+        for c in clusters[:3]:
+            key = f"cluster:{c.get('category')}:{c.get('phrase')}"
+            if key in sent:
+                continue
+            ch_list = ", ".join(c.get("channels", [])[:3])
+            ex_url = (c.get("examples") or [{}])[0].get("url", "")
+            msg = (
+                f"🧩 <b>NEW NICHE CLUSTER ({c.get('channel_count')} channels · {c.get('category')})</b>\n"
+                f"Topic: <b>{c.get('phrase')}</b> · avg <b>{c.get('avg_views_per_day'):,} views/day</b>\n"
+                f"Channels: {ch_list}\n"
+                f"🔗 {ex_url}"
+            )
+            new_alerts.append((key, msg))
 
     baby_p = BASE / "baby_breakouts.json"
     if baby_p.exists():
