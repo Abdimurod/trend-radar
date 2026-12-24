@@ -12,21 +12,21 @@ Outputs: predicted_niches.json
 from __future__ import annotations
 
 import json
+import math
 import re
+import urllib.request
 from collections import Counter, defaultdict
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+import reliability
 
 BASE = Path(__file__).resolve().parent
 
 BLOCK_TITLE_WORDS = (
     "billionaire", "waitress", "beggar", "ceo ", "bride", "husband", "wife",
     "mother-in-law", "kicked out", "bodycam", "arrested", "police chase",
-    "nfl", "nba", "fifa", "ufc", "minecraft", "roblox", "fortnite", "gta",
     "live stream", "podcast", "reaction", "trailer", "official video",
-    "full movie", "short film", "sci-fi film", "executes", "killer", "murder",
-    "murdered", "killed her", "killed his", "deadly trap", "attacks lion",
-    "vs ", " versus ", "fight for survival", "episode ", "season ",
+    "full movie", "short film", "sci-fi film",
     "crush", "on your lap", "bus ride", "girlfriend", "boyfriend",
 )
 
@@ -40,7 +40,7 @@ def detect_format_tag(title: str) -> str:
         return "What-If / Simulation"
     if re.search(r"\b(history|ancient|medieval|empire|century|forgotten|rise and fall|full story)\b", tl):
         return "Deep Story / History"
-    if re.search(r"\b(psychology|brain|mind|habit|dark side|hidden truth|why )\b", tl):
+    if re.search(r"\b(psychology|brain|mind|habit|dark side|hidden truth)\b", tl):
         return "Psychology / Explainer"
     return "Long-Form Explainer"
 
@@ -79,7 +79,8 @@ FORMAT_PATTERNS = [
     {
         "id": "forensic_collapse",
         "name": "Forensic Collapse & Engineering Failure",
-        "regex": r"\b(collapsed|destroyed|disaster|sank|failed|bankrupt|downfall|worst mistake|engineering|fatal flaw|tragedy)\b",
+        "regex": r"\b(collapse|collapsed|destroyed|sank|failed|bankrupt|bankruptcy|downfall|worst mistake|engineering|fatal flaw|company|brand|airline|factory|bridge|dam|tunnel|megaproject|cargo ship)\b",
+        "exclude_regex": r"\b(earthquake|yellowstone|san andreas|volcano|tsunami|hurricane|tornado|wildfire|flood|mass|ghost|haunted|paranormal|demon|curse|possession|horror|people collapsed)\b",
         "next_niches": [
             {
                 "niche": "Forgotten Megaprojects & Industrial Collapses",
@@ -239,6 +240,8 @@ def main() -> int:
         return {w for w in re.findall(r"[a-z]{4,}", (t or "").lower()) if w not in STOP}
 
     for cid, cvids in by_channel.items():
+        if cvids and cvids[0].get("category") in ("AI Drama", "Bodycam"):
+            continue
         recent = [
             v for v in cvids
             if (v.get("age_days") is not None and v.get("age_days") <= 45)
@@ -336,7 +339,7 @@ def main() -> int:
         if age_days is not None and age_days <= 90 and outlier >= 3.0:
             tl = title.lower()
             for pat in FORMAT_PATTERNS:
-                if re.search(pat["regex"], tl):
+                if re.search(pat["regex"], tl) and not (pat.get("exclude_regex") and re.search(pat["exclude_regex"], tl)):
                     st = pattern_stats[pat["id"]]
                     st["count"] += 1
                     st["total_views"] += views
@@ -358,7 +361,7 @@ def main() -> int:
         views = int(b.get("top_video_views") or 0)
         vps = views / subs
         for pat in FORMAT_PATTERNS:
-            if re.search(pat["regex"], tl):
+            if re.search(pat["regex"], tl) and not (pat.get("exclude_regex") and re.search(pat["exclude_regex"], tl)):
                 st = pattern_stats[pat["id"]]
                 st["count"] += 2
                 st["total_views"] += views
@@ -375,17 +378,36 @@ def main() -> int:
 
     old_channel_breakouts.sort(key=lambda x: (x["outlier"], x["views"]), reverse=True)
 
-    # Build Predicted Next-Wave Niches ranked by live signal strength
+    # Build Predicted Next-Wave Niches ranked by live signal strength (differentiated per sub-niche)
+    comp_bonus = {"VERY LOW": 12, "LOW": 8, "LOW-MED": 4, "MEDIUM": 0}
+    recent_en_titles = [
+        (v.get("title") or "").lower()
+        for v in videos
+        if (v.get("language") or "English") == "English"
+        and (v.get("age_days") is not None and v.get("age_days") <= 90)
+        and (v.get("duration") or 0) >= 480
+    ] + [(b.get("top_video_title") or "").lower() for b in baby_channels]
+
     predictions = []
     for pat in FORMAT_PATTERNS:
         st = pattern_stats[pat["id"]]
-        signal_score = min(99, 45 + st["count"] * 3 + int(min(st["max_outlier"], 50) * 0.5))
+        vol_pts = min(24, int(round(math.log1p(st["count"]) * 6.2)))
+        out_pts = min(16, int(round(math.log1p(st["max_outlier"]) * 3.8)))
         for item in pat["next_niches"]:
+            q_terms = [w for w in re.findall(r"[a-z]{4,}", item["search_query"].lower()) if w not in STOP]
+            sub_hits = sum(
+                1 for tl in recent_en_titles
+                if sum(1 for w in q_terms if w in tl) >= 2
+            )
+            sub_pts = min(12, int(round(math.log1p(sub_hits) * 3.5)))
+            c_pts = comp_bonus.get(item.get("competition", "MEDIUM"), 0)
+            signal_score = max(42, min(96, 34 + vol_pts + out_pts + sub_pts + c_pts))
             predictions.append({
                 "niche": item["niche"],
                 "parent_format": pat["name"],
                 "signal_score": signal_score,
                 "live_signals_90d": st["count"],
+                "sub_niche_matches": sub_hits,
                 "max_outlier_seen": round(st["max_outlier"], 1),
                 "competition": item["competition"],
                 "format_dna": item["format_dna"],
@@ -395,32 +417,121 @@ def main() -> int:
                 "proof_examples": st["examples"][:2],
             })
 
-    predictions.sort(key=lambda x: (x["signal_score"], x["live_signals_90d"]), reverse=True)
+    predictions.sort(key=lambda x: (x["signal_score"], x["live_signals_90d"], x["sub_niche_matches"]), reverse=True)
+
+    # Smart batch niche-query extractor (Gemini 2.5 Flash Lite with clean rule fallback)
+    def extract_clean_niche_queries(raw_items: list[dict]) -> list[dict]:
+        if not raw_items:
+            return []
+        ai_map: dict[int, str] = {}
+        try:
+            import discover
+            gkey = discover.load_gemini_key()
+            if gkey:
+                payload = [{"i": idx, "title": it["sample_title"], "format": it["format"]} for idx, it in enumerate(raw_items)]
+                prompt = (
+                    "Convert each YouTube video title into a clean, searchable 2 to 4 word English YouTube FACELESS NICHE query "
+                    "across ANY faceless genre (e.g. 'minecraft 100 days civilization', 'roblox horror lore explained', 'sports comeback breakdown', "
+                    "'3d animation how it works', 'engineering disaster explained', 'ancient history documentary', 'iceberg mystery explained', "
+                    "'corporate downfall explained', 'car engineering breakdown', 'gaming lore documentary'). "
+                    "NEVER copy random fragments from a single title. "
+                    "Return empty string '' ONLY if it is a clickbait soap-opera drama, vlog, podcast, or non-repeatable one-off clip. "
+                    "Return JSON object: {\"items\": [{\"i\": 0, \"query\": \"...\"}]}.\nInput: " + json.dumps(payload)
+                )
+                body = json.dumps({
+                    "contents": [{"parts": [{"text": prompt}]}],
+                    "generationConfig": {"responseMimeType": "application/json", "temperature": 0.1},
+                }).encode("utf-8")
+                for model in ("gemini-flash-lite-latest", "gemini-3.5-flash-lite"):
+                    try:
+                        req = urllib.request.Request(
+                            f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                            data=body,
+                            headers={"Content-Type": "application/json", "x-goog-api-key": gkey},
+                        )
+                        with urllib.request.urlopen(req, timeout=30) as resp:
+                            ans = json.loads(resp.read().decode("utf-8"))
+                        txt = ans["candidates"][0]["content"]["parts"][-1]["text"]
+                        parsed = json.loads(txt)
+                        for row in parsed.get("items", []):
+                            idx = int(row.get("i", -1))
+                            q = re.sub(r"[^a-zA-Z0-9\s\-]", " ", str(row.get("query") or "")).strip()
+                            q = " ".join(q.split()[:4]).lower()
+                            if 0 <= idx < len(raw_items) and 2 <= len(q.split()) <= 4 and not is_blocked(q):
+                                ai_map[idx] = q
+                        if ai_map:
+                            break
+                    except Exception:
+                        continue
+        except Exception:
+            pass
+
+        # Deterministic fallback map from format tags (never 3-word title garbage)
+        fmt_fallback = {
+            "Code / 3D Sim": "3d simulation explained",
+            "Levels / Data Viz": "levels explained animation",
+            "AI Cinematic": "ancient daily life documentary",
+            "Map / Explainer": "geopolitics map documentary",
+            "Forensic / Collapse": "engineering disaster documentary",
+            "What-If / Simulation": "what if science simulation",
+            "Collapse / Failure": "company collapse documentary",
+            "Deep Story / History": "forgotten history documentary",
+            "Psychology / Explainer": "human psychology explained",
+        }
+        cleaned = []
+        seen_q = set()
+        for idx, it in enumerate(raw_items):
+            q = ai_map.get(idx)
+            if q is None and not ai_map:
+                q = fmt_fallback.get(it.get("format", ""), "")
+            if not q or q in seen_q:
+                continue
+            seen_q.add(q)
+            row = dict(it)
+            row["query"] = q
+            cleaned.append(row)
+        return cleaned
 
     # Auto-verify top emerging Baby & Pivot topics with STRICT enterability gates (live 50-video YouTube audit)
     verified_recs = []
     try:
         import analyzer
-        cand_topics = []
-        seen_q = set()
+        raw_candidates = []
         for b in baby_channels[:10]:
             t = (b.get("top_video_title") or "").strip()
             if is_blocked(t):
                 continue
-            words = [w for w in re.findall(r"[A-Za-z]{4,}", t) if w.lower() not in STOP][:3]
-            q = " ".join(words)
-            if len(words) >= 2 and q.lower() not in seen_q:
-                seen_q.add(q.lower())
-                cand_topics.append({"query": q, "source": f"Baby ({b.get('age_days')}d): {b.get('channel_name')}", "sample_title": t, "sample_url": b.get("top_video_url"), "format": b.get("format_signal") or "Faceless Long-Form"})
+            raw_candidates.append({
+                "source": f"Baby ({b.get('age_days')}d): {b.get('channel_name')}",
+                "sample_title": t,
+                "sample_url": b.get("top_video_url"),
+                "format": b.get("format_signal") or "Faceless Long-Form",
+            })
         for p in pivot_breakouts[:8]:
             t = (p.get("title") or "").strip()
             if is_blocked(t):
                 continue
-            words = [w for w in re.findall(r"[A-Za-z]{4,}", t) if w.lower() not in STOP][:3]
-            q = " ".join(words)
-            if len(words) >= 2 and q.lower() not in seen_q:
-                seen_q.add(q.lower())
-                cand_topics.append({"query": q, "source": f"Pivot ({p.get('outlier')}x): {p.get('channel_name')}", "sample_title": t, "sample_url": p.get("url"), "format": p.get("format_tag") or "Long-Form"})
+            raw_candidates.append({
+                "source": f"Pivot ({p.get('outlier')}x): {p.get('channel_name')}",
+                "sample_title": t,
+                "sample_url": p.get("url"),
+                "format": p.get("format_tag") or "Long-Form",
+            })
+
+        cand_topics = extract_clean_niche_queries(raw_candidates)
+        seen_q = {c["query"].lower() for c in cand_topics}
+        # Supplement with proven next-wave search queries so we always audit real faceless niches
+        for pred in predictions:
+            pq = " ".join(pred["search_query"].lower().split()[:4])
+            if pq not in seen_q and len(cand_topics) < 12:
+                seen_q.add(pq)
+                cand_topics.append({
+                    "query": pq,
+                    "source": f"Next-Wave: {pred['parent_format']}",
+                    "sample_title": pred["niche"],
+                    "sample_url": "",
+                    "format": pred["parent_format"],
+                })
 
         for ct in cand_topics[:12]:
             aud = analyzer.analyze_niche(ct["query"], "en")
@@ -455,6 +566,7 @@ def main() -> int:
 
     out = {
         "updated_at": now.isoformat(timespec="seconds"),
+        "algorithm_version": reliability.ALGORITHM_VERSION,
         "summary": {
             "verified_recommendations": len(verified_recs),
             "predicted_niches": len(predictions),
@@ -469,7 +581,62 @@ def main() -> int:
     }
 
     out_path = BASE / "predicted_niches.json"
-    out_path.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
+    prior = {}
+    try:
+        import emerging
+        archive = BASE / "wave_history_local.json"
+        with reliability.file_lock("emerging_daily", timeout_sec=20) as acquired:
+            if not acquired:
+                print("Another forecast run is active")
+                return 0
+            if out_path.exists():
+                prior = json.loads(out_path.read_text("utf-8")).get("emerging", {})
+            if archive.exists():
+                local = json.loads(archive.read_text("utf-8"))
+                if local.get("date", "") > prior.get("date", ""):
+                    prior = local
+            out["emerging"] = emerging.update(data, prior)
+            wave = out["emerging"]
+            lab = prior.get("concepts", {})
+            if archive.exists() and local.get("concepts", {}).get("attempt", "") > lab.get("attempt", ""):
+                lab = local["concepts"]
+            if lab.get("attempt", "") != wave.get("date") and wave.get("date") == str(emerging.day(data["generated_at"])):
+                try:
+                    import invention
+                    lab = invention.generate(data)
+                    lab["attempt"] = wave["date"]
+                except Exception as err:
+                    print("Concept scan unavailable", type(err).__name__, str(err)[:120])
+                    lab = dict(lab, stale=True)
+            wave["concepts"] = lab
+            try:
+                import trends_budget, analyzer
+                wave["trends"] = prior.get("trends", {})
+                if archive.exists() and local.get("trends", {}).get("date", "") > wave["trends"].get("date", ""):
+                    wave["trends"] = local["trends"]
+                wave["trends"] = trends_budget.explore(wave, analyzer._load_serpapi_key())
+            except Exception as err:
+                print("Trend scan unavailable", type(err).__name__)
+            try:
+                import format_scan
+                scan = format_scan.scan(data, BASE)
+                if scan:
+                    wave["formats"] = dict(
+                        date=scan["date"],
+                        rows=scan["rows"],
+                        references=[x for x in scan["history"] if x["id"] in {r.get("reference") for r in scan["rows"]}],
+                    )
+                elif prior.get("formats"):
+                    wave["formats"] = prior["formats"]
+            except Exception as err:
+                print("Format scan unavailable", type(err).__name__)
+                if prior.get("formats"):
+                    wave["formats"] = prior["formats"]
+            reliability.atomic_write_json(archive, wave)
+    except Exception as error:
+        print("Next-Wave unavailable", type(error).__name__)
+        out.setdefault("emerging", prior)
+    reliability.atomic_write_json(out_path, out)
     print(
         f"Saved {out_path.name}: {len(verified_recs)} verified recs, "
         f"{len(pivot_breakouts[:30])} pivot breakouts, "
