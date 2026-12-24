@@ -153,7 +153,7 @@ def run(data):
     return dict(date=str(end),rows=picked,totals=totals)
 
 def _count_window(data, aliases, end_date, window_days=7):
-    """Measure unique channels and actual view results in [end_date - window_days, end_date - 1]."""
+    """Measure unique channels, actual views, and channel-baseline multiplier in [end_date - window_days, end_date - 1]."""
     pool = [
         v for v in data['videos']
         if v.get('language') == 'English'
@@ -164,20 +164,28 @@ def _count_window(data, aliases, end_date, window_days=7):
         and 1 <= (end_date - day(v['published_at'])).days <= window_days
     ]
     by_channel = {}
+    mult_by_channel = {}
     for v in pool:
         if any(' ' + q + ' ' in ' ' + ' '.join(words(v['title'])) + ' ' for q in aliases):
             cid = v['channel_id']
             views = int(v.get('view_count') or v.get('views') or 0)
+            mult = v.get('multiplier_8m', v.get('multiplier'))
             if cid not in by_channel or views > by_channel[cid]:
                 by_channel[cid] = views
+                if mult is not None:
+                    mult_by_channel[cid] = float(mult)
+                elif cid in mult_by_channel:
+                    del mult_by_channel[cid]
     vals = sorted(by_channel.values())
+    mvals = sorted(mult_by_channel.values())
     total_views = sum(vals)
     median_views = vals[len(vals) // 2] if vals else 0
-    return len(vals), total_views, median_views, len(pool)
+    median_mult = round(mvals[len(mvals) // 2], 2) if mvals else None
+    return len(vals), total_views, median_views, median_mult, len(pool)
 
 
 def update(data,previous,live=None):
-    """Freeze daily forecasts. Confirm growth only when BOTH channel breadth and real views grow on a matched 7-day window."""
+    """Freeze daily forecasts. Confirm growth only when breadth, real views, AND channel-baseline outperform (multiplier >= 1.5x) grow on a matched 7-day window."""
     end=day(data['generated_at'])
     if previous.get('date','')>=str(end): return previous
     current=live if live is not None else run(data)
@@ -186,7 +194,7 @@ def update(data,previous,live=None):
     prev_end=day(prev_date_str+'T00:00:00Z') if prev_date_str else end
     for r in previous.get('rows',[]):
         aliases=r.get('aliases',[r['query']])
-        base_7d,base_views,base_med,base_pool=_count_window(data,aliases,prev_end,window_days=7)
+        base_7d,base_views,base_med,base_mult,base_pool=_count_window(data,aliases,prev_end,window_days=7)
         history.append(dict(
             date=prev_date_str,
             query=r['query'],
@@ -195,12 +203,14 @@ def update(data,previous,live=None):
             baseline_7d=base_7d,
             baseline_views_7d=base_views,
             baseline_median_views_7d=base_med,
+            baseline_median_multiplier_7d=base_mult,
             baseline_pool_7d=base_pool,
             window_days=7,
             comparison_basis='same_7d_window',
             results={},
             views_results={},
             median_views_results={},
+            median_multiplier_results={},
             deltas={},
             views_deltas={},
             growth_confirmed=False,
@@ -213,6 +223,7 @@ def update(data,previous,live=None):
         h.setdefault('results',{})
         h.setdefault('views_results',{})
         h.setdefault('median_views_results',{})
+        h.setdefault('median_multiplier_results',{})
         h.setdefault('deltas',{})
         h.setdefault('views_deltas',{})
         if 'baseline_7d' not in h or 'baseline_views_7d' not in h:
@@ -222,12 +233,13 @@ def update(data,previous,live=None):
             if due>end:
                 continue
             if str(step) not in h['results']:
-                count,t_views,m_views,pool_size=_count_window(data,aliases,due,window_days=7)
+                count,t_views,m_views,m_mult,pool_size=_count_window(data,aliases,due,window_days=7)
                 if pool_size<25:
                     continue
                 h['results'][str(step)]=count
                 h['views_results'][str(step)]=t_views
                 h['median_views_results'][str(step)]=m_views
+                h['median_multiplier_results'][str(step)]=m_mult
             if h.get('comparison_basis')=='same_7d_window' and h.get('baseline_7d') is not None:
                 h['deltas'][str(step)]=h['results'][str(step)]-h['baseline_7d']
                 if str(step) in h['views_results'] and h.get('baseline_views_7d') is not None:
@@ -243,7 +255,9 @@ def update(data,previous,live=None):
                 ch_up=h['deltas'][s_key]>0
                 v_up=h.get('views_deltas',{}).get(s_key,0)>0
                 m_ok=h.get('median_views_results',{}).get(s_key,0)>=500
-                if ch_up and v_up and m_ok:
+                mult_val=h.get('median_multiplier_results',{}).get(s_key)
+                mult_ok=mult_val is not None and mult_val>=1.5
+                if ch_up and v_up and m_ok and mult_ok:
                     step_confirmed=True
                     break
         h['growth_confirmed']=step_confirmed
@@ -255,6 +269,7 @@ def update(data,previous,live=None):
     current['growth_summary']=dict(
         comparison_window_days=7,
         min_median_views_required=500,
+        min_median_multiplier_required=1.5,
         confirmed_growth_count=confirmed_count,
         pending_count=pending_count,
         total_tracked=len(history),

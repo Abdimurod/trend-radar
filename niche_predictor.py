@@ -65,6 +65,7 @@ FORMAT_PATTERNS = [
             {
                 "niche": "Deep-Ocean & Extreme-Biome Speculative Biology",
                 "search_query": "what if ocean animals evolved 10 million years",
+                "required_proof_regex": r"\b(ocean|deep sea|marine|underwater|shark|whale|trench|coral|abyss|fish|cephalopod|squid|octopus|reef|hydrothermal|biome|sea creature|deep-sea)\b",
                 "format_dna": "3D/photoreal marine simulation + depth-zone chapters + real deep-sea fossil evidence",
                 "why_now": "Same high-retention evolution curiosity, shifted underwater where 95% of competitors haven't gone yet.",
                 "ideas": [
@@ -85,6 +86,7 @@ FORMAT_PATTERNS = [
             {
                 "niche": "Forgotten Megaprojects & Industrial Collapses",
                 "search_query": "engineering megaproject failure documentary explained",
+                "required_proof_regex": r"\b(bridge|dam|tunnel|megaproject|engineering|building|tower|ship|reactor|plant|rail|factory|concrete|steel|structural|cargo|collapse|sank)\b",
                 "format_dna": "Evidence-board timeline + 3D cross-section cutaway + exact minute-by-minute failure chain",
                 "why_now": "High RPM ($8-$15) audience; Titanic/Chernobyl are saturated, but 1970s-2020s dams, tunnels, cargo ships, and abandoned mega-cities remain wide open.",
                 "ideas": [
@@ -97,6 +99,7 @@ FORMAT_PATTERNS = [
             {
                 "niche": "Quiet Corporate & Brand Disappearances (Non-Tech)",
                 "search_query": "how this company collapsed documentary",
+                "required_proof_regex": r"\b(company|brand|airline|retail|chain|store|bankrupt|bankruptcy|corporation|factory|toy|food|business|merger|market|empire)\b",
                 "format_dna": "Single product hook -> hidden supply-chain or boardroom mistake -> sudden collapse",
                 "why_now": "Tech/crypto scandals are crowded, but everyday physical brands (airlines, toy empires, retail giants, food chains) pull 500K+ with high finance RPM.",
                 "ideas": [
@@ -129,6 +132,7 @@ FORMAT_PATTERNS = [
             {
                 "niche": "Forgotten Frontier & Expedition Disasters (1800s-1950s)",
                 "search_query": "forgotten expedition survival story documentary",
+                "required_proof_regex": r"\b(expedition|arctic|antarctic|polar|lighthouse|explorer|outback|shipwreck|stranded|crew|voyage|frontier|mountaineer|sank|rescue)\b",
                 "format_dna": "Diary-entry narration + archival maps/red-string board + survival tension",
                 "why_now": "True survival storytelling without Bodycam/AI-drama monetization risk; strong 15-30 min watch time.",
                 "ideas": [
@@ -411,6 +415,7 @@ def main() -> int:
             sub_pts = min(12, int(round(math.log1p(sub_hits) * 3.5)))
             c_pts = comp_bonus.get(item.get("competition", "MEDIUM"), 0)
             signal_score = max(42, min(96, 34 + vol_pts + out_pts + sub_pts + c_pts))
+            req_proof = item.get("required_proof_regex")
             scored_proofs = []
             min_hits = 2 if len(match_terms) >= 3 else 1
             for ex in st["examples"]:
@@ -419,6 +424,8 @@ def main() -> int:
                     continue
                 ex_tl = (ex.get("title") or "").lower()
                 if re.search(r"\b(portal|time travel|sci-fi|scifi|fantasy|magic|dragon|superhero|minecraft|roblox|anime|alien|aliens|ufo|fiction|fictional|creepypasta)\b", ex_tl):
+                    continue
+                if req_proof and not re.search(req_proof, ex_tl):
                     continue
                 hits = sum(1 for w in match_terms if re.search(rf"\b{re.escape(w)}", ex_tl))
                 if hits >= min_hits:
