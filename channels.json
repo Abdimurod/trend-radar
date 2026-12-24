@@ -9180,5 +9180,25 @@
     "language": "English",
     "country": "US",
     "enabled": true
+  },
+  {
+    "name": "Cuando Cayó la Máscara",
+    "handle": "@cuandocayolamascara",
+    "channel_id": "UC8YWpWRMvBGlwVIdeMOhpow",
+    "url": "https://www.youtube.com/@cuandocayolamascara/videos",
+    "category": "AI Drama",
+    "language": "Spanish",
+    "country": "ES",
+    "enabled": true
+  },
+  {
+    "name": "Corazón y Orgullo",
+    "handle": "@corazonyorgullo",
+    "channel_id": "UCiwdq2i7p9wWyPZBdI6aHxQ",
+    "url": "https://www.youtube.com/@corazonyorgullo/videos",
+    "category": "AI Drama",
+    "language": "Spanish",
+    "country": "BR",
+    "enabled": true
   }
 ]

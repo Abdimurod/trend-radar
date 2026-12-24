@@ -1,20 +1,33 @@
 {
-  "updated_at": "2026-12-24T21:35:47",
+  "updated_at": "2026-12-24T23:00:45",
   "algorithm_version": "2.1-phase1",
-  "next_scheduled_run": "2026-12-24 23:28",
+  "next_scheduled_run": "2026-12-25 00:53",
   "today_date": "2026-12-24",
-  "today_runs": 8,
-  "today_added_channels": 37,
-  "configured_rotate_queries": 55,
+  "today_runs": 9,
+  "today_added_channels": 39,
+  "configured_rotate_queries": 16,
   "configured_api_keys_count": 10,
   "admission_rules": [
     "All 21+ Global Languages — Faceless long-form (8+ min / 480s+)",
-    "Published within last 30 days (55 rotated queries / run across 10 configured API keys)",
-    "Channel size ≤ 250,000 subscribers (catches Baby channels & Mid/Old Pivot breakouts)",
+    "Published within last 7 days (16 rotated queries / run across 10 configured API keys)",
+    "Channel size ≤ 5,000 subscribers (catches Baby channels & Mid/Old Pivot breakouts)",
     "Breakout ratio ≥ 5.0x views per subscriber",
     "Strict Faceless-only (Gemini CONFIRMED required; TV, news, podcasts, vlogs, and AI errors excluded)"
   ],
   "runs": [
+    {
+      "timestamp": "2026-12-24T22:53:08",
+      "date": "2026-12-24",
+      "time": "22:53",
+      "evaluated": 5,
+      "added": 2,
+      "total_channels": 921,
+      "total_videos": 15856,
+      "duration_sec": 137.2,
+      "baby_count": 36,
+      "pivot_count": 30,
+      "status": "OK"
+    },
     {
       "timestamp": "2026-12-24T21:28:22",
       "date": "2026-12-24",
@@ -391,19 +404,6 @@
       "baby_count": 26,
       "pivot_count": 30,
       "status": "WARN"
-    },
-    {
-      "timestamp": "2026-12-20T23:28:22",
-      "date": "2026-12-20",
-      "time": "23:28",
-      "evaluated": 4,
-      "added": 1,
-      "total_channels": 840,
-      "total_videos": 14446,
-      "duration_sec": 131.0,
-      "baby_count": 26,
-      "pivot_count": 30,
-      "status": "OK"
     }
   ]
 }
