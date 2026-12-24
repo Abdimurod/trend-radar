@@ -1,17 +1,33 @@
 {
-  "updated_at": "2026-12-24T09:34:09",
-  "next_scheduled_run": "2026-12-24 11:28",
+  "updated_at": "2026-12-24T11:35:47",
+  "algorithm_version": "2.1-phase1",
+  "next_scheduled_run": "2026-12-24 13:28",
   "today_date": "2026-12-24",
-  "today_runs": 2,
-  "today_added_channels": 11,
+  "today_runs": 3,
+  "today_added_channels": 20,
+  "configured_rotate_queries": 55,
+  "configured_api_keys_count": 10,
   "admission_rules": [
     "All 21+ Global Languages — Faceless long-form (8+ min / 480s+)",
-    "Published within last 30 days (120 rotated queries / 2h across 10 API keys)",
-    "Channel size ≤ 250,000 subscribers (catches both Baby channels & Mid/Old Pivot breakouts)",
+    "Published within last 30 days (55 rotated queries / run across 10 configured API keys)",
+    "Channel size ≤ 250,000 subscribers (catches Baby channels & Mid/Old Pivot breakouts)",
     "Breakout ratio ≥ 5.0x views per subscriber",
-    "Strict Faceless-only (TV, news, podcasts, vlogs, gaming blocked)"
+    "Strict Faceless-only (Gemini CONFIRMED required; TV, news, podcasts, vlogs, and AI errors excluded)"
   ],
   "runs": [
+    {
+      "timestamp": "2026-12-24T11:28:22",
+      "date": "2026-12-24",
+      "time": "11:28",
+      "evaluated": 9,
+      "added": 9,
+      "total_channels": 904,
+      "total_videos": 15617,
+      "duration_sec": 134.2,
+      "baby_count": null,
+      "pivot_count": null,
+      "status": "OK"
+    },
     {
       "timestamp": "2026-12-24T09:28:22",
       "date": "2026-12-24",
@@ -385,19 +401,6 @@
       "total_channels": 820,
       "total_videos": 14104,
       "duration_sec": 123.5,
-      "baby_count": null,
-      "pivot_count": null,
-      "status": "OK"
-    },
-    {
-      "timestamp": "2026-12-20T12:51:34",
-      "date": "2026-12-20",
-      "time": "12:51",
-      "evaluated": 4,
-      "added": 4,
-      "total_channels": 808,
-      "total_videos": 13901,
-      "duration_sec": 121.8,
       "baby_count": null,
       "pivot_count": null,
       "status": "OK"

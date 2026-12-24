@@ -8,6 +8,9 @@ import re
 from datetime import datetime, timedelta
 from pathlib import Path
 
+import fetch
+import reliability
+
 BASE = Path(__file__).resolve().parent
 LOG_PATH = BASE / "logs" / "daily_update.log"
 OUT_PATH = BASE / "scan_report.json"
@@ -84,22 +87,47 @@ def main() -> int:
         except Exception:
             pass
 
+    # Read actual --rotate and --max-subs from daily_update.py so admission rules never drift from live config
+    rotate_n = 20
+    days_n = 30
+    max_subs_n = 250000
+    min_dur_n = reliability.PRIMARY_LONG_FORM_MIN_SEC
+    du_path = BASE / "daily_update.py"
+    if du_path.exists():
+        du_txt = du_path.read_text(encoding="utf-8", errors="ignore")
+        m_rot = re.search(r'"--rotate",\s*"(\d+)"', du_txt)
+        m_day = re.search(r'"--days",\s*"(\d+)"', du_txt)
+        m_sub = re.search(r'"--max-subs",\s*"(\d+)"', du_txt)
+        m_dur = re.search(r'"--min-duration",\s*"(\d+)"', du_txt)
+        if m_rot:
+            rotate_n = int(m_rot.group(1))
+        if m_day:
+            days_n = int(m_day.group(1))
+        if m_sub:
+            max_subs_n = int(m_sub.group(1))
+        if m_dur:
+            min_dur_n = int(m_dur.group(1))
+    key_count = len(fetch.load_api_keys())
+
     out = {
         "updated_at": datetime.now().isoformat(timespec="seconds"),
+        "algorithm_version": reliability.ALGORITHM_VERSION,
         "next_scheduled_run": next_run,
         "today_date": today,
         "today_runs": len(today_runs),
         "today_added_channels": today_added,
+        "configured_rotate_queries": rotate_n,
+        "configured_api_keys_count": key_count,
         "admission_rules": [
-            "All 21+ Global Languages — Faceless long-form (8+ min / 480s+)",
-            "Published within last 30 days (120 rotated queries / 2h across 10 API keys)",
-            "Channel size ≤ 250,000 subscribers (catches both Baby channels & Mid/Old Pivot breakouts)",
+            f"All 21+ Global Languages — Faceless long-form ({min_dur_n // 60}+ min / {min_dur_n}s+)",
+            f"Published within last {days_n} days ({rotate_n} rotated queries / run across {key_count} configured API keys)",
+            f"Channel size ≤ {max_subs_n:,} subscribers (catches Baby channels & Mid/Old Pivot breakouts)",
             "Breakout ratio ≥ 5.0x views per subscriber",
-            "Strict Faceless-only (TV, news, podcasts, vlogs, gaming blocked)",
+            "Strict Faceless-only (Gemini CONFIRMED required; TV, news, podcasts, vlogs, and AI errors excluded)",
         ],
         "runs": runs[:30],
     }
-    OUT_PATH.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
+    reliability.atomic_write_json(OUT_PATH, out)
     print(f"Saved {OUT_PATH.name}: {len(runs)} runs (today={len(today_runs)}, added_today=+{today_added})")
     return 0
 

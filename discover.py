@@ -393,6 +393,35 @@ def load_gemini_key() -> str | None:
     return None
 
 
+def _generate_query_rows(key: str, prompt: str, temperature: float) -> list:
+    """Retry transient failures and malformed output once on the alternate model."""
+    import reliability
+    payload = json.dumps({
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {"temperature": temperature, "maxOutputTokens": 1800,
+            "responseMimeType": "application/json",
+            "responseSchema": {"type": "ARRAY", "items": {"type": "ARRAY",
+                "minItems": 5, "maxItems": 5, "items": {"type": "STRING"}}}},
+    }).encode("utf-8")
+    for model in ("gemini-2.5-flash-lite", "gemini-2.5-flash", "gemini-flash-lite-latest"):
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+        req = urllib.request.Request(url, data=payload, headers={
+            "Content-Type": "application/json", "x-goog-api-key": key}, method="POST")
+        try:
+            with urllib.request.urlopen(req, timeout=25) as resp:
+                raw = json.load(resp)
+            rows = json.loads(raw["candidates"][0]["content"]["parts"][0]["text"])
+            if isinstance(rows, list):
+                return [r for r in rows if isinstance(r, list) and len(r)==5 and all(isinstance(x,str) for x in r)]
+            raise ValueError("Expected query array")
+        except Exception as exc:
+            code = getattr(exc, "code", None)
+            reliability.log_diagnostic("discover.query_generation", "WARN", f"{model} {code or type(exc).__name__}")
+            if code and code not in (404, 408, 429, 500, 502, 503, 504):
+                break
+    return []
+
+
 def ai_invent_new_queries(
     gemini_key: str | None,
     existing_pool: list[tuple[str, str, str, str, str]],
@@ -428,25 +457,8 @@ def ai_invent_new_queries(
         '[["en","English","US","Category Name","short natural query"], ...]. '
         "Use mostly English ('en','English','US') plus 2-3 high-RPM languages ('de','fr','es','ja','ko')."
     )
-    payload = {
-        "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {"temperature": 0.8, "maxOutputTokens": 600},
-    }
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key={gemini_key}"
     try:
-        req = urllib.request.Request(
-            url,
-            data=json.dumps(payload).encode("utf-8"),
-            headers={"Content-Type": "application/json"},
-            method="POST",
-        )
-        with urllib.request.urlopen(req, timeout=20) as resp:
-            raw = json.loads(resp.read().decode("utf-8"))
-        text = raw["candidates"][0]["content"]["parts"][0]["text"].strip()
-        m = re.search(r"\[.*\]", text, re.S)
-        if not m:
-            return []
-        rows = json.loads(m.group(0))
+        rows = _generate_query_rows(gemini_key, prompt, 0.8)
         out: list[tuple[str, str, str, str, str]] = []
         for r in rows:
             if not isinstance(r, list) or len(r) != 5:
@@ -458,15 +470,21 @@ def ai_invent_new_queries(
                 continue
             existing_set.add((lc.lower(), q.lower()))
             out.append((lc.lower(), ln, reg.upper(), cat, q))
+            if len(out) >= count:
+                break
         if out and QUERY_BANK_PATH.exists():
             try:
+                import reliability
                 qb = json.loads(QUERY_BANK_PATH.read_text(encoding="utf-8"))
                 qb.extend([list(x) for x in out])
-                QUERY_BANK_PATH.write_text(json.dumps(qb, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-            except Exception:
-                pass
+                reliability.atomic_write_json(QUERY_BANK_PATH, qb)
+            except Exception as exc:
+                import reliability
+                reliability.log_diagnostic("discover.query_bank", "WARN", f"Failed updating query_bank: {exc}")
         return out
-    except Exception:
+    except Exception as exc:
+        import reliability
+        reliability.log_diagnostic("discover.ai_explore", "WARN", f"AI explorer failed: {exc}")
         return []
 
 
@@ -515,25 +533,8 @@ def ai_chain_queries_from_winners(
         "Return ONLY a JSON array of arrays: "
         '[["en","English","US","Category Name","snowball search query"], ...].'
     )
-    payload = {
-        "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {"temperature": 0.6, "maxOutputTokens": 450},
-    }
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key={gemini_key}"
     try:
-        req = urllib.request.Request(
-            url,
-            data=json.dumps(payload).encode("utf-8"),
-            headers={"Content-Type": "application/json"},
-            method="POST",
-        )
-        with urllib.request.urlopen(req, timeout=20) as resp:
-            raw = json.loads(resp.read().decode("utf-8"))
-        text = raw["candidates"][0]["content"]["parts"][0]["text"].strip()
-        m = re.search(r"\[.*\]", text, re.S)
-        if not m:
-            return []
-        rows = json.loads(m.group(0))
+        rows = _generate_query_rows(gemini_key, prompt, 0.6)
         out: list[tuple[str, str, str, str, str]] = []
         for r in rows:
             if not isinstance(r, list) or len(r) != 5:
@@ -542,36 +543,65 @@ def ai_chain_queries_from_winners(
             if not (lc and ln and cat and q):
                 continue
             out.append((lc.lower(), ln, (reg or "US").upper(), cat, q))
+            if len(out) >= count:
+                break
         return out
     except Exception:
         return []
 
 
-def ai_is_faceless_channel(item: dict[str, Any], gemini_key: str | None) -> tuple[bool, str]:
-    """Use Gemini 2.5 Flash vision on up to 3 thumbnails to reject TV shows, podcasts, and face-on-camera channels."""
+def ai_audit_faceless_channel(item: dict[str, Any], gemini_key: str | None) -> dict[str, Any]:
+    """Audit whether a channel is faceless using Gemini Vision on up to 3 thumbnails.
+
+    Returns explicit status:
+      CONFIRMED | REJECTED | UNVERIFIED | API_ERROR | INSUFFICIENT_DATA
+    Never treats AI/network errors or missing keys as CONFIRMED faceless.
+    """
+    import reliability
+
     if not gemini_key:
-        return True, "no_gemini_key"
+        return {"status": "UNVERIFIED", "faceless": None, "reason": "no_gemini_key", "category": item.get("category", ""), "model": ""}
     sample_vids = item.get("sample_vids") or []
+    if not sample_vids:
+        return {"status": "INSUFFICIENT_DATA", "faceless": None, "reason": "no_sample_videos", "category": item.get("category", ""), "model": ""}
+
     parts: list[dict[str, Any]] = []
-    titles = [t for _, t in sample_vids[:3]]
+    titles = [t for _, t in sample_vids[:3] if t]
+    loaded_frames = 0
     for vid_id, _ in sample_vids[:3]:
+        if not vid_id:
+            continue
         try:
             req = urllib.request.Request(
                 f"https://i.ytimg.com/vi/{vid_id}/mqdefault.jpg",
-                headers={"User-Agent": "TrendRadar/2.0"},
+                headers={"User-Agent": "TrendRadar/2.1"},
             )
             with urllib.request.urlopen(req, timeout=8) as resp:
                 img_b64 = base64.b64encode(resp.read()).decode("ascii")
             parts.append({"inline_data": {"mime_type": "image/jpeg", "data": img_b64}})
-        except Exception:
+            loaded_frames += 1
+        except Exception as exc:
+            reliability.log_diagnostic("discover.thumb_fetch", "WARN", f"Thumb fetch failed for {vid_id}: {exc}")
             continue
 
+    if loaded_frames == 0 and not titles:
+        return {"status": "INSUFFICIENT_DATA", "faceless": None, "reason": "no_thumbnails_or_titles", "category": item.get("category", ""), "model": ""}
+
+    valid_cats = (
+        "Documentary / History, Human History, Ancient & Medieval Life, Sleep History, "
+        "True Crime, Bodycam, Mystery / UFO, Disasters & Survival, Nature & Wildlife, "
+        "Science & Space, Tech & AI, Finance & Business, Business Collapses, "
+        "Military & Geopolitics, Psychology & Behavior, Stoicism & Wisdom, Health & Longevity, "
+        "AI Drama, AI Sci-Fi & Fantasy, AI Horror, Gaming Lore & 3D Stories, "
+        "Megaprojects & Engineering, Luxury & Wealth, Quizzes & Riddles, Micro-Niches"
+    )
     prompt = (
         f"You are a strict YouTube faceless-channel auditor. Channel: '{item.get('name')}' "
-        f"(Language: {item.get('language')}, Category: {item.get('category')}). "
+        f"(Language: {item.get('language')}, Initial Category: {item.get('category')}). "
         f"Sample video titles: {titles}.\n"
         "Inspect the thumbnails and titles carefully.\n"
-        "Return JSON ONLY: {\"faceless\": true/false, \"reason\": \"short 5-word reason\"}.\n"
+        f"Also pick the TRUE best-fitting category for the channel's actual content from: [{valid_cats}].\n"
+        "Return JSON ONLY: {\"faceless\": true/false, \"reason\": \"short 5-word reason\", \"category\": \"Exact Category From List\"}.\n"
         "Set faceless=false (REJECT) if this is ANY of:\n"
         "- TV broadcast, TV network/syndicator, talk show, studio panel, news desk, reality TV, street interviews\n"
         "- Podcast, host with microphone, talking-head vlogger, reaction channel, personal commentary\n"
@@ -588,21 +618,61 @@ def ai_is_faceless_channel(item: dict[str, Any], gemini_key: str | None) -> tupl
             "generationConfig": {"temperature": 0.0, "responseMimeType": "application/json"},
         }
     ).encode("utf-8")
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key={gemini_key}"
-    try:
-        req = urllib.request.Request(
-            url,
-            data=payload,
-            headers={"Content-Type": "application/json"},
-            method="POST",
-        )
-        with urllib.request.urlopen(req, timeout=20) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-        text = data["candidates"][0]["content"]["parts"][0]["text"]
-        parsed = json.loads(text)
-        return bool(parsed.get("faceless", True)), str(parsed.get("reason", "ok"))
-    except Exception as exc:
-        return True, f"ai_skip:{type(exc).__name__}"
+
+    last_err: Exception | None = None
+    for model_name in ("gemini-2.5-flash-lite", "gemini-2.5-flash", "gemini-flash-lite-latest"):
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={gemini_key}"
+        try:
+            req = urllib.request.Request(
+                url,
+                data=payload,
+                headers={"Content-Type": "application/json"},
+                method="POST",
+            )
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            text = data["candidates"][0]["content"]["parts"][0]["text"].strip()
+            text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text, flags=re.I).strip()
+            parsed = json.loads(text)
+            if not isinstance(parsed, dict) or "faceless" not in parsed or not isinstance(parsed.get("faceless"), bool):
+                raise ValueError("Missing boolean 'faceless' in Gemini response")
+            ai_cat = str(parsed.get("category") or "").strip()
+            if ai_cat and ai_cat in valid_cats:
+                item["category"] = ai_cat
+            is_face = bool(parsed["faceless"])
+            reason = str(parsed.get("reason") or ("confirmed_faceless" if is_face else "non_faceless")).strip()
+            return {
+                "status": "CONFIRMED" if is_face else "REJECTED",
+                "faceless": is_face,
+                "reason": reason,
+                "category": item.get("category", ""),
+                "model": model_name,
+            }
+        except urllib.error.HTTPError as he:
+            last_err = he
+            if he.code in (503, 429, 404):
+                time.sleep(1.2)
+                continue
+            break
+        except Exception as exc:
+            last_err = exc
+            break
+
+    err_name = type(last_err).__name__ if last_err else "UnknownError"
+    reliability.log_diagnostic("discover.ai_audit_faceless", "WARN", f"Faceless AI audit error for {item.get('name')}: {last_err}")
+    return {
+        "status": "API_ERROR",
+        "faceless": None,
+        "reason": f"api_error:{err_name}",
+        "category": item.get("category", ""),
+        "model": "",
+    }
+
+
+def ai_is_faceless_channel(item: dict[str, Any], gemini_key: str | None) -> tuple[bool, str]:
+    """Boolean convenience wrapper: returns True ONLY when status == CONFIRMED."""
+    res = ai_audit_faceless_channel(item, gemini_key)
+    return res["status"] == "CONFIRMED", f"{res['status']}: {res['reason']}"
 
 
 def main() -> int:
@@ -970,10 +1040,13 @@ def main() -> int:
             handle = item["handle"]
             if ch_id in known_ids or handle.lower() in known_handles:
                 continue
-            is_ok, ai_reason = ai_is_faceless_channel(item, gemini_key)
-            if not is_ok:
-                print(f"  [AI-REJECT] {item['name']} ({ai_reason})")
+            audit_res = ai_audit_faceless_channel(item, gemini_key)
+            if audit_res["status"] == "REJECTED":
+                print(f"  [AI-REJECT] {item['name']} ({audit_res['reason']})")
                 rejected_cache[ch_id] = int(time.time())
+                continue
+            if audit_res["status"] != "CONFIRMED":
+                print(f"  [AI-{audit_res['status']}] {item['name']} ({audit_res['reason']}) — skipped without blacklisting")
                 continue
             known_ids.add(ch_id)
             known_handles.add(handle.lower())
@@ -1001,7 +1074,8 @@ def main() -> int:
             }
             added.append(item)
 
-    CHANNELS_PATH.write_text(json.dumps(existing_channels, indent=2, ensure_ascii=False), encoding="utf-8")
+    import reliability
+    reliability.atomic_write_json(CHANNELS_PATH, existing_channels)
     save_channel_cache(cache)
     save_rejected_cache(rejected_cache)
 

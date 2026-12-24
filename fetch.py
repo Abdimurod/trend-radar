@@ -24,6 +24,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
+import reliability
+
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 if hasattr(sys.stderr, "reconfigure"):
@@ -39,7 +41,8 @@ MONETIZATION_TTL_DAYS = 7
 
 PLAYLIST_LIMIT = 20
 API_PLAYLIST_FETCH = 35
-MIN_DURATION_SEC = 60
+MIN_DURATION_SEC = reliability.STORED_NON_SHORT_MIN_SEC
+PRIMARY_LONG_FORM_MIN_SEC = reliability.PRIMARY_LONG_FORM_MIN_SEC
 ATOM_NS = {
     "atom": "http://www.w3.org/2005/Atom",
     "yt": "http://www.youtube.com/xml/schemas/2015",
@@ -50,8 +53,8 @@ CACHE_LOCK = threading.Lock()
 
 
 def sanitize_error(msg: str) -> str:
-    """Redact API keys from error messages before logging or saving."""
-    return KEY_SCRUB_RE.sub(r"\1REDACTED", msg)
+    """Redact API keys and secrets from error messages before logging or saving."""
+    return reliability.redact_secrets(KEY_SCRUB_RE.sub(r"\1REDACTED", msg))
 
 
 _API_KEY_LOCK = threading.Lock()
@@ -171,7 +174,12 @@ def probe_video_yt_ad(video_id: str) -> bool | None:
 
 
 def classify_monetization(subs: int | None, yt_ad: bool | None) -> str:
-    """Classify channel monetization status from YPP threshold and yt_ad probe."""
+    """Estimate channel ad/monetization signal from YPP threshold and yt_ad probe.
+
+    NOTE: yt_ad=1 indicates ads were served on the sampled watch page.
+    YouTube may also serve ads on non-YPP channels, so treat 'monetized'
+    as a likelihood signal ('Likely Monetized'), not verified YPP enrollment.
+    """
     if subs is not None and subs < 1000:
         return "growing"
     if yt_ad is True:
@@ -345,7 +353,11 @@ def fetch_channel_api(
         )
 
         long_items: list[tuple[dict[str, Any], int, int]] = []
+        seen_vid_ids: set[str] = set()
         for item in vid_data.get("items") or []:
+            vid_id_raw = str(item.get("id") or "").strip()
+            if not vid_id_raw or vid_id_raw in seen_vid_ids:
+                continue
             dur_sec = parse_iso_duration(item.get("contentDetails", {}).get("duration"))
             if dur_sec is None or dur_sec < MIN_DURATION_SEC:
                 continue
@@ -356,6 +368,7 @@ def fetch_channel_api(
             views = int(raw_views)
             if views <= 0:
                 continue
+            seen_vid_ids.add(vid_id_raw)
             long_items.append((item, views, dur_sec))
             if len(long_items) >= PLAYLIST_LIMIT:
                 break
@@ -364,6 +377,8 @@ def fetch_channel_api(
             raise RuntimeError("No valid long-form videos (>=60s) returned")
 
         median_views = int(round(statistics.median([v for _, v, _ in long_items])))
+        pure_8m_views = [v for _, v, d in long_items if d >= PRIMARY_LONG_FORM_MIN_SEC]
+        median_views_8m = int(round(statistics.median(pure_8m_views))) if len(pure_8m_views) >= 3 else None
         videos: list[dict[str, Any]] = []
         for item, views, dur_sec in long_items:
             vid_id = str(item["id"])
@@ -372,6 +387,8 @@ def fetch_channel_api(
             age_days = compute_age_days(published_at, now_utc)
             views_per_day = round(views / age_days, 1) if age_days else None
             multiplier = round(views / median_views, 2) if median_views > 0 else 0.0
+            is_8m = dur_sec >= PRIMARY_LONG_FORM_MIN_SEC
+            multiplier_8m = round(views / median_views_8m, 2) if (is_8m and median_views_8m and median_views_8m > 0) else None
 
             videos.append(
                 {
@@ -386,9 +403,12 @@ def fetch_channel_api(
                     "language": language,
                     "country": country,
                     "duration": dur_sec,
+                    "is_long_form_8m": is_8m,
                     "view_count": views,
                     "channel_median": median_views,
+                    "channel_median_8m": median_views_8m,
                     "multiplier": multiplier,
+                    "multiplier_8m": multiplier_8m,
                     "tier": classify_tier(multiplier),
                     "published_at": published_at,
                     "age_days": age_days,
@@ -405,7 +425,9 @@ def fetch_channel_api(
                 "country": country,
                 "channel_id": channel_id,
                 "median_views": median_views,
+                "median_views_8m": median_views_8m,
                 "video_count": len(videos),
+                "video_count_8m": len(pure_8m_views),
                 "status": "ok",
                 "error": None,
             },
@@ -473,6 +495,11 @@ def fetch_channel_ytdlp(channel_cfg: dict[str, Any], now_utc: datetime) -> tuple
         url,
     ]
     try:
+        si = None
+        if hasattr(subprocess, "STARTUPINFO"):
+            si = subprocess.STARTUPINFO()
+            si.dwFlags |= getattr(subprocess, "STARTF_USESHOWWINDOW", 1)
+            si.wShowWindow = 0
         proc = subprocess.run(
             cmd,
             capture_output=True,
@@ -481,6 +508,8 @@ def fetch_channel_ytdlp(channel_cfg: dict[str, Any], now_utc: datetime) -> tuple
             errors="replace",
             timeout=90,
             check=False,
+            startupinfo=si,
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
         )
     except Exception as exc:
         return (
@@ -561,6 +590,8 @@ def fetch_channel_ytdlp(channel_cfg: dict[str, Any], now_utc: datetime) -> tuple
     view_counts = [int(x["view_count"]) for x in raw_items]
     median_views = int(round(statistics.median(view_counts)))
 
+    long_views = [int(v["view_count"]) for v in raw_items if int(v["duration"]) >= PRIMARY_LONG_FORM_MIN_SEC]
+    med8 = round(statistics.median(long_views)) if len(long_views) >= 3 else None
     videos: list[dict[str, Any]] = []
     for item in raw_items:
         vid_id = str(item["id"])
@@ -584,6 +615,9 @@ def fetch_channel_ytdlp(channel_cfg: dict[str, Any], now_utc: datetime) -> tuple
                 "language": language,
                 "country": country,
                 "duration": duration_sec,
+                "is_long_form_8m": duration_sec >= PRIMARY_LONG_FORM_MIN_SEC,
+                "channel_median_8m": med8,
+                "multiplier_8m": round(views / med8, 2) if med8 and duration_sec >= PRIMARY_LONG_FORM_MIN_SEC else None,
                 "view_count": views,
                 "channel_median": median_views,
                 "multiplier": multiplier,
@@ -603,6 +637,8 @@ def fetch_channel_ytdlp(channel_cfg: dict[str, Any], now_utc: datetime) -> tuple
             "country": country,
             "channel_id": channel_id,
             "median_views": median_views,
+            "median_views_8m": med8,
+            "video_count_8m": len(long_views),
             "video_count": len(videos),
             "status": "ok",
             "error": None,
@@ -800,7 +836,7 @@ def main() -> int:
         "channels": channel_summaries,
         "videos": all_videos,
     }
-    DATA_PATH.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+    reliability.atomic_write_json(DATA_PATH, payload, compact=True)
 
     print(
         f"Trend Radar Fetch Complete | Engine: {engine} | {ok_channels}/{len(channel_summaries)} channels ok | {len(all_videos)} videos | {elapsed:.2f}s"

@@ -20,16 +20,6 @@
     "enabled": true
   },
   {
-    "name": "Criminally Obsessed",
-    "handle": "@criminallyobsessed",
-    "channel_id": "UCsj4q8PpycUpUgBc6JqE1lg",
-    "url": "https://www.youtube.com/@criminallyobsessed/videos",
-    "category": "Mystery / UFO",
-    "language": "English",
-    "country": "",
-    "enabled": true
-  },
-  {
     "name": "Owens Bible",
     "handle": "@owensbible",
     "channel_id": "UCyD2hsqSZvBAsrzLGeyupGg",
@@ -160,16 +150,6 @@
     "enabled": true
   },
   {
-    "name": "My Unreal Planet TV",
-    "handle": "@myunrealplanettv.",
-    "channel_id": "UC0Xq4qcUT1GjcdOX5jYPuBA",
-    "url": "https://www.youtube.com/@myunrealplanettv./videos",
-    "category": "Mystery / UFO",
-    "language": "English",
-    "country": "US",
-    "enabled": true
-  },
-  {
     "name": "Clear and Present History",
     "handle": "@clearpresenthistory",
     "channel_id": "UC2NvZIJkFixLm_vCltoo1lA",
@@ -250,16 +230,6 @@
     "enabled": true
   },
   {
-    "name": "Lifeder",
-    "handle": "@lifederhello",
-    "channel_id": "UC-SuHonAEkrikvs2oj7LLXg",
-    "url": "https://www.youtube.com/@lifederhello/videos",
-    "category": "Documentary / History",
-    "language": "English",
-    "country": "US",
-    "enabled": true
-  },
-  {
     "name": "World Tour",
     "handle": "@world.touryt",
     "channel_id": "UCaiRK8HOPpj3v-WuUsAFUZg",
@@ -314,19 +284,9 @@
     "handle": "@worstcases",
     "channel_id": "UCgCq0mBLgnCxgymFXY4Mhiw",
     "url": "https://www.youtube.com/@worstcases/videos",
-    "category": "Mystery / UFO",
+    "category": "True Crime",
     "language": "English",
     "country": "AU",
-    "enabled": true
-  },
-  {
-    "name": "History & Civilizations",
-    "handle": "@historycivilisations",
-    "channel_id": "UCkr56dbz1QIuobBPqKSROPw",
-    "url": "https://www.youtube.com/@historycivilisations/videos",
-    "category": "Documentary / History",
-    "language": "French",
-    "country": "FR",
     "enabled": true
   },
   {
@@ -345,26 +305,6 @@
     "channel_id": "UCJzIesMnQsXBwWH763epvLg",
     "url": "https://www.youtube.com/@allesimdetail/videos",
     "category": "Documentary / History",
-    "language": "German",
-    "country": "DE",
-    "enabled": true
-  },
-  {
-    "name": "Real History Deutschland",
-    "handle": "@realhistoryde",
-    "channel_id": "UChCW1jnwKnrJDwkSqnakm_g",
-    "url": "https://www.youtube.com/@realhistoryde/videos",
-    "category": "Mystery / UFO",
-    "language": "German",
-    "country": "DE",
-    "enabled": true
-  },
-  {
-    "name": "Real Stories Deutschland",
-    "handle": "@realstoriesde",
-    "channel_id": "UCcHMudRg3_xhJfTGDSRIx1w",
-    "url": "https://www.youtube.com/@realstoriesde/videos",
-    "category": "Mystery / UFO",
     "language": "German",
     "country": "DE",
     "enabled": true
@@ -727,16 +667,6 @@
     "category": "Human History",
     "language": "English",
     "country": "",
-    "enabled": true
-  },
-  {
-    "name": "AI Architectural Dreams",
-    "handle": "@aiarchitecturaldreams",
-    "channel_id": "UC9FvMLb72ISqRTVON24UvxA",
-    "url": "https://www.youtube.com/@aiarchitecturaldreams/videos",
-    "category": "Human History",
-    "language": "English",
-    "country": "US",
     "enabled": true
   },
   {
@@ -1120,16 +1050,6 @@
     "enabled": true
   },
   {
-    "name": "Hyper Velocity",
-    "handle": "@nextflowtech-k7f",
-    "channel_id": "UCt_oRSX72MKWwUvs7WrnPiw",
-    "url": "https://www.youtube.com/@nextflowtech-k7f/videos",
-    "category": "Micro-Niches",
-    "language": "English",
-    "country": "CL",
-    "enabled": true
-  },
-  {
     "name": "Tribal Legends",
     "handle": "@triballegends33",
     "channel_id": "UCQZrFQSyCwKCReA0WSiJAkg",
@@ -1184,7 +1104,7 @@
     "handle": "@recitmafieux",
     "channel_id": "UCWHkWmHloJHdr7BM41qFE3w",
     "url": "https://www.youtube.com/@recitmafieux/videos",
-    "category": "Micro-Niches",
+    "category": "True Crime",
     "language": "French",
     "country": "US",
     "enabled": true
@@ -1244,7 +1164,7 @@
     "handle": "@elorigen_es",
     "channel_id": "UC25qgftg1KoQBA4AkKjDZzQ",
     "url": "https://www.youtube.com/@elorigen_es/videos",
-    "category": "Micro-Niches",
+    "category": "Documentary / History",
     "language": "Spanish",
     "country": "ES",
     "enabled": true
@@ -1264,7 +1184,7 @@
     "handle": "@laeradelhampa",
     "channel_id": "UCLnEgCMtOrp6zPA1OLrtmTA",
     "url": "https://www.youtube.com/@laeradelhampa/videos",
-    "category": "Micro-Niches",
+    "category": "True Crime",
     "language": "Spanish",
     "country": "",
     "enabled": true
@@ -1294,7 +1214,7 @@
     "handle": "@cronicasdelhampaa",
     "channel_id": "UCnDAf7CxFjXukpmiPqgX7Eg",
     "url": "https://www.youtube.com/@cronicasdelhampaa/videos",
-    "category": "Micro-Niches",
+    "category": "True Crime",
     "language": "Spanish",
     "country": "",
     "enabled": true
@@ -3080,16 +3000,6 @@
     "enabled": true
   },
   {
-    "name": "Historia Oculta Latinoamerica",
-    "handle": "@lahistoriaocultanew",
-    "channel_id": "UCrpsC3fc-ebL04UfReyXW5Q",
-    "url": "https://www.youtube.com/@lahistoriaocultanew/videos",
-    "category": "Documentary / History",
-    "language": "Spanish",
-    "country": "MX",
-    "enabled": true
-  },
-  {
     "name": "Olvido Absoluto",
     "handle": "@olvidoabsoluto",
     "channel_id": "UCDISkF-IUvTbECOaO7vANeg",
@@ -3114,7 +3024,7 @@
     "handle": "@elorigen-h2t",
     "channel_id": "UCQs5Cozg8Ssj6T04oSQFOUA",
     "url": "https://www.youtube.com/@elorigen-h2t/videos",
-    "category": "Finance & Business",
+    "category": "Documentary / History",
     "language": "Spanish",
     "country": "ES",
     "enabled": true
@@ -4104,7 +4014,7 @@
     "handle": "@afterthecrown-j6q",
     "channel_id": "UCPaAQ4i3kxGiH161WmhD-xQ",
     "url": "https://www.youtube.com/@afterthecrown-j6q/videos",
-    "category": "Finance & Business",
+    "category": "Documentary / History",
     "language": "English",
     "country": "",
     "enabled": true
@@ -4384,7 +4294,7 @@
     "handle": "@civildetective",
     "channel_id": "UCMx2SGcXHp4FrNe5BOmHfwA",
     "url": "https://www.youtube.com/@civildetective/videos",
-    "category": "Finance & Business",
+    "category": "Disasters & Survival",
     "language": "English",
     "country": "NL",
     "enabled": true
@@ -4534,19 +4444,9 @@
     "handle": "@coupsdelegende",
     "channel_id": "UCSXUG_zbuh-7ByrfCZVB4Jg",
     "url": "https://www.youtube.com/@coupsdelegende/videos",
-    "category": "Micro-Niches",
+    "category": "True Crime",
     "language": "French",
     "country": "",
-    "enabled": true
-  },
-  {
-    "name": "지식챔프",
-    "handle": "@지식챔프",
-    "channel_id": "UCGYocB46gJC6Q4XvD4WfrfQ",
-    "url": "https://www.youtube.com/@지식챔프/videos",
-    "category": "Documentary / History",
-    "language": "Korean",
-    "country": "KR",
     "enabled": true
   },
   {
@@ -4642,7 +4542,7 @@
     "handle": "@ai再捜査",
     "channel_id": "UCOcClPnr72NwZxhUrvda9dw",
     "url": "https://www.youtube.com/@ai再捜査/videos",
-    "category": "Gaming Lore & 3D Stories",
+    "category": "True Crime",
     "language": "Japanese",
     "country": "JP",
     "enabled": true
@@ -4960,7 +4860,7 @@
     "handle": "@historyunleashedyoutube",
     "channel_id": "UClTM96-qnsgF1o6rHds-1OA",
     "url": "https://www.youtube.com/@historyunleashedyoutube/videos",
-    "category": "Micro-Niches",
+    "category": "Documentary / History",
     "language": "English",
     "country": "US",
     "enabled": true
@@ -5248,7 +5148,7 @@
     "handle": "@myst.amala-kamala",
     "channel_id": "UCxP8Soyxj4vgJEZ59Cruqaw",
     "url": "https://www.youtube.com/@myst.amala-kamala/videos",
-    "category": "Gaming Lore & 3D Stories",
+    "category": "True Crime",
     "language": "Japanese",
     "country": "JP",
     "enabled": true
@@ -7056,7 +6956,7 @@
     "handle": "@ap-way",
     "channel_id": "UCIZ_UmT2U50YMtU0G-M2zfg",
     "url": "https://www.youtube.com/@ap-way/videos",
-    "category": "Disasters",
+    "category": "Disasters & Survival",
     "language": "English",
     "country": "CZ",
     "enabled": true
@@ -7126,7 +7026,7 @@
     "handle": "@reci-tv",
     "channel_id": "UCnvv-sfvCb0gBkb0LwpjDog",
     "url": "https://www.youtube.com/@reci-tv/videos",
-    "category": "Disasters",
+    "category": "Disasters & Survival",
     "language": "English",
     "country": "US",
     "enabled": true
@@ -7136,7 +7036,7 @@
     "handle": "@missplaceddocumentry",
     "channel_id": "UCDDa3f1jaa-d1EKppIj-UFQ",
     "url": "https://www.youtube.com/@missplaceddocumentry/videos",
-    "category": "Disasters",
+    "category": "Disasters & Survival",
     "language": "English",
     "country": "US",
     "enabled": true
@@ -7146,7 +7046,7 @@
     "handle": "@reconstructednews",
     "channel_id": "UCdZhRs4wM7SgVXoP9WSW2yA",
     "url": "https://www.youtube.com/@reconstructednews/videos",
-    "category": "Disasters",
+    "category": "Disasters & Survival",
     "language": "English",
     "country": "US",
     "enabled": true
@@ -7156,7 +7056,7 @@
     "handle": "@polarisyn-y8n",
     "channel_id": "UCKjxfSu21UEnTlxCnzczgmQ",
     "url": "https://www.youtube.com/@polarisyn-y8n/videos",
-    "category": "Disasters",
+    "category": "Disasters & Survival",
     "language": "English",
     "country": "FR",
     "enabled": true
@@ -7166,7 +7066,7 @@
     "handle": "@faultlinesoficial",
     "channel_id": "UCB389sx-L4Jiy79-K0kGUiA",
     "url": "https://www.youtube.com/@faultlinesoficial/videos",
-    "category": "Disasters",
+    "category": "Disasters & Survival",
     "language": "English",
     "country": "BR",
     "enabled": true
@@ -7176,7 +7076,7 @@
     "handle": "@edwardwkl",
     "channel_id": "UCvcXIh_NjCcSYpxg4Q1ndHA",
     "url": "https://www.youtube.com/@edwardwkl/videos",
-    "category": "Disasters",
+    "category": "Disasters & Survival",
     "language": "French",
     "country": "FR",
     "enabled": true
@@ -7186,7 +7086,7 @@
     "handle": "@letztestunden",
     "channel_id": "UC3TQaJzaQJvNLRKEStm7cqw",
     "url": "https://www.youtube.com/@letztestunden/videos",
-    "category": "Disasters",
+    "category": "Disasters & Survival",
     "language": "German",
     "country": "DE",
     "enabled": true
@@ -7196,7 +7096,7 @@
     "handle": "@planetaantigo1",
     "channel_id": "UCozYD0UNPdial6phenC2ouA",
     "url": "https://www.youtube.com/@planetaantigo1/videos",
-    "category": "Disasters",
+    "category": "Disasters & Survival",
     "language": "Portuguese",
     "country": "BR",
     "enabled": true
@@ -7206,7 +7106,7 @@
     "handle": "@шепоттрукраим",
     "channel_id": "UCswpyNdgybRYTmCeiHSL9xw",
     "url": "https://www.youtube.com/@шепоттрукраим/videos",
-    "category": "Disasters",
+    "category": "Disasters & Survival",
     "language": "Russian",
     "country": "DE",
     "enabled": true
@@ -7216,7 +7116,7 @@
     "handle": "@ventosaperiodismo",
     "channel_id": "UC2jnpSB4pC6Fvd8HvRXdFWA",
     "url": "https://www.youtube.com/@ventosaperiodismo/videos",
-    "category": "Disasters",
+    "category": "Disasters & Survival",
     "language": "Spanish",
     "country": "AR",
     "enabled": true
@@ -7606,7 +7506,7 @@
     "handle": "@ifnation-f4z",
     "channel_id": "UCjXCoo0SOXZD8BFgb5ABlMg",
     "url": "https://www.youtube.com/@ifnation-f4z/videos",
-    "category": "Gaming Lore & 3D Stories",
+    "category": "3D What If & Simulations",
     "language": "English",
     "country": "",
     "enabled": true
@@ -7966,7 +7866,7 @@
     "handle": "@amourenscene-h8m",
     "channel_id": "UCdRoPSp9GTwstz5SWrZ_y8A",
     "url": "https://www.youtube.com/@amourenscene-h8m/videos",
-    "category": "Disasters",
+    "category": "Disasters & Survival",
     "language": "French",
     "country": "FR",
     "enabled": true
@@ -8346,7 +8246,7 @@
     "handle": "@archivorojo12",
     "channel_id": "UCsq1_PKDbnXNH5sX05hcIpg",
     "url": "https://www.youtube.com/@archivorojo12/videos",
-    "category": "Micro-Niches",
+    "category": "Documentary / History",
     "language": "Spanish",
     "country": "US",
     "enabled": true
@@ -8396,7 +8296,7 @@
     "handle": "@johnny-roads",
     "channel_id": "UC8PxT-1rUE1yBqNZxBsHUnA",
     "url": "https://www.youtube.com/@johnny-roads/videos",
-    "category": "Disasters",
+    "category": "Disasters & Survival",
     "language": "English",
     "country": "",
     "enabled": true
@@ -8456,7 +8356,7 @@
     "handle": "@следвтемноте",
     "channel_id": "UCyzOpVDhS9qUDijDYNsYyBA",
     "url": "https://www.youtube.com/@следвтемноте/videos",
-    "category": "Disasters",
+    "category": "Disasters & Survival",
     "language": "Russian",
     "country": "",
     "enabled": true
@@ -8486,7 +8386,7 @@
     "handle": "@mundoriatv",
     "channel_id": "UCS_ei99G9LyI7vKPxwa2DjQ",
     "url": "https://www.youtube.com/@mundoriatv/videos",
-    "category": "Disasters",
+    "category": "Disasters & Survival",
     "language": "Spanish",
     "country": "US",
     "enabled": true
@@ -8616,7 +8516,7 @@
     "handle": "@jako045",
     "channel_id": "UCHfjNC0eLOyczntwRQu-zSQ",
     "url": "https://www.youtube.com/@jako045/videos",
-    "category": "Stoicism & Wisdom",
+    "category": "Gaming Lore & 3D Stories",
     "language": "French",
     "country": "",
     "enabled": true
@@ -8806,7 +8706,7 @@
     "handle": "@abismocronicasdelmar",
     "channel_id": "UC1K8uh_SmMhSHT98b0cjkSw",
     "url": "https://www.youtube.com/@abismocronicasdelmar/videos",
-    "category": "Micro-Niches",
+    "category": "True Crime",
     "language": "Spanish",
     "country": "",
     "enabled": true
@@ -9039,6 +8939,96 @@
     "category": "Ancient & Medieval Life",
     "language": "Spanish",
     "country": "DE",
+    "enabled": true
+  },
+  {
+    "name": "PJ Ace",
+    "handle": "@pjacefilms",
+    "channel_id": "UCM0oWxrFse4sFbPrz2ObL-w",
+    "url": "https://www.youtube.com/@pjacefilms/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Wild Pulse Films",
+    "handle": "@wildpulsefilms87",
+    "channel_id": "UCnR2t48r6an4Q050OL8Gi8A",
+    "url": "https://www.youtube.com/@wildpulsefilms87/videos",
+    "category": "Nature & Wildlife",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "YOYO Drama",
+    "handle": "@yoyodrama-i2r",
+    "channel_id": "UCauVpr8-L2F-vh4PBD6R3Gw",
+    "url": "https://www.youtube.com/@yoyodrama-i2r/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "DILATION FILMS",
+    "handle": "@dilationfilms",
+    "channel_id": "UC4ygkN6DcVHrQDGt_u5P6xw",
+    "url": "https://www.youtube.com/@dilationfilms/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Feral Motion",
+    "handle": "@feralmotionn",
+    "channel_id": "UC753jE6-R-Qz_id8ydiRrdw",
+    "url": "https://www.youtube.com/@feralmotionn/videos",
+    "category": "Nature & Wildlife",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Terra Feral",
+    "handle": "@terraferalfilms",
+    "channel_id": "UCy9WkSI3JeAm8Ek-ToYPswg",
+    "url": "https://www.youtube.com/@terraferalfilms/videos",
+    "category": "Nature & Wildlife",
+    "language": "Russian",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "TERRA PULSE",
+    "handle": "@youtubeterrapulse",
+    "channel_id": "UCCwPEWjNzfPB5EJ2pNIJ1Aw",
+    "url": "https://www.youtube.com/@youtubeterrapulse/videos",
+    "category": "Nature & Wildlife",
+    "language": "Russian",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "La Forja Estoica",
+    "handle": "@laforjaestoicayt",
+    "channel_id": "UC5p_ERnYkUuhqtnUnf0Fn2w",
+    "url": "https://www.youtube.com/@laforjaestoicayt/videos",
+    "category": "Stoicism & Wisdom",
+    "language": "Spanish",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Murmullos de la Historia",
+    "handle": "@murmulloshistoria",
+    "channel_id": "UC72lHMe2w2W2wGrRVMpnZow",
+    "url": "https://www.youtube.com/@murmulloshistoria/videos",
+    "category": "Sleep History",
+    "language": "Spanish",
+    "country": "CO",
     "enabled": true
   }
 ]

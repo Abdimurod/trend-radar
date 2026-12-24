@@ -209,6 +209,47 @@
       color: #0f172a;
     }
 
+    /* Surgical contrast & layout fixes for Light Mode */
+    body.light-theme .results-meta,
+    body.light-theme #scanLogMeta,
+    body.light-theme .nf {
+      color: #334155 !important;
+    }
+    body.light-theme .nf {
+      background: #f1f5f9 !important;
+      border: 1px solid #cbd5e1 !important;
+      padding: 10px 14px;
+      border-radius: 10px;
+    }
+    body.light-theme #sectionNavBar {
+      background: #f1f5f9 !important;
+      border-color: #cbd5e1 !important;
+    }
+    body.light-theme #sectionNavTitle {
+      color: #0f172a !important;
+    }
+    body.light-theme .ch-mult-label,
+    body.light-theme .ch-outlier-label {
+      color: #0f766e !important;
+    }
+    #mainNavTabs .nav-tab {
+      white-space: nowrap;
+    }
+    #nicheLangPills {
+      flex-basis: 100% !important;
+      order: 2;
+      margin-top: 4px;
+    }
+    .status-warn-pill {
+      background: rgba(245, 158, 11, 0.2) !important;
+      color: #b45309 !important;
+      border: 1px solid rgba(245, 158, 11, 0.5) !important;
+      font-weight: 700 !important;
+    }
+    body:not(.light-theme) .status-warn-pill {
+      color: #fbbf24 !important;
+    }
+
     body.light-theme .action-btn.hunt {
       background: #059669;
       border-color: #059669;
@@ -699,10 +740,10 @@
       font-size: 0.66rem;
       font-weight: 700;
       color: #ffffff;
-      line-height: 1.12;
+      line-height: 1.15;
       max-width: 92%;
-      overflow-wrap: anywhere;
-      word-break: break-word;
+      overflow-wrap: break-word;
+      word-break: normal;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
@@ -942,9 +983,10 @@
     }
 
     .results-meta {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-bottom: 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #e2e8f0;
+      margin-bottom: 14px;
     }
 
     .grid {
@@ -1467,6 +1509,91 @@
     .intel-grid {
       grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)) !important;
     }
+    /* === Unified Typography & Size Scale === */
+    body, button, input, select, textarea {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+    #mainNavTabs .nav-tab {
+      font-size: 0.86rem !important;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+    }
+    #mainNavTabs .nav-tab.active {
+      font-weight: 700 !important;
+    }
+    .tab-panel h2 {
+      font-size: 1.12rem !important;
+      font-weight: 700 !important;
+      letter-spacing: -0.01em;
+    }
+    .tab-panel h3 {
+      font-size: 0.96rem !important;
+      font-weight: 700 !important;
+    }
+    .card-title {
+      font-size: 0.92rem !important;
+      line-height: 1.35 !important;
+      font-weight: 700 !important;
+    }
+    .cat-tag, .cat-badge {
+      font-size: 0.72rem !important;
+      line-height: 1.2 !important;
+    }
+    .results-meta {
+      font-size: 0.88rem !important;
+      font-weight: 600 !important;
+    }
+    .app-main, .sidebar-nav, .tab-panel, .filters, .filter-block { min-width:0 }
+    #baselineMode option, #exportType option { background:var(--surface); color:var(--text) }
+    @media (max-width:959px) {
+      .app-shell { grid-template-columns:minmax(0,1fr) }
+      #searchInput, #nicheAnalyzerInput { flex:1 1 280px!important;max-width:100%!important;width:100% }
+      .container { padding:12px 12px 36px !important }
+      .grid, .intel-grid {grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr)) !important}
+      .tab-panel, .tab-panel .card-body { overflow-wrap:anywhere }
+      .tab-panel input, .tab-panel select, .tab-panel .pill-group, .tab-panel .filter-block { max-width:100%;min-width:0!important }
+      .tab-panel .search-bar-block, #sectionNavBar, .tab-panel .pill-group { flex-wrap:wrap!important }
+      #scanLogBody .cat-badge, .intel-card .cat-badge {white-space:normal;max-width:100%}
+      #scanLogBody, .table-wrap, .intel-stat-strip, .bubble-stage {max-width:100%;overflow-x:auto}
+      .tab-panel > *, .tab-panel .filters > *, .intel-card {min-width:0}
+    }
+    @media(max-width:560px){
+      .filter-grid-2, .ch-card-grid {grid-template-columns:minmax(0,1fr)}
+      #videoLabResult > div[style*="grid"], #tab-videolab > div > div {flex-wrap:wrap;min-width:0}
+      #videoLabResult > div[style*="grid"] {grid-template-columns:minmax(0,1fr)!important}
+      .tab-panel .pill-btn {white-space:normal;max-width:100%}
+      .tab-panel .tabular, #scanLogBody, #nicheIntelPanel, #channelHistoryPreview, #nicheHistoryPreview {overflow-x:auto}
+    }
+.nt,.nr{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 16px}
+#tab-pivots,#pivotsGrid,.nc,.nv>div{min-width:0;overflow-wrap:anywhere}
+#pivotsGrid{font-size:14px;line-height:1.5;color:var(--text)}
+#tab-pivots .ng{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,345px),1fr));margin-bottom:18px;align-items:stretch}
+    #tab-pivots .nt{padding:10px 0;border-bottom:1px solid var(--border)}
+    #tab-pivots .nt [data-view="forecast"]{margin-inline-start:auto}
+    #tab-pivots .nc{background:var(--card);border-color:var(--border)}
+    #tab-pivots .nc footer{margin-top:auto}
+    @media(max-width:840px){#tab-pivots .nt [data-view="forecast"]{margin-inline-start:0}}
+.nc,.nr,#pivotsGrid>details{border:1px solid var(--border);border-radius:15px;background:var(--surface);padding:18px}
+.nc{display:flex;flex-direction:column;gap:10px}
+.nc small{color:#64d8b2;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:11px}
+.nc h3,.nh h2{margin:0;line-height:1.2;font-size:21px;letter-spacing:-.025em;color:var(--text)}
+.nc p{margin:0;color:#bec7ce}
+.nh{margin:20px 0 14px;color:var(--muted)}
+.nh h2{margin-bottom:6px;font-size:24px}
+.nf,.na{background:#15222a;padding:11px 13px;border-radius:9px;color:#c4e4ff}
+.na{background:#292217;color:#ffdc98}
+.nv{display:grid;grid-template-columns:99px 1fr;gap:11px;align-items:center;font-size:12px}
+.nv img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:7px;background:#20272b}
+.nv a,#pivotsGrid footer a{color:inherit;text-decoration:none;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nv a:hover,#pivotsGrid footer a:hover{text-decoration:underline}
+.nv b{display:block;color:#91caff}.nv b a{display:inline}
+.nc footer{margin-top:auto;padding-top:8px;border-top:1px solid var(--border)}
+#pivotsGrid summary{cursor:pointer;color:#a4c9ee;padding:7px 0;font-weight:600}
+.nc footer button{margin-top:12px;width:100%}
+.nr{justify-content:space-between}
+#pivotsGrid details p{margin:10px 0}
+@media(max-width:650px){.nt button{flex:1 1 40%;white-space:normal}.nc{padding:13px}#pivotsGrid .grid{grid-template-columns:1fr!important}}
+
   </style>
 </head>
 <body class="light-theme">
@@ -1476,6 +1603,9 @@
         <h1 id="brandHomeTitle" style="cursor:pointer;" title="Home &amp; Reload"><span class="brand-pulse-dot"></span>NichePulse</h1>
         <div class="subtitle" id="updatedAt">Loading data.json...</div>
         <div class="brand-actions">
+          <select id="baselineMode" class="action-btn" aria-label="Dashboard video baseline" title="Dashboard, channels, videos and CSV. 8m+ needs three qualifying uploads per channel.">
+            <option value="long">8m+ baseline</option><option value="all">All tracked · 1m+</option>
+          </select>
           <button class="action-btn hunt" id="btnHunt">Hunt New Niches</button>
           <button class="action-btn" id="btnRefresh">Refresh</button>
           <button class="action-btn" id="btnThemeToggle" type="button">🌙 Dark</button>
@@ -1488,7 +1618,7 @@
           <div class="kpi-val" id="kpiChannels">-</div>
         </div>
         <div class="kpi-pill">
-          <div class="kpi-label">Monetized</div>
+          <div class="kpi-label" title="Estimated via yt_ad signal — YouTube may also show ads on non-YPP channels">Likely Mon.</div>
           <div class="kpi-val" id="kpiMonetized" style="color: var(--above)">-</div>
         </div>
         <div class="kpi-pill">
@@ -1517,55 +1647,99 @@
     <div class="app-shell">
       <aside class="sidebar-nav">
         <nav class="main-nav" id="mainNavTabs">
-          <button class="nav-tab active" data-tab="niches" type="button">🎯 Niche Finder</button>
-          <button class="nav-tab" data-tab="channels" type="button">📊 Channel Finder</button>
-          <button class="nav-tab" data-tab="videos" type="button">🎬 Viral Videos</button>
-          <button class="nav-tab" data-tab="evergreen" type="button">🏛️ Evergreen (3y+)</button>
-          <button class="nav-tab" data-tab="baby" type="button">🚀 Baby (&lt;30d)</button>
-          <button class="nav-tab" data-tab="pivots" type="button">🔮 Pivots &amp; Next</button>
-          <button class="nav-tab" data-tab="scanlog" type="button">📋 Scan Log</button>
+          <button class="nav-tab active" data-tab="dashboard" type="button"><span aria-hidden="true" style="display:inline-flex;width:1.35rem;flex:0 0 1.35rem;justify-content:center;margin-inline-end:.34rem">🏠</span> Dashboard</button>
+          <div style="height:1px;background:var(--border);margin:6px 6px;"></div>
+          <div style="font-size:0.72rem;font-weight:700;letter-spacing:0.08em;color:rgba(134,239,172,0.82);padding:4px 10px 3px;text-transform:uppercase;white-space:nowrap;">📡 Auto Radar</div>
+          <button class="nav-tab" data-tab="channels" type="button"><span aria-hidden="true" style="display:inline-flex;width:1.35rem;flex:0 0 1.35rem;justify-content:center;margin-inline-end:.34rem">⚡</span> Detected Channels</button>
+          <button class="nav-tab" data-tab="baby" type="button" title="Brand-new breakout channels ≤35 days old (8+ min, 10K+ views)"><span aria-hidden="true" style="display:inline-flex;width:1.35rem;flex:0 0 1.35rem;justify-content:center;margin-inline-end:.34rem">🚀</span> Baby (≤35d)</button>
+          <button class="nav-tab" data-tab="pivots" type="button"><span aria-hidden="true" style="display:inline-flex;width:1.35rem;flex:0 0 1.35rem;justify-content:center;margin-inline-end:.34rem">🧭</span> Niche Explorer</button>
+          <button class="nav-tab" data-tab="videos" type="button"><span aria-hidden="true" style="display:inline-flex;width:1.35rem;flex:0 0 1.35rem;justify-content:center;margin-inline-end:.34rem">🎬</span> Viral Videos</button>
+          <button class="nav-tab" data-tab="evergreen" type="button"><span aria-hidden="true" style="display:inline-flex;width:1.35rem;flex:0 0 1.35rem;justify-content:center;margin-inline-end:.34rem">🏛️</span> Evergreen (3y+)</button>
+          <div style="height:1px;background:var(--border);margin:8px 6px;"></div>
+          <div style="font-size:0.72rem;font-weight:700;letter-spacing:0.08em;color:rgba(125,211,252,0.82);padding:4px 10px 3px;text-transform:uppercase;white-space:nowrap;">🔬 Analyze &amp; Tools</div>
+          <button class="nav-tab" data-tab="niches" type="button"><span aria-hidden="true" style="display:inline-flex;width:1.35rem;flex:0 0 1.35rem;justify-content:center;margin-inline-end:.34rem">🎯</span> Niche Audit</button>
+          <button class="nav-tab" data-tab="chaudit" type="button"><span aria-hidden="true" style="display:inline-flex;width:1.35rem;flex:0 0 1.35rem;justify-content:center;margin-inline-end:.34rem">🔍</span> Channel Audit</button>
+          <button class="nav-tab" data-tab="videolab" type="button"><span aria-hidden="true" style="display:inline-flex;width:1.35rem;flex:0 0 1.35rem;justify-content:center;margin-inline-end:.34rem">🧪</span> Video Audit</button>
+          <button class="nav-tab" data-tab="scanlog" type="button"><span aria-hidden="true" style="display:inline-flex;width:1.35rem;flex:0 0 1.35rem;justify-content:center;margin-inline-end:.34rem">📋</span> Scan Log</button>
         </nav>
       </aside>
       <div class="app-main">
+      <div id="sectionNavBar" style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;padding:8px 12px;border-radius:12px;background:rgba(15,23,42,0.55);border:1px solid var(--border);">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button class="pill-btn" type="button" onclick="window.history.back()" style="padding:5px 12px;font-size:0.78rem;background:rgba(16,185,129,0.14);border-color:rgba(16,185,129,0.45);color:#4ade80;">← Back</button>
+          <button class="pill-btn" type="button" onclick="window.history.forward()" style="padding:5px 12px;font-size:0.78rem;background:rgba(56,189,248,0.14);border-color:rgba(56,189,248,0.45);color:#38bdf8;">Forward →</button>
+        </div>
+        <div id="sectionNavTitle" style="font-size:0.86rem;font-weight:700;color:#e2e8f0;">🏠 Dashboard</div>
+      </div>
+
+    <div id="tab-dashboard" class="tab-panel active">
+      <section class="niche-intel" id="nicheIntelPanel" style="padding:16px 18px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+          <div style="display:flex;align-items:center;gap:8px;font-size:0.98rem;font-weight:800;color:var(--text);">
+            <span class="filter-dot dot-live"></span> Niche Intelligence — Market Map
+          </div>
+          <div style="font-size:0.78rem;color:var(--muted);">
+            <strong style="color:#4ade80;">↖ Top-Left = Best Zone</strong> (High Demand · Low Competition) · Size = Channels · Click any orb to explore
+          </div>
+        </div>
+        <div class="bubble-stage" id="nicheBubbleStage"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:14px;">
+          <div class="pill-group" id="intelSortPills">
+            <button class="pill-btn active" data-is="score" type="button">Sort: Score</button>
+            <button class="pill-btn" data-is="avgVps" type="button">Views / Subs</button>
+            <button class="pill-btn" data-is="monPct" type="button" title="Estimated from yt_ad signal (YouTube can also place ads on non-YPP channels)">Likely Mon. %</button>
+            <button class="pill-btn" data-is="longPct" type="button">8m+ Long %</button>
+            <button class="pill-btn" data-is="hot30" type="button">Hot 5x+</button>
+          </div>
+          <div class="pill-group" id="intelViewPills">
+            <button class="pill-btn active" data-iv="cards" type="button">Cards View</button>
+            <button class="pill-btn" data-iv="table" type="button">Compare Table</button>
+          </div>
+        </div>
+        <div class="intel-grid" id="nicheIntelGrid"></div>
+      </section>
+    </div>
 
     <div id="tab-videos" class="tab-panel">
     <section class="quick-picks">
-      <button class="quick-btn" data-quick="best">
-        <span class="quick-title">Top Picks</span>
-        <span class="quick-sub">New channels · 5x+ subs · Monetized</span>
+      <button class="quick-btn" data-quick="best" style="background:linear-gradient(135deg,rgba(16,185,129,0.16),rgba(16,185,129,0.04));border-color:rgba(16,185,129,0.42);">
+        <span class="quick-title" style="color:#4ade80;">🏆 Top Picks</span>
+        <span class="quick-sub">New channels · 5x+ subs · Likely Mon.</span>
       </button>
-      <button class="quick-btn" data-quick="week">
-        <span class="quick-title">Trending This Week</span>
+      <button class="quick-btn" data-quick="week" style="background:linear-gradient(135deg,rgba(245,158,11,0.16),rgba(245,158,11,0.04));border-color:rgba(245,158,11,0.42);">
+        <span class="quick-title" style="color:#fbbf24;">🔥 Trending This Week</span>
         <span class="quick-sub">Small channels · Last 7 days</span>
       </button>
-      <button class="quick-btn" data-quick="all">
-        <span class="quick-title">All Videos</span>
+      <button class="quick-btn" data-quick="all" style="background:linear-gradient(135deg,rgba(56,189,248,0.14),rgba(56,189,248,0.03));border-color:rgba(56,189,248,0.38);">
+        <span class="quick-title" style="color:#38bdf8;">🎬 All Videos</span>
         <span class="quick-sub">Clear all filters</span>
       </button>
     </section>
 
     <section class="filters">
-      <div class="filter-block search-bar-block">
-        <input type="search" id="searchInput" placeholder="Search video/channel, or paste YouTube URL / @handle..." />
-        <button id="btnAnalyzeUrl" class="analyze-btn" type="button">Analyze URL</button>
-        <select id="sortSelect" aria-label="Sort videos">
+      <div class="filter-block search-bar-block" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <input type="search" id="searchInput" placeholder="Filter videos by title, channel, or URL..." style="flex:0 0 460px;max-width:460px;" />
+        <button class="pill-btn" id="btnToggleVidFilters" type="button" onclick="const d=document.getElementById('videoFiltersDrawer'); if(d) d.open=!d.open;" style="background:rgba(16,185,129,0.16);border-color:rgba(16,185,129,0.55);color:#4ade80;padding:7px 14px;">⚙️ Filters</button>
+        <div class="pill-group" id="videoSortPills" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <button class="pill-btn active" data-vsort="multiplier" type="button">🔥 Multiplier</button>
+          <button class="pill-btn" data-vsort="views_per_sub" type="button">⚡ Views / Subs</button>
+          <button class="pill-btn" data-vsort="views_per_day" type="button">🚀 Views / Day</button>
+          <button class="pill-btn" data-vsort="view_count" type="button">👁️ Total Views</button>
+          <button class="pill-btn" data-vsort="newest" type="button">🆕 Newest</button>
+        </div>
+        <select id="sortSelect" aria-label="Sort videos" style="display:none;">
           <option value="multiplier">Sort: Multiplier</option>
           <option value="views_per_sub">Sort: Views / Subs</option>
           <option value="views_per_day">Sort: Views / Day</option>
           <option value="view_count">Sort: Total Views</option>
           <option value="newest">Sort: Newest</option>
         </select>
-        <div class="view-toggle" id="viewModePills">
-          <button class="pill-btn active" data-view="grid" type="button">All Grid</button>
-          <button class="pill-btn" data-view="category" type="button">By Category</button>
-          <button class="pill-btn" data-view="language" type="button">By Language</button>
-        </div>
       </div>
 
       <div id="urlAnalysisBox" class="url-analysis-box" style="display:none;"></div>
 
       <details id="videoFiltersDrawer" style="margin-top:4px;">
-        <summary class="pill-btn" style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;list-style:none;">⚙️ Filters (Category · Language · Time · Outlier · 8m+)</summary>
+        <summary style="display:none;"></summary>
         <div style="display:flex;flex-direction:column;gap:10px;margin-top:10px;">
       <div class="filter-block">
         <div class="filter-block-head"><span class="filter-dot dot-cat"></span> Category (Niches)</div>
@@ -1617,7 +1791,7 @@
             <button class="pill-btn" data-preset="long20">20+ Min</button>
             <button class="pill-btn" data-preset="under700k">&lt;700K Views</button>
           </div>
-          <button class="pill-btn pill-live" id="btnMonetizedOnly" type="button">$ Monetized Only</button>
+          <button class="pill-btn pill-live" id="btnMonetizedOnly" type="button" title="Estimated from yt_ad signal (YouTube can also place ads on non-YPP channels)">$ Likely Mon. Only</button>
         </div>
       </div>
         </div>
@@ -1630,92 +1804,107 @@
     <div id="loadMoreWrap" style="text-align:center;margin:18px 0;"></div>
     </div>
 
-    <div id="tab-niches" class="tab-panel active">
+    <div id="tab-niches" class="tab-panel">
     <section class="filters" style="margin-bottom:14px;">
-      <div class="filter-block search-bar-block">
-        <input type="search" id="nicheAnalyzerInput" placeholder="Type any niche to analyze live (e.g. sleep science stories, revenge stories, bodycam)..." />
-        <select id="nicheAnalyzerLang" aria-label="Niche language">
-          <option value="en">English</option>
-          <option value="es">Spanish</option>
-          <option value="de">German</option>
-          <option value="fr">French</option>
-          <option value="pt">Portuguese</option>
-          <option value="ru">Russian</option>
-          <option value="ja">Japanese</option>
-          <option value="ko">Korean</option>
+      <div class="filter-block search-bar-block" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <input type="search" id="nicheAnalyzerInput" placeholder="Type any niche to analyze live (e.g. sleep science, bodycam)..." style="flex:0 0 380px;max-width:380px;" />
+        <div class="pill-group" id="nicheLangPills" style="display:flex;gap:4px;flex-wrap:wrap;align-items:center;flex:1;">
+          <button class="pill-btn" data-nlang="all" type="button" style="padding:5px 9px;font-size:0.76rem;">ALL</button>
+          <button class="pill-btn active" data-nlang="en" type="button" style="padding:5px 9px;font-size:0.76rem;">EN</button>
+          <button class="pill-btn" data-nlang="es" type="button" style="padding:5px 9px;font-size:0.76rem;">ES</button>
+          <button class="pill-btn" data-nlang="fr" type="button" style="padding:5px 9px;font-size:0.76rem;">FR</button>
+          <button class="pill-btn" data-nlang="de" type="button" style="padding:5px 9px;font-size:0.76rem;">DE</button>
+          <button class="pill-btn" data-nlang="pt" type="button" style="padding:5px 9px;font-size:0.76rem;">PT</button>
+          <button class="pill-btn" data-nlang="ru" type="button" style="padding:5px 9px;font-size:0.76rem;">RU</button>
+          <button class="pill-btn" data-nlang="ko" type="button" style="padding:5px 9px;font-size:0.76rem;">KO</button>
+          <button class="pill-btn" data-nlang="ja" type="button" style="padding:5px 9px;font-size:0.76rem;">JA</button>
+          <button class="pill-btn" data-nlang="it" type="button" style="padding:5px 9px;font-size:0.76rem;">IT</button>
+          <button class="pill-btn" data-nlang="pl" type="button" style="padding:5px 9px;font-size:0.76rem;">PL</button>
+          <button class="pill-btn" data-nlang="nl" type="button" style="padding:5px 9px;font-size:0.76rem;">NL</button>
+          <button class="pill-btn" data-nlang="bg" type="button" style="padding:5px 9px;font-size:0.76rem;">BG</button>
+          <button class="pill-btn" data-nlang="ro" type="button" style="padding:5px 9px;font-size:0.76rem;">RO</button>
+          <button class="pill-btn" data-nlang="da" type="button" style="padding:5px 9px;font-size:0.76rem;">DA</button>
+          <button class="pill-btn" data-nlang="no" type="button" style="padding:5px 9px;font-size:0.76rem;">NO</button>
+          <button class="pill-btn" data-nlang="sv" type="button" style="padding:5px 9px;font-size:0.76rem;">SV</button>
+          <button class="pill-btn" data-nlang="fi" type="button" style="padding:5px 9px;font-size:0.76rem;">FI</button>
+          <button class="pill-btn" data-nlang="hr" type="button" style="padding:5px 9px;font-size:0.76rem;">HR</button>
+          <button class="pill-btn" data-nlang="hu" type="button" style="padding:5px 9px;font-size:0.76rem;">HU</button>
+          <button class="pill-btn" data-nlang="cs" type="button" style="padding:5px 9px;font-size:0.76rem;">CS</button>
+          <button class="pill-btn" data-nlang="sk" type="button" style="padding:5px 9px;font-size:0.76rem;">SK</button>
+          <button class="pill-btn" data-nlang="he" type="button" style="padding:5px 9px;font-size:0.76rem;">HE</button>
+          <button class="pill-btn" data-nlang="tr" type="button" style="padding:5px 9px;font-size:0.76rem;">TR</button>
+          <button class="pill-btn" data-nlang="uz" type="button" style="padding:5px 9px;font-size:0.76rem;">UZ</button>
+        </div>
+        <select id="nicheAnalyzerLang" aria-label="Niche language" style="display:none;">
+          <option value="all">All</option><option value="en" selected>EN</option><option value="es">ES</option><option value="fr">FR</option><option value="de">DE</option><option value="pt">PT</option><option value="ru">RU</option><option value="ko">KO</option><option value="ja">JA</option><option value="it">IT</option><option value="pl">PL</option><option value="nl">NL</option><option value="bg">BG</option><option value="ro">RO</option><option value="da">DA</option><option value="no">NO</option><option value="sv">SV</option><option value="fi">FI</option><option value="hr">HR</option><option value="hu">HU</option><option value="cs">CS</option><option value="sk">SK</option><option value="he">HE</option><option value="tr">TR</option><option value="uz">UZ</option>
         </select>
-        <button id="btnAnalyzeNiche" class="analyze-btn" type="button" style="background:linear-gradient(135deg,#059669,#10b981);border-color:#10b981;">Analyze Niche (Free)</button>
+        <select id="nicheMinDurSelect" aria-label="Minimum duration tier" title="Primary project mode: 8+ min Faceless Long-Form" style="padding:7px 10px;border-radius:9px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:0.78rem;font-weight:600;">
+          <option value="480" selected>⏱️ 8m+ Long-Form (Primary)</option>
+          <option value="1200">⏱️ 20m+ Documentary</option>
+          <option value="240">⏱️ 4m+ Mid-Form</option>
+          <option value="60">⏱️ 1m+ All Non-Shorts</option>
+        </select>
+        <button id="btnAnalyzeNiche" class="analyze-btn" type="button" style="background:linear-gradient(135deg,#059669,#10b981);border-color:#10b981;">🎯 Analyze Niche</button>
       </div>
       <div id="nicheAnalyzerBox" class="url-analysis-box" style="display:none;"></div>
+      <details id="nicheHistoryDrawer" open style="margin-top:8px;">
+        <summary class="pill-btn" style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;list-style:none;">🕘 Niche Audit History (<span id="nicheHistCount">0</span>)</summary>
+        <div id="nicheHistoryPreview" style="margin-top:10px;"></div>
+        <div id="nicheHistoryList" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;margin-top:10px;"></div>
+      </details>
     </section>
-    <div id="topOneNicheHero" style="margin-bottom:14px;"></div>
-    <details class="niche-intel" id="nicheIntelPanel">
-      <summary><span class="filter-dot dot-live"></span> Niche Intelligence — Drag Orbs · Compare, Study &amp; Detect Winning Niches</summary>
-      <div class="bubble-stage" id="nicheBubbleStage"></div>
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:14px;">
-        <div class="pill-group" id="intelSortPills">
-          <button class="pill-btn active" data-is="score" type="button">Sort: Score</button>
-          <button class="pill-btn" data-is="avgVps" type="button">Views / Subs</button>
-          <button class="pill-btn" data-is="monPct" type="button">Monetized %</button>
-          <button class="pill-btn" data-is="longPct" type="button">8m+ Long %</button>
-          <button class="pill-btn" data-is="hot30" type="button">Hot 5x+</button>
-        </div>
-        <div class="pill-group" id="intelViewPills">
-          <button class="pill-btn active" data-iv="cards" type="button">Cards View</button>
-          <button class="pill-btn" data-iv="table" type="button">Compare Table</button>
-        </div>
-      </div>
-      <div class="intel-grid" id="nicheIntelGrid"></div>
-    </details>
     </div>
 
     <div id="tab-channels" class="tab-panel">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
-      <button class="pill-btn" onclick="switchTab('niches')" type="button">← Back to Home (Niche Finder)</button>
-      <button class="pill-btn" onclick="switchTab('videos')" type="button">← Viral Videos</button>
-    </div>
     <section class="filters" style="margin-bottom:16px;">
       <div class="filter-block search-bar-block">
-        <input type="search" id="chSearchInput" placeholder="Search channel name, @handle, or paste YouTube URL..." />
-        <button id="btnChAnalyzeUrl" class="analyze-btn" type="button">Analyze URL</button>
-        <button class="pill-btn pill-live" id="btnChMonetized" type="button">$ Monetized Only</button>
-        <button class="pill-btn" id="btnChConsistent" type="button">🔥 Consistent (10K+ Median)</button>
+        <input type="search" id="chSearchInput" placeholder="Filter channels by name, @handle, or URL..." style="min-width:320px;max-width:420px;" />
+        <button class="pill-btn" type="button" onclick="const d=document.getElementById('chCatDrawer'); if(d) d.open=!d.open;" style="background:rgba(59,130,246,0.16);border-color:rgba(59,130,246,0.5);color:#60a5fa;">📂 Category</button>
+        <button class="pill-btn" type="button" onclick="const d=document.getElementById('chLangDrawer'); if(d) d.open=!d.open;" style="background:rgba(168,85,247,0.16);border-color:rgba(168,85,247,0.5);color:#c084fc;">🌐 Language</button>
+        <button class="pill-btn pill-live" id="btnChMonetized" type="button" title="Estimated from yt_ad signal (YouTube can also place ads on non-YPP channels)">$ Likely Mon. Only</button>
+        <button class="pill-btn" id="btnChConsistent" type="button">🔥 Consistent (10K+)</button>
         <button class="pill-btn active" id="btnChLongOnly" type="button">⏱️ 8+ Min Long</button>
         <button class="pill-btn" id="btnChMultiOutlier" type="button">🎯 3+ Outliers</button>
-        <button class="pill-btn" id="btnChNewest" type="button">🆕 Newest First</button>
-        <div class="view-toggle" id="chGroupPills">
-          <button class="pill-btn active" data-chg="cards" type="button">Channel Cards</button>
-          <button class="pill-btn" data-chg="category" type="button">By Category</button>
-          <button class="pill-btn" data-chg="language" type="button">By Language</button>
-          <button class="pill-btn" data-chg="flat" type="button">All List</button>
+        <button class="pill-btn" id="btnChNewest" type="button">🆕 Newest</button>
+        <button class="pill-btn" id="btnChLatestAdded" type="button">🤖 Latest Added</button>
+        <button class="pill-btn" id="btnChSavedOnly" type="button" style="color:#fbbf24;border-color:rgba(251,191,36,0.4);">⭐ Saved (<span id="savedChCount">0</span>)</button>
+      </div>
+      <details id="chCatDrawer" style="margin-top:4px;">
+        <summary style="display:none;"></summary>
+        <div class="filter-block" style="margin-top:8px;">
+          <div class="filter-block-head"><span class="filter-dot dot-cat"></span> Category</div>
+          <div class="pill-group" id="chCategoryPills"></div>
         </div>
-      </div>
-      <div id="chUrlAnalysisBox" class="url-analysis-box" style="display:none;"></div>
-      <details id="chFiltersDrawer" style="margin-top:4px;">
-        <summary class="pill-btn" style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;list-style:none;">⚙️ Filters (Category · Language)</summary>
-        <div style="display:flex;flex-direction:column;gap:10px;margin-top:10px;">
-      <div class="filter-block">
-        <div class="filter-block-head"><span class="filter-dot dot-cat"></span> Category</div>
-        <div class="pill-group" id="chCategoryPills"></div>
-      </div>
-      <div class="filter-block">
-        <div class="filter-block-head"><span class="filter-dot dot-lang"></span> Language</div>
-        <div class="pill-group" id="chLanguagePills"></div>
-      </div>
+      </details>
+      <details id="chLangDrawer" style="margin-top:4px;">
+        <summary style="display:none;"></summary>
+        <div class="filter-block" style="margin-top:8px;">
+          <div class="filter-block-head"><span class="filter-dot dot-lang"></span> Language</div>
+          <div class="pill-group" id="chLanguagePills"></div>
         </div>
       </details>
     </section>
+    <div id="chNicheFocusBanner" class="niche-focus-banner" style="display:none;margin-bottom:14px;"></div>
     <div id="channelsContainer"></div>
     </div>
 
     <div id="tab-evergreen" class="tab-panel">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
-        <button class="pill-btn" onclick="switchTab('niches')" type="button">← Back to Home (Niche Finder)</button>
-        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+      <section class="filters" style="margin-bottom:14px;">
+        <div class="filter-block" style="display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;flex-wrap:wrap;">
+          <div class="filter-block-head" style="margin:0;"><span class="filter-dot dot-live"></span> Source</div>
+          <div class="pill-group" id="egSourcePills" style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="pill-btn active" data-egsrc="all" type="button">All Sources</button>
+            <button class="pill-btn" data-egsrc="faceless" type="button">🎭 Faceless Only</button>
+            <button class="pill-btn" data-egsrc="remake" type="button">📺 TV / Face → Remake</button>
+          </div>
+          <div style="width:1px;height:22px;background:var(--border);"></div>
           <button class="pill-btn active" id="btnEgAlive7d" type="button">🔥 Active Last 7d</button>
+        </div>
+        <div class="filter-block">
+          <div class="filter-block-head"><span class="filter-dot dot-cat"></span> Category</div>
           <div class="pill-group" id="egCatPills"></div>
         </div>
-      </div>
+      </section>
       <div class="results-meta" id="egMeta">Loading Evergreen Goldmine (3–15y 1M+ alive hits)...</div>
       <div id="evergreenGrid" class="grid"></div>
     </div>
@@ -1726,15 +1915,53 @@
     </div>
 
     <div id="tab-pivots" class="tab-panel">
-      <div class="results-meta" id="pivotsMeta" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-        <span id="pivotsMetaText">Loading Pivot Breakouts &amp; Next-Wave Niche Predictions...</span>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button class="pill-btn active" id="btnShowVerified" type="button" onclick="setPivotSubView('verified')">🎯 Verified to Enter</button>
-          <button class="pill-btn" id="btnShowPivots" type="button" onclick="setPivotSubView('pivots')">🔄 Pivot Breakouts</button>
-          <button class="pill-btn" id="btnShowPredicted" type="button" onclick="setPivotSubView('predicted')">🔮 Next-Wave Niches</button>
+<nav class="nt" aria-label="Niche Explorer views"><button type="button" class="pill-btn" id="btnShowVerified" data-view="verified" onclick="setPivotSubView('verified')">Growing topics</button><button type="button" class="pill-btn" id="btnShowPivots" data-view="pivots" onclick="setPivotSubView('pivots')">Channel pivots</button><button type="button" class="pill-btn" id="btnShowPredicted" data-view="predicted" onclick="setPivotSubView('predicted')">Emerging formats</button><button type="button" class="pill-btn" id="btnShowIdeas" data-view="ideas" onclick="setPivotSubView('ideas')">Ideas to verify</button><button type="button" class="pill-btn" id="btnShowForecast" data-view="forecast" onclick="setPivotSubView('forecast')">Signal history</button></nav>      <div class="results-meta" id="pivotsMeta" style="margin-bottom:12px;">
+        <span id="pivotsMetaText">Loading niche research…</span>
+      </div>
+      <div id="pivotsGrid"></div>
+    </div>
+
+    <div id="tab-chaudit" class="tab-panel">
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:16px;">
+        <h2 style="margin:0 0 6px 0;font-size:1.15rem;">🔍 Channel Audit — Faceless, Monetization &amp; Market Check</h2>
+        <div style="color:var(--muted);font-size:0.84rem;margin-bottom:12px;">Paste any YouTube channel URL or @handle to run a full faceless, monetization, demand/openness, and comment audit.</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <input id="chAuditUrlInput" type="text" placeholder="Paste YouTube channel URL or @handle..." style="flex:1;min-width:260px;padding:10px 14px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:0.92rem;" />
+          <button id="btnChAnalyzeUrl" class="analyze-btn" type="button">🔍 Analyze Channel</button>
         </div>
       </div>
-      <div id="pivotsGrid" class="grid"></div>
+      <div id="chUrlAnalysisBox" class="url-analysis-box" style="display:none;"></div>
+      <details id="channelHistoryDrawer" open style="margin-top:14px;">
+        <summary class="pill-btn" style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;list-style:none;">🕘 Channel Audit History (<span id="channelHistCount">0</span>)</summary>
+        <div id="channelHistoryPreview" style="margin-top:10px;"></div>
+        <div id="channelHistoryList" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;margin-top:10px;"></div>
+      </details>
+    </div>
+
+    <div id="tab-videolab" class="tab-panel">
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+          <div>
+            <h2 style="margin:0;font-size:1.15rem;">🧪 Video Audit — Hook, Retention, CTA &amp; Prompt Generator</h2>
+            <div style="color:var(--muted);font-size:0.84rem;margin-top:4px;">Paste any YouTube video URL to extract captions, Viral Potential Score (0–100), Hook &amp; Retention blueprint, CTA critique, and ready-to-use prompts.</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <select id="exportType" aria-label="Export file format" class="pill-btn"><option value="csv">CSV</option><option value="html">HTML table</option></select>
+            <button class="pill-btn" id="btnExportVideoLabCsv" type="button" style="display:none;">⬇️ Export Analysis</button>
+            <button class="pill-btn" id="btnExportRadarCsv" type="button">⬇️ Export Viral Videos</button>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <input id="videoLabUrlInput" type="text" placeholder="Paste YouTube video URL..." style="flex:1;min-width:260px;padding:10px 14px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:0.92rem;" />
+          <button class="pill-btn active" id="btnRunVideoLab" type="button" style="padding:10px 20px;font-weight:700;">🚀 Analyze Video</button>
+        </div>
+        <div id="videoLabStatus" style="margin-top:10px;font-size:0.84rem;color:var(--muted);"></div>
+      </div>
+      <div id="videoLabResult"></div>
+      <details id="videoHistoryDrawer" open style="margin-top:16px;">
+        <summary class="pill-btn" style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;list-style:none;">🕘 Video Audit History (<span id="videoHistCount">0</span>)</summary>
+        <div id="videoHistoryList" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;margin-top:10px;"></div>
+      </details>
     </div>
 
     <div id="tab-scanlog" class="tab-panel">
@@ -1850,6 +2077,8 @@
       longOnly: true,
       multiOutlierOnly: false,
       newestFirst: false,
+      latestAdded: false,
+      savedOnly: false,
       groupBy: "cards",
     };
 
@@ -1889,46 +2118,48 @@
       const avgDur = chVids.length ? Math.round(chVids.reduce((s, v) => s + (v.duration || 0), 0) / chVids.length) : 0;
       const chUrl = c.channel_id ? `https://www.youtube.com/channel/${escapeHtml(c.channel_id)}` : `https://www.youtube.com/${escapeHtml(c.handle || "")}`;
       const monPill = c.monetization === "monetized"
-        ? `<span class="cat-tag" style="color:#14b8a6;border-color:rgba(20,184,166,0.45)">$ Monetized</span>`
+        ? `<span class="cat-tag" style="color:#14b8a6;border-color:rgba(20,184,166,0.45)" title="Estimated from yt_ad signal — YouTube may also show ads on non-YPP channels">$ Likely Mon.</span>`
         : c.monetization === "growing"
           ? `<span class="cat-tag">&lt;1K Subs</span>`
-          : `<span class="cat-tag" style="color:#f59e0b">No Ads</span>`;
-      const med = c.median_views || 0;
+          : `<span class="cat-tag" style="color:#f59e0b">Unverified</span>`;
+      const hasMed = c.median_views != null;
+      const med = hasMed ? c.median_views : 0;
       const topViews = topV ? (topV.view_count || 0) : 0;
-      const sigBadge = med >= 10000
+      const sigBadge = hasMed && med >= 10000
         ? `<span class="cat-tag" style="color:#14b8a6;border-color:rgba(20,184,166,0.45);font-weight:700;">🔥 Consistent</span>`
-        : (med < 2000 && topViews >= 50000)
+        : (hasMed && med < 2000 && topViews >= 50000)
           ? `<span class="cat-tag" style="color:#f59e0b;border-color:rgba(245,158,11,0.45);font-weight:700;" title="Only 1 video spiked; median views are low">⚠️ 1-Hit Spike</span>`
-          : `<span class="cat-tag" style="color:#818cf8;border-color:rgba(129,140,248,0.4);">📈 Rising</span>`;
+          : `<span class="cat-tag" style="color:#818cf8;border-color:rgba(129,140,248,0.4);">${hasMed ? "📈 Rising" : "📈 Rising (&lt;3 8m+)"}</span>`;
       return `
         <div class="ch-showcase">
-          <div class="ch-showcase-head">
-            <div style="display:flex;align-items:flex-start;gap:10px;">
-              ${c.avatar ? `<a href="${chUrl}" target="_blank" rel="noopener noreferrer" style="flex-shrink:0;"><img src="${escapeHtml(c.avatar)}" alt="" loading="lazy" style="width:42px;height:42px;border-radius:50%;object-fit:cover;border:1px solid var(--border);display:block;" /></a>` : ""}
-              <div>
-              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                <a href="${chUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--text);text-decoration:none;font-weight:800;font-size:1.08rem;">${escapeHtml(c.name)}</a>
-                <span style="color:var(--muted);font-size:0.8rem;">${escapeHtml(c.handle)}</span>
-              </div>
-              <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
-                ${sigBadge}
-                <span class="cat-tag">${c.subscriber_count != null ? fmtNum(c.subscriber_count) + " subs" : "-"}</span>
-                ${monPill}
-                <span class="cat-tag">${escapeHtml(c.language || "English")}</span>
-                <span class="cat-tag">${escapeHtml(c.category)}</span>
-              </div>
+          <div class="ch-showcase-head" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:nowrap;">
+            <div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1;">
+              ${c.avatar ? `<a href="${chUrl}" target="_blank" rel="noopener noreferrer" style="flex-shrink:0;"><img src="${escapeHtml(c.avatar)}" referrerpolicy="no-referrer" alt="" loading="lazy" onerror="this.style.display='none'" style="width:42px;height:42px;border-radius:50%;object-fit:cover;border:1px solid var(--border);display:block;" /></a>` : ""}
+              <div style="min-width:0;flex:1;">
+                <a href="${chUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--text);text-decoration:none;font-weight:800;font-size:1.05rem;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(c.name)}</a>
+                <div style="color:var(--muted);font-size:0.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(c.handle)}</div>
               </div>
             </div>
-            <div class="ch-outlier-box">
-              <div style="font-size:0.65rem;font-weight:700;color:var(--muted);letter-spacing:0.06em;">OUTLIER</div>
-              <div style="font-size:1.15rem;font-weight:800;color:#14b8a6;">${maxMult ? maxMult.toFixed(0) + "x" : "-"}</div>
+            <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+              <button class="pill-btn" type="button" onclick="toggleSavedChannel('${escapeHtml(c.channel_id)}', this)" title="Save to Watchlist" style="padding:5px 8px;font-size:0.88rem;${isChannelSaved(c.channel_id) ? 'background:rgba(251,191,36,0.2);border-color:#fbbf24;color:#fbbf24;' : 'color:var(--muted);'}">${isChannelSaved(c.channel_id) ? "★" : "☆"}</button>
+              <div class="ch-outlier-box" style="flex-shrink:0;padding:5px 11px;border-radius:10px;background:rgba(20,184,166,0.16);border:1px solid rgba(45,212,191,0.55);text-align:center;">
+                <div style="font-size:0.6rem;font-weight:800;color:#99f6e4;letter-spacing:0.06em;">OUTLIER</div>
+                <div style="font-size:1.1rem;font-weight:900;color:#2dd4bf;line-height:1.15;">${maxMult ? maxMult.toFixed(0) + "x" : "-"}</div>
+              </div>
             </div>
+          </div>
+          <div style="display:flex;gap:5px;flex-wrap:nowrap;overflow:hidden;margin-top:8px;align-items:center;">
+            ${sigBadge}
+            <span class="cat-tag" style="white-space:nowrap;">${c.subscriber_count != null ? fmtNum(c.subscriber_count) + " subs" : "-"}</span>
+            ${monPill}
+            <span class="cat-tag" style="white-space:nowrap;">${escapeHtml(c.language || "English")}</span>
+            <span class="cat-tag" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(c.category)}</span>
           </div>
           <div class="ch-showcase-body">
             <div class="ch-kv-box">
               <div class="ch-kv-row"><span style="color:var(--muted);">Channel age</span><strong>${c.channel_age_days != null ? fmtAge(c.channel_age_days) : "-"}</strong></div>
               <div class="ch-kv-row"><span style="color:var(--muted);">Videos</span><strong>${c.total_video_count || c.video_count || 0}</strong></div>
-              <div class="ch-kv-row"><span style="color:var(--muted);">Median views</span><strong>${fmtNum(c.median_views)}</strong></div>
+              <div class="ch-kv-row"><span style="color:var(--muted);">Median views</span><strong>${c.median_views == null ? "—" : fmtNum(c.median_views)}</strong></div>
               <div class="ch-kv-row"><span style="color:var(--muted);">Top video</span><strong>${topV ? fmtNum(topV.view_count) : "-"}</strong></div>
               <div class="ch-kv-row"><span style="color:var(--muted);">Avg. length</span><strong>${fmtDuration(avgDur)}</strong></div>
             </div>
@@ -1949,11 +2180,11 @@
               return `
               <div style="display:flex;align-items:center;gap:6px;padding:5px 7px;border-radius:7px;background:rgba(148,163,184,0.08);border:1px solid var(--border);font-size:0.75rem;line-height:1.25;">
                 <a href="${escapeHtml(vUrl)}" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;gap:8px;flex:1;min-width:0;color:var(--text);text-decoration:none;" title="${escapeHtml(tv.title || '')}">
-                  <img src="${escapeHtml(tv.thumbnail || ('https://i.ytimg.com/vi/' + tv.id + '/mqdefault.jpg'))}" alt="" loading="lazy" style="width:56px;height:32px;object-fit:cover;border-radius:5px;flex-shrink:0;border:1px solid var(--border);" />
+                  <img src="${escapeHtml(tv.thumbnail || ('https://i.ytimg.com/vi/' + tv.id + '/mqdefault.jpg'))}" data-zoom-thumb="${escapeHtml('https://i.ytimg.com/vi/' + tv.id + '/hqdefault.jpg')}" referrerpolicy="no-referrer" alt="" loading="lazy" style="width:80px;height:45px;object-fit:cover;border-radius:6px;flex-shrink:0;border:1px solid var(--border);cursor:zoom-in;" />
                   <span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"><strong style="color:#16a34a;">#${idx + 1}</strong> ${escapeHtml(tv.title || '')}</span>
                   <span style="color:var(--muted);font-weight:700;font-size:0.72rem;flex-shrink:0;">${fmtNum(tv.view_count)}</span>
                 </a>
-                <button class="pill-btn" type="button" style="padding:2px 6px;font-size:0.7rem;flex-shrink:0;" title="Analyze this video" onclick="const csi=document.getElementById('chSearchInput'); if(csi){csi.value='${escapeHtml(vUrl)}';} runUrlAnalysis('${escapeHtml(vUrl)}','chUrlAnalysisBox'); window.scrollTo({top:0,behavior:'smooth'});">🧬</button>
+                <button class="pill-btn" type="button" style="padding:2px 6px;font-size:0.7rem;flex-shrink:0;" title="Open in Video Audit" onclick="switchTab('videolab'); const vi=document.getElementById('videoLabUrlInput'); if(vi){vi.value='${escapeHtml(vUrl)}';} runVideoDeepDive();">🧬</button>
               </div>`;
             }).join("") + `</div>`;
           })()}
@@ -1967,12 +2198,12 @@
           : `<span class="status-err" title="${escapeHtml(c.error || "")}">ERR</span>`;
       const monLabel =
         c.monetization === "monetized"
-          ? `<span class="status-ok">$ Yes</span>`
+          ? `<span class="status-ok" title="Estimated via yt_ad signal">$ Likely</span>`
           : c.monetization === "growing"
             ? `<span style="color:#94a3b8">&lt;1K</span>`
             : c.monetization === "unmonetized"
-              ? `<span style="color:#f59e0b">No</span>`
-              : `<span style="color:#64748b">?</span>`;
+              ? `<span style="color:#f59e0b">Unverified</span>`
+              : `<span style="color:#64748b">Unknown</span>`;
       const chUrl = c.channel_id ? `https://www.youtube.com/channel/${escapeHtml(c.channel_id)}` : `https://www.youtube.com/${escapeHtml(c.handle || "")}`;
       return `
         <tr>
@@ -1984,7 +2215,7 @@
           <td>${c.channel_age_days != null ? fmtAge(c.channel_age_days) : "-"}</td>
           <td>${monLabel}</td>
           <td>${c.video_count}</td>
-          <td>${Number(c.median_views || 0).toLocaleString()}</td>
+          <td>${c.median_views == null ? "—" : Number(c.median_views).toLocaleString()}</td>
           <td>${statusHtml}</td>
         </tr>
       `;
@@ -2002,7 +2233,7 @@
                 <th>Category</th>
                 <th>Subs</th>
                 <th>Age</th>
-                <th>Monetized</th>
+                <th title="Estimated via yt_ad signal">Likely Mon.</th>
                 <th>Videos</th>
                 <th>Median Views</th>
                 <th>Status</th>
@@ -2055,12 +2286,13 @@
         if (chState.category !== "All" && (c.category || "Other") !== chState.category) return false;
         if (chState.language !== "All" && (c.language || "English") !== chState.language) return false;
         if (chState.monetizedOnly && !c.is_monetized) return false;
+        if (chState.savedOnly && !isChannelSaved(c.channel_id)) return false;
         if (chState.consistentOnly && (c.median_views || 0) < 10000) return false;
         if (chState.longOnly) {
           const cv = vidsByChAll.get(c.channel_id) || [];
           const durs = cv.map((v) => v.duration || 0).filter((x) => x > 0);
           const avgD = durs.length ? durs.reduce((a, b) => a + b, 0) / durs.length : 0;
-          if (avgD > 0 && avgD < 480) return false;
+          if (avgD < 480) return false;
         }
         if (chState.multiOutlierOnly) {
           const hitCnt = (vidsByChAll.get(c.channel_id) || []).filter((v) => (v.multiplier || 0) >= 5).length;
@@ -2069,6 +2301,49 @@
         if (q && !`${c.name} ${c.handle} ${c.category}`.toLowerCase().includes(q)) return false;
         return true;
       });
+
+      const chBanner = document.getElementById("chNicheFocusBanner");
+      if (chBanner) {
+        if (chState.category && chState.category !== "All") {
+          chBanner.style.display = "flex";
+          chBanner.innerHTML = `
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <button class="pill-btn active" id="btnChBackToDashboard" type="button" style="font-weight:700;">← Dashboard</button>
+              <span class="filter-dot dot-live"></span>
+              <strong style="font-size:0.95rem;">🎯 Active Niche: ${escapeHtml(chState.category)}</strong>
+              <span style="color:var(--muted);font-size:0.82rem;">(${filtered.length} ${filtered.length === 1 ? "channel" : "channels"})</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button class="pill-btn active" id="btnChViewNicheVideos" type="button" style="font-size:0.78rem;">🔥 View Viral Videos</button>
+              <button class="pill-btn" id="btnChClearNiche" type="button" style="font-size:0.78rem;">✕ Show All Niches</button>
+            </div>
+          `;
+          const navTitle = document.getElementById("sectionNavTitle");
+          if (navTitle && document.getElementById("tab-channels")?.classList.contains("active")) {
+            navTitle.textContent = `⚡ Detected Channels · ${chState.category}`;
+          }
+          document.getElementById("btnChBackToDashboard")?.addEventListener("click", () => switchTab("dashboard"));
+          document.getElementById("btnChClearNiche")?.addEventListener("click", () => {
+            chState.category = "All";
+            setActive("#chCategoryPills", "chcat", "All");
+            if (state.data) renderBaselines(state.data.channels || []);
+          });
+          document.getElementById("btnChViewNicheVideos")?.addEventListener("click", () => {
+            const cat = chState.category;
+            state.category = cat;
+            setActive("#categoryPills", "cat", cat);
+            switchTab("videos");
+            renderVideos();
+            renderNicheFocusBanner(cat);
+          });
+        } else {
+          chBanner.style.display = "none";
+          const navTitle = document.getElementById("sectionNavTitle");
+          if (navTitle && document.getElementById("tab-channels")?.classList.contains("active")) {
+            navTitle.textContent = "⚡ Detected Channels";
+          }
+        }
+      }
 
       if (!filtered.length) {
         container.innerHTML = `<div class="empty">No channels match your filters.</div>`;
@@ -2081,7 +2356,12 @@
           if (!vidsByCh.has(v.channel_id)) vidsByCh.set(v.channel_id, []);
           vidsByCh.get(v.channel_id).push(v);
         }
+        const allCh = state.data?.channels || [];
+        const chIndexMap = new Map(allCh.map((ch, idx) => [ch.channel_id, idx]));
         const sortedCards = [...filtered].sort((a, b) => {
+          if (chState.latestAdded) {
+            return (chIndexMap.get(b.channel_id) ?? -1) - (chIndexMap.get(a.channel_id) ?? -1);
+          }
           if (chState.newestFirst) {
             return (a.channel_age_days ?? 99999) - (b.channel_age_days ?? 99999);
           }
@@ -2133,7 +2413,7 @@
             <details class="baselines" style="margin-top:${idx === 0 ? "0" : "10px"};" ${idx === 0 || sorted.length <= 2 ? "open" : ""}>
               <summary style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
                 <span>${escapeHtml(name)} <span style="color:#94a3b8;font-weight:500;">(${items.length} channels)</span></span>
-                <span style="font-size:0.78rem;color:#34d399;font-weight:600;">${monPct}% monetized</span>
+                <span style="font-size:0.78rem;color:#34d399;font-weight:600;" title="Estimated via yt_ad signal">${monPct}% likely mon.</span>
               </summary>
               <div class="ch-card-grid" style="margin-top:12px;">
                 ${items.slice(0, 48).map((c) => renderChannelShowcaseCard(c, vidsByChAll.get(c.channel_id) || [])).join("")}
@@ -2167,8 +2447,13 @@
       }
     });
     document.getElementById("btnChAnalyzeUrl")?.addEventListener("click", () => {
-      const val = document.getElementById("chSearchInput")?.value || "";
+      const val = document.getElementById("chAuditUrlInput")?.value || "";
       runUrlAnalysis(val, "chUrlAnalysisBox");
+    });
+    document.getElementById("chAuditUrlInput")?.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        runUrlAnalysis(e.target.value, "chUrlAnalysisBox");
+      }
     });
     document.getElementById("chSearchInput")?.addEventListener("input", (e) => {
       const val = e.target.value;
@@ -2190,9 +2475,9 @@
       if (state.data) renderBaselines(state.data.channels || []);
     });
     document.getElementById("btnChLongOnly")?.addEventListener("click", (e) => {
-      chState.longOnly = !chState.longOnly;
-      e.currentTarget.classList.toggle("active", chState.longOnly);
-      if (state.data) renderBaselines(state.data.channels || []);
+      const picker = document.getElementById("baselineMode");
+      picker.value = chState.longOnly ? "all" : "long";
+      picker.dispatchEvent(new Event("change"));
     });
     document.getElementById("btnChMultiOutlier")?.addEventListener("click", (e) => {
       chState.multiOutlierOnly = !chState.multiOutlierOnly;
@@ -2201,7 +2486,20 @@
     });
     document.getElementById("btnChNewest")?.addEventListener("click", (e) => {
       chState.newestFirst = !chState.newestFirst;
+      if (chState.newestFirst) {
+        chState.latestAdded = false;
+        document.getElementById("btnChLatestAdded")?.classList.remove("active");
+      }
       e.currentTarget.classList.toggle("active", chState.newestFirst);
+      if (state.data) renderBaselines(state.data.channels || []);
+    });
+    document.getElementById("btnChLatestAdded")?.addEventListener("click", (e) => {
+      chState.latestAdded = !chState.latestAdded;
+      if (chState.latestAdded) {
+        chState.newestFirst = false;
+        document.getElementById("btnChNewest")?.classList.remove("active");
+      }
+      e.currentTarget.classList.toggle("active", chState.latestAdded);
       if (state.data) renderBaselines(state.data.channels || []);
     });
     document.querySelectorAll("#chGroupPills button").forEach((b) => {
@@ -2321,18 +2619,18 @@
             <article class="card">
               <a class="thumb-wrap" href="${escapeHtml(v.url)}" target="_blank" rel="noopener noreferrer">
                 <img src="${escapeHtml(v.thumbnail)}" alt="${escapeHtml(v.title)}" loading="lazy" />
-                <span class="badge-mult ${tierClass}">${v.multiplier.toFixed(2)}x</span>
+                <span class="badge-mult ${tierClass}">${v.multiplier == null ? "N/A" : v.multiplier.toFixed(2)+"x"}</span>
                 <span class="badge-dur">${fmtDuration(v.duration)}</span>
               </a>
               <div class="card-body">
                 <a class="card-title" href="${escapeHtml(v.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(v.title)}</a>
-                <div class="card-channel">
-                  <span>${escapeHtml(v.channel_name)}${v.channel_subs ? ` · ${fmtNum(v.channel_subs)} subs` : ""}${v.channel_age_days != null ? ` · ch ${fmtAge(v.channel_age_days)}` : ""}</span>
-                  <div style="display:flex;gap:4px;align-items:center;flex-wrap:wrap;">
-                    ${v.views_per_sub != null && v.views_per_sub >= 5 ? `<span class="cat-tag" style="color:#38bdf8;border-color:rgba(56,189,248,0.45)">${v.views_per_sub.toFixed(1)}x subs</span>` : ""}
-                    ${v.monetization === "monetized" ? `<span class="cat-tag" style="color:#34d399;border-color:rgba(16,185,129,0.5)">$ Monetized</span>` : v.monetization === "growing" ? `<span class="cat-tag" style="color:#94a3b8">&lt;1K Subs</span>` : v.monetization === "unmonetized" ? `<span class="cat-tag" style="color:#f59e0b;border-color:rgba(245,158,11,0.4)">No Ads</span>` : ""}
-                    <span class="cat-tag" style="color:#c084fc;border-color:rgba(192,132,252,0.32)">${escapeHtml(v.language || "English")}</span>
-                    <span class="cat-tag" style="color:#cbd5e1;border-color:rgba(148,163,184,0.32)">${escapeHtml(v.category)}</span>
+                <div class="card-channel" style="display:flex;flex-direction:column;align-items:flex-start;gap:6px;">
+                  <span style="font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;">${escapeHtml(v.channel_name)}</span>
+                  <div style="display:flex;gap:4px;align-items:center;flex-wrap:nowrap;overflow:hidden;max-width:100%;">
+                    ${v.views_per_sub != null && v.views_per_sub >= 5 ? `<span class="cat-tag" style="color:#38bdf8;border-color:rgba(56,189,248,0.45);white-space:nowrap;">${v.views_per_sub.toFixed(0)}x</span>` : ""}
+                    ${v.monetization === "monetized" ? `<span class="cat-tag" style="color:#34d399;border-color:rgba(16,185,129,0.5);white-space:nowrap;" title="Estimated from yt_ad signal — YouTube may also show ads on non-YPP channels">$ Likely Mon.</span>` : v.monetization === "growing" ? `<span class="cat-tag" style="color:#94a3b8;white-space:nowrap;">&lt;1K</span>` : v.monetization === "unmonetized" ? `<span class="cat-tag" style="color:#f59e0b;border-color:rgba(245,158,11,0.4);white-space:nowrap;">Unverified</span>` : ""}
+                    <span class="cat-tag" style="color:#c084fc;border-color:rgba(192,132,252,0.32);white-space:nowrap;">${escapeHtml(v.language || "English")}</span>
+                    <span class="cat-tag" title="${escapeHtml(v.category)}" style="color:#cbd5e1;border-color:rgba(148,163,184,0.32);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(v.category)}</span>
                   </div>
                 </div>
                 <div class="stats-row" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px 8px;">
@@ -2358,13 +2656,13 @@
                   </div>
                   <div>
                     <div class="stat-label">Median</div>
-                    <div class="stat-val">${fmtNum(v.channel_median)}</div>
+                    <div class="stat-val">${v.channel_median == null ? "—" : fmtNum(v.channel_median)}</div>
                   </div>
                 </div>
-                <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.06);">
-                  <button class="pill-btn active" type="button" style="font-size:0.74rem;padding:4px 9px;" onclick="event.preventDefault(); const inp=document.getElementById('searchInput'); if(inp){inp.value='${escapeHtml(v.url || ('https://www.youtube.com/watch?v=' + v.id))}';} document.getElementById('btnAnalyzeUrl')?.click(); window.scrollTo({top:0,behavior:'smooth'});">🧬 Video Audit</button>
-                  <button class="pill-btn" type="button" style="font-size:0.74rem;padding:4px 9px;" onclick="event.preventDefault(); const inp=document.getElementById('searchInput'); if(inp){inp.value='https://www.youtube.com/channel/${escapeHtml(v.channel_id || '')}';} document.getElementById('btnAnalyzeUrl')?.click(); window.scrollTo({top:0,behavior:'smooth'});">🔍 Channel Audit</button>
-                  <a class="pill-btn" href="https://www.youtube.com/channel/${escapeHtml(v.channel_id || '')}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;font-size:0.74rem;padding:4px 9px;margin-left:auto;">Channel ↗</a>
+                <div style="display:flex;gap:5px;flex-wrap:nowrap;align-items:center;margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.06);">
+                  <button class="pill-btn active" type="button" style="flex:1;font-size:0.71rem;padding:5px 6px;white-space:nowrap;" onclick="event.preventDefault(); switchTab('videolab'); const vi=document.getElementById('videoLabUrlInput'); if(vi){vi.value='${escapeHtml(v.url || ('https://www.youtube.com/watch?v=' + v.id))}';} runVideoDeepDive();">🧪 Video Audit</button>
+                  <button class="pill-btn active" type="button" style="flex:1;font-size:0.71rem;padding:5px 6px;white-space:nowrap;" onclick="event.preventDefault(); runUrlAnalysis('https://www.youtube.com/channel/${escapeHtml(v.channel_id || '')}','chUrlAnalysisBox');">🔍 Channel Audit</button>
+                  <a class="pill-btn" href="https://www.youtube.com/channel/${escapeHtml(v.channel_id || '')}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;font-size:0.71rem;padding:5px 7px;white-space:nowrap;" title="Open channel on YouTube">▶ YT</a>
                 </div>
               </div>
             </article>
@@ -2470,23 +2768,41 @@
       }
     }
 
-    function switchTab(tabName) {
+    function switchTab(tabName, skipPush) {
+      try { localStorage.setItem("nichepulse_active_tab", tabName); } catch (e) {}
+      if (!skipPush && window.location.hash !== "#" + tabName) {
+        try { window.history.pushState({ tab: tabName }, "", "#" + tabName); } catch (e) {}
+      }
       document.querySelectorAll("#mainNavTabs .nav-tab").forEach((b) => {
-        b.classList.toggle("active", b.dataset.tab === tabName);
+        const isAct = b.dataset.tab === tabName;
+        b.classList.toggle("active", isAct);
+        if (isAct) {
+          const tEl = document.getElementById("sectionNavTitle");
+          if (tEl) tEl.textContent = b.textContent.trim();
+        }
       });
       document.querySelectorAll(".tab-panel").forEach((p) => {
         p.classList.toggle("active", p.id === `tab-${tabName}`);
       });
-      if (tabName === "niches") {
+      if (tabName === "dashboard" || tabName === "niches") {
         renderNicheIntel();
       } else if (tabName === "evergreen") {
         loadEvergreen();
+      } else if (tabName === "history") {
+        loadAnalysisHistory();
       }
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     document.querySelectorAll("#mainNavTabs .nav-tab").forEach((btn) => {
-      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      btn.addEventListener("click", () => {
+        if (btn.dataset.tab === "channels" && chState.category !== "All") {
+          chState.category = "All";
+          setActive("#chCategoryPills", "chcat", "All");
+          if (state.data) renderBaselines(state.data.channels || []);
+        }
+        switchTab(btn.dataset.tab);
+      });
     });
 
     function renderNicheFocusBanner(catName) {
@@ -2506,7 +2822,7 @@
         </div>
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
           <button class="pill-btn ${isEng ? "active" : ""}" id="btnFocusEng" type="button">${isEng ? "✓ English Only" : "English Only"}</button>
-          <button class="pill-btn ${isMon ? "active" : ""}" id="btnFocusMon" type="button">${isMon ? "✓ $ Monetized" : "$ Monetized"}</button>
+          <button class="pill-btn ${isMon ? "active" : ""}" id="btnFocusMon" type="button">${isMon ? "✓ $ Likely Mon." : "$ Likely Mon."}</button>
           <button class="pill-btn ${isLong ? "active" : ""}" id="btnFocusLong" type="button">${isLong ? "✓ 8+ Min" : "8+ Min"}</button>
           <button class="pill-btn" id="btnClearNicheFocus" type="button">Show All Niches</button>
         </div>
@@ -2553,10 +2869,12 @@
       document.getElementById("btnChMonetized")?.classList.remove("active");
       document.getElementById("btnChConsistent")?.classList.remove("active");
       document.getElementById("btnChMultiOutlier")?.classList.remove("active");
-      setActive("#chCatPills", "chcat", catName);
-      setActive("#chLangPills", "chlang", "All");
+      setActive("#chCategoryPills", "chcat", catName);
+      setActive("#chLanguagePills", "chlang", "All");
       switchTab("channels");
       if (state.data) renderBaselines(state.data.channels || []);
+      const navTitle = document.getElementById("sectionNavTitle");
+      if (navTitle) navTitle.textContent = `⚡ Detected Channels · ${catName}`;
       window.scrollTo({ top: 0, behavior: "smooth" });
       return;
       state.category = catName;
@@ -2812,7 +3130,7 @@
                 <th>Avg Views/Subs</th>
                 <th>8m+ Long</th>
                 <th>Avg Dur</th>
-                <th>Monetized</th>
+                <th title="Estimated via yt_ad signal">Likely Mon.</th>
                 <th>Top Breakout</th>
               </tr>
             </thead>
@@ -2857,7 +3175,7 @@
                 <div class="intel-stat-pill"><span style="color:var(--muted);font-weight:500;">Open</span> ${r.smallPct}%</div>
                 <div class="intel-stat-pill"><span style="color:var(--muted);font-weight:500;">Hot</span> ${r.hot30}</div>
               </div>
-              <div class="intel-meta" style="color:var(--muted);">${r.totalCh} ch · ${r.monPct}% monetized · ${r.longPct}% 8m+ · <strong style="color:var(--text);">${r.avgVps}x</strong> v/sub</div>
+              <div class="intel-meta" style="color:var(--muted);">${r.totalCh} ch · ${r.monPct}% likely mon. · ${r.longPct}% 8m+ · <strong style="color:var(--text);">${r.avgVps}x</strong> v/sub</div>
               <div class="intel-meta" style="margin-top:3px;color:var(--muted);">Top: <span style="color:var(--text);font-weight:500;">${escapeHtml(r.topChName)}</span></div>
             </div>`;
             }
@@ -2902,6 +3220,9 @@
       setActive("#nichePresetPills", "preset", state.preset);
       document.getElementById("btnMonetizedOnly").classList.toggle("active", state.monetizedOnly);
       document.getElementById("sortSelect").value = state.sort;
+      document.querySelectorAll("#videoSortPills [data-vsort]").forEach((b) => {
+        b.classList.toggle("active", b.getAttribute("data-vsort") === state.sort);
+      });
       document.querySelectorAll(".quick-btn").forEach((b) => {
         b.classList.toggle("active", b.dataset.quick === kind);
       });
@@ -2916,12 +3237,36 @@
       btn.addEventListener("click", () => applyQuick(btn.dataset.quick));
     });
 
-    async function init() {
+    // Project the chosen baseline before any sort, KPI, filter or export.
+    function dashboardData(raw) {
+      if (document.getElementById("baselineMode").value === "all") return raw;
+      const videos = raw.videos.filter(v => v.duration >= 480).map(v => {
+        const x = v.multiplier_8m ?? null;
+        const tier = x >= 50 ? "monster" : x >= 10 ? "super" : x >= 5 ? "mega" : x >= 2 ? "viral" : "normal";
+        return {...v, multiplier:x, channel_median:v.channel_median_8m ?? null, tier};
+      });
+      const channels = raw.channels.map(c => ({...c, median_views:c.median_views_8m ?? null,
+        video_count:c.video_count_8m ?? 0}));
+      const hits = min => videos.filter(v => v.multiplier >= min).length;
+      return {...raw, videos, channels, video_count:videos.length, x5_count:hits(5),
+        x10_count:hits(10), x50_count:hits(50), viral_count:hits(2), mega_count:hits(5),
+        max_multiplier:videos.reduce((m,v)=>Math.max(m,v.multiplier ?? 0),0)};
+    }
+    document.getElementById("baselineMode").addEventListener("change", () => {
+      chState.longOnly = document.getElementById("baselineMode").value === "long";
+      document.getElementById("btnChLongOnly").classList.toggle("active", chState.longOnly);
+      state.visibleCount = 60;
+      init(false);
+    });
+    async function init(forceReload = true) {
       try {
-        const res = await fetch("./data.json", { cache: "no-store" });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        state.data = data;
+        if (forceReload || !state.rawData) {
+          const res = await fetch("./data.json", { cache: "no-store" });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          state.rawData = await res.json();
+        }
+        const data = dashboardData(state.rawData);
+        state.data = data; if (pivotDataCache) renderPivotsAndNext();
 
         const dt = data.generated_at ? new Date(data.generated_at).toLocaleString() : "Unknown";
         document.getElementById("updatedAt").textContent = `Last updated: ${dt}`;
@@ -2934,11 +3279,18 @@
         const maxMult = data.max_multiplier ?? (data.videos?.[0]?.multiplier || 0);
         document.getElementById("kpiMax").textContent = `${Number(maxMult).toFixed(1)}x`;
 
-        // Default to All Tracked sorted by highest outlier multiplier first
-        state.window = "all";
-        document.querySelectorAll("#windowPills button").forEach((b) => {
-          b.classList.toggle("active", b.dataset.window === state.window);
-        });
+        if (forceReload) {
+          // Default to All Tracked sorted by highest outlier multiplier first on initial load/refresh
+          state.window = "all";
+          document.querySelectorAll("#windowPills button").forEach((b) => {
+            b.classList.toggle("active", b.dataset.window === state.window);
+          });
+        }
+
+        const catBox = document.getElementById("chCategoryPills");
+        if (catBox) delete catBox.dataset.ready;
+        const langBox = document.getElementById("chLanguagePills");
+        if (langBox) delete langBox.dataset.ready;
 
         renderCategoryPills(data.videos || []);
         renderLanguagePills(data.videos || []);
@@ -3015,15 +3367,18 @@
     }
 
     function getApiBase() {
-      const h = window.location.hostname;
-      if (h === "127.0.0.1" || h === "localhost") return "";
-      return "http://127.0.0.1:8080";
+      return ""; // keep all API calls on the serving origin
     }
 
     async function runUrlAnalysis(rawVal, targetBoxId) {
       const box = document.getElementById(targetBoxId || "urlAnalysisBox");
       const btn = document.getElementById(targetBoxId === "chUrlAnalysisBox" ? "btnChAnalyzeUrl" : "btnAnalyzeUrl");
-      const inputId = targetBoxId === "chUrlAnalysisBox" ? "chSearchInput" : "searchInput";
+      if (targetBoxId === "chUrlAnalysisBox") {
+        switchTab("chaudit");
+        const ai = document.getElementById("chAuditUrlInput");
+        if (ai && rawVal) ai.value = rawVal;
+      }
+      const inputId = targetBoxId === "chUrlAnalysisBox" ? "chAuditUrlInput" : "searchInput";
       const val = (rawVal || document.getElementById(inputId)?.value || "").trim();
       if (!val || !box) return;
       box.style.display = "block";
@@ -3037,24 +3392,77 @@
           return;
         }
         const monBadge = d.monetized === true
-          ? `<span class="cat-tag" style="color:#34d399;border-color:rgba(16,185,129,0.5)">$ Monetized</span>`
+          ? `<span class="cat-tag" style="color:#34d399;border-color:rgba(16,185,129,0.5)" title="Estimated from yt_ad signal — YouTube may also show ads on non-YPP channels">$ Likely Monetized</span>`
           : d.monetized === false
-            ? `<span class="cat-tag" style="color:#f59e0b;border-color:rgba(245,158,11,0.4)">No Ads</span>`
-            : `<span class="cat-tag">Ads Unknown</span>`;
-        const faceBadge = d.faceless_ok
-          ? `<span class="cat-tag" style="color:#34d399;border-color:rgba(16,185,129,0.5)">Faceless OK</span>`
-          : `<span class="cat-tag" style="color:#f87171;border-color:rgba(248,113,113,0.5)">Not Faceless</span>`;
+            ? `<span class="cat-tag" style="color:#f59e0b;border-color:rgba(245,158,11,0.4)">Unverified (No Ads)</span>`
+            : `<span class="cat-tag">Monetization Unknown</span>`;
+        const fStatus = d.faceless_status || (d.faceless_ok === true ? "CONFIRMED" : (d.faceless_ok === false ? "REJECTED" : "UNVERIFIED"));
+        const faceBadge = fStatus === "CONFIRMED"
+          ? `<span class="cat-tag" style="color:#34d399;border-color:rgba(16,185,129,0.5)">Faceless CONFIRMED</span>`
+          : fStatus === "REJECTED"
+            ? `<span class="cat-tag" style="color:#f87171;border-color:rgba(248,113,113,0.5)">REJECTED (Not Faceless)</span>`
+            : `<span class="cat-tag" style="color:#fbbf24;border-color:rgba(245,158,11,0.5)">Faceless ${escapeHtml(fStatus)}</span>`;
         const longBadge = `<span class="cat-tag" style="color:${d.long_form_pct >= 70 ? "#38bdf8" : "#f59e0b"}">${d.long_form_pct}% Long-Form (8m+)</span>`;
         const addBtnHtml = d.already_tracked
           ? `<span class="cat-tag" style="color:#34d399">Already in Radar</span>`
-          : d.faceless_ok
+          : fStatus === "CONFIRMED"
             ? `<button id="btnAddAnalyzed" class="analyze-btn" type="button" style="height:34px;font-size:0.78rem;">+ Add to Radar</button>`
             : "";
+
+        const ma = d.market_audit || null;
+        const maHasScores = ma && ma.overall_score !== null && ma.overall_score !== undefined && (ma.sample_videos || 0) >= 3;
+        const maHtml = ma && (ma.topic || ma.verdict) ? `
+            <div style="margin-top:10px;padding:12px 14px;border-radius:10px;background:rgba(17,18,20,0.95);border:1px solid ${maHasScores ? "rgba(34,197,94,0.3)" : "rgba(245,158,11,0.4)"};font-size:0.82rem;">
+              <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:8px;">
+                <strong style="color:#fff;">📊 Market Audit (${escapeHtml(ma.topic || "")} · ${escapeHtml(ma.format_tier || "8m+ Long-Form")}):</strong>
+                <span class="cat-tag" style="color:${maHasScores ? (ma.overall_score >= 65 ? "#4ade80" : ma.overall_score >= 45 ? "#38bdf8" : "#fb7185") : "#fbbf24"};font-weight:700;">${maHasScores ? `${ma.overall_score}/100 · ` : ""}${escapeHtml(ma.verdict || "UNVERIFIED")}</span>
+                ${ma.detected_visual_format ? `<span class="cat-tag" style="color:#c084fc;">🎨 ${escapeHtml(ma.detected_visual_format)}</span>` : ""}
+                <span class="cat-tag" style="color:#94a3b8;">Visual Status: ${escapeHtml(ma.visual_status || (ma.visual_filtered ? "VERIFIED" : "UNVERIFIED"))}</span>
+                <span class="cat-tag" style="color:#94a3b8;">Accepted Sample: ${ma.sample_videos ?? 0} vids (${ma.unique_channels ?? ma.sample_videos ?? 0} ch)</span>
+              </div>
+              ${maHasScores ? `
+                <div style="margin-bottom:10px;padding:7px 10px;border-radius:8px;font-weight:600;font-size:0.8rem;background:${ma.overall_score >= 65 ? "rgba(34,197,94,0.12);color:#4ade80" : ma.overall_score >= 45 ? "rgba(56,189,248,0.12);color:#38bdf8" : "rgba(251,113,133,0.12);color:#fb7185"};">
+                  ${ma.overall_score >= 65 ? "✅ YES — ENTER NOW: Proven demand and small channels are breaking out." : ma.overall_score >= 45 ? "⚠️ MAYBE — ENTER WITH BETTER ANGLE: Demand exists, beat peers with stronger packaging/visuals." : "❌ NO — SKIP / CROWDED: Weak median or too many videos stuck under 1K views."}
+                </div>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:10px;">
+                  <div style="background:rgba(255,255,255,0.03);padding:8px 10px;border-radius:8px;">
+                    <div style="color:#94a3b8;font-size:0.72rem;">DEMAND</div>
+                    <div style="color:#4ade80;font-weight:700;">${ma.demand_score}/100 · ${ma.hits_50k}/${ma.sample_videos} hits 50K+</div>
+                  </div>
+                  <div style="background:rgba(255,255,255,0.03);padding:8px 10px;border-radius:8px;">
+                    <div style="color:#94a3b8;font-size:0.72rem;">MEDIAN VIEWS</div>
+                    <div style="color:#fff;font-weight:700;">${fmtNum(ma.median_topic_views)} views · ${ma.under_1k ?? 0} under 1K</div>
+                  </div>
+                  <div style="background:rgba(255,255,255,0.03);padding:8px 10px;border-radius:8px;">
+                    <div style="color:#94a3b8;font-size:0.72rem;">OPENNESS</div>
+                    <div style="color:#38bdf8;font-weight:700;">${ma.openness_score}/100 · ${ma.small_ch_pct}% ≤50K ch · ${ma.breakout_5x_count} breakouts</div>
+                  </div>
+                </div>` : `
+                <div style="margin-bottom:10px;padding:8px 10px;border-radius:8px;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.35);color:#fbbf24;font-weight:600;font-size:0.8rem;">
+                  ⚠️ ${escapeHtml(ma.verdict || "INSUFFICIENT MATCHING COMPETITORS")} — Non-matching (&lt;60% visual match) channels are strictly excluded and NOT returned into Demand/Competition scores.
+                </div>`}
+              ${(ma.same_format_competitors || []).length ? `
+                <div style="font-size:0.76rem;color:#4ade80;margin-bottom:6px;font-weight:600;">✅ Accepted Same-Format Competitors (≥60% inside-frame match · ${ma.same_format_competitors.length}):</div>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:6px;margin-bottom:8px;">
+                  ${ma.same_format_competitors.map((c) => `
+                    <a href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer" style="display:block;text-decoration:none;background:rgba(34,197,94,0.05);border:1px solid rgba(34,197,94,0.22);border-radius:8px;padding:7px 9px;color:#e2e8f0;">
+                      <div style="font-weight:600;font-size:0.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(c.title)}</div>
+                      <div style="font-size:0.72rem;color:#94a3b8;margin-top:3px;">
+                        <strong style="color:#fff;">${escapeHtml(c.channel)}</strong> (${fmtNum(c.subs)} subs) · <strong style="color:#4ade80;">${fmtNum(c.views)} views</strong> · ${c.duration_min}m ${c.visual_match_pct !== null && c.visual_match_pct !== undefined ? `· 🎨 ${c.visual_match_pct}% ACCEPTED` : ""}
+                      </div>
+                    </a>
+                  `).join("")}
+                </div>` : ""}
+              ${(ma.unverified_competitors || []).length ? `
+                <div style="font-size:0.76rem;color:#fbbf24;margin-bottom:6px;font-weight:600;">⚠️ Unverified Peers (Visual AI score unavailable · ${ma.unverified_competitors.length}):</div>
+                <div style="font-size:0.73rem;color:#94a3b8;margin-bottom:8px;">${ma.unverified_competitors.map((x) => `${escapeHtml(x.channel)} (UNVERIFIED)`).join(", ")}</div>` : ""}
+              ${(ma.excluded_other_format || []).length ? `<div style="margin-top:4px;font-size:0.73rem;color:#f87171;">🚫 Excluded ${ma.excluded_other_format.length} non-matching channels (&lt;60% visual match): ${ma.excluded_other_format.map(x => `${escapeHtml(x.channel)} (${x.visual_match_pct ?? "—"}% · EXCLUDED)`).join(", ")}</div>` : ""}
+            </div>` : "";
 
         box.innerHTML = `
           <div class="url-analysis-head">
             <div style="display:flex;align-items:center;gap:12px;">
-              ${d.avatar ? `<img src="${escapeHtml(d.avatar)}" alt="" style="width:48px;height:48px;border-radius:50%;object-fit:cover;border:1px solid rgba(255,255,255,0.15);" />` : ""}
+              ${d.avatar ? `<img src="${escapeHtml(d.avatar)}" referrerpolicy="no-referrer" alt="" onerror="this.style.display='none'" style="width:48px;height:48px;border-radius:50%;object-fit:cover;border:1px solid rgba(255,255,255,0.15);" />` : ""}
               <div>
                 <div style="font-weight:700;font-size:1rem;">
                   <a href="${escapeHtml(d.url)}" target="_blank" rel="noopener noreferrer" style="color:#fff;text-decoration:none;">${escapeHtml(d.title)}</a>
@@ -3075,45 +3483,14 @@
               <button id="btnCloseAnalysis" class="pill-btn" type="button">Close</button>
             </div>
           </div>
-          <div style="font-size:0.8rem;color:#94a3b8;">AI Audit: ${escapeHtml(d.faceless_reason || "")}</div>
-          ${d.market_audit && d.market_audit.sample_videos ? `
-            <div style="margin-top:10px;padding:12px 14px;border-radius:10px;background:rgba(17,18,20,0.95);border:1px solid rgba(34,197,94,0.3);font-size:0.82rem;">
-              <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:8px;">
-                <strong style="color:#fff;">📊 Market Audit (${escapeHtml(d.market_audit.topic)} · ${escapeHtml(d.market_audit.format_tier || "Long-Form")}):</strong>
-                <span class="cat-tag" style="color:${d.market_audit.overall_score >= 65 ? "#4ade80" : d.market_audit.overall_score >= 45 ? "#38bdf8" : "#fb7185"};font-weight:700;">${d.market_audit.overall_score}/100 · ${d.market_audit.verdict}</span>
-                ${d.market_audit.detected_visual_format ? `<span class="cat-tag" style="color:#c084fc;">🎨 ${escapeHtml(d.market_audit.detected_visual_format)}</span>` : ""}
-              </div>
-              <div style="margin-bottom:10px;padding:7px 10px;border-radius:8px;font-weight:600;font-size:0.8rem;background:${d.market_audit.overall_score >= 65 ? "rgba(34,197,94,0.12);color:#4ade80" : d.market_audit.overall_score >= 45 ? "rgba(56,189,248,0.12);color:#38bdf8" : "rgba(251,113,133,0.12);color:#fb7185"};">
-                ${d.market_audit.overall_score >= 65 ? "✅ YES — ENTER NOW: Proven demand and small channels are breaking out." : d.market_audit.overall_score >= 45 ? "⚠️ MAYBE — ENTER WITH BETTER ANGLE: Demand exists, beat peers with stronger packaging/visuals." : "❌ NO — SKIP / CROWDED: Weak median or too many videos stuck under 1K views."}
-              </div>
-              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:10px;">
-                <div style="background:rgba(255,255,255,0.03);padding:8px 10px;border-radius:8px;">
-                  <div style="color:#94a3b8;font-size:0.72rem;">DEMAND (TALAB)</div>
-                  <div style="color:#4ade80;font-weight:700;">${d.market_audit.demand_score}/100 · ${d.market_audit.hits_50k}/${d.market_audit.sample_videos} hits 50K+</div>
-                </div>
-                <div style="background:rgba(255,255,255,0.03);padding:8px 10px;border-radius:8px;">
-                  <div style="color:#94a3b8;font-size:0.72rem;">MEDIAN VIEWS</div>
-                  <div style="color:#fff;font-weight:700;">${fmtNum(d.market_audit.median_topic_views)} views · ${d.market_audit.under_1k ?? "-"} under 1K</div>
-                </div>
-                <div style="background:rgba(255,255,255,0.03);padding:8px 10px;border-radius:8px;">
-                  <div style="color:#94a3b8;font-size:0.72rem;">OPENNESS (RAQOBAT)</div>
-                  <div style="color:#38bdf8;font-weight:700;">${d.market_audit.openness_score}/100 · ${d.market_audit.small_ch_pct}% &lt;50K ch · ${d.market_audit.breakout_5x_count} breakouts</div>
-                </div>
-              </div>
-              ${(d.market_audit.same_format_competitors || []).length ? `
-                <div style="font-size:0.76rem;color:#94a3b8;margin-bottom:6px;font-weight:600;">⚔️ ${d.market_audit.visual_filtered ? "Visual-Verified Same-Format Competitors (≥60% inside-frame match):" : "Same-Format Competitors (Non-Corporate Peers):"}</div>
-                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:6px;">
-                  ${d.market_audit.same_format_competitors.map((c) => `
-                    <a href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer" style="display:block;text-decoration:none;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:8px;padding:7px 9px;color:#e2e8f0;">
-                      <div style="font-weight:600;font-size:0.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(c.title)}</div>
-                      <div style="font-size:0.72rem;color:#94a3b8;margin-top:3px;">
-                        <strong style="color:#fff;">${escapeHtml(c.channel)}</strong> (${fmtNum(c.subs)} subs) · <strong style="color:#4ade80;">${fmtNum(c.views)} views</strong> · ${c.duration_min}m ${c.visual_match_pct ? `· 🎨 ${c.visual_match_pct}%` : ""}
-                      </div>
-                    </a>
-                  `).join("")}
-                </div>
-                ${(d.market_audit.excluded_other_format || []).length ? `<div style="margin-top:7px;font-size:0.72rem;color:#94a3b8;">🚫 Filtered out ${d.market_audit.excluded_other_format.length} different-format channels (&lt;60% visual match): ${d.market_audit.excluded_other_format.map(x => `${escapeHtml(x.channel)} (${x.visual_match_pct ?? 0}%)`).join(", ")}</div>` : ""}` : ""}
-            </div>` : ""}
+          <div style="font-size:0.78rem;color:#94a3b8;display:flex;gap:12px;flex-wrap:wrap;margin-top:4px;">
+            <span>AI Audit: <strong>${escapeHtml(d.faceless_reason || "")}</strong></span>
+            <span>Status: <strong>${escapeHtml(d.analysis_status || "LEGACY")}</strong></span>
+            <span>Sample: <strong>${d.sampled_uploads_count ?? (d.top_videos || []).length} uploads (${d.long_form_8m_count ?? "-"} ≥8m)</strong></span>
+            <span>Source: <strong>${escapeHtml(d.data_source || "youtube_api")}</strong></span>
+            <span>Updated: <strong>${escapeHtml(d.last_updated || "LEGACY")}</strong></span>
+          </div>
+          ${maHtml}
           <div class="url-analysis-vids">
             ${(d.top_videos || []).map((v) => `
               <a class="url-mini-card" href="${escapeHtml(v.url)}" target="_blank" rel="noopener noreferrer">
@@ -3148,7 +3525,7 @@
             addBtn.textContent = "Adding...";
             const r = await fetch(`${getApiBase()}/api/add-channel`, {
               method: "POST",
-              headers: { "Content-Type": "application/json" },
+              headers: { "Content-Type": "application/json", "X-NichePulse": "1" },
               body: JSON.stringify({
                 channel_id: d.channel_id,
                 title: d.title,
@@ -3179,21 +3556,27 @@
     async function runNicheAnalyzer() {
       const input = document.getElementById("nicheAnalyzerInput");
       const langSel = document.getElementById("nicheAnalyzerLang");
+      const minDurSel = document.getElementById("nicheMinDurSelect");
+      const minDurVal = minDurSel ? Number(minDurSel.value || 480) : 480;
       const box = document.getElementById("nicheAnalyzerBox");
       const btn = document.getElementById("btnAnalyzeNiche");
       const q = (input?.value || "").trim();
       if (!q || !box) return;
       box.style.display = "block";
-      box.innerHTML = `<div style="color:var(--muted);font-size:0.86rem;">Searching live YouTube (last 60 days) for <strong>${escapeHtml(q)}</strong>...</div>`;
+      box.innerHTML = `<div style="color:var(--muted);font-size:0.86rem;">Searching live YouTube (last 30 days, ≥${Math.floor(minDurVal / 60)}m filter) for <strong>${escapeHtml(q)}</strong>...</div>`;
       btn.disabled = true;
       try {
-        const res = await fetch(`${getApiBase()}/api/analyze-niche?q=${encodeURIComponent(q)}&lang=${encodeURIComponent(langSel?.value || "en")}`, { cache: "no-store" });
+        const res = await fetch(`${getApiBase()}/api/analyze-niche?q=${encodeURIComponent(q)}&lang=${encodeURIComponent(langSel?.value || "en")}&min_dur=${encodeURIComponent(minDurVal)}`, { cache: "no-store" });
         const d = await res.json();
         if (!d.ok) {
           box.innerHTML = `<div style="color:#f87171;font-size:0.86rem;">${escapeHtml(d.error || "Analysis failed.")}</div>`;
           return;
         }
-        const vCol = d.overall_score >= 65 ? "#22c55e" : d.overall_score >= 45 ? "#f59e0b" : "#f43f5e";
+        if (!d.sample_videos) {
+          box.innerHTML = `<div style="padding:12px 14px;border-radius:10px;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.35);color:#fbbf24;font-size:0.85rem;">⚠️ <strong>${escapeHtml(d.verdict || "INSUFFICIENT DATA")}</strong> for “${escapeHtml(d.topic)}” (Fetched ${d.raw_fetched_videos ?? 0} videos · Excluded ${d.short_videos_excluded ?? 0} shorter than ${Math.floor((d.min_duration_sec || minDurVal) / 60)}m · Short videos were NOT added back). Status: ${escapeHtml(d.analysis_status || "INSUFFICIENT_DATA")} · Source: ${escapeHtml(d.data_source || d.search_source || "youtube_api")} · Updated: ${escapeHtml(d.last_updated || "—")}</div>`;
+          return;
+        }
+        const vCol = (d.analysis_status === "INSUFFICIENT_DATA") ? "#f59e0b" : (d.overall_score >= 65 ? "#22c55e" : d.overall_score >= 45 ? "#f59e0b" : "#f43f5e");
         const barRow = (label, score, sub) => {
           const col = score >= 70 ? "#22c55e" : score >= 45 ? "#f59e0b" : "#f43f5e";
           const word = score >= 70 ? "Strong ✅" : score >= 45 ? "Good ⚠️" : "Weak ❌";
@@ -3228,7 +3611,7 @@
               <div>
                 <div style="font-size:1.1rem;font-weight:800;">“${escapeHtml(d.topic)}” <span style="color:${vCol};font-size:0.9rem;margin-left:6px;">${escapeHtml(d.verdict)}</span></div>
                 <div style="font-size:0.78rem;color:var(--muted);margin-top:2px;">
-                  Measured <strong>${d.sample_videos}</strong> top videos from <strong>${d.unique_channels || "-"}</strong> channels (last 30d) · Typical length <strong>~${d.typical_min || "-"} min</strong> · ${d.detected_visual_format ? `🎨 ${escapeHtml(d.detected_visual_format)}` : `Lang: ${escapeHtml((d.lang || "en").toUpperCase())}`}
+                  Actual sample: <strong>${d.sample_videos}</strong> videos (≥${Math.floor((d.min_duration_sec || 480) / 60)}m${d.short_videos_excluded ? `, ${d.short_videos_excluded} short excluded` : ""}) · Unique channels: <strong>${d.unique_channels ?? 0}</strong> · Typical length <strong>~${d.typical_min || "-"} min</strong> · Status: <strong>${escapeHtml(d.analysis_status || "CONFIRMED")}</strong> · Source: <strong>${escapeHtml(d.data_source || d.search_source || "youtube_api")}</strong> · Updated: <strong>${escapeHtml(d.last_updated || "—")}</strong> ${d.detected_visual_format ? `· 🎨 ${escapeHtml(d.detected_visual_format)}` : ""}
                 </div>
               </div>
             </div>
@@ -3236,13 +3619,13 @@
           </div>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;padding:12px 14px;border-radius:10px;background:rgba(148,163,184,0.06);border:1px solid var(--border);margin-bottom:14px;">
             <div>
-              ${barRow("🔥 Real Demand (50K+ Hits)", d.demand_score, `${d.hits_50k} of ${d.sample_videos} videos hit 50K+ views · Median ${fmtNum(d.median_daily || 0)} views/day`)}
-              ${barRow("🚀 New Channels Winning (&lt;6mo)", d.new_ch_pct ?? d.small_ch_pct, `${d.new_ch_pct ?? d.small_ch_pct}% of top channels are under 6 months old`)}
-              ${barRow("📈 Videos Getting Traction", d.find_views_score ?? 75, `${d.under_50d_pct ?? 0}% of uploads stuck under 50 views/day`)}
+              ${barRow("🔥 Real Demand (50K+ Hits — Талаб)", d.demand_score ?? 0, `${d.hits_50k ?? 0} of ${d.sample_videos} videos hit 50K+ views · Median ${fmtNum(d.median_daily ?? 0)} views/day`)}
+              ${barRow("🚀 New Unique Channels Winning (≤6mo — Янги каналлар)", d.new_ch_pct ?? 0, `${d.new_ch_pct ?? 0}% of unique channels (${d.unique_new_channels ?? "-"} of ${d.unique_channels ?? "-"}) are ≤6 months old`)}
+              ${barRow("📈 Videos Getting Traction (Юраётган видеолар)", d.find_views_score ?? 0, `${d.under_50d_pct ?? 0}% of uploads stuck under 50 views/day`)}
             </div>
             <div>
-              ${barRow("🟢 No 1M+ Giants (Open Room)", d.room_pct ?? 80, `${d.room_pct ?? 80}% of top videos come from channels under 1M subs`)}
-              ${barRow("⚠️ Ordinary Copycat Reality (&lt;10K)", d.small_ch_score ?? 50, `Average small upload gets ${fmtNum(d.small_median_daily || 0)} views/day — quality packaging required`)}
+              ${barRow("🟢 No 1M+ Giants (Open Room — Гигант йўқ)", d.room_pct ?? 0, `${d.room_pct ?? 0}% of unique channels are under 1M subs`)}
+              ${barRow("⚠️ Small Channel Daily Velocity (&lt;10K — Кичик канал)", d.small_ch_score ?? 0, `Median small-channel upload gets ${fmtNum(d.small_median_daily ?? 0)} views/day`)}
             </div>
           </div>
           ${tierRows ? `
@@ -3263,6 +3646,84 @@
                 <tbody>${tierRows}</tbody>
               </table>
             </div>` : ""}
+          ${(() => {
+            const orig = d.niche_origin || {};
+            const er = d.entry_reasons || {};
+            const players = Array.isArray(d.players) ? d.players : [];
+            const whyHtml = (er.why_enter || []).map((x) => `<li style="color:#4ade80;margin-bottom:3px;">✅ ${escapeHtml(x)}</li>`).join("");
+            const riskHtml = (er.risks || []).map((x) => `<li style="color:#f87171;margin-bottom:3px;">⚠️ ${escapeHtml(x)}</li>`).join("");
+            const pRows = players.map((p) => `
+              <tr style="border-bottom:1px solid var(--border);">
+                <td style="padding:7px 8px;"><a href="${escapeHtml(p.url)}" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600;text-decoration:none;">${escapeHtml(p.title)}</a></td>
+                <td style="padding:7px 8px;">${fmtNum(p.subs)}</td>
+                <td style="padding:7px 8px;">${p.created_at ? escapeHtml(p.created_at) : "—"} (${p.age_days < 9000 ? Math.round(p.age_days / 30) + "m" : "—"})</td>
+                <td style="padding:7px 8px;">${fmtNum(p.total_videos)}</td>
+                <td style="padding:7px 8px;font-weight:700;">${p.niche_videos}</td>
+                <td style="padding:7px 8px;color:#4ade80;font-weight:700;">${fmtNum(p.max_views)}</td>
+              </tr>`).join("");
+            return `
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-bottom:14px;">
+                <div style="padding:12px 14px;border-radius:10px;background:rgba(148,163,184,0.06);border:1px solid var(--border);">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+                    <div style="font-weight:700;font-size:0.84rem;">📅 Niche Origin &amp; Maturity (${escapeHtml(orig.maturity_label || "—")})</div>
+                    <a class="pill-btn active" href="https://trends.google.com/trends/explore?date=today%205-y&gprop=youtube&q=${encodeURIComponent(d.topic || "")}" target="_blank" rel="noopener noreferrer" style="font-size:0.74rem;padding:4px 10px;text-decoration:none;">📈 Google Trends (5y YouTube)</a>
+                  </div>
+                  <div style="font-size:0.79rem;color:var(--muted);line-height:1.6;">
+                    • Earliest sampled video: <strong style="color:var(--text);">${escapeHtml(orig.earliest_video_date || "—")}</strong><br/>
+                    • Newest active channel: <strong style="color:var(--text);">${orig.newest_channel_days ?? "—"} days old</strong><br/>
+                    • Median channel age: <strong style="color:var(--text);">${orig.median_channel_age_days ? Math.round(orig.median_channel_age_days / 30) + " months" : "—"}</strong><br/>
+                    • Active channels / videos: <strong style="color:var(--text);">${d.unique_channels} channels · ${d.sample_videos} videos</strong>
+                  </div>
+                  ${(() => {
+                    const gt = d.google_trends || {};
+                    if (!gt.ok || !Array.isArray(gt.points) || gt.points.length < 2) return gt.reason ? '<p>Google Trends · '+escapeHtml(gt.reason)+'</p>' : '';
+                    const pts = gt.points;
+                    const W = 320, H = 64;
+                    const coords = pts.map((p, i) => {
+                      const x = (i / (pts.length - 1)) * W;
+                      const y = H - (Math.max(0, Math.min(100, Number(p.value || 0))) / 100) * (H - 8) - 4;
+                      return `${x.toFixed(1)},${y.toFixed(1)}`;
+                    }).join(" ");
+                    return `
+                      <div style="margin-top:10px;padding-top:8px;border-top:1px solid var(--border);">
+                        <div style="display:flex;justify-content:space-between;font-size:0.76rem;margin-bottom:4px;">
+                          <span><strong>📈 Google Trends (5y YouTube):</strong> ${escapeHtml(gt.direction || "")}</span>
+                          <span style="color:var(--muted);">Peak: ${gt.peak_value}/100 (${escapeHtml(gt.peak_date || "")})</span>
+                        </div>
+                        <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:64px;display:block;background:rgba(0,0,0,0.2);border-radius:6px;">
+                          <polyline fill="none" stroke="#22c55e" stroke-width="2" points="${coords}" />
+                        </svg>
+                        <div style="display:flex;justify-content:space-between;font-size:0.7rem;color:var(--muted);margin-top:3px;">
+                          <span>First active: ${escapeHtml(gt.first_active_date || "")}</span>
+                          <span>Now: ${gt.latest_value}/100 (avg ${gt.recent_avg})</span>
+                        </div>
+                      </div>`;
+                  })()}
+                </div>
+                <div style="padding:12px 14px;border-radius:10px;background:rgba(148,163,184,0.06);border:1px solid var(--border);">
+                  <div style="font-weight:700;font-size:0.84rem;margin-bottom:6px;">🧭 Entry Decision: ${escapeHtml(er.decision || d.verdict || "")}</div>
+                  <ul style="margin:0;padding-left:14px;list-style:none;font-size:0.78rem;line-height:1.45;">${whyHtml}${riskHtml}</ul>
+                </div>
+              </div>
+              ${pRows ? `
+                <div style="margin-bottom:14px;overflow-x:auto;border:1px solid var(--border);border-radius:10px;">
+                  <div style="padding:9px 12px;font-size:0.8rem;font-weight:700;border-bottom:1px solid var(--border);">👥 Who Is In This Niche (Top ${players.length} Channels, Age &amp; Total Content)</div>
+                  <table style="width:100%;border-collapse:collapse;font-size:0.78rem;text-align:left;">
+                    <thead>
+                      <tr style="border-bottom:1px solid var(--border);color:var(--muted);font-size:0.7rem;text-transform:uppercase;">
+                        <th style="padding:8px;">Channel</th>
+                        <th style="padding:8px;">Subs</th>
+                        <th style="padding:8px;">Created (Age)</th>
+                        <th style="padding:8px;">Total Videos</th>
+                        <th style="padding:8px;">In Niche</th>
+                        <th style="padding:8px;">Top Video Views</th>
+                      </tr>
+                    </thead>
+                    <tbody>${pRows}</tbody>
+                  </table>
+                </div>` : ""}
+            `;
+          })()}
           <div class="url-analysis-vids">
             ${(d.top_videos || []).map((v) => `
               <a class="url-mini-card" href="${escapeHtml(v.url)}" target="_blank" rel="noopener noreferrer">
@@ -3290,7 +3751,7 @@
       if (e.key === "Enter") { e.preventDefault(); runNicheAnalyzer(); }
     });
 
-    document.getElementById("btnAnalyzeUrl").addEventListener("click", () => runUrlAnalysis());
+    document.getElementById("btnAnalyzeUrl")?.addEventListener("click", () => runUrlAnalysis());
 
     document.getElementById("searchInput").addEventListener("keydown", (e) => {
       if (e.key === "Enter" && isYouTubeTarget(e.target.value)) {
@@ -3342,7 +3803,7 @@
       setJobButtons(true);
       statusEl.textContent = `Starting ${label}...`;
       try {
-        const res = await fetch(endpoint, { method: "POST" });
+        const res = await fetch(endpoint, { method: "POST", headers: { "X-NichePulse": "1" } });
         const job = await res.json();
         statusEl.textContent = job.message || `${label} running...`;
         setTimeout(pollJobStatus, 2500);
@@ -3355,12 +3816,12 @@
     }
 
     document.getElementById("brandHomeTitle").addEventListener("click", async () => {
-      switchTab("niches");
+      switchTab("dashboard");
       const statusEl = document.getElementById("jobStatus");
       statusEl.textContent = "Refreshing latest data...";
       try {
         await init();
-        const probe = await fetch(`${getApiBase()}/api/refresh`, { method: "POST" });
+        const probe = await fetch(`${getApiBase()}/api/refresh`, { method: "POST", headers: { "X-NichePulse": "1" } });
         if (probe.ok || probe.status === 202 || probe.status === 409) {
           const job = await probe.json();
           statusEl.textContent = job.message || "Updating from YouTube...";
@@ -3371,7 +3832,7 @@
       statusEl.textContent = "Reloaded latest snapshot";
     });
 
-    const isLocalServer = location.hostname === "127.0.0.1" || location.hostname === "localhost";
+    const isLocalServer = location.port === "8080" || location.hostname === "127.0.0.1" || location.hostname === "localhost";
     document.getElementById("jobStatus").textContent = isLocalServer
       ? ""
       : "Live Faceless Niche Intelligence · Daily Auto-Sync";
@@ -3437,34 +3898,45 @@
       const grid = document.getElementById("evergreenGrid");
       const meta = document.getElementById("egMeta");
       if (!grid || !egState.data) return;
+      const tvFaceRe = /\b(netflix|bbc|pbs|dw |natgeo|national geographic|history|discovery|buzzfeed|dhruv rathee|mrballen|infinite|vox|vice|ted|cnn|fox|arte|cna)\b/i;
       const list = (egState.data.videos || []).filter((v) => {
         if (egState.cat !== "All" && v.category !== egState.cat) return false;
         if (egState.alive7d && (v.last_comment_days_ago ?? 999) > 7) return false;
+        const src = egState.sourceFilter || "all";
+        if (src !== "all") {
+          const isTvFace = tvFaceRe.test(String(v.channel_name || ""));
+          if (src === "faceless" && isTvFace) return false;
+          if (src === "remake" && !isTvFace) return false;
+        }
         return true;
       });
-      if (meta) meta.textContent = `Showing ${list.length} alive 3–15y 1M+ Evergreen hits ready for modern 4K faceless remake`;
+      if (meta) meta.innerHTML = `Showing <strong style="color:#4ade80;font-weight:800;">${list.length}</strong> alive <span style="color:#38bdf8;font-weight:600;">3–15y</span> · <span style="color:#fbbf24;font-weight:600;">1M+ Evergreen hits</span> ready for <span style="color:#c084fc;font-weight:600;">modern 4K faceless remake</span>`;
       if (!list.length) {
         grid.innerHTML = `<div class="empty">No Evergreen hits match this filter. Try turning off Active Last 7d or choosing All.</div>`;
         return;
       }
       grid.innerHTML = list.map((v) => `
-        <article class="card">
+        <article class="card" style="display:flex;flex-direction:column;">
           <a class="thumb-wrap" href="${escapeHtml(v.url)}" target="_blank" rel="noopener noreferrer">
             <img src="${escapeHtml(v.thumbnail)}" alt="${escapeHtml(v.title)}" loading="lazy" />
             <span class="badge-mult tier-monster">${fmtNum(v.views)}</span>
             <span class="badge-dur">${fmtDuration(v.duration)}</span>
           </a>
-          <div class="card-body">
-            <a class="card-title" href="${escapeHtml(v.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(v.title)}</a>
-            <div class="card-channel">
-              <span>${escapeHtml(v.channel_name)} · <strong>${v.age_years}y old</strong></span>
-              <div style="display:flex;gap:4px;flex-wrap:wrap;">
-                <span class="cat-tag" style="color:#14b8a6;border-color:rgba(20,184,166,0.45);font-weight:700;">🔥 Alive (${v.last_comment_days_ago === 0 ? "today" : v.last_comment_days_ago + "d ago"})</span>
-                <span class="cat-tag">${escapeHtml(v.category)}</span>
+          <div class="card-body" style="display:flex;flex-direction:column;flex:1;">
+            <a class="card-title" href="${escapeHtml(v.url)}" target="_blank" rel="noopener noreferrer" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.7em;">${escapeHtml(v.title)}</a>
+            <div class="card-channel" style="display:flex;flex-direction:column;align-items:flex-start;gap:6px;">
+              <span style="font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;">${escapeHtml(v.channel_name)} · <strong style="color:#94a3b8;">${v.age_years}y old</strong></span>
+              <div style="display:flex;gap:5px;flex-wrap:nowrap;overflow:hidden;max-width:100%;align-items:center;">
+                <span class="cat-tag" style="color:#2dd4bf;border-color:rgba(45,212,191,0.45);background:rgba(20,184,166,0.12);font-weight:700;white-space:nowrap;">🔥 Alive (${v.last_comment_days_ago === 0 ? "today" : v.last_comment_days_ago + "d ago"})</span>
+                <span class="cat-tag" title="${escapeHtml(v.category)}" style="color:#f59e0b;border-color:rgba(245,158,11,0.4);background:rgba(245,158,11,0.1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(v.category)}</span>
               </div>
             </div>
-            <div style="margin-top:6px;padding:7px 10px;border-radius:8px;background:rgba(91,110,245,0.1);border:1px solid rgba(91,110,245,0.25);font-size:0.76rem;">
-              <strong style="color:#6366f1;">Remake Format:</strong> ${escapeHtml(v.remake_format)}
+            <div style="margin-top:8px;padding:7px 10px;border-radius:8px;background:rgba(99,102,241,0.12);border:1px solid rgba(99,102,241,0.32);font-size:0.76rem;line-height:1.35;">
+              <strong style="color:#a5b4fc;">Remake:</strong> ${escapeHtml(v.remake_format)}
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:nowrap;align-items:center;margin-top:auto;padding-top:10px;border-top:1px solid rgba(255,255,255,0.06);">
+              <button class="pill-btn active" type="button" style="flex:1;font-size:0.72rem;padding:5px 8px;white-space:nowrap;" onclick="switchTab('videolab'); const vi=document.getElementById('videoLabUrlInput'); if(vi){vi.value='${escapeHtml(v.url)}';} runVideoDeepDive();">🧪 Video Audit</button>
+              <a class="pill-btn" href="${escapeHtml(v.url)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;font-size:0.72rem;padding:5px 10px;white-space:nowrap;">▶ Open YT</a>
             </div>
           </div>
         </article>`).join("");
@@ -3474,6 +3946,13 @@
       egState.alive7d = !egState.alive7d;
       e.currentTarget.classList.toggle("active", egState.alive7d);
       renderEvergreen();
+    });
+    document.querySelectorAll("#egSourcePills [data-egsrc]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        egState.sourceFilter = btn.getAttribute("data-egsrc") || "all";
+        document.querySelectorAll("#egSourcePills [data-egsrc]").forEach((b) => b.classList.toggle("active", b === btn));
+        renderEvergreen();
+      });
     });
 
     async function loadBabyBreakouts() {
@@ -3485,34 +3964,41 @@
         if (!res.ok) throw new Error("No baby_breakouts.json yet");
         const data = await res.json();
         const list = data.channels || [];
-        if (meta) meta.textContent = `Showing ${list.length} brand-new channels (≤35 days old, 8+ min, 10K+ views, zero AI-Drama/Bodycam spam)`;
+        if (meta) meta.innerHTML = `Showing <strong style="color:#4ade80;font-weight:800;">${list.length}</strong> brand-new channels <span style="color:#38bdf8;font-weight:600;">(≤35 days old</span> · <span style="color:#fbbf24;font-weight:600;">8+ min</span> · <span style="color:#c084fc;font-weight:600;">10K+ views)</span>`;
         if (!list.length) {
           grid.innerHTML = `<div class="empty">No ≤35d breakout channels found yet.</div>`;
           return;
         }
+        const _decEnt = (s) => {
+          const t = document.createElement("textarea");
+          t.innerHTML = String(s || "");
+          return t.value;
+        };
         grid.innerHTML = list.map((b) => {
           const vidId = (b.top_video_url || "").split("v=")[1]?.split("&")[0] || "";
           const thumbUrl = vidId ? `https://i.ytimg.com/vi/${vidId}/hqdefault.jpg` : "";
+          const cleanTitle = _decEnt(b.top_video_title);
+          const cleanChName = _decEnt(b.channel_name);
           return `
           <article class="card">
             ${thumbUrl ? `<a class="thumb-wrap" href="${escapeHtml(b.top_video_url)}" target="_blank" rel="noopener noreferrer">
               <img class="thumb" src="${thumbUrl}" alt="" loading="lazy" />
-              <span class="outlier-badge" style="background:rgba(34,197,94,0.92);color:#052e16;">🚀 ${b.age_days}d old</span>
-              <span class="dur-badge">${b.top_video_min}m</span>
+              <span class="badge-mult" style="background:rgba(34,197,94,0.94);color:#052e16;font-weight:800;">🍼 ${b.age_days}d old</span>
+              <span class="badge-dur">${b.top_video_min}m</span>
             </a>` : ""}
             <div class="card-body" style="padding:14px;">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
-                ${b.format_signal ? `<span class="cat-badge" style="padding:3px 8px;border-radius:999px;font-size:0.74rem;color:#4ade80;border-color:rgba(34,197,94,0.35);">⚡ ${escapeHtml(b.format_signal)}</span>` : ''}
-                <span class="cat-badge" style="padding:3px 8px;border-radius:999px;font-size:0.75rem;">${b.video_count} vids · ${b.top_video_min}m</span>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;flex-wrap:nowrap;overflow:hidden;">
+                ${b.format_signal ? `<span class="cat-badge" style="padding:2px 8px;border-radius:999px;font-size:0.72rem;color:#4ade80;border-color:rgba(34,197,94,0.35);white-space:nowrap;">🍼 ${b.age_days}d · ${escapeHtml(b.created_at || '')}</span>` : ''}
+                <span class="cat-badge" style="padding:2px 8px;border-radius:999px;font-size:0.72rem;white-space:nowrap;">${b.video_count} ${b.video_count === 1 ? 'vid' : 'vids'} · ${b.top_video_min}m</span>
               </div>
-              <a class="card-title" href="${escapeHtml(b.top_video_url)}" target="_blank" rel="noopener noreferrer" style="margin-bottom:6px;display:block;">${escapeHtml(b.top_video_title)}</a>
+              <a class="card-title" href="${escapeHtml(b.top_video_url)}" target="_blank" rel="noopener noreferrer" style="margin-bottom:6px;display:block;">${escapeHtml(cleanTitle)}</a>
               <div style="font-size:0.82rem;color:var(--muted);margin-bottom:10px;">
-                <strong style="color:var(--text);">${escapeHtml(b.channel_name)}</strong> · ${fmtNum(b.subs)} subs · <strong style="color:#4ade80;">${fmtNum(b.top_video_views)} views</strong>
+                <strong style="color:var(--text);">${escapeHtml(cleanChName)}</strong> · ${fmtNum(b.subs)} subs · <strong style="color:#4ade80;">${fmtNum(b.top_video_views)} views</strong>
               </div>
-              <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <button class="pill-btn active" type="button" onclick="switchTab('videos'); const inp=document.getElementById('searchInput'); if(inp){inp.value='${escapeHtml(b.top_video_url)}';} document.getElementById('btnAnalyzeUrl')?.click(); window.scrollTo({top:0,behavior:'smooth'});">🧬 Video Audit</button>
-                <button class="pill-btn" type="button" onclick="switchTab('videos'); const inp=document.getElementById('searchInput'); if(inp){inp.value='${escapeHtml(b.channel_url)}';} document.getElementById('btnAnalyzeUrl')?.click(); window.scrollTo({top:0,behavior:'smooth'});">🔍 Channel Audit</button>
-                <a class="pill-btn" href="${escapeHtml(b.channel_url)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Channel ↗</a>
+              <div style="display:flex;gap:5px;flex-wrap:nowrap;align-items:center;">
+                <button class="pill-btn active" type="button" style="flex:1;font-size:0.71rem;padding:5px 6px;white-space:nowrap;" onclick="switchTab('videolab'); const vi=document.getElementById('videoLabUrlInput'); if(vi){vi.value='${escapeHtml(b.top_video_url)}';} runVideoDeepDive();">🧪 Video Audit</button>
+                <button class="pill-btn active" type="button" style="flex:1;font-size:0.71rem;padding:5px 6px;white-space:nowrap;" onclick="runUrlAnalysis('${escapeHtml(b.channel_url)}','chUrlAnalysisBox');">🔍 Channel Audit</button>
+                <a class="pill-btn" href="${escapeHtml(b.channel_url)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;font-size:0.71rem;padding:5px 7px;white-space:nowrap;" title="Open channel on YouTube">▶ Open YT</a>
               </div>
             </div>
           </article>`;
@@ -3523,69 +4009,90 @@
     }
 
     let pivotDataCache = null;
-    let pivotSubView = "verified";
-
-    function setPivotSubView(mode) {
-      pivotSubView = mode;
-      document.getElementById("btnShowVerified")?.classList.toggle("active", mode === "verified");
-      document.getElementById("btnShowPivots")?.classList.toggle("active", mode === "pivots");
-      document.getElementById("btnShowPredicted")?.classList.toggle("active", mode === "predicted");
+    let pivotSubView="verified";
+    function setPivotSubView(mode){
+      pivotSubView=mode;
       renderPivotsAndNext();
     }
-
-    function renderPivotsAndNext() {
-      const meta = document.getElementById("pivotsMetaText");
-      const grid = document.getElementById("pivotsGrid");
-      if (!grid || !pivotDataCache) return;
-      if (pivotSubView === "verified") {
-        const list = pivotDataCache.verified_recommendations || [];
-        if (meta) meta.textContent = `🎯 ${list.length} Verified Micro-Niches Recommended to Enter — auto-audited via live 50-video YouTube market check`;
-        if (!list.length) {
-          grid.innerHTML = `<div class="empty">No verified 55+ micro-niches in this cycle yet. Switch to Pivot Breakouts or Next-Wave Niches.</div>`;
-          return;
-        }
-        grid.innerHTML = list.map((r) => {
-          const vidId = (r.sample_url || "").split("v=")[1]?.split("&")[0] || "";
-          const thumbUrl = vidId ? `https://i.ytimg.com/vi/${vidId}/hqdefault.jpg` : "";
-          return `
-          <article class="card">
-            ${thumbUrl ? `<a class="thumb-wrap" href="${escapeHtml(r.sample_url)}" target="_blank" rel="noopener noreferrer">
-              <img class="thumb" src="${thumbUrl}" alt="" loading="lazy" />
-              <span class="outlier-badge" style="background:rgba(34,197,94,0.94);color:#052e16;">🎯 ${r.overall_score}/100 · ${escapeHtml(r.verdict || 'Worth testing')}</span>
-              <span class="dur-badge">~${r.typical_min || '-'}m</span>
-            </a>` : ""}
-            <div class="card-body" style="padding:14px;">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap;">
-                <span class="cat-badge" style="padding:2px 8px;border-radius:999px;font-size:0.73rem;color:#22c55e;">⚡ ${escapeHtml(r.format || 'Faceless Long-Form')}</span>
-                <span class="cat-badge" style="padding:2px 8px;border-radius:999px;font-size:0.73rem;">${escapeHtml(r.source_signal)}</span>
-              </div>
-              <a href="${escapeHtml(r.sample_url)}" target="_blank" rel="noopener noreferrer" style="display:block;font-size:0.95rem;font-weight:700;color:var(--text);text-decoration:none;line-height:1.3;margin-bottom:8px;">${escapeHtml(r.sample_title)}</a>
-              <div style="font-size:0.76rem;color:var(--muted);background:rgba(148,163,184,0.08);border:1px solid var(--border);border-radius:8px;padding:8px 10px;margin-bottom:10px;line-height:1.4;">
-                ✅ <strong>${r.new_ch_pct}%</strong> of top channels are under 6 months old · <strong>${r.room_pct}%</strong> have no 1M+ giants · Demand <strong>${r.demand_score}/100</strong>
-              </div>
-              <button class="pill-btn active" type="button" style="width:100%;" onclick="switchTab('niches'); const ni=document.getElementById('nicheAnalyzerInput'); if(ni){ni.value='${escapeHtml(r.niche_query)}';} document.getElementById('btnAnalyzeNiche')?.click(); window.scrollTo({top:0,behavior:'smooth'});">🔍 Open Full 50-Video Audit</button>
-            </div>
-          </article>`;
-        }).join("");
-      } else if (pivotSubView === "pivots") {
-        const list = pivotDataCache.pivot_breakouts || [];
-        if (meta) meta.textContent = `🔄 ${list.length} Pivot Breakouts — old/existing channels that switched to a NEW topic & exploded (5x+, 8+ min, last 45d)`;
-        if (!list.length) {
-          grid.innerHTML = `<div class="empty">No pivot breakouts detected yet.</div>`;
-          return;
-        }
-        grid.innerHTML = list.map((p) => `
+    function renderPivotsAndNext(){
+      const d=pivotDataCache, grid=document.getElementById('pivotsGrid');
+      if(!d||!grid)return;
+      const w=d.emerging||{},lab=w.concepts||{},gt=w.trends||{}, mode=pivotSubView;
+      const keyOf=s=>String(s||'').toLowerCase().trim().replace(/[^a-z0-9]+/g,' ').trim();
+      const uniqueBy=(items,key)=>{const seen=new Set();return items.filter(x=>{const k=key(x);if(!k)return true;if(seen.has(k))return false;seen.add(k);return true;});};
+      const rows=uniqueBy(w.rows||[],r=>keyOf(r.search||r.query));
+      const topicKeys=new Set(rows.flatMap(r=>[r.search,r.query,...(r.aliases||[])].map(keyOf).filter(Boolean)));
+      const topicVideos=new Set(rows.flatMap(r=>r.sources||[]));
+      const e=x=>escapeHtml(String(x??'').replace(/&#39;/g,"'").replace(/&amp;/g,'&'));
+      const num=x=>Number(x).toLocaleString('en-US');
+      const lookup=new Map((state.rawData?.videos||[]).map(v=>[v.id,v]));
+      const checks={"s6OW4qFF6sg": {"name": "Japanese folklore in the family", "about": "Imagine a figure from a Japanese urban legend as your mother or sibling.", "action": "Watch only one strong channel. Look for repeat hits.", "stat": "19 Dec 2026 review \u00b7 1/9 channels reached 50K \u00b7 11,398 median views.", "videos": [{"id": "0dIX0QYI35w", "title": "What If Hachishakusama Was Your Mom? | Japanese Urban Legend", "channel": "Origin POV", "cid": "UCvH_pISuXg4Wnk3poXyCLfQ", "views": 83321}, {"id": "9uh73R7X0Uk", "title": "What If Hachishakusama Was Your Mom?", "channel": "ODD NOTICE", "cid": "UC2ZN9PuELGklj5xt3fJ3BUg", "views": 44602}]}, "EYWUudnBt-0": {"name": "The first moments after death", "about": "Explore what Bible passages say about the moments immediately after death.", "action": "Hold. The narrower search did not confirm the score.", "stat": "19 Dec 2026 review \u00b7 0/5 channels reached 50K \u00b7 278 median views.", "videos": [{"id": "5TMy3uhzMK4", "title": "What Happens to Your Soul Seconds After Death? The Bible Reveals This- R.C. Sproul", "channel": "The R.C. Sproul Legacy", "cid": "UCqy3BdBtzG3cKPbq-1xjcgA", "views": 8262}, {"id": "ri17kg1hwQ4", "title": "The First 60 Seconds After Death: 6 Things the Bible Reveals About Eternity", "channel": "Christianity fix", "cid": "UCjvm3oomIN0eo_o2Brgmruw", "views": 362}]}, "x_78eRJiO8g": {"name": "Raising Godzilla", "about": "Follow a fictional pet monster from birth to its unexpected return.", "action": "Hold. Only three matching videos in the review.", "stat": "19 Dec 2026 review \u00b7 0/3 channels reached 50K \u00b7 5,355 median views.", "videos": [{"id": "dsZB7_q_C2Q", "title": "You Raised Godzilla. Years Later, He Came Back.", "channel": "Become Them", "cid": "UCKuKs6NAY3fxkMgm92O9YcQ", "views": 13801}, {"id": "AjGFnA-JVbM", "title": "What If You Raised Godzilla From Birth?", "channel": "Mr. Backstory", "cid": "UCcXWHwOH7KtKleVn30e2hbQ", "views": 5355}]}, "-saAhyV36IQ": {"name": "The secret werewolf king", "about": "A romance reveals that an ordinary worker is a hidden ruler.", "action": "Study the reveal. Check for duplicate uploads before investing.", "stat": "19 Dec 2026 review \u00b7 8/11 channels reached 50K \u00b7 73,768 median views.", "videos": [{"id": "lH2Y45Vci6w", "title": "DUB\u2728She Hired Him as a Bodyguard\u2014Unaware He Was the King of All Werewolves", "channel": "Hot MiniDrama777", "cid": "UCA6uye8EVcWG2KOyTLj7zKw", "views": 1432689}, {"id": "0bu9EQxrIZ4", "title": "She Was Expecting Twins with a Cold Tycoon\u2014Then Learned He Was the Wolf King! #shortdrama", "channel": "Moonrise Theater", "cid": "UCJ_1eIdSjaSMm7iVJfDL6Bg", "views": 373451}]}, "UefKK7rQbjo": {"name": "Police welfare checks", "about": "Follow a routine police visit that reveals an unexpected situation on bodycam.", "action": "Study the format. Verify footage rights and add original reporting.", "stat": "19 Dec 2026 review \u00b7 9/16 channels reached 50K \u00b7 62,056 median views.", "videos": [{"id": "CCf8F0bI1mY", "title": "New Bodycam: Mom\u2019s Chilling Welfare Check Before Girls Starved to Death", "channel": "Law&Crime Network", "cid": "UCz8K1occVvDTYDfFo7N5EZw", "views": 1323108}, {"id": "wQigsvcpv1U", "title": "Welfare Check On Autistic Twins Uncovers Mom Has Been in Miami For 3 Days", "channel": "BUSTED On Bodycam", "cid": "UCXfKe9L3kbJuYhx7xA5zLnw", "views": 809720}]}};
+      const videos=(list)=>list.filter(x=>/^[\w-]{11}$/.test(x.id)).map(x=>{
+        const v=lookup.get(x.id)||{},cid=v.channel_id||x.cid,views=x.views??v.view_count;
+        return `<div class="nv"><a href="https://youtu.be/${x.id}" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/${x.id}/mqdefault.jpg" loading="lazy" alt="Watch" /></a><div><b>${cid?`<a href="https://www.youtube.com/channel/${encodeURIComponent(cid)}" target="_blank" rel="noopener">${e(x.channel||v.channel_name||'View channel')}</a>`:e(x.channel||v.channel_name||'Video source')} · ${views!=null?num(views)+' views':'YouTube'}</b><a href="https://youtu.be/${x.id}" target="_blank" rel="noopener">${e(x.title||v.title)}</a></div></div>`
+      }).join('');
+      const fold=(name,body)=>`<details><summary>${e(name)}</summary>${body}</details>`;
+      const audit=q=>`<button type="button" class="pill-btn" data-recheck="${e(q)}">Run niche audit ↗</button>`;
+      function card(label,name,about,why,action,examples,extra,q){
+        return `<article class="nc"><small>${e(label)}</small><h3>${e(name)}</h3><p>${e(about)}</p><div class="nf">${e(why)}</div><div class="na">${e(action)}</div><small>Videos &amp; channels</small>${examples||'No matching videos saved.'}<footer>${extra}${audit(q)}</footer></article>`;
+      }
+      const head=(title,sub)=>`<header class="nh"><h2>${e(title)}</h2>${e(sub)}</header>`;
+      const group=items=>`<div class="ng">${items.join('')||'No results this cycle.'}</div>`;
+      document.querySelectorAll('#tab-pivots [data-view]').forEach(b=>{
+        b.classList.toggle('active',mode===b.dataset.view); b.setAttribute('aria-pressed',mode===b.dataset.view);
+      });
+      const date=d.updated_at?.slice(0,10)||'Unknown date';
+      document.getElementById('pivotsMetaText').textContent='Updated '+date+' · English long-form research';
+      const growthProof=r=>{
+        const matches=(r.growthEvidence||[]).filter(v=>v.exactTopic===true&&v.sameFormat===true&&v.channelId&&Number(v.sameAgeMultiple)>=3);
+        return new Set(matches.map(v=>v.channelId)).size;
+      };
+      const storyFamily=r=>{
+        const words=keyOf([r.ai?.topic,r.ai?.idea].join(' '));
+        if(/\b(wealthy|billionaire|millionaire|mogul)\b/.test(words)&&/\b(love|romance|romantic|find connection)\b/.test(words))return 'wealth romance drama';
+        return keyOf(r.search||r.query);
+      };
+      const orderedTopics=[...rows].sort((a,b)=>growthProof(b)-growthProof(a)||(b.current||0)-(a.current||0));
+      const displayTopics=uniqueBy(orderedTopics,storyFamily);
+      const growing=[], keywordLeads=[];
+      for(const r of displayTopics){
+        const a=r.ai||{},key=r.sources?.[0],c=w.date==="2026-12-19"?checks[key]:null,trend=gt.checks?.find(t=>t.name===r.search);
+        const sample=(r.sources||[]).map((id,i)=>({id,title:r.titles?.[i]}));
+        const n=r.check?.others;
+        const movement=r.previous+' → '+r.current+' tracked channels in consecutive 14-day windows. '+(n==null?'Search unavailable.':n+' other keyword matches by channel.');
+        const proven=growthProof(r);
+        const item=card(proven>=2?'Repeated growth · '+proven+' channels':'Keyword lead · not verified',storyFamily(r)==='wealth romance drama'?'Wealth-and-romance dramas':(c?.name||a.topic||r.search),c?.about||a.idea||r.titles?.[0],
+        (proven>=2?proven+' channels beat their same-age baseline by at least 3×. ': '')+movement+(trend?.before!=null?' US search index '+trend.before+' → '+trend.recent+'.':'')+(c?' '+c.stat:''),
+        proven>=2?'Review the strongest matching example.':'Check the same topic and format on other channels.',
+        videos((c?.videos||sample).slice(0,1)),fold('Search notes',
+        `<p>${e(r.aliases?.join(' · '))}</p><p>${e(a.model)} · ${e(a.scene||'No video analysis')}</p><p>Series idea · ${e(a.idea)}</p><p>Pilot · ${e(a.pilot)}</p><p>Risk · ${e(a.risk)}</p>`),r.search);
+        (proven>=2?growing:keywordLeads).push(item);
+      }
+      const sampleId=r=>r.sample_url?.match(/[?&]v=([\w-]{11})(?:[&#]|$)/)?.[1]||r.sample_url?.match(/youtu\.be\/([\w-]{11})(?:[?#/]|$)/)?.[1];
+      const leads=(d.verified_recommendations||[]).filter(r=>!topicKeys.has(keyOf(r.niche_query))&&!topicVideos.has(sampleId(r)));
+      const pick=uniqueBy(uniqueBy(leads,r=>sampleId(r)),r=>keyOf(r.niche_query)).map(r=>{
+        const id=r.sample_url?.split('v=')[1]?.slice(0,11),c=date==="2026-12-19"?checks[id]:null;
+        return card(c?'Title-screened sample':'Unverified search lead',c?.name||r.sample_title,c?.about||('Search phrase: '+r.niche_query),
+          'Initial search · '+r.hits_50k+' of '+r.sample_videos+' videos reached 50K. '+(c?.stat||'Topic match needs review.'),c?.action||'Verify the titles before investing.',videos(c?.videos||[{id,title:r.sample_title}]),
+          fold('Original signal & metrics',videos([{id,title:r.sample_title}])+e(r.source_signal)+' · '+e(r.new_ch_pct)+'% new channels · '+e(r.room_pct)+'% room · '+e(r.median_daily)+' median views/day · '+e(r.typical_min)+' min'),r.niche_query);
+      });
+      const details=fold('Independent sample method · 19 Dec 2026','One-time YouTube search check. Prior 90 days, 8+ minutes. Excludes nine seed channels. Manually screened titles. Counts show channels reaching 50K views on at least one matched video. Separate from the automated scores. Channel IDs do not prove independent ownership.');
+      if(mode==='verified'){
+        grid.innerHTML=head('Growing topics','Same topic and format: two or more channels beat their own same-age views.')+(growing.length?group(growing):'<p class="nf">No verified growth in this scan. Keyword matches do not prove growth.</p>')+fold('Keyword leads to verify ('+keywordLeads.length+')',group(keywordLeads))+fold('Search shortlist (unverified)',group(pick))+details;
+      }else if(mode==='pivots'){
+        grid.innerHTML=head('Channel pivots',(d.pivot_breakouts||[]).length+' breakout videos · New for those channels, not necessarily a new niche.')+
+        '<div class="grid">'+(d.pivot_breakouts||[]).map(p=>`
           <article class="card">
             <a class="thumb-wrap" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">
               <img class="thumb" src="${escapeHtml(p.thumbnail)}" alt="" loading="lazy" />
-              <span class="outlier-badge" style="background:rgba(34,197,94,0.92);color:#052e16;">${p.outlier}x PIVOT</span>
-              <span class="dur-badge">${p.duration_min}m</span>
+              <span class="badge-mult" style="background:rgba(34,197,94,0.92);color:#052e16;font-weight:800;">${p.outlier}x PIVOT</span>
+              <span class="badge-dur">${p.duration_min}m</span>
             </a>
             <div class="card-body" style="padding:14px;">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap;">
                 <span class="monetized-yes" style="padding:2px 8px;border-radius:999px;font-size:0.72rem;font-weight:700;">🎯 ${p.sniper_score || 80}/100 · ${escapeHtml(p.format_tag || 'Pivot')}</span>
-                ${p.monetized ? '<span class="monetized-yes" style="padding:2px 8px;border-radius:999px;font-size:0.72rem;">$ Monetized</span>' : ''}
-                <span class="cat-badge" style="padding:2px 8px;border-radius:999px;font-size:0.72rem;">🔄 ${p.topic_novelty_pct}% new · ${p.age_days}d ago</span>
+                ${p.monetized ? '<span class="monetized-yes" style="padding:2px 8px;border-radius:999px;font-size:0.72rem;" title="Estimated from yt_ad signal — YouTube may also show ads on non-YPP channels">$ Likely Mon.</span>' : ''}
+                <span class="cat-badge" style="padding:2px 8px;border-radius:999px;font-size:0.72rem;">🔄 ${p.topic_novelty_pct}% topic change · ${p.age_days}d ago</span>
               </div>
               <a class="card-title" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer" style="margin-bottom:6px;display:block;">${escapeHtml(p.title)}</a>
               <div style="font-size:0.8rem;color:var(--muted);margin-bottom:8px;">
@@ -3595,34 +4102,72 @@
                 <span style="opacity:0.75;">Before pivot (${fmtNum(p.previous_views)} views):</span><br/>
                 <span style="color:var(--text);opacity:0.85;">${escapeHtml(p.previous_topic_example)}</span>
               </div>
-              <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <button class="pill-btn active" type="button" onclick="switchTab('videos'); const inp=document.getElementById('searchInput'); if(inp){inp.value='${escapeHtml(p.url)}';} document.getElementById('btnAnalyzeUrl')?.click(); window.scrollTo({top:0,behavior:'smooth'});">🧬 Video Audit</button>
-                <button class="pill-btn" type="button" onclick="switchTab('videos'); const inp=document.getElementById('searchInput'); if(inp){inp.value='https://www.youtube.com/channel/${escapeHtml(p.channel_id)}';} document.getElementById('btnAnalyzeUrl')?.click(); window.scrollTo({top:0,behavior:'smooth'});">🔍 Channel Audit</button>
-                <a class="pill-btn" href="https://www.youtube.com/channel/${escapeHtml(p.channel_id)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Channel ↗</a>
+              <div style="display:flex;gap:5px;flex-wrap:nowrap;align-items:center;">
+                <button class="pill-btn active" type="button" style="flex:1;font-size:0.71rem;padding:5px 6px;white-space:nowrap;" onclick="switchTab('videolab'); const vi=document.getElementById('videoLabUrlInput'); if(vi){vi.value='${escapeHtml(p.url)}';} runVideoDeepDive();">🧪 Video Audit</button>
+                <button class="pill-btn active" type="button" style="flex:1;font-size:0.71rem;padding:5px 6px;white-space:nowrap;" onclick="runUrlAnalysis('https://www.youtube.com/channel/${escapeHtml(p.channel_id)}','chUrlAnalysisBox');">🔍 Channel Audit</button>
+                <a class="pill-btn" href="https://www.youtube.com/channel/${escapeHtml(p.channel_id)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;font-size:0.71rem;padding:5px 7px;white-space:nowrap;" title="Open channel on YouTube">▶ Open YT</a>
               </div>
             </div>
-          </article>`).join("");
-      } else {
-        const list = pivotDataCache.predicted_niches || [];
-        if (meta) meta.textContent = `🔮 ${list.length} Next-Wave Micro-Niches — predicted from live 90-day velocity & baby-channel signals`;
-        grid.innerHTML = list.map((n) => `
-          <article class="card">
-            <div class="card-body" style="padding:16px;">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
-                <span class="monetized-yes" style="padding:3px 9px;border-radius:999px;font-size:0.74rem;font-weight:700;">Signal ${n.signal_score}/100</span>
-                <span class="cat-badge" style="padding:3px 9px;border-radius:999px;font-size:0.74rem;">Comp: ${escapeHtml(n.competition)} · ${n.live_signals_90d} signals</span>
-              </div>
-              <div style="font-size:1.02rem;font-weight:700;color:var(--text);margin-bottom:6px;">${escapeHtml(n.niche)}</div>
-              <div style="font-size:0.8rem;color:var(--muted);margin-bottom:8px;">${escapeHtml(n.why_now)}</div>
-              <div style="font-size:0.76rem;color:var(--muted);margin-bottom:10px;"><strong style="color:var(--text);">DNA:</strong> ${escapeHtml(n.format_dna)}</div>
-              <div style="font-size:0.78rem;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:8px;padding:8px 10px;margin-bottom:12px;">
-                <div style="color:#4ade80;font-weight:600;margin-bottom:4px;">Ready Video Ideas:</div>
-                ${(n.ideas || []).map(i => `<div style="margin-bottom:3px;">• ${escapeHtml(i)}</div>`).join("")}
-              </div>
-              <button class="pill-btn active" type="button" onclick="switchTab('niches'); const ni=document.getElementById('nicheAnalyzerInput'); if(ni){ni.value='${escapeHtml(n.search_query)}';} document.getElementById('btnAnalyzeNiche')?.click(); window.scrollTo({top:0,behavior:'smooth'});">🔍 Live Audit This Niche</button>
-            </div>
-          </article>`).join("");
+          </article>`).join('')+'</div>'+(d.pivot_breakouts?.length?'':'<p>No channel pivots in this scan.</p>');
+      }else if(mode==='predicted'){
+        const scan=w.formats||{}, batch=scan.rows||[], refs=scan.references||[];
+        const ok=batch.filter(x=>x.model);
+        const stamp=(r,k,text)=>`<a style="color:#83ceff" target="_blank" rel="noopener" href="https://youtu.be/${encodeURIComponent(r.id)}?t=${Number(k)}">${Math.floor(k/60)}:${String(k%60).padStart(2,'0')} · ${e(text)}</a>`;
+        const labels=r=>[r.layout,r.host+' host',r.visual,r.audio,r.device].join(' · ');
+        const evidence=r=>`<p>${stamp(r,r.startSec,r.opening)}</p><p>${stamp(r,r.midSec,r.middle)}</p><p>Audio · ${e(r.sound)}</p><p>${e(r.model)} · ${e(r.published)}</p>`;
+        const sets=new Map();
+        for(const r of ok.filter(x=>!x.old)){
+          const key=[r.field,r.layout,r.host,r.visual,r.audio,r.device].map(keyOf).join('|');
+          if(!sets.has(key))sets.set(key,[]);
+          sets.get(key).push(r);
+        }
+        const groups=[...sets.values()];
+        const cards=groups.map(group=>{
+          const samples=uniqueBy(group,x=>x.id);
+          const viewsOf=x=>Number(String(x.views??lookup.get(x.id)?.view_count??0).replace(/,/g,''))||0;
+          const r=[...samples].sort((a,b)=>viewsOf(b)-viewsOf(a))[0];
+          const channels=new Set(samples.map(x=>x.cid).filter(Boolean)).size;
+          const ref=['Previously observed','Earlier visual match'].includes(r.status)?refs.find(y=>y.id===r.reference&&y.field===r.field):null;
+          return `<article class="nc formatView"><small>${e(r.field)} · ${e(r.status)}</small>
+            <h3 style="text-transform:capitalize">${e(r.layout)} · ${e(r.visual)} · ${e(r.device)}</h3><p>${e(r.mechanic)}</p>
+            ${videos([r])}
+            ${channels>1?'<p>'+channels+' channels in this scan with the same observed format.</p>':''}
+            ${fold('Video evidence',e(labels(r))+evidence(r))}
+            ${ref?'<p>Earlier comparable format: '+e(ref.published)+'</p>':''}
+            <div class="na">${['Previously observed','Earlier visual match'].includes(r.status)?'Already seen in the sample. Look for a different execution.':r.peers?'Compare more old uploads before calling this new.':'Wait for another channel to repeat this format.'}</div></article>`;
+        });
+        grid.innerHTML=head('Format discovery', (scan.date||'Pending')+' · '+ok.length+' of '+batch.length+' videos analyzed · '+ok.filter(x=>x.old).length+' older samples · Gemini visual and audio observations')+
+          '<p class="nf">A repeated pattern is a lead. No claim of first use on YouTube. Shortlisted videos are 1–14 days old. Archive samples are at least 90 days old.</p>'+
+          group(cards.filter((_,i)=>new Set(groups[i].map(x=>x.cid).filter(Boolean)).size>1 || groups[i].some(x=>x.peers>0)))+fold('Other observations · not verified',group(cards.filter((_,i)=>!(new Set(groups[i].map(x=>x.cid).filter(Boolean)).size>1 || groups[i].some(x=>x.peers>0)))))+fold('How comparisons work','Visual matches allow different audio. Exact matches require the same layout, presenter role, visual style, audio and storytelling device. Archive comparisons span topics. A different earlier example is not proof of novelty. Sampled frames can miss quick cuts. A visible host does not prove a human or an avatar.')+
+          fold('Earlier examples',videos(ok.filter(x=>x.old)))+
+          (batch.length>ok.length?fold('Unavailable video evidence · '+(batch.length-ok.length),videos(batch.filter(x=>!x.model))):'')+
+          '<button type="button" class="pill-btn" onclick="setPivotSubView(&quot;verified&quot;)">Review growing topics</button>';
+      }else if(mode==='ideas'){
+        const evidence=(v)=>v?v.count+' channels · '+(v.median??'—')+' median views/day':'Check incomplete';
+        grid.innerHTML=head('Ideas to verify',(lab.stale?'Last scan failed. ':'')+(lab.questions||0)+' viewer questions reviewed. These are experiments, not proven markets.')+
+        group((lab.ideas||[]).map(x=>card(x.decision,x.name+" · "+x.market,x.rule,'Demand · '+evidence(x.marketEvidence)+'. Similar formats · '+evidence(x.exactEvidence),
+        (x.decision==='Pilot candidate'?'Test one episode. ':'Hold production. ')+x.risk,
+        videos((x.marketEvidence?.examples||[]).slice(0,2).map(v=>({...v,cid:v.channel,channel:lookup.get(v.id)?.channel_name||''}))),
+        fold('Pilot, audience & format',`<p>${e(x.need)}</p><p>${e(x.transfer)}</p><p>${e(x.opening)}</p>${x.episodes.map(t=>'<p>'+e(t)+'</p>').join('')}${videos([x.audience,x.donor].map(v=>({...v,cid:v.channel,channel:''})))}<a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${encodeURIComponent(x.audience.id)}&lc=${encodeURIComponent(x.comment)}">Viewer question ↗</a>`)+
+        fold('All market & format matches',[x.marketEvidence,x.exactEvidence].map(v=>v?e(v.eligible+' eligible · '+v.active+' at 500/day · top share '+v.share+'%')+videos(v.examples.map(z=>({...z,cid:z.channel,channel:''}))):'No data').join('')),x.market)))+
+        fold('Inspiration only · unverified',group((d.predicted_niches||[]).map(x=>card('Reference · '+x.parent_format,x.niche,x.format_dna,'No exact topics or formats confirmed.','Check the audience before production.','',fold('Episode ideas',e(x.ideas.join(' · '))),x.search_query))));
+      }else{
+        const historyByKey=new Map();
+        for(const h of [...(w.history||[]),...rows.map(r=>({date:w.date,query:r.query,baseline:r.current,results:{}}))]){
+          const key=h.date+'|'+keyOf(h.query);
+          if(!historyByKey.has(key))historyByKey.set(key,{...h,results:{}});
+          const entry=historyByKey.get(key);
+          for(const k of [7,14,30])if(entry.results[k]==null&&h.results?.[k]!=null)entry.results[k]=h.results[k];
+        }
+        const history=[...historyByKey.values()].sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+        grid.innerHTML=head('Signal history','Follow-up checks from earlier scans. Not used as a recommendation on its own.')+
+        '<p>'+history.filter(h=>[7,14,30].every(k=>h.results?.[k]==null)).length+' forecasts have no measurement yet.</p>'+
+        history.filter(h=>[7,14,30].some(k=>h.results?.[k]!=null)).map(h=>{const target=Math.ceil(h.baseline/2);return `<div class="nr"><b>${e(h.query)} · ${e(h.date)}</b><span>Target ≥ ${target}</span>${[7,14,30].map(k=>`<span>Day ${k} · ${h.results?.[k]==null?'Not measured':e(h.results[k])+(h.results[k]>=target?' met':' missed')}</span>`).join('')}</div>`}).join('')+
+        head('Google Trends · US YouTube Search',(gt.date||'No scan')+' · '+(gt.seed||'')+' · 90 days, comparing two 14-day averages. Relative interest only.')+
+        (gt.checks||[]).map(x=>'<div class="nr">'+e(x.name)+' · '+e(x.signal)+' '+(x.before!=null?e(x.before+' → '+x.recent):'')+'</div>').join('')+
+        ['RELATED_QUERIES','RELATED_TOPICS'].map(k=>fold((k==='RELATED_QUERIES'?'Related searches':'Related topics')+' · '+(gt.status?.[k]||'unavailable'),(gt.related||[]).filter(x=>x.kind===k).map(x=>'<p>'+e(x.group+' · '+x.name+' · '+x.value)+'</p>').join(''))).join('');
       }
+      grid.querySelectorAll('[data-recheck]').forEach(b=>b.onclick=()=>{switchTab('niches');document.getElementById('nicheAnalyzerInput').value=b.dataset.recheck;document.getElementById('btnAnalyzeNiche').click()});
     }
 
     function renderTopOneNicheHero() {
@@ -3651,7 +4196,7 @@
                 Proof: <strong style="color:var(--text);">${escapeHtml(top.source_signal)}</strong> · <strong>${top.new_ch_pct}%</strong> new channels (&lt;6mo) · <strong>${top.room_pct}%</strong> no 1M+ giants · <strong>${top.hits_50k}/${top.sample_videos}</strong> hits 50K+
               </div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <button class="analyze-btn" type="button" style="height:36px;font-size:0.82rem;background:linear-gradient(135deg,#059669,#10b981);border-color:#10b981;" onclick="const ni=document.getElementById('nicheAnalyzerInput'); if(ni){ni.value='${escapeHtml(top.niche_query)}';} document.getElementById('btnAnalyzeNiche')?.click();">🔍 Open Full 50-Video Audit</button>
+                <button class="analyze-btn" type="button" style="height:36px;font-size:0.82rem;background:linear-gradient(135deg,#059669,#10b981);border-color:#10b981;" onclick="const ni=document.getElementById('nicheAnalyzerInput'); if(ni){ni.value='${escapeHtml(top.niche_query)}';} document.getElementById('btnAnalyzeNiche')?.click();">🎯 Open Niche Audit</button>
                 <a class="pill-btn" href="${escapeHtml(top.sample_url)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-flex;align-items:center;">▶ Watch Example ↗</a>
               </div>
             </div>
@@ -3659,13 +4204,13 @@
       }
       if (nextWave.length) {
         html += `
-          <div style="font-size:0.84rem;font-weight:700;color:var(--text);margin-bottom:8px;">🎯 Ready-to-Enter Micro-Niches (Click to Audit Live):</div>
+          <div style="font-size:0.84rem;font-weight:700;color:var(--text);margin-bottom:8px;">🎯 Ideas to validate (Click to Audit Live):</div>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;">
             ${nextWave.map((n, i) => `
               <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;">
                 <div>
                   <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:5px;">
-                    <span class="monetized-yes" style="padding:2px 8px;border-radius:999px;font-size:0.72rem;font-weight:700;">#${i + 2} · Signal ${n.signal_score}/100</span>
+                    <span class="monetized-yes" style="padding:2px 8px;border-radius:999px;font-size:0.72rem;font-weight:700;">#${i + 2} · Curated</span>
                     <span class="cat-badge" style="padding:2px 8px;border-radius:999px;font-size:0.71rem;">Comp: ${escapeHtml(n.competition)}</span>
                   </div>
                   <div style="font-size:0.92rem;font-weight:700;color:var(--text);margin-bottom:4px;">${escapeHtml(n.niche)}</div>
@@ -3683,7 +4228,6 @@
         const res = await fetch(`predicted_niches.json?t=${Date.now()}`, { cache: "no-store" });
         if (!res.ok) return;
         pivotDataCache = await res.json();
-        renderTopOneNicheHero();
         renderPivotsAndNext();
       } catch (e) {}
     }
@@ -3697,7 +4241,9 @@
         if (!res.ok) return;
         const r = await res.json();
         if (meta) {
-          meta.innerHTML = `✅ Today (${escapeHtml(r.today_date)}): <strong>${r.today_runs} automated runs</strong> · <strong style="color:#4ade80;">+${r.today_added_channels} new channels added</strong> · Next auto-scan: <strong>${escapeHtml(r.next_scheduled_run || "in 2h")}</strong>`;
+          const latestRun = (r.runs || [])[0];
+          const isWarn = latestRun && latestRun.status !== "OK";
+          meta.innerHTML = `${isWarn ? "⚠️" : "✅"} Today (${escapeHtml(r.today_date)}): <strong>${r.today_runs} automated runs</strong> · <strong style="color:${r.today_added_channels > 0 ? '#16a34a' : '#d97706'};">+${r.today_added_channels} new channels added</strong> · Next auto-scan: <strong>${escapeHtml(r.next_scheduled_run || "in 2h")}</strong>`;
         }
         const rulesHtml = (r.admission_rules || []).map(x => `<span class="cat-badge" style="padding:3px 9px;border-radius:999px;font-size:0.74rem;">✓ ${escapeHtml(x)}</span>`).join(" ");
         const rowsHtml = (r.runs || []).map(x => `
@@ -3708,7 +4254,7 @@
             <td style="padding:9px 10px;">${x.total_channels}</td>
             <td style="padding:9px 10px;">${fmtNum(x.total_videos)}</td>
             <td style="padding:9px 10px;">${x.duration_sec}s</td>
-            <td style="padding:9px 10px;"><span class="${x.status === 'OK' ? 'monetized-yes' : 'cat-badge'}" style="padding:2px 8px;border-radius:999px;font-size:0.72rem;">${escapeHtml(x.status)}</span></td>
+            <td style="padding:9px 10px;"><span class="${x.status === 'OK' ? 'monetized-yes' : 'status-warn-pill'}" style="padding:2px 8px;border-radius:999px;font-size:0.72rem;">${escapeHtml(x.status)}</span></td>
           </tr>`).join("");
         body.innerHTML = `
           <div style="background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:14px;">
@@ -3734,7 +4280,619 @@
       } catch (e) {}
     }
 
+    let lastVideoLabData = null;
+
+    function copyLabText(btn, text) {
+      navigator.clipboard.writeText(text).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = "✅ Copied";
+        setTimeout(() => { btn.textContent = orig; }, 1600);
+      }).catch(() => {});
+    }
+
+    function downloadCsvFile(filename, headers, rows) {
+      const safe = value => typeof value === "string" && /^[\s]*[=+@-]/.test(value) ? "'"+value : String(value ?? "");
+      if (document.getElementById("exportType").value === "csv") {
+        const line = row => row.map(value => '"' + safe(value).replace(/"/g,'""') + '"').join(",");
+        const blob = new Blob(["\uFEFF", [headers,...rows].map(line).join("\r\n")], {type:"text/csv;charset=utf-8"});
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = filename;
+        link.click();
+        setTimeout(()=>URL.revokeObjectURL(link.href),10000);
+        return;
+      }
+      const escHtml = (v) => String(v ?? "").replace(/&/g, "&amp;").replaceAll('"', '&quot;').replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      const tsv = [headers.join("\t"), ...rows.map((r) => r.map((v) => safe(v).replace(/\t|\r|\n/g, " ")).join("\t"))].join("\n");
+      const htmlName = filename.replace(/\.csv$/i, ".html");
+      const ths = headers.map((h) => `<th>${escHtml(h)}</th>`).join("");
+      const trs = rows.map((r) => `<tr>${r.map((v) => {
+        const s = String(v ?? "");
+        if (/^https?:\/\//i.test(s)) return `<td><a href="${escHtml(s)}" target="_blank">${escHtml(s)}</a></td>`;
+        return `<td>${escHtml(s)}</td>`;
+      }).join("")}</tr>`).join("");
+      const htmlDoc = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>${escHtml(htmlName)}</title><style>
+        body{font-family:Segoe UI,Arial,sans-serif;background:#0f1117;color:#e5e7eb;margin:20px;}
+        .bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:12px;flex-wrap:wrap;}
+        button{background:#22c55e;color:#052e16;border:none;padding:8px 14px;border-radius:8px;font-weight:700;cursor:pointer;}
+        table{width:100%;border-collapse:collapse;background:#161b22;border-radius:10px;overflow:hidden;font-size:13px;}
+        th,td{padding:10px 12px;border-bottom:1px solid #262c36;text-align:left;vertical-align:top;max-width:420px;word-wrap:break-word;}
+        th{background:#1f2630;color:#93c5fd;position:sticky;top:0;}
+        tr:hover{background:#1c2330;}
+        a{color:#60a5fa;}
+        /* === Unified Typography & Size Scale === */
+    body, button, input, select, textarea {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+    #mainNavTabs .nav-tab {
+      font-size: 0.86rem !important;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+    }
+    #mainNavTabs .nav-tab.active {
+      font-weight: 700 !important;
+    }
+    .tab-panel h2 {
+      font-size: 1.12rem !important;
+      font-weight: 700 !important;
+      letter-spacing: -0.01em;
+    }
+    .tab-panel h3 {
+      font-size: 0.96rem !important;
+      font-weight: 700 !important;
+    }
+    .card-title {
+      font-size: 0.92rem !important;
+      line-height: 1.35 !important;
+      font-weight: 700 !important;
+    }
+    .cat-tag, .cat-badge {
+      font-size: 0.72rem !important;
+      line-height: 1.2 !important;
+    }
+    .results-meta {
+      font-size: 0.88rem !important;
+      font-weight: 600 !important;
+    }
+  </style></head><body>
+        <div class="bar">
+          <h2 style="margin:0;">📊 ${escHtml(htmlName)} (${rows.length} rows)</h2>
+          <button onclick="navigator.clipboard.writeText(document.getElementById('tsvData').value);this.textContent='✅ Copied for Google Sheets / Excel!'">📋 Copy Table (for Google Sheets / Excel)</button>
+        </div>
+        <textarea id="tsvData" style="display:none;">${escHtml(tsv)}</textarea>
+        <table><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table>
+      </body></html>`;
+      const blob = new Blob([htmlDoc], { type: "text/html;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = htmlName;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function exportRadarVideosCsv() {
+      const vids = (state.data && state.data.videos) ? state.data.videos : [];
+      if (!vids.length) {
+        alert("No videos loaded to export.");
+        return;
+      }
+      const headers = ["Title", "Channel", "Category", "Language", "Views", "Subscribers", "Multiplier", "Duration_Sec", "Monetization_Estimate", "Published", "URL"];
+      const rows = vids.map((v) => [
+        v.title || "",
+        v.channel_name || v.channel || "",
+        v.category || "",
+        v.language || "",
+        v.view_count ?? v.views ?? 0,
+        v.channel_subs ?? v.subscribers ?? 0,
+        v.multiplier ?? "",
+        v.duration ?? v.duration_sec ?? 0,
+        v.monetization === "monetized" ? "Likely Monetized" : v.monetization === "unmonetized" ? "Unverified (No Ads)" : v.monetization === "growing" ? "Growing (<1K)" : "Unknown",
+        v.published_at || "",
+        v.url || (v.id ? `https://www.youtube.com/watch?v=${v.id}` : ""),
+      ]);
+      downloadCsvFile(`nichepulse_viral_videos_${new Date().toISOString().slice(0, 10)}.csv`, headers, rows);
+    }
+
+    function exportVideoLabCsv() {
+      if (!lastVideoLabData || !lastVideoLabData.ok) return;
+      const v = lastVideoLabData.video || {};
+      const a = lastVideoLabData.analysis || {};
+      const h = a.hook_analysis || {};
+      const r = a.retention_strategy || {};
+      const c = a.cta_analysis || {};
+      const p = a.prompt_generator || {};
+      const headers = [
+        "Video_ID", "Title", "Channel", "Views", "Subscribers", "Views_Per_Sub", "Duration_Sec",
+        "Transcript_Source", "Viral_Score", "Viral_Verdict", "Hook_Type", "Hook_Score",
+        "Improved_Hook", "Retention_Pacing", "CTA_Score", "Better_CTA", "Title_Variants", "Script_Prompt", "Thumbnail_Prompt", "Mode", "Model", "Visual_Audio_JSON"
+      ];
+      const rows = [[
+        v.id, v.title, v.channel_title, v.views, v.subscribers, v.views_per_sub, v.duration_sec,
+        v.transcript_source, a.viral_score, a.viral_verdict, h.hook_type, h.score,
+        h.improved_hook, r.pacing, c.effectiveness_score, c.better_cta,
+        (p.title_variants || []).join(" | "), p.script_prompt, p.thumbnail_prompt, v.analysis_status || "LEGACY", v.gemini_model, JSON.stringify(a.visual_and_audio_audit || null)
+      ]];
+      downloadCsvFile(`video_ai_lab_${v.id || "report"}.csv`, headers, rows);
+    }
+
+    function renderVideoLabResult(data) {
+      const box = document.getElementById("videoLabResult");
+      if (!box) return;
+      const v = data.video || {};
+      const val = data.validation || {};
+      const a = data.analysis || {};
+      const bd = a.score_breakdown || {};
+      const h = a.hook_analysis || {};
+      const r = a.retention_strategy || {};
+      const c = a.cta_analysis || {};
+      const va = a.visual_and_audio_audit || null;
+      const p = a.prompt_generator || {};
+
+      const score = Number(a.viral_score || 0);
+      const scoreColor = score >= 75 ? "#22c55e" : score >= 50 ? "#f59e0b" : "#ef4444";
+      const rawMode = String(v.analysis_status || data.analysis_status || (v.analysis_mode === "transcript_fallback" ? "TRANSCRIPT_ONLY" : "LEGACY")).toUpperCase();
+      const capBadge = v.transcript_source && v.transcript_source !== "none"
+        ? `<span style="background:rgba(34,197,94,0.15);color:#4ade80;padding:3px 9px;border-radius:999px;font-size:0.75rem;font-weight:600;">✅ Captions (${escapeHtml(v.transcript_source)})</span>`
+        : `<span style="background:rgba(245,158,11,0.15);color:#fbbf24;padding:3px 9px;border-radius:999px;font-size:0.75rem;font-weight:600;">⚠️ No Captions</span>`;
+      const modeBadge = rawMode === "MULTIMODAL_VIDEO"
+        ? `<span style="background:rgba(56,189,248,0.16);color:#38bdf8;padding:3px 9px;border-radius:999px;font-size:0.75rem;font-weight:600;">🎬 Video + audio · sampled scenes (MULTIMODAL_VIDEO)</span>`
+        : rawMode === "PARTIAL_VIDEO_ANALYSIS"
+          ? `<span style="background:rgba(245,158,11,0.18);color:#fbbf24;padding:3px 9px;border-radius:999px;font-size:0.75rem;font-weight:600;">⚠️ Partial Video Analysis (PARTIAL_VIDEO_ANALYSIS)</span>`
+          : rawMode === "TRANSCRIPT_ONLY" || rawMode === "TRANSCRIPT_FALLBACK"
+            ? `<span style="background:rgba(148,163,184,0.14);color:#cbd5e1;padding:3px 9px;border-radius:999px;font-size:0.75rem;font-weight:600;">📝 Transcript Only (TRANSCRIPT_ONLY)</span>`
+            : rawMode === "METADATA_ONLY"
+              ? `<span style="background:rgba(245,158,11,0.15);color:#fbbf24;padding:3px 9px;border-radius:999px;font-size:0.75rem;font-weight:600;">ℹ️ Metadata Only (METADATA_ONLY)</span>`
+              : rawMode === "ANALYSIS_FAILED"
+                ? `<span style="background:rgba(239,68,68,0.18);color:#f87171;padding:3px 9px;border-radius:999px;font-size:0.75rem;font-weight:600;">❌ Analysis Failed</span>`
+                : `<span style="background:rgba(245,158,11,0.15);color:#fbbf24;padding:3px 9px;border-radius:999px;font-size:0.75rem;font-weight:600;">⚠️ Legacy Entry (${escapeHtml(rawMode)})</span>`;
+
+      const parseTsToSec = (ts, secField) => {
+        if (typeof secField === "number" && !Number.isNaN(secField)) return Math.max(0, Math.floor(secField));
+        const parts = String(ts || "").trim().split(":").map((x) => Number(x));
+        if (parts.some((x) => Number.isNaN(x))) return 0;
+        if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+        if (parts.length === 2) return parts[0] * 60 + parts[1];
+        return 0;
+      };
+
+      const coveredArr = Array.isArray(val.covered_ranges) ? val.covered_ranges : [];
+      const missingArr = Array.isArray(val.missing_ranges) ? val.missing_ranges : [];
+      const sceneList = (va && Array.isArray(va.scene_breakdown)) ? va.scene_breakdown : [];
+      const diagHtml = `
+        <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:0.78rem;color:var(--muted);display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;">
+          <div>Model: <strong style="color:var(--text);">${escapeHtml(v.gemini_model || "legacy/unknown")}</strong></div>
+          <div>Status: <strong style="color:var(--text);">${escapeHtml(rawMode)}</strong></div>
+          <div>Duration: <strong style="color:var(--text);">${escapeHtml(v.duration_formatted || `${Math.floor((v.duration_sec || 0) / 60)}m ${(v.duration_sec || 0) % 60}s`)} (${v.duration_sec || 0}s)</strong></div>
+          <div>Validated Scenes: <strong style="color:var(--text);">${val.scene_count ?? sceneList.length}</strong></div>
+          <div>Analyzed Segments: <strong style="color:#4ade80;">${coveredArr.length ? escapeHtml(coveredArr.join(", ")) : "None"}</strong></div>
+          <div>Missing Segments: <strong style="color:${missingArr.length ? "#fbbf24" : "#94a3b8"};">${missingArr.length ? escapeHtml(missingArr.join(", ")) : "None"}</strong></div>
+          <div>Transcript Chars: <strong style="color:var(--text);">Fetched ${v.transcript_fetched_chars ?? v.transcript_chars ?? 0} → Passed ${v.transcript_passed_chars ?? v.transcript_chars ?? 0}${v.transcript_truncated ? " (head+mid+end)" : ""}</strong></div>
+          <div>Comments Pipeline: <strong style="color:var(--text);">${escapeHtml(v.comments_status || "legacy")} (Fetched ${v.comments_fetched ?? "—"} · Selected ${v.comments_selected ?? "—"} · Passed ${v.comments_passed_to_ai ?? "—"})</strong></div>
+          <div>Updated: <strong style="color:var(--text);">${escapeHtml(v.last_updated || data.last_updated || "LEGACY")}</strong></div>
+        </div>`;
+
+      const vaHtml = (va && (rawMode === "MULTIMODAL_VIDEO" || rawMode === "PARTIAL_VIDEO_ANALYSIS")) ? `
+        <div style="background:var(--card);border:1px solid ${rawMode === "PARTIAL_VIDEO_ANALYSIS" ? "rgba(245,158,11,0.4)" : "rgba(56,189,248,0.32)"};border-radius:14px;padding:16px;margin-bottom:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+            <h3 style="margin:0;font-size:0.98rem;color:${rawMode === "PARTIAL_VIDEO_ANALYSIS" ? "#fbbf24" : "#38bdf8"};">🎬 Visual, Editing &amp; Audio Audit (${rawMode === "PARTIAL_VIDEO_ANALYSIS" ? "Partial Timeline Observed" : "Validated Multimodal Analysis"})</h3>
+            <span style="font-size:0.73rem;color:var(--muted);">Note: Sampled scene timestamps indicate observed segments, not frame-by-frame proof.</span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-bottom:10px;">
+            <div style="padding:10px;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid var(--border);"><div style="font-size:0.75rem;color:var(--muted);margin-bottom:3px;">Visual Style</div><div style="font-size:0.84rem;">${escapeHtml(va.visual_style || "—")}</div></div>
+            <div style="padding:10px;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid var(--border);"><div style="font-size:0.75rem;color:var(--muted);margin-bottom:3px;">Editing Pace</div><div style="font-size:0.84rem;">${escapeHtml(va.editing_pace || "—")}</div></div>
+            <div style="padding:10px;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid var(--border);"><div style="font-size:0.75rem;color:var(--muted);margin-bottom:3px;">Audio &amp; Music</div><div style="font-size:0.84rem;">${escapeHtml(va.audio_and_music || "—")}</div></div>
+          </div>
+          ${sceneList.length ? `
+            <div style="font-size:0.8rem;font-weight:700;color:var(--text);margin-bottom:6px;">Scene Breakdown (Click timestamp to jump on YouTube)</div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:6px;">
+              ${sceneList.map((s) => {
+                const sec = parseTsToSec(s.timestamp, s.seconds);
+                const ytJump = v.id ? `https://www.youtube.com/watch?v=${encodeURIComponent(v.id)}&t=${sec}s` : (v.url || "#");
+                return `<div style="padding:7px 10px;border-radius:8px;background:rgba(255,255,255,0.02);border:1px solid var(--border);font-size:0.8rem;"><a href="${escapeHtml(ytJump)}" target="_blank" rel="noopener noreferrer" style="color:#4ade80;font-weight:700;text-decoration:underline;">${escapeHtml(s.timestamp || "00:00")}</a> — ${escapeHtml(s.scene || "")}</div>`;
+              }).join("")}
+            </div>` : ""}
+        </div>` : "";
+
+      const barHtml = (label, val) => {
+        const n = Math.max(0, Math.min(100, Number(val || 0)));
+        return `
+          <div style="margin-bottom:8px;">
+            <div style="display:flex;justify-content:space-between;font-size:0.8rem;margin-bottom:3px;">
+              <span>${escapeHtml(label)}</span><strong>${n}/100</strong>
+            </div>
+            <div style="height:7px;background:rgba(255,255,255,0.08);border-radius:999px;overflow:hidden;">
+              <div style="width:${n}%;height:100%;background:${n >= 75 ? "#22c55e" : n >= 50 ? "#f59e0b" : "#ef4444"};"></div>
+            </div>
+          </div>`;
+      };
+
+      const listHtml = (items) => {
+        if (!Array.isArray(items) || !items.length) return `<div style="color:var(--muted);font-size:0.82rem;">—</div>`;
+        return `<ul style="margin:6px 0 0 16px;padding:0;font-size:0.85rem;line-height:1.5;">${items.map((x) => `<li>${escapeHtml(String(x))}</li>`).join("")}</ul>`;
+      };
+
+      const beatsHtml = (r.structure_beats || []).map((b) => `
+        <div style="padding:8px 10px;border-radius:8px;background:rgba(255,255,255,0.03);border:1px solid var(--border);margin-bottom:6px;">
+          <div style="font-weight:700;font-size:0.82rem;color:var(--accent);">${escapeHtml(b.stage || "")}</div>
+          <div style="font-size:0.83rem;margin-top:2px;">${escapeHtml(b.tactic || "")}</div>
+        </div>
+      `).join("");
+
+      const titlesHtml = (p.title_variants || []).map((t, idx) => `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;background:rgba(255,255,255,0.03);border:1px solid var(--border);margin-bottom:6px;">
+          <span style="font-size:0.86rem;"><strong>#${idx + 1}</strong> ${escapeHtml(t)}</span>
+          <button class="pill-btn" type="button" style="font-size:0.74rem;padding:4px 10px;" data-copy="${escapeHtml(t)}">📋 Copy</button>
+        </div>
+      `).join("");
+
+      box.innerHTML = `
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-bottom:14px;">
+          <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;display:flex;gap:14px;align-items:flex-start;">
+            <img src="${escapeHtml(v.thumbnail || "")}" alt="" style="width:150px;border-radius:10px;object-fit:cover;flex-shrink:0;" />
+            <div style="min-width:0;">
+              <a href="${escapeHtml(v.url || "#")}" target="_blank" rel="noopener" style="font-weight:700;font-size:0.98rem;color:var(--text);text-decoration:none;display:block;margin-bottom:6px;">${escapeHtml(v.title || "")}</a>
+              <div style="color:var(--muted);font-size:0.82rem;margin-bottom:8px;">${escapeHtml(v.channel_title || "")} · ${(v.subscribers || 0).toLocaleString()} subs</div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;font-size:0.78rem;margin-bottom:8px;">
+                <span class="badge">👁️ ${(v.views || 0).toLocaleString()}</span>
+                <span class="badge">🔥 ${v.views_per_sub || 0}x subs</span>
+                <span class="badge">👍 ${v.like_ratio_pct || 0}%</span>
+                <span class="badge">⏱️ ${Math.floor((v.duration_sec || 0) / 60)}m ${(v.duration_sec || 0) % 60}s</span>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;">${capBadge}${modeBadge}</div>
+            </div>
+          </div>
+
+          <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <span style="font-weight:700;font-size:0.95rem;">⚡ Viral potential · AI estimate</span>
+              <span style="font-size:1.6rem;font-weight:800;color:${scoreColor};">${score}<span style="font-size:0.85rem;color:var(--muted);">/100</span></span>
+            </div>
+            <div style="font-size:0.84rem;color:var(--muted);margin-bottom:12px;">${escapeHtml(a.viral_verdict || "")}</div>
+            ${Number.isFinite(a.component_mean) ? '<div style="color:var(--muted);font-size:.8rem;margin-bottom:8px">Mean of four ratings · '+a.component_mean+'/100</div>' : ""}
+            ${barHtml("Hook Power", bd.hook)}
+            ${barHtml("Packaging & Title", bd.packaging)}
+            ${barHtml("Retention Architecture", bd.retention)}
+            ${barHtml("Shareability", bd.shareability)}
+          </div>
+        </div>
+        ${diagHtml}
+        ${vaHtml}
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-bottom:14px;">
+          <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <h3 style="margin:0;font-size:0.98rem;">🪝 Hook Analysis (First 30s)</h3>
+              <span class="badge">${escapeHtml(h.hook_type || "Hook")} · ${h.score ?? "-"}/10</span>
+            </div>
+            <div style="font-size:0.83rem;font-style:italic;color:var(--muted);padding:8px 10px;border-left:3px solid var(--accent);background:rgba(255,255,255,0.02);margin-bottom:10px;">
+              "${escapeHtml(h.first_30s_quote || "")}"
+            </div>
+            <div style="font-size:0.8rem;font-weight:700;color:#4ade80;">What Works</div>
+            ${listHtml(h.what_works)}
+            <div style="font-size:0.8rem;font-weight:700;color:#f87171;margin-top:10px;">Weaknesses</div>
+            ${listHtml(h.weaknesses)}
+            <div style="margin-top:12px;padding:10px;border-radius:10px;background:rgba(99,102,241,0.1);border:1px solid rgba(99,102,241,0.3);">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                <strong style="font-size:0.8rem;">✨ Stronger Rewritten Hook</strong>
+                <button class="pill-btn" type="button" style="font-size:0.72rem;padding:3px 9px;" data-copy="${escapeHtml(h.improved_hook || "")}">📋 Copy</button>
+              </div>
+              <div style="font-size:0.85rem;">${escapeHtml(h.improved_hook || "")}</div>
+            </div>
+          </div>
+
+          <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;">
+            <h3 style="margin:0 0 8px 0;font-size:0.98rem;">📈 Retention Strategy</h3>
+            <div style="font-size:0.84rem;margin-bottom:10px;"><strong>Pacing:</strong> ${escapeHtml(r.pacing || "")}</div>
+            <div style="font-size:0.8rem;font-weight:700;margin-bottom:6px;">Structure Beats</div>
+            ${beatsHtml}
+            <div style="font-size:0.8rem;font-weight:700;color:#60a5fa;margin-top:10px;">Open Loops</div>
+            ${listHtml(r.open_loops)}
+            <div style="font-size:0.8rem;font-weight:700;color:#c084fc;margin-top:10px;">Pattern Interrupts</div>
+            ${listHtml(r.pattern_interrupts)}
+            <div style="font-size:0.8rem;font-weight:700;color:#fbbf24;margin-top:10px;">Drop-off Risks</div>
+            ${listHtml(r.drop_off_risks)}
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;">
+          <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <h3 style="margin:0;font-size:0.98rem;">📣 CTA Effectiveness</h3>
+              <span class="badge">${c.effectiveness_score ?? "-"}/10</span>
+            </div>
+            <div style="font-size:0.84rem;margin-bottom:8px;"><strong>Detected CTA:</strong> ${escapeHtml(c.cta_found || "None")}</div>
+            <div style="font-size:0.84rem;color:var(--muted);margin-bottom:10px;">${escapeHtml(c.feedback || "")}</div>
+            <div style="padding:10px;border-radius:10px;background:rgba(34,197,94,0.08);border:1px solid rgba(34,197,94,0.25);">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                <strong style="font-size:0.8rem;">✅ Better Retention-Safe CTA</strong>
+                <button class="pill-btn" type="button" style="font-size:0.72rem;padding:3px 9px;" data-copy="${escapeHtml(c.better_cta || "")}">📋 Copy</button>
+              </div>
+              <div style="font-size:0.85rem;">${escapeHtml(c.better_cta || "")}</div>
+            </div>
+          </div>
+
+          <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;">
+            <h3 style="margin:0 0 10px 0;font-size:0.98rem;">🧬 Prompt Generator (Clone DNA → Original)</h3>
+            <div style="font-size:0.8rem;font-weight:700;margin-bottom:6px;">High-CTR Title Variants</div>
+            ${titlesHtml}
+            <div style="margin-top:10px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                <strong style="font-size:0.8rem;">📝 Master Script Prompt</strong>
+                <button class="pill-btn" type="button" style="font-size:0.72rem;padding:3px 9px;" data-copy="${escapeHtml(p.script_prompt || "")}">📋 Copy</button>
+              </div>
+              <div style="font-size:0.82rem;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:10px;max-height:140px;overflow:auto;white-space:pre-wrap;">${escapeHtml(p.script_prompt || "")}</div>
+            </div>
+            <div style="margin-top:10px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                <strong style="font-size:0.8rem;">🖼️ Thumbnail Image Prompt</strong>
+                <button class="pill-btn" type="button" style="font-size:0.72rem;padding:3px 9px;" data-copy="${escapeHtml(p.thumbnail_prompt || "")}">📋 Copy</button>
+              </div>
+              <div style="font-size:0.82rem;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:10px;max-height:110px;overflow:auto;white-space:pre-wrap;">${escapeHtml(p.thumbnail_prompt || "")}</div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      box.querySelectorAll("[data-copy]").forEach((btn) => {
+        btn.addEventListener("click", () => copyLabText(btn, btn.getAttribute("data-copy") || ""));
+      });
+    }
+
+    async function runVideoDeepDive() {
+      const inp = document.getElementById("videoLabUrlInput");
+      const statusEl = document.getElementById("videoLabStatus");
+      const btn = document.getElementById("btnRunVideoLab");
+      const exportBtn = document.getElementById("btnExportVideoLabCsv");
+      const rawUrl = (inp ? inp.value : "").trim();
+      if (!rawUrl) {
+        if (statusEl) statusEl.textContent = "Please paste a YouTube video URL first.";
+        return;
+      }
+      if (btn) btn.disabled = true;
+      lastVideoLabData = null;
+      if (exportBtn) exportBtn.style.display = "none";
+      document.getElementById("videoLabResult")?.replaceChildren();
+      if (statusEl) statusEl.textContent = "⏳ Fetching video metadata, full captions, audience comments & running validated Gemini multimodal video analysis...";
+      try {
+        const res = await fetch(`/api/video-deep-dive?url=${encodeURIComponent(rawUrl)}`);
+        const data = await res.json();
+        if (!data.ok) {
+          if (statusEl) statusEl.textContent = `❌ ${data.error || "Analysis failed"}`;
+          return;
+        }
+        lastVideoLabData = data;
+        if (exportBtn) exportBtn.style.display = "inline-flex";
+        if (statusEl) statusEl.textContent = "Analysis · " + (data.analysis_status || "Unverified");
+        renderVideoLabResult(data);
+      } catch (err) {
+        if (statusEl) statusEl.textContent = `❌ Request failed: ${err}`;
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    document.getElementById("btnRunVideoLab")?.addEventListener("click", runVideoDeepDive);
+    document.getElementById("videoLabUrlInput")?.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") runVideoDeepDive();
+    });
+    document.getElementById("btnExportVideoLabCsv")?.addEventListener("click", exportVideoLabCsv);
+    document.getElementById("btnExportRadarCsv")?.addEventListener("click", exportRadarVideosCsv);
+
+    let historyItemsCache = [];
+    let historyKindFilter = "all";
+
+    async function loadAnalysisHistory() {
+      try {
+        const res = await fetch("/api/history");
+        const data = await res.json();
+        historyItemsCache = (data && data.ok && Array.isArray(data.items)) ? data.items : [];
+        renderAnalysisHistory();
+      } catch (err) {}
+    }
+
+    function openHistoryEntry(entryId) {
+      const item = historyItemsCache.find((x) => x.id === entryId);
+      if (!item || !item.data) return;
+      if (item.kind === "video") {
+        lastVideoLabData = item.data;
+        const inp = document.getElementById("videoLabUrlInput");
+        if (inp) inp.value = item.query || "";
+        const expBtn = document.getElementById("btnExportVideoLabCsv");
+        if (expBtn) expBtn.style.display = "inline-flex";
+        const st = document.getElementById("videoLabStatus");
+        if (st) st.textContent = `📂 Loaded from History (${item.timestamp})`;
+        renderVideoLabResult(item.data);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+      const boxId = item.kind === "niche" ? "nicheHistoryPreview" : "channelHistoryPreview";
+      const box = document.getElementById(boxId);
+      if (!box) return;
+      const d = item.data;
+      if (item.kind === "niche") {
+        box.innerHTML = `
+          <div style="background:var(--card);border:1px solid var(--accent);border-radius:12px;padding:14px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+              <strong>🎯 ${escapeHtml(item.title)} (${escapeHtml(item.timestamp)})</strong>
+              <button class="pill-btn" type="button" onclick="document.getElementById('${boxId}').innerHTML=''">✕ Close</button>
+            </div>
+            <div style="font-size:0.86rem;margin-bottom:4px;"><strong>Verdict:</strong> ${escapeHtml(d.verdict || "")} · <strong>Score:</strong> ${d.overall_score ?? "-"}/100</div>
+            <div style="font-size:0.82rem;color:var(--muted);">Demand: ${d.demand_score ?? "-"} | Openness: ${d.openness_score ?? "-"} | Small Ch: ${d.small_ch_pct ?? "-"}% | Room: ${d.room_pct ?? "-"}%</div>
+          </div>`;
+      } else {
+        box.innerHTML = `
+          <div style="background:var(--card);border:1px solid var(--accent);border-radius:12px;padding:14px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+              <strong>🔍 ${escapeHtml(item.title)} (${escapeHtml(item.timestamp)})</strong>
+              <button class="pill-btn" type="button" onclick="document.getElementById('${boxId}').innerHTML=''">✕ Close</button>
+            </div>
+            <div style="font-size:0.86rem;margin-bottom:4px;"><strong>Faceless:</strong> ${escapeHtml(d.faceless_status || (d.faceless_ok ? "CONFIRMED" : "REJECTED"))} (${escapeHtml(d.faceless_reason || "")})</div>
+            <div style="font-size:0.82rem;color:var(--muted);">Subs: ${(d.subscribers || 0).toLocaleString()} | Median Views: ${(d.median_views || 0).toLocaleString()} | Max Multiplier: ${d.max_multiplier ?? 0}x | Monetization: ${d.monetized === true ? "Likely Monetized" : d.monetized === false ? "Unverified (No Ads)" : "Unknown"}</div>
+          </div>`;
+      }
+      box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    async function deleteHistoryItem(entryId) {
+      if (!confirm("Delete this saved audit from history?")) return;
+      try {
+        const deletion = await fetch("/api/history/delete", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "X-NichePulse": "1" },
+          body: JSON.stringify({ id: entryId }),
+        });
+        if (!deletion.ok || !(await deletion.json()).deleted) throw new Error("Delete failed");
+        historyItemsCache = historyItemsCache.filter((x) => x.id !== entryId);
+        renderAnalysisHistory();
+      } catch (e) {}
+    }
+
+    function renderAnalysisHistory() {
+      const renderBucket = (kind, listId, countId) => {
+        const el = document.getElementById(listId);
+        const cntEl = document.getElementById(countId);
+        const items = historyItemsCache.filter((x) => x.kind === kind).slice(0, 30);
+        if (cntEl) cntEl.textContent = String(items.length);
+        if (!el) return;
+        if (!items.length) {
+          el.innerHTML = `<div style="grid-column:1/-1;color:var(--muted);font-size:0.82rem;padding:10px;">No saved audits yet.</div>`;
+          return;
+        }
+        el.innerHTML = items.map((item) => {
+          const sc = Number(item.score);
+          const vTxt = String(item.verdict || "");
+          const scoreColor = (kind === "niche" && !Number.isNaN(sc))
+            ? (sc < 50 || /crowded|hard|avoid|skip/i.test(vTxt) ? "#ef4444" : sc < 65 ? "#f59e0b" : "#10b981")
+            : "var(--accent)";
+          return `
+          <div style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:11px;display:flex;flex-direction:column;gap:5px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+              <strong style="font-size:0.86rem;line-height:1.25;">${item.is_legacy ? `<span style="color:#fbbf24;font-size:0.7rem;border:1px solid rgba(245,158,11,0.4);padding:1px 5px;border-radius:4px;margin-right:4px;" title="Saved before Phase 1 algorithm update">LEGACY</span>` : ""}${escapeHtml(item.title || item.query || "")}</strong>
+              <span style="font-size:0.72rem;color:var(--muted);flex-shrink:0;">${escapeHtml((item.timestamp || "").slice(5, 16))}</span>
+            </div>
+            <div style="font-size:0.78rem;color:${scoreColor};font-weight:700;">${item.score !== null && item.score !== undefined ? `Score: ${escapeHtml(String(item.score))} · ` : ""}${escapeHtml(item.verdict || "")}</div>
+            <div style="font-size:0.76rem;color:var(--muted);">${escapeHtml(item.summary || "")}</div>
+            <div style="display:flex;gap:6px;margin-top:auto;padding-top:4px;">
+              <button class="pill-btn active" type="button" style="flex:1;font-size:0.74rem;padding:4px 8px;" onclick="openHistoryEntry('${escapeHtml(item.id)}')">👁️ Open</button>
+              <button class="pill-btn" type="button" style="font-size:0.74rem;padding:4px 10px;color:#f87171;border-color:rgba(248,113,113,0.4);" onclick="deleteHistoryItem('${escapeHtml(item.id)}')">🗑️ Delete</button>
+            </div>
+          </div>
+        `;
+        }).join("");
+      };
+      renderBucket("niche", "nicheHistoryList", "nicheHistCount");
+      renderBucket("channel", "channelHistoryList", "channelHistCount");
+      renderBucket("video", "videoHistoryList", "videoHistCount");
+    }
+
+    loadAnalysisHistory();
+
+    // Floating HD thumbnail zoom on hover (smooth & compact across all tabs)
+    (function initThumbHoverZoom() {
+      const tip = document.createElement("div");
+      tip.id = "thumbHoverZoom";
+      tip.style.cssText = "position:fixed;z-index:9999;pointer-events:none;background:#0b0e14;border:1.5px solid rgba(34,197,94,0.75);border-radius:10px;overflow:hidden;box-shadow:0 14px 36px rgba(0,0,0,0.65);width:260px;opacity:0;transform:scale(0.94);transition:opacity 0.22s ease,transform 0.22s cubic-bezier(0.22,1,0.36,1);visibility:hidden;";
+      tip.innerHTML = `<img id="thumbHoverZoomImg" referrerpolicy="no-referrer" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;" />`;
+      document.body.appendChild(tip);
+      const img = document.getElementById("thumbHoverZoomImg");
+      let active = false;
+      document.addEventListener("mouseover", (e) => {
+        const t = e.target && e.target.closest ? e.target.closest("[data-zoom-thumb], img[src*='i.ytimg.com/vi/']") : null;
+        if (!t || t.id === "thumbHoverZoomImg" || t.getBoundingClientRect().width > 180) return;
+        const src = t.getAttribute("data-zoom-thumb") || (t.src || "").replace(/\/(default|mqdefault)\.jpg/, "/hqdefault.jpg");
+        if (!src) return;
+        img.src = src;
+        active = true;
+        tip.style.visibility = "visible";
+        tip.style.opacity = "1";
+        tip.style.transform = "scale(1)";
+      });
+      document.addEventListener("mousemove", (e) => {
+        if (!active) return;
+        const x = Math.min(window.innerWidth - 280, e.clientX + 16);
+        const y = Math.min(window.innerHeight - 170, Math.max(12, e.clientY - 75));
+        tip.style.left = `${Math.max(12, x)}px`;
+        tip.style.top = `${y}px`;
+      });
+      document.addEventListener("mouseout", (e) => {
+        const t = e.target && e.target.closest ? e.target.closest("[data-zoom-thumb], img[src*='i.ytimg.com/vi/']") : null;
+        if (t && t.id !== "thumbHoverZoomImg") {
+          active = false;
+          tip.style.opacity = "0";
+          tip.style.transform = "scale(0.94)";
+          setTimeout(() => { if (!active) tip.style.visibility = "hidden"; }, 220);
+        }
+      });
+    })();
+
+    document.querySelectorAll("#videoSortPills [data-vsort]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const val = btn.getAttribute("data-vsort") || "multiplier";
+        state.sort = val;
+        const sel = document.getElementById("sortSelect");
+        if (sel) sel.value = val;
+        document.querySelectorAll("#videoSortPills [data-vsort]").forEach((b) => b.classList.toggle("active", b === btn));
+        renderVideos();
+      });
+    });
+
+    document.querySelectorAll("#nicheLangPills [data-nlang]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const val = btn.getAttribute("data-nlang") || "en";
+        const sel = document.getElementById("nicheAnalyzerLang");
+        if (sel) sel.value = val;
+        document.querySelectorAll("#nicheLangPills [data-nlang]").forEach((b) => b.classList.toggle("active", b === btn));
+      });
+    });
+
+    const SAVED_CH_KEY = "nichepulse_saved_channels_v1";
+    function getSavedChannelsSet() {
+      try { return new Set(JSON.parse(localStorage.getItem(SAVED_CH_KEY) || "[]")); } catch (e) { return new Set(); }
+    }
+    function isChannelSaved(cid) {
+      return getSavedChannelsSet().has(cid);
+    }
+    function updateSavedCountBadge() {
+      const el = document.getElementById("savedChCount");
+      if (el) el.textContent = String(getSavedChannelsSet().size);
+    }
+    function toggleSavedChannel(cid, btn) {
+      const set = getSavedChannelsSet();
+      if (set.has(cid)) set.delete(cid); else set.add(cid);
+      localStorage.setItem(SAVED_CH_KEY, JSON.stringify(Array.from(set)));
+      updateSavedCountBadge();
+      if (btn) {
+        const on = set.has(cid);
+        btn.textContent = on ? "★" : "☆";
+        btn.style.background = on ? "rgba(251,191,36,0.2)" : "";
+        btn.style.borderColor = on ? "#fbbf24" : "";
+        btn.style.color = on ? "#fbbf24" : "var(--muted)";
+      }
+      if (chState.savedOnly && state.data) renderBaselines(state.data.channels || []);
+    }
+    document.getElementById("btnChSavedOnly")?.addEventListener("click", (e) => {
+      chState.savedOnly = !chState.savedOnly;
+      e.currentTarget.classList.toggle("active", chState.savedOnly);
+      if (state.data) renderBaselines(state.data.channels || []);
+    });
+    updateSavedCountBadge();
+
+    window.addEventListener("popstate", (e) => {
+      const t = (e.state && e.state.tab) || (window.location.hash || "").replace(/^#/, "");
+      if (t && document.getElementById("tab-" + t)) {
+        switchTab(t, true);
+      }
+    });
+
     init();
+    try {
+      const hashTab = (window.location.hash || "").replace(/^#/, "");
+      const initialTab = (hashTab && document.getElementById("tab-" + hashTab)) ? hashTab : "dashboard";
+      switchTab(initialTab, true);
+    } catch (e) {}
     loadBabyBreakouts();
     loadPivotsAndNext();
     loadScanReport();
