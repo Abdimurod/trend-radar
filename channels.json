@@ -9080,5 +9080,45 @@
     "language": "English",
     "country": "US",
     "enabled": true
+  },
+  {
+    "name": "Back Times ",
+    "handle": "@backtimes-01",
+    "channel_id": "UCX-xhmfu-zDvEKFhEw7jmxg",
+    "url": "https://www.youtube.com/@backtimes-01/videos",
+    "category": "Ancient & Medieval Life",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "True Drama Stories ⭐",
+    "handle": "@truedramastories-x6c",
+    "channel_id": "UCgKJb6mzfLx9IK4hA7LLDQw",
+    "url": "https://www.youtube.com/@truedramastories-x6c/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Misty Garden Piano",
+    "handle": "@mistygardenpiano",
+    "channel_id": "UC4GAUlpUJMghQn9Ss2yO5kw",
+    "url": "https://www.youtube.com/@mistygardenpiano/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Between Fates Films",
+    "handle": "@betweenfatesfilms",
+    "channel_id": "UCHpKjkK426SziSI-N4Lk8iw",
+    "url": "https://www.youtube.com/@betweenfatesfilms/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "enabled": true
   }
 ]
