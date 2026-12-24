@@ -58,11 +58,14 @@ NON_FACELESS_RE = re.compile(
 
 
 def _is_faceless_candidate(v: dict) -> bool:
-    if v.get("faceless") is False or v.get("is_faceless") is False:
+    if v.get("faceless") is False or v.get("is_faceless") is False or v.get("faceless_verified") is False:
         return False
     if str(v.get("faceless_status") or "").upper() == "REJECTED":
         return False
-    text = f"{v.get('channel_name') or ''} {v.get('title') or ''}"
+    text = " ".join(
+        str(v.get(k) or "")
+        for k in ("channel_name", "title", "visual_format", "format", "format_description")
+    )
     return not bool(NON_FACELESS_RE.search(text))
 
 
