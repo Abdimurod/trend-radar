@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-24T23:00:37",
-  "early_count": 114,
+  "updated_at": "2026-12-24T23:35:12",
+  "early_count": 112,
   "cluster_count": 12,
   "early_signals": [
     {
@@ -12,12 +12,12 @@
       "category": "Bodycam",
       "format_tag": "Long-Form Explainer",
       "channel_age_days": 8,
-      "subs": 3030,
+      "subs": 3040,
       "age_days": 3,
       "duration_min": 27.4,
-      "views": 539661,
-      "views_per_day": 179887,
-      "multiplier": 17.36
+      "views": 539703,
+      "views_per_day": 179901,
+      "multiplier": 17.32
     },
     {
       "video_id": "HaYhgBygmTU",
@@ -31,8 +31,8 @@
       "subs": 3210,
       "age_days": 4,
       "duration_min": 60.8,
-      "views": 705053,
-      "views_per_day": 176263,
+      "views": 705055,
+      "views_per_day": 176264,
       "multiplier": 62.27
     },
     {
@@ -47,9 +47,9 @@
       "subs": 1590,
       "age_days": 5,
       "duration_min": 15.2,
-      "views": 856159,
-      "views_per_day": 171232,
-      "multiplier": 111.95
+      "views": 858766,
+      "views_per_day": 171753,
+      "multiplier": 111.86
     },
     {
       "video_id": "OVT1hauxgAg",
@@ -63,8 +63,8 @@
       "subs": 3100,
       "age_days": 6,
       "duration_min": 18.3,
-      "views": 733510,
-      "views_per_day": 122252,
+      "views": 733573,
+      "views_per_day": 122262,
       "multiplier": 15.0
     },
     {
@@ -76,12 +76,12 @@
       "category": "Micro-Niches",
       "format_tag": "Long-Form Explainer",
       "channel_age_days": 47,
-      "subs": 1950,
+      "subs": 1960,
       "age_days": 4,
       "duration_min": 11.8,
-      "views": 483925,
-      "views_per_day": 120981,
-      "multiplier": 213.75
+      "views": 485835,
+      "views_per_day": 121459,
+      "multiplier": 214.59
     },
     {
       "video_id": "4PmIeb8ETI0",
@@ -92,12 +92,12 @@
       "category": "AI Drama",
       "format_tag": "Long-Form Explainer",
       "channel_age_days": 152,
-      "subs": 3790,
+      "subs": 3800,
       "age_days": 1,
       "duration_min": 42.5,
-      "views": 116712,
-      "views_per_day": 116712,
-      "multiplier": 14.11
+      "views": 117345,
+      "views_per_day": 117345,
+      "multiplier": 14.18
     },
     {
       "video_id": "hHL7T3_4uoM",
@@ -108,12 +108,12 @@
       "category": "True Crime",
       "format_tag": "Long-Form Explainer",
       "channel_age_days": 53,
-      "subs": 3960,
+      "subs": 3970,
       "age_days": 7,
       "duration_min": 20.5,
-      "views": 746539,
-      "views_per_day": 106648,
-      "multiplier": 388.42
+      "views": 747030,
+      "views_per_day": 106719,
+      "multiplier": 384.67
     },
     {
       "video_id": "gc-GvjQ1Jc0",
@@ -124,12 +124,12 @@
       "category": "AI Horror",
       "format_tag": "What-If / Simulation",
       "channel_age_days": 7,
-      "subs": 4060,
+      "subs": 4070,
       "age_days": 4,
       "duration_min": 10.2,
-      "views": 425684,
-      "views_per_day": 106421,
-      "multiplier": 4.58
+      "views": 425773,
+      "views_per_day": 106443,
+      "multiplier": 5.18
     },
     {
       "video_id": "WgmYDLx2ggk",
@@ -143,8 +143,8 @@
       "subs": 2220,
       "age_days": 1,
       "duration_min": 26.1,
-      "views": 100152,
-      "views_per_day": 100152,
+      "views": 101328,
+      "views_per_day": 101328,
       "multiplier": 1.68
     },
     {
@@ -156,12 +156,12 @@
       "category": "AI Horror",
       "format_tag": "What-If / Simulation",
       "channel_age_days": 7,
-      "subs": 4060,
+      "subs": 4070,
       "age_days": 1,
       "duration_min": 10.1,
-      "views": 81368,
-      "views_per_day": 81368,
-      "multiplier": 0.88
+      "views": 82196,
+      "views_per_day": 82196,
+      "multiplier": 1.0
     },
     {
       "video_id": "sGwqfiJ9xtI",
@@ -172,12 +172,12 @@
       "category": "Micro-Niches",
       "format_tag": "Long-Form Explainer",
       "channel_age_days": 1714,
-      "subs": 585,
+      "subs": 587,
       "age_days": 1,
       "duration_min": 13.8,
-      "views": 76228,
-      "views_per_day": 76228,
-      "multiplier": 8.67
+      "views": 77243,
+      "views_per_day": 77243,
+      "multiplier": 8.78
     },
     {
       "video_id": "ZEiV2pjRT7g",
@@ -191,9 +191,9 @@
       "subs": 1490,
       "age_days": 5,
       "duration_min": 12.9,
-      "views": 365731,
-      "views_per_day": 73146,
-      "multiplier": 795.07
+      "views": 366838,
+      "views_per_day": 73368,
+      "multiplier": 790.6
     },
     {
       "video_id": "ZXoUeMzE_jc",
@@ -204,12 +204,12 @@
       "category": "Micro-Niches",
       "format_tag": "Long-Form Explainer",
       "channel_age_days": 27,
-      "subs": 975,
+      "subs": 978,
       "age_days": 4,
       "duration_min": 19.7,
-      "views": 285672,
-      "views_per_day": 71418,
-      "multiplier": 652.22
+      "views": 286470,
+      "views_per_day": 71618,
+      "multiplier": 654.04
     },
     {
       "video_id": "X9FsyPu9sDE",
@@ -220,12 +220,12 @@
       "category": "Ancient & Medieval Life",
       "format_tag": "Long-Form Explainer",
       "channel_age_days": 66,
-      "subs": 1370,
+      "subs": 1380,
       "age_days": 1,
       "duration_min": 15.1,
-      "views": 71012,
-      "views_per_day": 71012,
-      "multiplier": 83.54
+      "views": 71160,
+      "views_per_day": 71160,
+      "multiplier": 83.62
     },
     {
       "video_id": "ew8ceUesD0o",
@@ -255,9 +255,9 @@
       "subs": 2220,
       "age_days": 7,
       "duration_min": 23.2,
-      "views": 400480,
-      "views_per_day": 57211,
-      "multiplier": 6.71
+      "views": 401549,
+      "views_per_day": 57364,
+      "multiplier": 6.66
     },
     {
       "video_id": "BcUiCWUMCQA",
@@ -268,28 +268,12 @@
       "category": "Nature & Wildlife",
       "format_tag": "Long-Form Explainer",
       "channel_age_days": 12,
-      "subs": 794,
+      "subs": 795,
       "age_days": 4,
       "duration_min": 31.6,
-      "views": 187726,
-      "views_per_day": 46932,
-      "multiplier": 8.32
-    },
-    {
-      "video_id": "6-cWNUVdtm0",
-      "title": "5 Wild Dogs Chased This Ostrich Into the River. Big Mistake",
-      "url": "https://www.youtube.com/watch?v=6-cWNUVdtm0",
-      "channel_id": "UC5Ypt_eFa_T5xdlywQP5Wgg",
-      "channel_name": "Amberveld",
-      "category": "Nature & Wildlife",
-      "format_tag": "Long-Form Explainer",
-      "channel_age_days": 49,
-      "subs": 223,
-      "age_days": 5,
-      "duration_min": 8.3,
-      "views": 204989,
-      "views_per_day": 40998,
-      "multiplier": 1366.59
+      "views": 188279,
+      "views_per_day": 47070,
+      "multiplier": 8.35
     },
     {
       "video_id": "6diTxcBYxoo",
@@ -300,11 +284,11 @@
       "category": "Bodycam",
       "format_tag": "Long-Form Explainer",
       "channel_age_days": 8,
-      "subs": 3030,
+      "subs": 3040,
       "age_days": 4,
       "duration_min": 14.2,
-      "views": 163034,
-      "views_per_day": 40758,
+      "views": 163274,
+      "views_per_day": 40818,
       "multiplier": 5.24
     },
     {
@@ -319,9 +303,9 @@
       "subs": 1710,
       "age_days": 5,
       "duration_min": 16.3,
-      "views": 174738,
-      "views_per_day": 34948,
-      "multiplier": 68.1
+      "views": 175495,
+      "views_per_day": 35099,
+      "multiplier": 68.39
     },
     {
       "video_id": "E-QuycIf5kI",
@@ -332,28 +316,28 @@
       "category": "AI Horror",
       "format_tag": "What-If / Simulation",
       "channel_age_days": 7,
-      "subs": 4060,
+      "subs": 4070,
       "age_days": 3,
       "duration_min": 8.8,
-      "views": 104520,
-      "views_per_day": 34840,
-      "multiplier": 1.12
+      "views": 104634,
+      "views_per_day": 34878,
+      "multiplier": 1.27
     },
     {
-      "video_id": "B1zPEhN2Cak",
-      "title": "This Mother Colugo Gives Birth Upside Down… No Nest, Only Air Below | 4K Wildlife Documentary",
-      "url": "https://www.youtube.com/watch?v=B1zPEhN2Cak",
-      "channel_id": "UCAvh7Y3PMwij8mXxcDkB6vw",
-      "channel_name": "Wild Underdogs",
+      "video_id": "6-cWNUVdtm0",
+      "title": "5 Wild Dogs Chased This Ostrich Into the River. Big Mistake",
+      "url": "https://www.youtube.com/watch?v=6-cWNUVdtm0",
+      "channel_id": "UC5Ypt_eFa_T5xdlywQP5Wgg",
+      "channel_name": "Amberveld",
       "category": "Nature & Wildlife",
       "format_tag": "Long-Form Explainer",
-      "channel_age_days": 54,
-      "subs": 999,
-      "age_days": 5,
-      "duration_min": 9.7,
-      "views": 156222,
-      "views_per_day": 31244,
-      "multiplier": 29.01
+      "channel_age_days": 49,
+      "subs": 223,
+      "age_days": 6,
+      "duration_min": 8.3,
+      "views": 205594,
+      "views_per_day": 34266,
+      "multiplier": 1370.63
     },
     {
       "video_id": "HpGGqmh_Oz0",
@@ -367,25 +351,9 @@
       "subs": 3700,
       "age_days": 1,
       "duration_min": 21.5,
-      "views": 29451,
-      "views_per_day": 29451,
-      "multiplier": 0.62
-    },
-    {
-      "video_id": "DWVxVulCGoY",
-      "title": "The Truth About Behringer Pedals Nobody Wants to Admit",
-      "url": "https://www.youtube.com/watch?v=DWVxVulCGoY",
-      "channel_id": "UCdWR7mvOT8lIXE2Pn1lnz4w",
-      "channel_name": "Guitar Assembly",
-      "category": "Micro-Niches",
-      "format_tag": "Long-Form Explainer",
-      "channel_age_days": 227,
-      "subs": 3700,
-      "age_days": 6,
-      "duration_min": 16.8,
-      "views": 176041,
-      "views_per_day": 29340,
-      "multiplier": 3.73
+      "views": 29641,
+      "views_per_day": 29641,
+      "multiplier": 0.63
     },
     {
       "video_id": "dcS2gb3p16c",
@@ -399,9 +367,41 @@
       "subs": 3420,
       "age_days": 5,
       "duration_min": 10.9,
-      "views": 146062,
-      "views_per_day": 29212,
-      "multiplier": 12.99
+      "views": 146407,
+      "views_per_day": 29281,
+      "multiplier": 12.97
+    },
+    {
+      "video_id": "B1zPEhN2Cak",
+      "title": "This Mother Colugo Gives Birth Upside Down… No Nest, Only Air Below | 4K Wildlife Documentary",
+      "url": "https://www.youtube.com/watch?v=B1zPEhN2Cak",
+      "channel_id": "UCAvh7Y3PMwij8mXxcDkB6vw",
+      "channel_name": "Wild Underdogs",
+      "category": "Nature & Wildlife",
+      "format_tag": "Long-Form Explainer",
+      "channel_age_days": 54,
+      "subs": 1000,
+      "age_days": 6,
+      "duration_min": 9.7,
+      "views": 157525,
+      "views_per_day": 26254,
+      "multiplier": 29.03
+    },
+    {
+      "video_id": "DWVxVulCGoY",
+      "title": "The Truth About Behringer Pedals Nobody Wants to Admit",
+      "url": "https://www.youtube.com/watch?v=DWVxVulCGoY",
+      "channel_id": "UCdWR7mvOT8lIXE2Pn1lnz4w",
+      "channel_name": "Guitar Assembly",
+      "category": "Micro-Niches",
+      "format_tag": "Long-Form Explainer",
+      "channel_age_days": 227,
+      "subs": 3700,
+      "age_days": 7,
+      "duration_min": 16.8,
+      "views": 176140,
+      "views_per_day": 25163,
+      "multiplier": 3.73
     },
     {
       "video_id": "NfhEJP1BoIE",
@@ -412,12 +412,12 @@
       "category": "True Crime",
       "format_tag": "Long-Form Explainer",
       "channel_age_days": 53,
-      "subs": 3960,
+      "subs": 3970,
       "age_days": 6,
       "duration_min": 20.1,
-      "views": 149116,
-      "views_per_day": 24853,
-      "multiplier": 77.58
+      "views": 149352,
+      "views_per_day": 24892,
+      "multiplier": 76.91
     },
     {
       "video_id": "R4QLQsgUkrk",
@@ -431,9 +431,9 @@
       "subs": 2580,
       "age_days": 5,
       "duration_min": 11.7,
-      "views": 113112,
-      "views_per_day": 22622,
-      "multiplier": 14.88
+      "views": 113440,
+      "views_per_day": 22688,
+      "multiplier": 14.93
     },
     {
       "video_id": "BqY4hnCGd2Q",
@@ -447,25 +447,9 @@
       "subs": 3960,
       "age_days": 6,
       "duration_min": 24.9,
-      "views": 135139,
-      "views_per_day": 22523,
-      "multiplier": 15.25
-    },
-    {
-      "video_id": "YXvtBSW0Dto",
-      "title": "The Kansas City Massacre (1933): The 30-Second Ambush That Forced the FBI to Arm Itself",
-      "url": "https://www.youtube.com/watch?v=YXvtBSW0Dto",
-      "channel_id": "UC7cPVQD84UGoA1pzyzKtKAQ",
-      "channel_name": "Ink & Ash",
-      "category": "True Crime",
-      "format_tag": "Long-Form Explainer",
-      "channel_age_days": 501,
-      "subs": 3270,
-      "age_days": 4,
-      "duration_min": 49.0,
-      "views": 87447,
-      "views_per_day": 21862,
-      "multiplier": 15.9
+      "views": 135322,
+      "views_per_day": 22554,
+      "multiplier": 15.27
     },
     {
       "video_id": "xfxVtPkg8qI",
@@ -476,12 +460,28 @@
       "category": "Finance & Business",
       "format_tag": "Long-Form Explainer",
       "channel_age_days": 31,
-      "subs": 937,
+      "subs": 941,
       "age_days": 2,
       "duration_min": 16.2,
-      "views": 43189,
-      "views_per_day": 21594,
-      "multiplier": 16.37
+      "views": 43845,
+      "views_per_day": 21922,
+      "multiplier": 16.61
+    },
+    {
+      "video_id": "YXvtBSW0Dto",
+      "title": "The Kansas City Massacre (1933): The 30-Second Ambush That Forced the FBI to Arm Itself",
+      "url": "https://www.youtube.com/watch?v=YXvtBSW0Dto",
+      "channel_id": "UC7cPVQD84UGoA1pzyzKtKAQ",
+      "channel_name": "Ink & Ash",
+      "category": "True Crime",
+      "format_tag": "Long-Form Explainer",
+      "channel_age_days": 501,
+      "subs": 3280,
+      "age_days": 4,
+      "duration_min": 49.0,
+      "views": 87618,
+      "views_per_day": 21904,
+      "multiplier": 15.5
     }
   ],
   "niche_clusters": [
@@ -491,7 +491,7 @@
       "format_tag": "Long-Form Explainer",
       "phrase": "pallas cat",
       "channel_count": 3,
-      "avg_views_per_day": 4739,
+      "avg_views_per_day": 4778,
       "channels": [
         "Wild Underdogs",
         "Wildlife Frontiers",
@@ -503,9 +503,9 @@
           "title": "A Mother Pallas's Cat Gives Birth… But Her Kitten Wanders Under an Eagle | 4K Wildlife Documentary",
           "channel_name": "Wild Underdogs",
           "channel_age_days": 54,
-          "subs": 999,
+          "subs": 1000,
           "age_days": 13,
-          "views_per_day": 7805,
+          "views_per_day": 7812,
           "url": "https://www.youtube.com/watch?v=PcoGow78TWY"
         },
         {
@@ -515,7 +515,7 @@
           "channel_age_days": 36,
           "subs": 1650,
           "age_days": 9,
-          "views_per_day": 4489,
+          "views_per_day": 4493,
           "url": "https://www.youtube.com/watch?v=8xforcpliHw"
         },
         {
@@ -525,7 +525,7 @@
           "channel_age_days": 77,
           "subs": 1360,
           "age_days": 2,
-          "views_per_day": 1923,
+          "views_per_day": 2030,
           "url": "https://www.youtube.com/watch?v=Vvxq56dKkCI"
         }
       ]
@@ -536,7 +536,7 @@
       "format_tag": "What-If / Simulation",
       "phrase": "mom japanese",
       "channel_count": 2,
-      "avg_views_per_day": 124416,
+      "avg_views_per_day": 124452,
       "channels": [
         "Born As Them",
         "Riko"
@@ -549,7 +549,7 @@
           "channel_age_days": 28,
           "subs": 6290,
           "age_days": 11,
-          "views_per_day": 142411,
+          "views_per_day": 142461,
           "url": "https://www.youtube.com/watch?v=s6OW4qFF6sg"
         },
         {
@@ -557,9 +557,9 @@
           "title": "What If Akai Onna Was Your Mom? | Japanese Urban Legend",
           "channel_name": "Riko",
           "channel_age_days": 7,
-          "subs": 4060,
+          "subs": 4070,
           "age_days": 4,
-          "views_per_day": 106421,
+          "views_per_day": 106443,
           "url": "https://www.youtube.com/watch?v=gc-GvjQ1Jc0"
         }
       ]
@@ -570,7 +570,7 @@
       "format_tag": "What-If / Simulation",
       "phrase": "onna mom",
       "channel_count": 2,
-      "avg_views_per_day": 55871,
+      "avg_views_per_day": 55914,
       "channels": [
         "Riko",
         "Born As Them"
@@ -581,9 +581,9 @@
           "title": "What If Akai Onna Was Your Mom? | Japanese Urban Legend",
           "channel_name": "Riko",
           "channel_age_days": 7,
-          "subs": 4060,
+          "subs": 4070,
           "age_days": 4,
-          "views_per_day": 106421,
+          "views_per_day": 106443,
           "url": "https://www.youtube.com/watch?v=gc-GvjQ1Jc0"
         },
         {
@@ -593,7 +593,7 @@
           "channel_age_days": 28,
           "subs": 6290,
           "age_days": 1,
-          "views_per_day": 5321,
+          "views_per_day": 5385,
           "url": "https://www.youtube.com/watch?v=cNZGVhqFdMI"
         }
       ]
@@ -604,7 +604,7 @@
       "format_tag": "Long-Form Explainer",
       "phrase": "cop gets",
       "channel_count": 2,
-      "avg_views_per_day": 39648,
+      "avg_views_per_day": 39678,
       "channels": [
         "Investigation Files YT",
         "Alles Erklärt"
@@ -617,7 +617,7 @@
           "channel_age_days": 67,
           "subs": 2950,
           "age_days": 14,
-          "views_per_day": 74458,
+          "views_per_day": 74517,
           "url": "https://www.youtube.com/watch?v=fhT_VkWD_Jg"
         },
         {
@@ -636,43 +636,9 @@
       "label": "NEW NICHE CLUSTER",
       "category": "Nature & Wildlife",
       "format_tag": "Long-Form Explainer",
-      "phrase": "wild dogs",
-      "channel_count": 2,
-      "avg_views_per_day": 22447,
-      "channels": [
-        "Amberveld",
-        "Wildlife Frontiers"
-      ],
-      "examples": [
-        {
-          "video_id": "6-cWNUVdtm0",
-          "title": "5 Wild Dogs Chased This Ostrich Into the River. Big Mistake",
-          "channel_name": "Amberveld",
-          "channel_age_days": 49,
-          "subs": 223,
-          "age_days": 5,
-          "views_per_day": 40998,
-          "url": "https://www.youtube.com/watch?v=6-cWNUVdtm0"
-        },
-        {
-          "video_id": "_gCVPZJIHSI",
-          "title": "Porcupine vs African Wild Dogs: Battle for Survival | 4K Wildlife Documentary",
-          "channel_name": "Wildlife Frontiers",
-          "channel_age_days": 36,
-          "subs": 1650,
-          "age_days": 7,
-          "views_per_day": 3897,
-          "url": "https://www.youtube.com/watch?v=_gCVPZJIHSI"
-        }
-      ]
-    },
-    {
-      "label": "NEW NICHE CLUSTER",
-      "category": "Nature & Wildlife",
-      "format_tag": "Long-Form Explainer",
       "phrase": "big mistake",
       "channel_count": 2,
-      "avg_views_per_day": 22234,
+      "avg_views_per_day": 19296,
       "channels": [
         "Amberveld",
         "Wild Nature Explorers"
@@ -684,8 +650,8 @@
           "channel_name": "Amberveld",
           "channel_age_days": 49,
           "subs": 223,
-          "age_days": 5,
-          "views_per_day": 40998,
+          "age_days": 6,
+          "views_per_day": 34266,
           "url": "https://www.youtube.com/watch?v=6-cWNUVdtm0"
         },
         {
@@ -693,10 +659,44 @@
           "title": "Honey Badger Steals an Ostrich Egg — Big Mistake | Wildlife Documentary",
           "channel_name": "Wild Nature Explorers",
           "channel_age_days": 39,
-          "subs": 315,
+          "subs": 316,
           "age_days": 1,
-          "views_per_day": 3470,
+          "views_per_day": 4327,
           "url": "https://www.youtube.com/watch?v=pdNhBUGsGJM"
+        }
+      ]
+    },
+    {
+      "label": "NEW NICHE CLUSTER",
+      "category": "Nature & Wildlife",
+      "format_tag": "Long-Form Explainer",
+      "phrase": "wild dogs",
+      "channel_count": 2,
+      "avg_views_per_day": 19081,
+      "channels": [
+        "Amberveld",
+        "Wildlife Frontiers"
+      ],
+      "examples": [
+        {
+          "video_id": "6-cWNUVdtm0",
+          "title": "5 Wild Dogs Chased This Ostrich Into the River. Big Mistake",
+          "channel_name": "Amberveld",
+          "channel_age_days": 49,
+          "subs": 223,
+          "age_days": 6,
+          "views_per_day": 34266,
+          "url": "https://www.youtube.com/watch?v=6-cWNUVdtm0"
+        },
+        {
+          "video_id": "_gCVPZJIHSI",
+          "title": "Porcupine vs African Wild Dogs: Battle for Survival | 4K Wildlife Documentary",
+          "channel_name": "Wildlife Frontiers",
+          "channel_age_days": 36,
+          "subs": 1650,
+          "age_days": 7,
+          "views_per_day": 3897,
+          "url": "https://www.youtube.com/watch?v=_gCVPZJIHSI"
         }
       ]
     },
@@ -774,7 +774,7 @@
       "format_tag": "Long-Form Explainer",
       "phrase": "mother fight",
       "channel_count": 2,
-      "avg_views_per_day": 7732,
+      "avg_views_per_day": 7742,
       "channels": [
         "Wildlife Frontiers",
         "Pulso Animal"
@@ -787,7 +787,7 @@
           "channel_age_days": 36,
           "subs": 1650,
           "age_days": 12,
-          "views_per_day": 10048,
+          "views_per_day": 10067,
           "url": "https://www.youtube.com/watch?v=o68p6B6FxnI"
         },
         {
@@ -842,12 +842,22 @@
       "format_tag": "Long-Form Explainer",
       "phrase": "honey badger",
       "channel_count": 2,
-      "avg_views_per_day": 3761,
+      "avg_views_per_day": 4189,
       "channels": [
-        "Wildlife Frontiers",
-        "Wild Nature Explorers"
+        "Wild Nature Explorers",
+        "Wildlife Frontiers"
       ],
       "examples": [
+        {
+          "video_id": "pdNhBUGsGJM",
+          "title": "Honey Badger Steals an Ostrich Egg — Big Mistake | Wildlife Documentary",
+          "channel_name": "Wild Nature Explorers",
+          "channel_age_days": 39,
+          "subs": 316,
+          "age_days": 1,
+          "views_per_day": 4327,
+          "url": "https://www.youtube.com/watch?v=pdNhBUGsGJM"
+        },
         {
           "video_id": "ubSBTLE7rD0",
           "title": "Honey Badger Mother Faces a Deadly Cobra | Wildlife Documentary 4K",
@@ -857,16 +867,6 @@
           "age_days": 6,
           "views_per_day": 4052,
           "url": "https://www.youtube.com/watch?v=ubSBTLE7rD0"
-        },
-        {
-          "video_id": "pdNhBUGsGJM",
-          "title": "Honey Badger Steals an Ostrich Egg — Big Mistake | Wildlife Documentary",
-          "channel_name": "Wild Nature Explorers",
-          "channel_age_days": 39,
-          "subs": 315,
-          "age_days": 1,
-          "views_per_day": 3470,
-          "url": "https://www.youtube.com/watch?v=pdNhBUGsGJM"
         }
       ]
     },
@@ -889,7 +889,7 @@
           "channel_age_days": 59,
           "subs": 1160,
           "age_days": 10,
-          "views_per_day": 3147,
+          "views_per_day": 3148,
           "url": "https://www.youtube.com/watch?v=1th73Zuc4Ao"
         },
         {

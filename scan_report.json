@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-24T23:00:45",
+  "updated_at": "2026-12-24T23:35:19",
   "algorithm_version": "2.1-phase1",
-  "next_scheduled_run": "2026-12-25 00:53",
+  "next_scheduled_run": "2026-12-25 01:28",
   "today_date": "2026-12-24",
-  "today_runs": 9,
-  "today_added_channels": 39,
+  "today_runs": 10,
+  "today_added_channels": 47,
   "configured_rotate_queries": 16,
   "configured_api_keys_count": 10,
   "admission_rules": [
@@ -16,6 +16,19 @@
   ],
   "runs": [
     {
+      "timestamp": "2026-12-24T23:28:22",
+      "date": "2026-12-24",
+      "time": "23:28",
+      "evaluated": 11,
+      "added": 8,
+      "total_channels": 929,
+      "total_videos": 15984,
+      "duration_sec": 145.7,
+      "baby_count": 36,
+      "pivot_count": 30,
+      "status": "OK"
+    },
+    {
       "timestamp": "2026-12-24T22:53:08",
       "date": "2026-12-24",
       "time": "22:53",
@@ -26,7 +39,7 @@
       "duration_sec": 137.2,
       "baby_count": 36,
       "pivot_count": 30,
-      "status": "OK"
+      "status": "WARN"
     },
     {
       "timestamp": "2026-12-24T21:28:22",
@@ -389,19 +402,6 @@
       "total_videos": 0,
       "duration_sec": 0.0,
       "baby_count": 23,
-      "pivot_count": 30,
-      "status": "WARN"
-    },
-    {
-      "timestamp": "2026-12-21T01:28:22",
-      "date": "2026-12-21",
-      "time": "01:28",
-      "evaluated": 0,
-      "added": 0,
-      "total_channels": 0,
-      "total_videos": 0,
-      "duration_sec": 0.0,
-      "baby_count": 26,
       "pivot_count": 30,
       "status": "WARN"
     }

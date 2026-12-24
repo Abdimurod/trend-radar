@@ -9200,5 +9200,85 @@
     "language": "Spanish",
     "country": "BR",
     "enabled": true
+  },
+  {
+    "name": "Baron ",
+    "handle": "@barongg1",
+    "channel_id": "UCJGXzLJMzpqNidVS0r9FAgA",
+    "url": "https://www.youtube.com/@barongg1/videos",
+    "category": "Health & Longevity",
+    "language": "English",
+    "country": "DE",
+    "enabled": true
+  },
+  {
+    "name": "How The Turntables",
+    "handle": "@howtheturntablesmusic",
+    "channel_id": "UCdCZZXObVDfVshfIFt7Neig",
+    "url": "https://www.youtube.com/@howtheturntablesmusic/videos",
+    "category": "Documentary / History",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Unveiled History",
+    "handle": "@unveiledhistory-wbw",
+    "channel_id": "UCNTLto0zlUz4zJeKpSISWsA",
+    "url": "https://www.youtube.com/@unveiledhistory-wbw/videos",
+    "category": "Military & Geopolitics",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "King Takes King",
+    "handle": "@kingtakesking",
+    "channel_id": "UC7IEptNlhZYS79J3-pgyaRA",
+    "url": "https://www.youtube.com/@kingtakesking/videos",
+    "category": "Micro-Niches",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "The Last Primarch",
+    "handle": "@thelastprimarch",
+    "channel_id": "UCyYy1jxutCWUULxN9hzH_iw",
+    "url": "https://www.youtube.com/@thelastprimarch/videos",
+    "category": "Gaming Lore & 3D Stories",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Cat Toon",
+    "handle": "@cattoon-i8v",
+    "channel_id": "UCxa91OuQur7g5ifSahd9y8Q",
+    "url": "https://www.youtube.com/@cattoon-i8v/videos",
+    "category": "Gaming Lore & 3D Stories",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Yohan S'en Mêle",
+    "handle": "@yohansenmele",
+    "channel_id": "UC-sg3oQpLco0A3xyefvm_pQ",
+    "url": "https://www.youtube.com/@yohansenmele/videos",
+    "category": "Finance & Business",
+    "language": "French",
+    "country": "FR",
+    "enabled": true
+  },
+  {
+    "name": "Martins History",
+    "handle": "@martinshistory",
+    "channel_id": "UCuFy8pcb-SilMQI9pPlYVOA",
+    "url": "https://www.youtube.com/@martinshistory/videos",
+    "category": "Documentary / History",
+    "language": "Portuguese",
+    "country": "BR",
+    "enabled": true
   }
 ]
