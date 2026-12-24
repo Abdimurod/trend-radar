@@ -9150,5 +9150,35 @@
     "language": "German",
     "country": "",
     "enabled": true
+  },
+  {
+    "name": "Mysterious Space",
+    "handle": "@theuniverse-of-iq",
+    "channel_id": "UCDoRIl1eBCBFDxuJQRaOIQQ",
+    "url": "https://www.youtube.com/@theuniverse-of-iq/videos",
+    "category": "Science & Space",
+    "language": "English",
+    "country": "KZ",
+    "enabled": true
+  },
+  {
+    "name": "Contrail",
+    "handle": "@contrailsimulation",
+    "channel_id": "UCAVB7X7uY6yhVAdfvs_K7Qw",
+    "url": "https://www.youtube.com/@contrailsimulation/videos",
+    "category": "Disasters & Survival",
+    "language": "English",
+    "country": "CZ",
+    "enabled": true
+  },
+  {
+    "name": "Riko",
+    "handle": "@rikohaveto",
+    "channel_id": "UCJtCOUeCHH59EM6T9BhpBrA",
+    "url": "https://www.youtube.com/@rikohaveto/videos",
+    "category": "AI Horror",
+    "language": "English",
+    "country": "US",
+    "enabled": true
   }
 ]

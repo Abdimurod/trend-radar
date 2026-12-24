@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-24T19:36:23",
+  "updated_at": "2026-12-24T21:35:47",
   "algorithm_version": "2.1-phase1",
-  "next_scheduled_run": "2026-12-24 21:28",
+  "next_scheduled_run": "2026-12-24 23:28",
   "today_date": "2026-12-24",
-  "today_runs": 7,
-  "today_added_channels": 34,
+  "today_runs": 8,
+  "today_added_channels": 37,
   "configured_rotate_queries": 55,
   "configured_api_keys_count": 10,
   "admission_rules": [
@@ -16,6 +16,19 @@
   ],
   "runs": [
     {
+      "timestamp": "2026-12-24T21:28:22",
+      "date": "2026-12-24",
+      "time": "21:28",
+      "evaluated": 6,
+      "added": 3,
+      "total_channels": 919,
+      "total_videos": 15814,
+      "duration_sec": 137.4,
+      "baby_count": 34,
+      "pivot_count": 30,
+      "status": "OK"
+    },
+    {
       "timestamp": "2026-12-24T19:28:22",
       "date": "2026-12-24",
       "time": "19:28",
@@ -24,8 +37,8 @@
       "total_channels": 916,
       "total_videos": 15766,
       "duration_sec": 149.3,
-      "baby_count": null,
-      "pivot_count": null,
+      "baby_count": 36,
+      "pivot_count": 30,
       "status": "OK"
     },
     {
@@ -37,8 +50,8 @@
       "total_channels": 913,
       "total_videos": 15717,
       "duration_sec": 140.6,
-      "baby_count": null,
-      "pivot_count": null,
+      "baby_count": 38,
+      "pivot_count": 30,
       "status": "OK"
     },
     {
@@ -50,8 +63,8 @@
       "total_channels": 909,
       "total_videos": 15676,
       "duration_sec": 135.2,
-      "baby_count": null,
-      "pivot_count": null,
+      "baby_count": 39,
+      "pivot_count": 30,
       "status": "OK"
     },
     {
@@ -63,8 +76,8 @@
       "total_channels": 907,
       "total_videos": 15630,
       "duration_sec": 135.8,
-      "baby_count": null,
-      "pivot_count": null,
+      "baby_count": 38,
+      "pivot_count": 30,
       "status": "OK"
     },
     {
@@ -76,8 +89,8 @@
       "total_channels": 904,
       "total_videos": 15617,
       "duration_sec": 134.2,
-      "baby_count": null,
-      "pivot_count": null,
+      "baby_count": 23,
+      "pivot_count": 30,
       "status": "OK"
     },
     {
@@ -89,8 +102,8 @@
       "total_channels": 905,
       "total_videos": 15616,
       "duration_sec": 142.2,
-      "baby_count": null,
-      "pivot_count": null,
+      "baby_count": 26,
+      "pivot_count": 30,
       "status": "OK"
     },
     {
@@ -115,8 +128,8 @@
       "total_channels": 0,
       "total_videos": 0,
       "duration_sec": 0.0,
-      "baby_count": null,
-      "pivot_count": null,
+      "baby_count": 28,
+      "pivot_count": 30,
       "status": "WARN"
     },
     {
@@ -128,8 +141,8 @@
       "total_channels": 0,
       "total_videos": 0,
       "duration_sec": 0.0,
-      "baby_count": null,
-      "pivot_count": null,
+      "baby_count": 26,
+      "pivot_count": 30,
       "status": "WARN"
     },
     {
@@ -141,8 +154,8 @@
       "total_channels": 0,
       "total_videos": 0,
       "duration_sec": 0.0,
-      "baby_count": null,
-      "pivot_count": null,
+      "baby_count": 23,
+      "pivot_count": 30,
       "status": "WARN"
     },
     {
@@ -154,8 +167,8 @@
       "total_channels": 0,
       "total_videos": 0,
       "duration_sec": 0.0,
-      "baby_count": null,
-      "pivot_count": null,
+      "baby_count": 24,
+      "pivot_count": 30,
       "status": "WARN"
     },
     {
@@ -167,8 +180,8 @@
       "total_channels": 0,
       "total_videos": 0,
       "duration_sec": 0.0,
-      "baby_count": null,
-      "pivot_count": null,
+      "baby_count": 27,
+      "pivot_count": 30,
       "status": "WARN"
     },
     {
@@ -180,8 +193,8 @@
       "total_channels": 0,
       "total_videos": 0,
       "duration_sec": 0.0,
-      "baby_count": null,
-      "pivot_count": null,
+      "baby_count": 21,
+      "pivot_count": 30,
       "status": "WARN"
     },
     {
@@ -193,8 +206,8 @@
       "total_channels": 0,
       "total_videos": 0,
       "duration_sec": 0.0,
-      "baby_count": null,
-      "pivot_count": null,
+      "baby_count": 22,
+      "pivot_count": 30,
       "status": "WARN"
     },
     {
@@ -206,8 +219,8 @@
       "total_channels": 0,
       "total_videos": 0,
       "duration_sec": 0.0,
-      "baby_count": null,
-      "pivot_count": null,
+      "baby_count": 23,
+      "pivot_count": 30,
       "status": "WARN"
     },
     {
@@ -219,8 +232,8 @@
       "total_channels": 0,
       "total_videos": 0,
       "duration_sec": 0.0,
-      "baby_count": null,
-      "pivot_count": null,
+      "baby_count": 23,
+      "pivot_count": 30,
       "status": "WARN"
     },
     {
@@ -232,8 +245,8 @@
       "total_channels": 0,
       "total_videos": 0,
       "duration_sec": 0.0,
-      "baby_count": null,
-      "pivot_count": null,
+      "baby_count": 22,
+      "pivot_count": 30,
       "status": "WARN"
     },
     {
@@ -245,8 +258,8 @@
       "total_channels": 0,
       "total_videos": 0,
       "duration_sec": 0.0,
-      "baby_count": null,
-      "pivot_count": null,
+      "baby_count": 22,
+      "pivot_count": 30,
       "status": "WARN"
     },
     {
@@ -258,8 +271,8 @@
       "total_channels": 0,
       "total_videos": 0,
       "duration_sec": 0.0,
-      "baby_count": null,
-      "pivot_count": null,
+      "baby_count": 24,
+      "pivot_count": 30,
       "status": "WARN"
     },
     {
@@ -271,8 +284,8 @@
       "total_channels": 0,
       "total_videos": 0,
       "duration_sec": 0.0,
-      "baby_count": null,
-      "pivot_count": null,
+      "baby_count": 23,
+      "pivot_count": 30,
       "status": "WARN"
     },
     {
@@ -284,8 +297,8 @@
       "total_channels": 0,
       "total_videos": 0,
       "duration_sec": 0.0,
-      "baby_count": null,
-      "pivot_count": null,
+      "baby_count": 24,
+      "pivot_count": 30,
       "status": "WARN"
     },
     {
@@ -297,8 +310,8 @@
       "total_channels": 0,
       "total_videos": 0,
       "duration_sec": 0.0,
-      "baby_count": null,
-      "pivot_count": null,
+      "baby_count": 23,
+      "pivot_count": 30,
       "status": "WARN"
     },
     {
@@ -310,8 +323,8 @@
       "total_channels": 0,
       "total_videos": 0,
       "duration_sec": 0.0,
-      "baby_count": null,
-      "pivot_count": null,
+      "baby_count": 23,
+      "pivot_count": 30,
       "status": "WARN"
     },
     {
@@ -323,8 +336,8 @@
       "total_channels": 0,
       "total_videos": 0,
       "duration_sec": 0.0,
-      "baby_count": null,
-      "pivot_count": null,
+      "baby_count": 24,
+      "pivot_count": 30,
       "status": "WARN"
     },
     {
@@ -336,8 +349,8 @@
       "total_channels": 0,
       "total_videos": 0,
       "duration_sec": 0.0,
-      "baby_count": null,
-      "pivot_count": null,
+      "baby_count": 24,
+      "pivot_count": 30,
       "status": "WARN"
     },
     {
@@ -349,8 +362,8 @@
       "total_channels": 0,
       "total_videos": 0,
       "duration_sec": 0.0,
-      "baby_count": null,
-      "pivot_count": null,
+      "baby_count": 23,
+      "pivot_count": 30,
       "status": "WARN"
     },
     {
@@ -362,8 +375,8 @@
       "total_channels": 0,
       "total_videos": 0,
       "duration_sec": 0.0,
-      "baby_count": null,
-      "pivot_count": null,
+      "baby_count": 23,
+      "pivot_count": 30,
       "status": "WARN"
     },
     {
@@ -375,8 +388,8 @@
       "total_channels": 0,
       "total_videos": 0,
       "duration_sec": 0.0,
-      "baby_count": null,
-      "pivot_count": null,
+      "baby_count": 26,
+      "pivot_count": 30,
       "status": "WARN"
     },
     {
@@ -388,21 +401,8 @@
       "total_channels": 840,
       "total_videos": 14446,
       "duration_sec": 131.0,
-      "baby_count": null,
-      "pivot_count": null,
-      "status": "OK"
-    },
-    {
-      "timestamp": "2026-12-20T21:28:22",
-      "date": "2026-12-20",
-      "time": "21:28",
-      "evaluated": 4,
-      "added": 3,
-      "total_channels": 839,
-      "total_videos": 14424,
-      "duration_sec": 130.6,
-      "baby_count": null,
-      "pivot_count": null,
+      "baby_count": 26,
+      "pivot_count": 30,
       "status": "OK"
     }
   ]
