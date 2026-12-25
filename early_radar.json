@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T13:37:02",
+  "updated_at": "2026-12-25T15:34:42",
   "early_count": 124,
   "cluster_count": 15,
   "early_signals": [
@@ -15,9 +15,9 @@
       "subs": 3080,
       "age_days": 3,
       "duration_min": 27.4,
-      "views": 540283,
-      "views_per_day": 180094,
-      "multiplier": 15.36
+      "views": 540317,
+      "views_per_day": 180106,
+      "multiplier": 15.27
     },
     {
       "video_id": "3esz5dbXe70",
@@ -28,12 +28,12 @@
       "category": "AI Horror",
       "format_tag": "Long-Form Explainer",
       "channel_age_days": 24,
-      "subs": 1690,
+      "subs": 1720,
       "age_days": 5,
       "duration_min": 15.2,
-      "views": 892568,
-      "views_per_day": 178514,
-      "multiplier": 111.72
+      "views": 897882,
+      "views_per_day": 179576,
+      "multiplier": 109.47
     },
     {
       "video_id": "HaYhgBygmTU",
@@ -47,7 +47,7 @@
       "subs": 3210,
       "age_days": 5,
       "duration_min": 60.8,
-      "views": 705056,
+      "views": 705057,
       "views_per_day": 141011,
       "multiplier": 62.27
     },
@@ -60,12 +60,12 @@
       "category": "Micro-Niches",
       "format_tag": "Long-Form Explainer",
       "channel_age_days": 47,
-      "subs": 2120,
+      "subs": 2140,
       "age_days": 4,
       "duration_min": 11.8,
-      "views": 551021,
-      "views_per_day": 137755,
-      "multiplier": 209.83
+      "views": 555806,
+      "views_per_day": 138952,
+      "multiplier": 211.09
     },
     {
       "video_id": "4PmIeb8ETI0",
@@ -76,11 +76,11 @@
       "category": "AI Drama",
       "format_tag": "Long-Form Explainer",
       "channel_age_days": 153,
-      "subs": 3880,
+      "subs": 3890,
       "age_days": 1,
       "duration_min": 42.5,
-      "views": 127681,
-      "views_per_day": 127681,
+      "views": 128884,
+      "views_per_day": 128884,
       "multiplier": 15.12
     },
     {
@@ -92,11 +92,11 @@
       "category": "Business Collapses",
       "format_tag": "Collapse / Failure",
       "channel_age_days": 205,
-      "subs": 3120,
+      "subs": 3130,
       "age_days": 6,
       "duration_min": 18.3,
-      "views": 735631,
-      "views_per_day": 122605,
+      "views": 735863,
+      "views_per_day": 122644,
       "multiplier": 14.94
     },
     {
@@ -111,9 +111,9 @@
       "subs": 4000,
       "age_days": 7,
       "duration_min": 20.5,
-      "views": 755594,
-      "views_per_day": 107942,
-      "multiplier": 386.3
+      "views": 756681,
+      "views_per_day": 108097,
+      "multiplier": 386.85
     },
     {
       "video_id": "gc-GvjQ1Jc0",
@@ -124,12 +124,12 @@
       "category": "AI Horror",
       "format_tag": "What-If / Simulation",
       "channel_age_days": 7,
-      "subs": 4480,
+      "subs": 4520,
       "age_days": 4,
       "duration_min": 10.2,
-      "views": 426745,
-      "views_per_day": 106686,
-      "multiplier": 4.75
+      "views": 426935,
+      "views_per_day": 106734,
+      "multiplier": 4.68
     },
     {
       "video_id": "UryuY3Dl5Gc",
@@ -140,12 +140,12 @@
       "category": "Megaprojects & Engineering",
       "format_tag": "Long-Form Explainer",
       "channel_age_days": 29,
-      "subs": 3720,
+      "subs": 3730,
       "age_days": 6,
       "duration_min": 18.3,
-      "views": 633066,
-      "views_per_day": 105511,
-      "multiplier": 145.33
+      "views": 634926,
+      "views_per_day": 105821,
+      "multiplier": 145.76
     },
     {
       "video_id": "JGdb9Z_6OXs",
@@ -156,12 +156,28 @@
       "category": "AI Horror",
       "format_tag": "What-If / Simulation",
       "channel_age_days": 7,
-      "subs": 4480,
+      "subs": 4520,
       "age_days": 1,
       "duration_min": 10.1,
-      "views": 89786,
-      "views_per_day": 89786,
+      "views": 91255,
+      "views_per_day": 91255,
       "multiplier": 1.0
+    },
+    {
+      "video_id": "160Va3DWjGA",
+      "title": "Raised by Monsters, He Returned to Free His Father | FULL MOVIE | 4K Epic Dark Fantasy",
+      "url": "https://www.youtube.com/watch?v=160Va3DWjGA",
+      "channel_id": "UC3-Km84t4iUZhg-w606XJMA",
+      "channel_name": "Katharsis Chronicles",
+      "category": "AI Sci-Fi & Fantasy",
+      "format_tag": "Long-Form Explainer",
+      "channel_age_days": 63,
+      "subs": 1740,
+      "age_days": 7,
+      "duration_min": 108.0,
+      "views": 633312,
+      "views_per_day": 90473,
+      "multiplier": 575.74
     },
     {
       "video_id": "8UmVH71LMyw",
@@ -175,9 +191,9 @@
       "subs": 1260,
       "age_days": 7,
       "duration_min": 19.7,
-      "views": 587502,
-      "views_per_day": 83929,
-      "multiplier": 19.65
+      "views": 588468,
+      "views_per_day": 84067,
+      "multiplier": 19.68
     },
     {
       "video_id": "X9FsyPu9sDE",
@@ -188,12 +204,12 @@
       "category": "Ancient & Medieval Life",
       "format_tag": "Long-Form Explainer",
       "channel_age_days": 66,
-      "subs": 1420,
+      "subs": 1430,
       "age_days": 1,
       "duration_min": 15.1,
-      "views": 81025,
-      "views_per_day": 81025,
-      "multiplier": 94.66
+      "views": 83571,
+      "views_per_day": 83571,
+      "multiplier": 97.52
     },
     {
       "video_id": "ZEiV2pjRT7g",
@@ -204,12 +220,44 @@
       "category": "Nature & Wildlife",
       "format_tag": "Long-Form Explainer",
       "channel_age_days": 276,
-      "subs": 1510,
+      "subs": 1530,
       "age_days": 5,
       "duration_min": 12.9,
-      "views": 379776,
-      "views_per_day": 75955,
-      "multiplier": 806.32
+      "views": 381653,
+      "views_per_day": 76331,
+      "multiplier": 806.88
+    },
+    {
+      "video_id": "ZXoUeMzE_jc",
+      "title": "He Hid for 18 Years. It Took 10 Days to Reach Him",
+      "url": "https://www.youtube.com/watch?v=ZXoUeMzE_jc",
+      "channel_id": "UCUj1p9nld642VvT1_kbgMDA",
+      "channel_name": "Sheriff Zhey",
+      "category": "Micro-Niches",
+      "format_tag": "Long-Form Explainer",
+      "channel_age_days": 28,
+      "subs": 1050,
+      "age_days": 5,
+      "duration_min": 19.7,
+      "views": 330357,
+      "views_per_day": 66071,
+      "multiplier": 120.26
+    },
+    {
+      "video_id": "WgmYDLx2ggk",
+      "title": "Fake Rich Woman Called a Waiter a Thief | She Had No Idea He'd Be Her Interviewer",
+      "url": "https://www.youtube.com/watch?v=WgmYDLx2ggk",
+      "channel_id": "UCUk__be9WBpdKdf4ZLheZuQ",
+      "channel_name": "Mom I Told You",
+      "category": "AI Drama",
+      "format_tag": "Long-Form Explainer",
+      "channel_age_days": 303,
+      "subs": 2290,
+      "age_days": 2,
+      "duration_min": 26.1,
+      "views": 127485,
+      "views_per_day": 63742,
+      "multiplier": 1.85
     },
     {
       "video_id": "ew8ceUesD0o",
@@ -221,43 +269,11 @@
       "format_tag": "Psychology / Explainer",
       "channel_age_days": 35,
       "subs": 3210,
-      "age_days": 6,
+      "age_days": 7,
       "duration_min": 48.1,
       "views": 425149,
-      "views_per_day": 70858,
+      "views_per_day": 60736,
       "multiplier": 37.55
-    },
-    {
-      "video_id": "ZXoUeMzE_jc",
-      "title": "He Hid for 18 Years. It Took 10 Days to Reach Him",
-      "url": "https://www.youtube.com/watch?v=ZXoUeMzE_jc",
-      "channel_id": "UCUj1p9nld642VvT1_kbgMDA",
-      "channel_name": "Sheriff Zhey",
-      "category": "Micro-Niches",
-      "format_tag": "Long-Form Explainer",
-      "channel_age_days": 28,
-      "subs": 1040,
-      "age_days": 5,
-      "duration_min": 19.7,
-      "views": 325139,
-      "views_per_day": 65028,
-      "multiplier": 118.36
-    },
-    {
-      "video_id": "WgmYDLx2ggk",
-      "title": "Fake Rich Woman Called a Waiter a Thief | She Had No Idea He'd Be Her Interviewer",
-      "url": "https://www.youtube.com/watch?v=WgmYDLx2ggk",
-      "channel_id": "UCUk__be9WBpdKdf4ZLheZuQ",
-      "channel_name": "Mom I Told You",
-      "category": "AI Drama",
-      "format_tag": "Long-Form Explainer",
-      "channel_age_days": 303,
-      "subs": 2280,
-      "age_days": 2,
-      "duration_min": 26.1,
-      "views": 124652,
-      "views_per_day": 62326,
-      "multiplier": 1.81
     },
     {
       "video_id": "0SKLH2A_jh4",
@@ -268,12 +284,12 @@
       "category": "Megaprojects & Engineering",
       "format_tag": "Long-Form Explainer",
       "channel_age_days": 29,
-      "subs": 3720,
+      "subs": 3730,
       "age_days": 3,
       "duration_min": 19.4,
-      "views": 152839,
-      "views_per_day": 50946,
-      "multiplier": 35.09
+      "views": 153286,
+      "views_per_day": 51095,
+      "multiplier": 35.19
     },
     {
       "video_id": "BcUiCWUMCQA",
@@ -284,12 +300,12 @@
       "category": "Nature & Wildlife",
       "format_tag": "Long-Form Explainer",
       "channel_age_days": 12,
-      "subs": 845,
+      "subs": 854,
       "age_days": 4,
       "duration_min": 31.6,
-      "views": 200253,
-      "views_per_day": 50063,
-      "multiplier": 5.13
+      "views": 201444,
+      "views_per_day": 50361,
+      "multiplier": 4.87
     },
     {
       "video_id": "sGwqfiJ9xtI",
@@ -300,12 +316,12 @@
       "category": "Micro-Niches",
       "format_tag": "Long-Form Explainer",
       "channel_age_days": 1715,
-      "subs": 595,
+      "subs": 596,
       "age_days": 2,
       "duration_min": 13.8,
-      "views": 90003,
-      "views_per_day": 45002,
-      "multiplier": 10.21
+      "views": 91616,
+      "views_per_day": 45808,
+      "multiplier": 10.39
     },
     {
       "video_id": "6diTxcBYxoo",
@@ -319,25 +335,25 @@
       "subs": 3080,
       "age_days": 4,
       "duration_min": 14.2,
-      "views": 168404,
-      "views_per_day": 42101,
-      "multiplier": 4.79
+      "views": 168546,
+      "views_per_day": 42136,
+      "multiplier": 4.76
     },
     {
-      "video_id": "rYXzdI_2wh4",
-      "title": "The Billionaire CEO Pretended To Be A Delivery Driver—She Divorced Him, Now He Bought Her Father....",
-      "url": "https://www.youtube.com/watch?v=rYXzdI_2wh4",
-      "channel_id": "UCUJq0nj4iDft-u_QVWkCn8g",
-      "channel_name": "The Queen Arena",
-      "category": "AI Drama",
-      "format_tag": "Long-Form Explainer",
-      "channel_age_days": 91,
-      "subs": 2110,
-      "age_days": 6,
-      "duration_min": 18.2,
-      "views": 241576,
-      "views_per_day": 40263,
-      "multiplier": 262.58
+      "video_id": "j9K0Q6OMGh8",
+      "title": "What If Meng Po Was Your Mom? | Chinese Legend",
+      "url": "https://www.youtube.com/watch?v=j9K0Q6OMGh8",
+      "channel_id": "UCJtCOUeCHH59EM6T9BhpBrA",
+      "channel_name": "Riko",
+      "category": "AI Horror",
+      "format_tag": "What-If / Simulation",
+      "channel_age_days": 7,
+      "subs": 4520,
+      "age_days": 1,
+      "duration_min": 10.5,
+      "views": 41914,
+      "views_per_day": 41914,
+      "multiplier": 0.46
     },
     {
       "video_id": "A4lToZda-rw",
@@ -348,12 +364,28 @@
       "category": "Nature & Wildlife",
       "format_tag": "Long-Form Explainer",
       "channel_age_days": 12,
-      "subs": 845,
+      "subs": 854,
       "age_days": 1,
       "duration_min": 31.1,
-      "views": 39019,
-      "views_per_day": 39019,
+      "views": 41396,
+      "views_per_day": 41396,
       "multiplier": 1.0
+    },
+    {
+      "video_id": "pdNhBUGsGJM",
+      "title": "Honey Badger Steals an Ostrich Egg — Big Mistake | Wildlife Documentary",
+      "url": "https://www.youtube.com/watch?v=pdNhBUGsGJM",
+      "channel_id": "UCWS8N6ehfv75UfUMrtyNaZg",
+      "channel_name": "Wild Nature Explorers",
+      "category": "Nature & Wildlife",
+      "format_tag": "Long-Form Explainer",
+      "channel_age_days": 39,
+      "subs": 341,
+      "age_days": 1,
+      "duration_min": 8.7,
+      "views": 41026,
+      "views_per_day": 41026,
+      "multiplier": 10.67
     },
     {
       "video_id": "iNT15tNotnU",
@@ -367,25 +399,9 @@
       "subs": 1740,
       "age_days": 5,
       "duration_min": 16.3,
-      "views": 192274,
-      "views_per_day": 38455,
-      "multiplier": 62.59
-    },
-    {
-      "video_id": "j9K0Q6OMGh8",
-      "title": "What If Meng Po Was Your Mom? | Chinese Legend",
-      "url": "https://www.youtube.com/watch?v=j9K0Q6OMGh8",
-      "channel_id": "UCJtCOUeCHH59EM6T9BhpBrA",
-      "channel_name": "Riko",
-      "category": "AI Horror",
-      "format_tag": "What-If / Simulation",
-      "channel_age_days": 7,
-      "subs": 4480,
-      "age_days": 1,
-      "duration_min": 10.5,
-      "views": 38194,
-      "views_per_day": 38194,
-      "multiplier": 0.43
+      "views": 194094,
+      "views_per_day": 38819,
+      "multiplier": 59.21
     },
     {
       "video_id": "E-QuycIf5kI",
@@ -396,28 +412,12 @@
       "category": "AI Horror",
       "format_tag": "What-If / Simulation",
       "channel_age_days": 7,
-      "subs": 4480,
+      "subs": 4520,
       "age_days": 3,
       "duration_min": 8.8,
-      "views": 106159,
-      "views_per_day": 35386,
-      "multiplier": 1.18
-    },
-    {
-      "video_id": "pdNhBUGsGJM",
-      "title": "Honey Badger Steals an Ostrich Egg — Big Mistake | Wildlife Documentary",
-      "url": "https://www.youtube.com/watch?v=pdNhBUGsGJM",
-      "channel_id": "UCWS8N6ehfv75UfUMrtyNaZg",
-      "channel_name": "Wild Nature Explorers",
-      "category": "Nature & Wildlife",
-      "format_tag": "Long-Form Explainer",
-      "channel_age_days": 39,
-      "subs": 336,
-      "age_days": 1,
-      "duration_min": 8.7,
-      "views": 35134,
-      "views_per_day": 35134,
-      "multiplier": 9.14
+      "views": 106386,
+      "views_per_day": 35462,
+      "multiplier": 1.17
     },
     {
       "video_id": "6-cWNUVdtm0",
@@ -431,9 +431,25 @@
       "subs": 225,
       "age_days": 6,
       "duration_min": 8.3,
-      "views": 210530,
-      "views_per_day": 35088,
-      "multiplier": 2024.33
+      "views": 211266,
+      "views_per_day": 35211,
+      "multiplier": 2012.06
+    },
+    {
+      "video_id": "rYXzdI_2wh4",
+      "title": "The Billionaire CEO Pretended To Be A Delivery Driver—She Divorced Him, Now He Bought Her Father....",
+      "url": "https://www.youtube.com/watch?v=rYXzdI_2wh4",
+      "channel_id": "UCUJq0nj4iDft-u_QVWkCn8g",
+      "channel_name": "The Queen Arena",
+      "category": "AI Drama",
+      "format_tag": "Long-Form Explainer",
+      "channel_age_days": 91,
+      "subs": 2110,
+      "age_days": 7,
+      "duration_min": 18.2,
+      "views": 241758,
+      "views_per_day": 34537,
+      "multiplier": 262.78
     },
     {
       "video_id": "xfxVtPkg8qI",
@@ -444,28 +460,12 @@
       "category": "Finance & Business",
       "format_tag": "Long-Form Explainer",
       "channel_age_days": 31,
-      "subs": 981,
+      "subs": 982,
       "age_days": 2,
       "duration_min": 16.2,
-      "views": 65991,
-      "views_per_day": 32996,
-      "multiplier": 24.63
-    },
-    {
-      "video_id": "B1zPEhN2Cak",
-      "title": "This Mother Colugo Gives Birth Upside Down… No Nest, Only Air Below | 4K Wildlife Documentary",
-      "url": "https://www.youtube.com/watch?v=B1zPEhN2Cak",
-      "channel_id": "UCAvh7Y3PMwij8mXxcDkB6vw",
-      "channel_name": "Wild Underdogs",
-      "category": "Nature & Wildlife",
-      "format_tag": "Long-Form Explainer",
-      "channel_age_days": 54,
-      "subs": 1020,
-      "age_days": 6,
-      "duration_min": 9.7,
-      "views": 167074,
-      "views_per_day": 27846,
-      "multiplier": 30.16
+      "views": 67933,
+      "views_per_day": 33966,
+      "multiplier": 25.22
     },
     {
       "video_id": "ZGN_U2dnejg",
@@ -475,13 +475,13 @@
       "channel_name": "36 Drakenhart Studio",
       "category": "AI Sci-Fi & Fantasy",
       "format_tag": "Long-Form Explainer",
-      "channel_age_days": 142,
+      "channel_age_days": 143,
       "subs": 4750,
       "age_days": 1,
       "duration_min": 29.2,
-      "views": 27821,
-      "views_per_day": 27821,
-      "multiplier": 0.53
+      "views": 29193,
+      "views_per_day": 29193,
+      "multiplier": 0.56
     }
   ],
   "niche_clusters": [
@@ -491,7 +491,7 @@
       "format_tag": "Long-Form Explainer",
       "phrase": "pallas cat",
       "channel_count": 3,
-      "avg_views_per_day": 4904,
+      "avg_views_per_day": 4936,
       "channels": [
         "Wild Underdogs",
         "Wildlife Frontiers",
@@ -502,10 +502,10 @@
           "video_id": "PcoGow78TWY",
           "title": "A Mother Pallas's Cat Gives Birth… But Her Kitten Wanders Under an Eagle | 4K Wildlife Documentary",
           "channel_name": "Wild Underdogs",
-          "channel_age_days": 54,
+          "channel_age_days": 55,
           "subs": 1020,
           "age_days": 13,
-          "views_per_day": 7862,
+          "views_per_day": 7872,
           "url": "https://www.youtube.com/watch?v=PcoGow78TWY"
         },
         {
@@ -522,10 +522,10 @@
           "video_id": "Vvxq56dKkCI",
           "title": "Red Fox vs Pallas's Cat: A Fierce Battle for Food | Wildlife Documentary",
           "channel_name": "Pulso Animal",
-          "channel_age_days": 77,
+          "channel_age_days": 78,
           "subs": 1360,
           "age_days": 2,
-          "views_per_day": 2313,
+          "views_per_day": 2398,
           "url": "https://www.youtube.com/watch?v=Vvxq56dKkCI"
         }
       ]
@@ -536,7 +536,7 @@
       "format_tag": "What-If / Simulation",
       "phrase": "mom japanese",
       "channel_count": 2,
-      "avg_views_per_day": 119022,
+      "avg_views_per_day": 119115,
       "channels": [
         "Born As Them",
         "Riko"
@@ -549,7 +549,7 @@
           "channel_age_days": 29,
           "subs": 6320,
           "age_days": 12,
-          "views_per_day": 131358,
+          "views_per_day": 131497,
           "url": "https://www.youtube.com/watch?v=s6OW4qFF6sg"
         },
         {
@@ -557,9 +557,9 @@
           "title": "What If Akai Onna Was Your Mom? | Japanese Urban Legend",
           "channel_name": "Riko",
           "channel_age_days": 7,
-          "subs": 4480,
+          "subs": 4520,
           "age_days": 4,
-          "views_per_day": 106686,
+          "views_per_day": 106734,
           "url": "https://www.youtube.com/watch?v=gc-GvjQ1Jc0"
         }
       ]
@@ -570,7 +570,7 @@
       "format_tag": "Long-Form Explainer",
       "phrase": "idea police",
       "channel_count": 2,
-      "avg_views_per_day": 91636,
+      "avg_views_per_day": 91744,
       "channels": [
         "Shoplift Bust",
         "Red Case"
@@ -583,7 +583,7 @@
           "channel_age_days": 9,
           "subs": 3080,
           "age_days": 3,
-          "views_per_day": 180094,
+          "views_per_day": 180106,
           "url": "https://www.youtube.com/watch?v=6Pd0q8R9c2c"
         },
         {
@@ -591,9 +591,9 @@
           "title": "He Has No Idea Police Are Back for the Horse Grave They Scanned in 2014",
           "channel_name": "Red Case",
           "channel_age_days": 74,
-          "subs": 3280,
+          "subs": 3290,
           "age_days": 3,
-          "views_per_day": 3177,
+          "views_per_day": 3382,
           "url": "https://www.youtube.com/watch?v=R8lt5SuEPWI"
         }
       ]
@@ -604,7 +604,7 @@
       "format_tag": "What-If / Simulation",
       "phrase": "onna mom",
       "channel_count": 2,
-      "avg_views_per_day": 54806,
+      "avg_views_per_day": 54864,
       "channels": [
         "Riko",
         "Born As Them"
@@ -615,9 +615,9 @@
           "title": "What If Akai Onna Was Your Mom? | Japanese Urban Legend",
           "channel_name": "Riko",
           "channel_age_days": 7,
-          "subs": 4480,
+          "subs": 4520,
           "age_days": 4,
-          "views_per_day": 106686,
+          "views_per_day": 106734,
           "url": "https://www.youtube.com/watch?v=gc-GvjQ1Jc0"
         },
         {
@@ -627,7 +627,7 @@
           "channel_age_days": 29,
           "subs": 6320,
           "age_days": 2,
-          "views_per_day": 2926,
+          "views_per_day": 2994,
           "url": "https://www.youtube.com/watch?v=cNZGVhqFdMI"
         }
       ]
@@ -638,7 +638,7 @@
       "format_tag": "Long-Form Explainer",
       "phrase": "big mistake",
       "channel_count": 2,
-      "avg_views_per_day": 35111,
+      "avg_views_per_day": 38118,
       "channels": [
         "Wild Nature Explorers",
         "Amberveld"
@@ -649,9 +649,9 @@
           "title": "Honey Badger Steals an Ostrich Egg — Big Mistake | Wildlife Documentary",
           "channel_name": "Wild Nature Explorers",
           "channel_age_days": 39,
-          "subs": 336,
+          "subs": 341,
           "age_days": 1,
-          "views_per_day": 35134,
+          "views_per_day": 41026,
           "url": "https://www.youtube.com/watch?v=pdNhBUGsGJM"
         },
         {
@@ -661,7 +661,7 @@
           "channel_age_days": 49,
           "subs": 225,
           "age_days": 6,
-          "views_per_day": 35088,
+          "views_per_day": 35211,
           "url": "https://www.youtube.com/watch?v=6-cWNUVdtm0"
         }
       ]
@@ -672,7 +672,7 @@
       "format_tag": "Long-Form Explainer",
       "phrase": "honey badger",
       "channel_count": 2,
-      "avg_views_per_day": 19616,
+      "avg_views_per_day": 22269,
       "channels": [
         "Wild Nature Explorers",
         "Wildlife Frontiers"
@@ -683,9 +683,9 @@
           "title": "Honey Badger Steals an Ostrich Egg — Big Mistake | Wildlife Documentary",
           "channel_name": "Wild Nature Explorers",
           "channel_age_days": 39,
-          "subs": 336,
+          "subs": 341,
           "age_days": 1,
-          "views_per_day": 35134,
+          "views_per_day": 41026,
           "url": "https://www.youtube.com/watch?v=pdNhBUGsGJM"
         },
         {
@@ -694,8 +694,8 @@
           "channel_name": "Wildlife Frontiers",
           "channel_age_days": 36,
           "subs": 1660,
-          "age_days": 6,
-          "views_per_day": 4098,
+          "age_days": 7,
+          "views_per_day": 3512,
           "url": "https://www.youtube.com/watch?v=ubSBTLE7rD0"
         }
       ]
@@ -706,7 +706,7 @@
       "format_tag": "Long-Form Explainer",
       "phrase": "wild dogs",
       "channel_count": 2,
-      "avg_views_per_day": 19498,
+      "avg_views_per_day": 19560,
       "channels": [
         "Amberveld",
         "Wildlife Frontiers"
@@ -719,7 +719,7 @@
           "channel_age_days": 49,
           "subs": 225,
           "age_days": 6,
-          "views_per_day": 35088,
+          "views_per_day": 35211,
           "url": "https://www.youtube.com/watch?v=6-cWNUVdtm0"
         },
         {
@@ -729,7 +729,7 @@
           "channel_age_days": 36,
           "subs": 1660,
           "age_days": 7,
-          "views_per_day": 3908,
+          "views_per_day": 3909,
           "url": "https://www.youtube.com/watch?v=_gCVPZJIHSI"
         }
       ]
@@ -740,7 +740,7 @@
       "format_tag": "Long-Form Explainer",
       "phrase": "florida learjet",
       "channel_count": 2,
-      "avg_views_per_day": 12587,
+      "avg_views_per_day": 12589,
       "channels": [
         "Airborne Aviation",
         "Contrail"
@@ -763,7 +763,7 @@
           "channel_age_days": 37,
           "subs": 1130,
           "age_days": 5,
-          "views_per_day": 2428,
+          "views_per_day": 2430,
           "url": "https://www.youtube.com/watch?v=Vhk07ORprEI"
         }
       ]
@@ -774,7 +774,7 @@
       "format_tag": "Long-Form Explainer",
       "phrase": "changes everything",
       "channel_count": 2,
-      "avg_views_per_day": 11945,
+      "avg_views_per_day": 11949,
       "channels": [
         "Airborne Aviation",
         "Panther & Film"
@@ -794,10 +794,10 @@
           "video_id": "gSFtUOMKXNo",
           "title": "If You Haven't Seen This Thriller Movie Yet! The father's return changes everything forever 🎬",
           "channel_name": "Panther & Film",
-          "channel_age_days": 85,
+          "channel_age_days": 86,
           "subs": 5550,
           "age_days": 2,
-          "views_per_day": 1144,
+          "views_per_day": 1150,
           "url": "https://www.youtube.com/watch?v=gSFtUOMKXNo"
         }
       ]
@@ -808,7 +808,7 @@
       "format_tag": "Long-Form Explainer",
       "phrase": "greg biffle",
       "channel_count": 2,
-      "avg_views_per_day": 10644,
+      "avg_views_per_day": 10835,
       "channels": [
         "Contrail",
         "AP Way"
@@ -821,7 +821,7 @@
           "channel_age_days": 37,
           "subs": 1130,
           "age_days": 1,
-          "views_per_day": 14298,
+          "views_per_day": 14665,
           "url": "https://www.youtube.com/watch?v=xb1AhfxghGg"
         },
         {
@@ -831,7 +831,7 @@
           "channel_age_days": 78,
           "subs": 6180,
           "age_days": 10,
-          "views_per_day": 6991,
+          "views_per_day": 7005,
           "url": "https://www.youtube.com/watch?v=i66U3T-Es_8"
         }
       ]
@@ -842,7 +842,7 @@
       "format_tag": "Long-Form Explainer",
       "phrase": "mother fight",
       "channel_count": 2,
-      "avg_views_per_day": 7857,
+      "avg_views_per_day": 7874,
       "channels": [
         "Wildlife Frontiers",
         "Pulso Animal"
@@ -855,14 +855,14 @@
           "channel_age_days": 36,
           "subs": 1660,
           "age_days": 12,
-          "views_per_day": 10284,
+          "views_per_day": 10317,
           "url": "https://www.youtube.com/watch?v=o68p6B6FxnI"
         },
         {
           "video_id": "-Q6mFRo7Vu0",
           "title": "Jaguar vs Giant Anteater: A Mother's Fight for Survival | Wildlife Documentary",
           "channel_name": "Pulso Animal",
-          "channel_age_days": 77,
+          "channel_age_days": 78,
           "subs": 1360,
           "age_days": 4,
           "views_per_day": 5430,
@@ -876,7 +876,7 @@
       "format_tag": "Long-Form Explainer",
       "phrase": "survival wildlife",
       "channel_count": 2,
-      "avg_views_per_day": 4669,
+      "avg_views_per_day": 4670,
       "channels": [
         "Pulso Animal",
         "Wildlife Frontiers"
@@ -886,7 +886,7 @@
           "video_id": "-Q6mFRo7Vu0",
           "title": "Jaguar vs Giant Anteater: A Mother's Fight for Survival | Wildlife Documentary",
           "channel_name": "Pulso Animal",
-          "channel_age_days": 77,
+          "channel_age_days": 78,
           "subs": 1360,
           "age_days": 4,
           "views_per_day": 5430,
@@ -899,7 +899,7 @@
           "channel_age_days": 36,
           "subs": 1660,
           "age_days": 7,
-          "views_per_day": 3908,
+          "views_per_day": 3909,
           "url": "https://www.youtube.com/watch?v=_gCVPZJIHSI"
         }
       ]
@@ -910,7 +910,7 @@
       "format_tag": "Long-Form Explainer",
       "phrase": "jaguar giant",
       "channel_count": 2,
-      "avg_views_per_day": 3833,
+      "avg_views_per_day": 3901,
       "channels": [
         "Pulso Animal",
         "Wildlife Frontiers"
@@ -920,7 +920,7 @@
           "video_id": "-Q6mFRo7Vu0",
           "title": "Jaguar vs Giant Anteater: A Mother's Fight for Survival | Wildlife Documentary",
           "channel_name": "Pulso Animal",
-          "channel_age_days": 77,
+          "channel_age_days": 78,
           "subs": 1360,
           "age_days": 4,
           "views_per_day": 5430,
@@ -933,7 +933,7 @@
           "channel_age_days": 36,
           "subs": 1660,
           "age_days": 1,
-          "views_per_day": 2236,
+          "views_per_day": 2371,
           "url": "https://www.youtube.com/watch?v=Fh7t1tX1e-g"
         }
       ]
@@ -944,7 +944,7 @@
       "format_tag": "Long-Form Explainer",
       "phrase": "ntsb report",
       "channel_count": 2,
-      "avg_views_per_day": 2662,
+      "avg_views_per_day": 2666,
       "channels": [
         "Crosswind Files",
         "Contrail"
@@ -957,7 +957,7 @@
           "channel_age_days": 60,
           "subs": 1160,
           "age_days": 11,
-          "views_per_day": 2897,
+          "views_per_day": 2901,
           "url": "https://www.youtube.com/watch?v=1th73Zuc4Ao"
         },
         {
@@ -967,7 +967,7 @@
           "channel_age_days": 37,
           "subs": 1130,
           "age_days": 5,
-          "views_per_day": 2428,
+          "views_per_day": 2430,
           "url": "https://www.youtube.com/watch?v=Vhk07ORprEI"
         }
       ]
@@ -978,7 +978,7 @@
       "format_tag": "Long-Form Explainer",
       "phrase": "ricky nelson",
       "channel_count": 2,
-      "avg_views_per_day": 1555,
+      "avg_views_per_day": 1600,
       "channels": [
         "Contrail",
         "AP Way"
@@ -991,7 +991,7 @@
           "channel_age_days": 37,
           "subs": 1130,
           "age_days": 11,
-          "views_per_day": 1818,
+          "views_per_day": 1819,
           "url": "https://www.youtube.com/watch?v=Ehjy62ULRfk"
         },
         {
@@ -1001,7 +1001,7 @@
           "channel_age_days": 78,
           "subs": 6180,
           "age_days": 1,
-          "views_per_day": 1292,
+          "views_per_day": 1382,
           "url": "https://www.youtube.com/watch?v=RPEmrPq8CYQ"
         }
       ]

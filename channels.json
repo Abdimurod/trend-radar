@@ -9550,5 +9550,35 @@
     "language": "Spanish",
     "country": "ES",
     "enabled": true
+  },
+  {
+    "name": "Katharsis Chronicles",
+    "handle": "@katharsischronicles",
+    "channel_id": "UC3-Km84t4iUZhg-w606XJMA",
+    "url": "https://www.youtube.com/@katharsischronicles/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "English",
+    "country": "MX",
+    "enabled": true
+  },
+  {
+    "name": "노스킵맨",
+    "handle": "@노스킵맨",
+    "channel_id": "UCpC9fbDZ_dQpyQpLXaoYokw",
+    "url": "https://www.youtube.com/@노스킵맨/videos",
+    "category": "Gaming Lore & 3D Stories",
+    "language": "Korean",
+    "country": "KR",
+    "enabled": true
+  },
+  {
+    "name": "작은 사장",
+    "handle": "@rest_toon",
+    "channel_id": "UCUCKgt8EnlMURHJrq7_BRaQ",
+    "url": "https://www.youtube.com/@rest_toon/videos",
+    "category": "Documentary / History",
+    "language": "Korean",
+    "country": "KR",
+    "enabled": true
   }
 ]
