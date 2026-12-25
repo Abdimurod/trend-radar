@@ -86,6 +86,9 @@ def classify_faceless(
     if not isinstance(item, dict):
         return {"status": STATUS_UNVERIFIED, "reason": "invalid_item", "source": "none"}
 
+    # Verified corporate media network identity, not a generic title keyword.
+    if str(item.get("channel_id") or item.get("cid") or item.get("id") or "") == "UC3fOzMSxcmCXZLmAM9vy1IQ":
+        return {"status": STATUS_REJECTED, "reason": "verified_corporate_publisher:Little Dot Studios", "source": "publisher_identity"}
     # 1. Explicit rejection always wins
     if (
         item.get("faceless") is False

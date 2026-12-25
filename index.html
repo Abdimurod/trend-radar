@@ -1702,7 +1702,8 @@
           <button class="pill-btn" data-vsort="fresh" type="button">⚡ Fresh (≤7d)</button>
           <button class="pill-btn active" data-vsort="recent" type="button">📅 Recent (≤30d)</button>
           <button class="pill-btn" data-vsort="historical" type="button">🕰️ Historical</button>
-          <button class="pill-btn active" id="btnVideoBalanced" type="button" title="Group by verified format ID (or channel ID if unknown) & interleave categories">⚖️ Balanced</button>
+          <button class="pill-btn active" id="btnVideoOpportunity" type="button" title="Channel age <=180 days, <=25,000 subscribers; established Bodycam and AI Drama excluded (Full DB restores them)">New / Small (≤6m, ≤25K)</button>
+          <button class="pill-btn" id="btnVideoBalanced" type="button" title="Group by verified format ID (or channel ID if unknown) & interleave categories">⚖️ Balanced</button>
           <button class="pill-btn" id="btnVideoFullDb" type="button" title="Reset all filters and show full 8+ min long-form database">📚 Full DB (8m+)</button>
         </div>
         <select id="sortSelect" aria-label="Sort videos" style="display:none;">
@@ -1846,12 +1847,13 @@
         <button class="pill-btn" id="btnChConsistent" type="button">🔥 Consistent (10K+)</button>
         <button class="pill-btn active" id="btnChLongOnly" type="button">⏱️ 8+ Min Long</button>
         <button class="pill-btn" id="btnChMultiOutlier" type="button">🎯 3+ Outliers</button>
+        <button class="pill-btn active" id="btnChOpportunity" type="button" title="Channel age <=180 days, <=25,000 subscribers; established Bodycam and AI Drama excluded (Full DB restores them)">New / Small (≤6m, ≤25K)</button>
         <button class="pill-btn" id="btnChNewest" type="button">🆕 Newest</button>
         <button class="pill-btn" id="btnChLatestAdded" type="button">🤖 Latest Added</button>
         <button class="pill-btn" data-chsort="fresh" type="button">⚡ Fresh (≤7d)</button>
         <button class="pill-btn active" data-chsort="recent" type="button">📅 Recent (≤30d)</button>
         <button class="pill-btn" data-chsort="historical" type="button">🕰️ Historical</button>
-        <button class="pill-btn active" id="btnChBalanced" type="button" title="Interleave categories so no single niche dominates">⚖️ Balanced</button>
+        <button class="pill-btn" id="btnChBalanced" type="button" title="Interleave categories so no single niche dominates">⚖️ Balanced</button>
         <button class="pill-btn" id="btnChFullDb" type="button" title="Reset all filters and show full 8+ min channel database">📚 Full DB (8m+)</button>
         <button class="pill-btn" id="btnChSavedOnly" type="button" style="color:#fbbf24;border-color:rgba(251,191,36,0.4);">⭐ Saved (<span id="savedChCount">0</span>)</button>
       </div>
@@ -1969,7 +1971,8 @@
       preset: "all",
       monetizedOnly: false,
       sort: "recent",
-      balanced: true,
+      opportunityOnly: true,
+      balanced: false,
       search: "",
       visibleCount: 60,
       lastFilterKey: "",
@@ -2064,10 +2067,11 @@
       consistentOnly: false,
       longOnly: true,
       multiOutlierOnly: false,
+      opportunityOnly: true,
       newestFirst: false,
       latestAdded: false,
       sortMode: "recent",
-      balanced: true,
+      balanced: false,
       visibleCount: 60,
       lastFilterKey: "",
       savedOnly: false,
@@ -2111,6 +2115,7 @@
 
     function classifyFacelessUi(item) {
       if (!item || typeof item !== "object") return "UNVERIFIED";
+      if (String(item.channel_id || item.cid || item.id || "") === "UC3fOzMSxcmCXZLmAM9vy1IQ") return "REJECTED"; // War Stories / Little Dot Studios (verified publisher)
       if (
         item.faceless === false ||
         item.is_faceless === false ||
@@ -2170,9 +2175,26 @@
         </div>`;
     }
 
+    function establishedOpportunityCategory(item) {
+      if (["Bodycam","AI Drama"].includes(item.category)) return true;
+      // Explicit format markers also catch mislabeled Bodycam videos; no blanket true-crime rejection.
+      const text=[item.name,item.channel_name,item.title,item.visual_format,item.format_tag].filter(Boolean).join(" ");
+      return /\b(?:body[ -]?cam|body[ -]worn camera|police footage)\b/i.test(text);
+    }
+    function channelWindowVideos(vids, mode=chState.sortMode) {
+      return vids.filter(v=>classifyFacelessUi(v)!=="REJECTED" &&
+        (!chState.opportunityOnly || !establishedOpportunityCategory(v)) &&
+        (mode==="fresh" ? v.age_days!=null && v.age_days>=0 && v.age_days<=7 :
+         mode==="recent" ? v.age_days!=null && v.age_days>=0 && v.age_days<=30 :
+         mode==="historical" ? v.age_days!=null && v.age_days>30 : true));
+    }
+    function channelOutlier(vids, mode=chState.sortMode) {
+      return Math.max(0,...channelWindowVideos(vids,mode).map(v=>Number(v.multiplier)||0));
+    }
     function renderChannelShowcaseCard(c, chVids) {
-      const topV = [...chVids].sort((a, b) => (b.view_count || 0) - (a.view_count || 0))[0];
-      const maxMult = topV ? topV.multiplier : 0;
+      const rankedVids = channelWindowVideos(chVids);
+      const topV = [...rankedVids].sort((a, b) => (b.view_count || 0) - (a.view_count || 0))[0];
+      const maxMult = channelOutlier(chVids);
       const avgDur = chVids.length ? Math.round(chVids.reduce((s, v) => s + (v.duration || 0), 0) / chVids.length) : 0;
       const chUrl = c.channel_id ? `https://www.youtube.com/channel/${escapeHtml(c.channel_id)}` : `https://www.youtube.com/${escapeHtml(c.handle || "")}`;
       const monPill = c.monetization === "monetized"
@@ -2231,7 +2253,7 @@
             </div>
           </div>
           ${(() => {
-            const top5 = [...chVids].sort((a, b) => (b.view_count || 0) - (a.view_count || 0)).slice(0, 5);
+            const top5 = [...rankedVids].sort((a,b)=>(b.multiplier||0)-(a.multiplier||0)||(b.view_count||0)-(a.view_count||0)).slice(0,5);
             if (!top5.length) return "";
             return `<div style="display:flex;flex-direction:column;gap:5px;margin-top:8px;">` + top5.map((tv, idx) => {
               const vUrl = tv.url || ('https://www.youtube.com/watch?v=' + tv.id);
@@ -2360,6 +2382,8 @@
       const filtered = channels.filter((c) => {
         const fst = classifyFacelessUi(c);
         if (fst === "REJECTED") return false;
+        if (chState.opportunityOnly && establishedOpportunityCategory(c)) return false;
+        if (chState.opportunityOnly && !(c.channel_age_days != null && c.channel_age_days >= 0 && c.channel_age_days <= 180 && c.subscriber_count != null && c.subscriber_count > 0 && c.subscriber_count <= 25000)) return false;
         if (chState.category !== "All" && (c.category || "Other") !== chState.category) return false;
         if (chState.language !== "All" && (c.language || "English") !== chState.language) return false;
         if (chState.monetizedOnly && !c.is_monetized) return false;
@@ -2375,13 +2399,7 @@
           const hitCnt = cv.filter((v) => (v.multiplier || 0) >= 5).length;
           if (hitCnt < 3) return false;
         }
-        if (chState.sortMode === "fresh" || chState.sortMode === "recent" || chState.sortMode === "historical") {
-          const ages = cv.map((v) => v.age_days).filter((x) => x !== null && x !== undefined);
-          const minAge = ages.length ? Math.min(...ages) : null;
-          if (chState.sortMode === "fresh" && (minAge === null || minAge > 7)) return false;
-          if (chState.sortMode === "recent" && (minAge === null || minAge > 30)) return false;
-          if (chState.sortMode === "historical" && (minAge === null || minAge <= 30)) return false;
-        }
+        if (["fresh","recent","historical"].includes(chState.sortMode) && !channelWindowVideos(cv).length) return false;
         if (q && !`${c.name} ${c.handle} ${c.category}`.toLowerCase().includes(q)) return false;
         if (fst !== "CONFIRMED") {
           unvChannels.push(c);
@@ -2433,20 +2451,20 @@
         }
       }
 
-      const chFilterKey = `${chState.category}|${chState.language}|${chState.monetizedOnly}|${chState.consistentOnly}|${chState.longOnly}|${chState.multiOutlierOnly}|${chState.newestFirst}|${chState.latestAdded}|${chState.sortMode}|${chState.balanced}|${chState.savedOnly}|${q}`;
+      const chFilterKey = `${chState.category}|${chState.language}|${chState.monetizedOnly}|${chState.consistentOnly}|${chState.longOnly}|${chState.multiOutlierOnly}|${chState.opportunityOnly}|${chState.newestFirst}|${chState.latestAdded}|${chState.sortMode}|${chState.balanced}|${chState.savedOnly}|${q}`;
       if (chFilterKey !== chState.lastFilterKey) {
         chState.visibleCount = 60;
         chState.unverifiedVisible = 60;
         chState.lastFilterKey = chFilterKey;
       }
-      const chUnvSorted = [...unvChannels].sort((a,b)=>{
-        const av=vidsByChAll.get(a.channel_id)||[], bv=vidsByChAll.get(b.channel_id)||[];
-        const age=x=>Math.min(99999,...x.map(v=>v.age_days??99999));
-        if(chState.sortMode==="fresh"||chState.sortMode==="recent") return age(av)-age(bv);
-        if(chState.sortMode==="historical") return age(bv)-age(av);
+      const indexById=new Map(channels.map((c,i)=>[c.channel_id,i]));
+      const compareChannels=(a,b)=>{
+        if(chState.latestAdded) return (indexById.get(b.channel_id)??-1)-(indexById.get(a.channel_id)??-1);
         if(chState.newestFirst) return (a.channel_age_days??99999)-(b.channel_age_days??99999);
-        return Math.max(0,...bv.map(v=>v.multiplier||0))-Math.max(0,...av.map(v=>v.multiplier||0));
-      });
+        return channelOutlier(vidsByChAll.get(b.channel_id)||[])-channelOutlier(vidsByChAll.get(a.channel_id)||[]) ||
+          (a.channel_age_days??99999)-(b.channel_age_days??99999) || String(a.channel_id).localeCompare(String(b.channel_id));
+      };
+      const chUnvSorted = [...unvChannels].sort(compareChannels);
       const chUnv = unverifiedPanel("channels", chState.balanced?balanceAcrossCategories(chUnvSorted,c=>c.category||"Other",c=>c.channel_id):chUnvSorted,
         c=>renderChannelShowcaseCard(c,vidsByChAll.get(c.channel_id)||[]),chState,filtered.length,()=>renderBaselines(state.data.channels||[]));
       if (!filtered.length && !unvChannels.length) {
@@ -2460,41 +2478,7 @@
           if (!vidsByCh.has(v.channel_id)) vidsByCh.set(v.channel_id, []);
           vidsByCh.get(v.channel_id).push(v);
         }
-        const allCh = state.data?.channels || [];
-        const chIndexMap = new Map(allCh.map((ch, idx) => [ch.channel_id, idx]));
-        const sortedCards = [...filtered].sort((a, b) => {
-          const aVids = vidsByCh.get(a.channel_id) || [];
-          const bVids = vidsByCh.get(b.channel_id) || [];
-          const aMinAge = aVids.length ? Math.min(...aVids.map((v) => v.age_days ?? 99999)) : (a.channel_age_days ?? 99999);
-          const bMinAge = bVids.length ? Math.min(...bVids.map((v) => v.age_days ?? 99999)) : (b.channel_age_days ?? 99999);
-          const ma = Math.max(0, ...aVids.map((v) => v.multiplier || 0));
-          const mb = Math.max(0, ...bVids.map((v) => v.multiplier || 0));
-          if (chState.sortMode === "fresh") {
-            const af = aMinAge <= 7 ? 0 : (aMinAge <= 30 ? 1 : 2);
-            const bf = bMinAge <= 7 ? 0 : (bMinAge <= 30 ? 1 : 2);
-            return af - bf || aMinAge - bMinAge || mb - ma;
-          }
-          if (chState.sortMode === "recent") {
-            const ar = aMinAge <= 30 ? 0 : 1;
-            const br = bMinAge <= 30 ? 0 : 1;
-            return ar - br || aMinAge - bMinAge || mb - ma;
-          }
-          if (chState.sortMode === "historical") {
-            const ah = aMinAge > 30 ? 0 : 1;
-            const bh = bMinAge > 30 ? 0 : 1;
-            return ah - bh || bMinAge - aMinAge || mb - ma;
-          }
-          if (chState.latestAdded) {
-            return (chIndexMap.get(b.channel_id) ?? -1) - (chIndexMap.get(a.channel_id) ?? -1);
-          }
-          if (chState.newestFirst) {
-            return (a.channel_age_days ?? 99999) - (b.channel_age_days ?? 99999);
-          }
-          const ca = (a.median_views || 0) >= 5000 ? 1 : 0;
-          const cb = (b.median_views || 0) >= 5000 ? 1 : 0;
-          if (cb !== ca) return cb - ca;
-          return mb - ma;
-        });
+        const sortedCards = [...filtered].sort(compareChannels);
         const displayCards = chState.balanced
           ? balanceAcrossCategories(sortedCards, (c) => c.category || "Other", (c) => c.channel_id)
           : sortedCards;
@@ -2663,6 +2647,11 @@
         if (state.data) renderBaselines(state.data.channels || []);
       });
     });
+    document.getElementById("btnChOpportunity")?.addEventListener("click", (e) => {
+      chState.opportunityOnly = !chState.opportunityOnly;
+      e.currentTarget.classList.toggle("active", chState.opportunityOnly);
+      if (state.data) renderBaselines(state.data.channels || []);
+    });
     document.getElementById("btnChBalanced")?.addEventListener("click", (e) => {
       chState.balanced = !chState.balanced;
       e.currentTarget.classList.toggle("active", chState.balanced);
@@ -2677,6 +2666,7 @@
       chState.consistentOnly = false;
       chState.longOnly = false;
       chState.multiOutlierOnly = false;
+      chState.opportunityOnly = false;
       chState.newestFirst = false;
       chState.latestAdded = false;
       chState.savedOnly = false;
@@ -2689,6 +2679,7 @@
         "btnChConsistent",
         "btnChLongOnly",
         "btnChMultiOutlier",
+        "btnChOpportunity",
         "btnChNewest",
         "btnChLatestAdded",
         "btnChSavedOnly",
@@ -2716,6 +2707,8 @@
       let list = state.data.videos.filter((v) => {
         const fst = classifyFacelessUi(v);
         if (fst === "REJECTED") return false;
+        if (state.opportunityOnly && establishedOpportunityCategory(v)) return false;
+        if (state.opportunityOnly && !(v.channel_age_days != null && v.channel_age_days >= 0 && v.channel_age_days <= 180 && v.channel_subs != null && v.channel_subs > 0 && v.channel_subs <= 25000)) return false;
         if (state.category !== "All" && v.category !== state.category) return false;
         if (state.language !== "All" && (v.language || "English") !== state.language) return false;
         if (state.window === "7" && (v.age_days === null || v.age_days > 7)) return false;
@@ -2789,22 +2782,9 @@
         if (state.sort === "views_per_day") return (b.views_per_day || 0) - (a.views_per_day || 0);
         if (state.sort === "view_count") return b.view_count - a.view_count;
         if (state.sort === "newest") return (a.age_days ?? 99999) - (b.age_days ?? 99999);
-        if (state.sort === "fresh") {
-          const af = (a.age_days ?? 99999) <= 7 ? 0 : ((a.age_days ?? 99999) <= 30 ? 1 : 2);
-          const bf = (b.age_days ?? 99999) <= 7 ? 0 : ((b.age_days ?? 99999) <= 30 ? 1 : 2);
-          return af - bf || (b.views_per_day || 0) - (a.views_per_day || 0) || (b.multiplier || 0) - (a.multiplier || 0);
-        }
-        if (state.sort === "recent") {
-          const ar = (a.age_days ?? 99999) <= 30 ? 0 : 1;
-          const br = (b.age_days ?? 99999) <= 30 ? 0 : 1;
-          return ar - br || (a.age_days ?? 99999) - (b.age_days ?? 99999) || (b.multiplier || 0) - (a.multiplier || 0);
-        }
-        if (state.sort === "historical") {
-          const ah = (a.age_days ?? 0) > 30 ? 0 : 1;
-          const bh = (b.age_days ?? 0) > 30 ? 0 : 1;
-          return ah - bh || (b.age_days ?? 0) - (a.age_days ?? 0) || (b.multiplier || 0) - (a.multiplier || 0);
-        }
-        return b.multiplier - a.multiplier || b.view_count - a.view_count;
+        // Fresh / Recent / Historical already filter by publication age.
+        // Rank qualifying videos by multiplier, not by newest upload date.
+        return (Number(b.multiplier)||0)-(Number(a.multiplier)||0) || (Number(b.view_count)||0)-(Number(a.view_count)||0);
       };
       list.sort(compareVideos);
       unvVideos.sort(compareVideos);
@@ -2813,7 +2793,7 @@
         list = balanceAcrossCategories(list, (v) => v.category || "Other", videoFormatKey);
       }
 
-      const filterKey = `${state.category}|${state.language}|${state.window}|${state.tier}|${state.preset}|${state.monetizedOnly}|${state.sort}|${state.balanced}|${q}`;
+      const filterKey = `${state.category}|${state.language}|${state.window}|${state.tier}|${state.preset}|${state.monetizedOnly}|${state.sort}|${state.opportunityOnly}|${state.balanced}|${q}`;
       if (filterKey !== state.lastFilterKey) {
         state.visibleCount = 60;
         state.unverifiedVisible = 60;
@@ -3425,6 +3405,8 @@
     }
 
     function applyQuick(kind) {
+      state.opportunityOnly = kind === "best" || kind === "week";
+      document.getElementById("btnVideoOpportunity")?.classList.toggle("active",state.opportunityOnly);
       state.category = "All";
       state.language = "All";
       state.tier = "all";
@@ -5210,12 +5192,19 @@
         renderVideos();
       });
     });
+    document.getElementById("btnVideoOpportunity")?.addEventListener("click", (e) => {
+      state.opportunityOnly = !state.opportunityOnly;
+      e.currentTarget.classList.toggle("active", state.opportunityOnly);
+      renderVideos();
+    });
     document.getElementById("btnVideoBalanced")?.addEventListener("click", (e) => {
       state.balanced = !state.balanced;
       e.currentTarget.classList.toggle("active", state.balanced);
       renderVideos();
     });
     document.getElementById("btnVideoFullDb")?.addEventListener("click", () => {
+      state.opportunityOnly = false;
+      document.getElementById("btnVideoOpportunity")?.classList.remove("active");
       state.balanced = false;
       state.sort = "multiplier";
       state.category = "All";
