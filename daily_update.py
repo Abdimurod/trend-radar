@@ -118,6 +118,7 @@ def main() -> int:
         run_step("niche_predictor.py", [py_exe, str(BASE_DIR / "niche_predictor.py")], log_fh)
         run_step("telegram_alerts.py", [py_exe, str(BASE_DIR / "telegram_alerts.py")], log_fh)
         run_step("signal_provenance.py", [py_exe, str(BASE_DIR / "signal_provenance.py")], log_fh)
+        run_step("stage3_signals.py", [py_exe, str(BASE_DIR / "stage3_signals.py")], log_fh)
         run_step("tg_channel_watcher.py", [py_exe, str(BASE_DIR / "tg_channel_watcher.py")], log_fh)
         if datetime.now().hour in (13, 14):
             run_step("evergreen.py", [py_exe, str(BASE_DIR / "evergreen.py")], log_fh)
@@ -127,7 +128,7 @@ def main() -> int:
                 f for f in (
                     "channels.json", "data.json", "monetization_cache.json",
                     "rotation_state.json", "fast_rotation_state.json", "query_bank.json", "fast_query_bank.json", "rejected_cache.json",
-                    "baby_breakouts.json", "predicted_niches.json", "early_radar.json", "signal_provenance_summary.json", "evergreen_data.json", "scan_report.json",
+                    "baby_breakouts.json", "predicted_niches.json", "early_radar.json", "signal_provenance_summary.json", "stage3_signals.json", "evergreen_data.json", "scan_report.json",
                 )
                 if (BASE_DIR / f).exists()
             ]
