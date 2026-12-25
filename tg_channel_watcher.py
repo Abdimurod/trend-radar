@@ -193,10 +193,22 @@ def main() -> int:
             ):
                 continue
             top_vids = res.get("top_videos") or []
-            ex_line = ""
-            if top_vids:
-                tv = top_vids[0]
-                ex_line = f"\n🏆 Top: <b>{tv.get('channel')}</b> ({tv.get('views', 0):,} views) · {tv.get('url', '')}"
+            verified_top = None
+            for tv in top_vids[:3]:
+                tv_url = tv.get("url") or ""
+                if not tv_url:
+                    continue
+                try:
+                    vd = analyzer.analyze_url(tv_url)
+                except Exception:
+                    continue
+                if vd.get("ok") and vd.get("faceless_ok") is True and vd.get("faceless_status") == "CONFIRMED":
+                    verified_top = (tv, vd)
+                    break
+            if not verified_top:
+                continue
+            tv, vd = verified_top
+            ex_line = f"\n🏆 Top (✅ Faceless verified): <b>{tv.get('channel')}</b> ({tv.get('views', 0):,} views) · {tv.get('url', '')}"
             msg = (
                 f"📡 <b>TG NICHE VERIFIED (from @{src_ch})</b>\n"
                 f"🔎 <b>{query}</b>\n"
@@ -209,7 +221,15 @@ def main() -> int:
         except Exception:
             continue
 
-    STATE_PATH.write_text(json.dumps(sorted(seen), indent=2), encoding="utf-8")
+    try:
+        tmp_path = STATE_PATH.with_suffix(".tmp")
+        tmp_path.write_text(json.dumps(sorted(seen), indent=2), encoding="utf-8")
+        tmp_path.replace(STATE_PATH)
+    except PermissionError:
+        try:
+            STATE_PATH.write_text(json.dumps(sorted(seen), indent=2), encoding="utf-8")
+        except Exception as exc:
+            print(f"TG Channel Watcher warning: could not persist seen state ({exc})")
     print(
         f"TG Channel Watcher complete: scanned={len(PUBLIC_TG_CHANNELS)} channels | "
         f"new_links={len(found_links)} | new_niches={len(found_niches)} | alerts_sent={sent_cnt}"

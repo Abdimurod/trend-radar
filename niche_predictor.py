@@ -673,7 +673,11 @@ def main() -> int:
                     wave["formats"] = dict(
                         date=scan["date"],
                         rows=scan["rows"],
-                        references=[x for x in scan["history"] if x["id"] in {r.get("reference") for r in scan["rows"]}],
+                        references=scan.get("references") or [x for x in scan.get("history", []) if x["id"] in {r.get("reference") for r in scan["rows"]}],
+                        attempts_used=scan.get("attempts_used", 0),
+                        attempts_limit=scan.get("attempts_limit", format_scan.MAX_DAILY_ATTEMPTS),
+                        queue_remaining=len(scan.get("queue") or []),
+                        stopped_reason=scan.get("stopped_reason"),
                     )
                 elif prior.get("formats"):
                     wave["formats"] = prior["formats"]

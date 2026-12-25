@@ -305,10 +305,88 @@ def main() -> int:
                 new_alerts.append((key, msg))
 
     sent_now = 0
-    for key, msg in new_alerts[:5]:
-        if send_tg(token, chat_id, msg):
+    face_cache_path = BASE / "logs" / "faceless_alert_cache.json"
+    today_str = datetime.now().strftime("%Y-%m-%d")
+    face_cache: dict = {}
+    if face_cache_path.exists():
+        try:
+            face_cache = json.loads(face_cache_path.read_text(encoding="utf-8"))
+        except Exception:
+            face_cache = {}
+    if face_cache.get("_date") != today_str:
+        face_cache["_date"] = today_str
+        face_cache["_used"] = 0
+
+    import discover
+    gkey = discover.load_gemini_key()
+
+    def verify_faceless_for_alert(alert_key: str, meta: dict) -> tuple[bool, str]:
+        nonlocal face_cache
+        cache_id = meta.get("cache_id") or alert_key
+        cached = face_cache.get(cache_id)
+        if isinstance(cached, dict) and cached.get("status") in ("CONFIRMED", "REJECTED"):
+            return cached["status"] == "CONFIRMED", cached["status"]
+        # Fast regex gate first (0 API cost)
+        blob = f"{meta.get('name', '')} {meta.get('title', '')}"
+        if NON_FACELESS_RE.search(blob):
+            face_cache[cache_id] = {"status": "REJECTED", "date": today_str}
+            return False, "REJECTED"
+        if not gkey or int(face_cache.get("_used") or 0) >= 10:
+            return False, "UNVERIFIED"
+        sample_vids = meta.get("sample_vids") or []
+        if not sample_vids:
+            return False, "INSUFFICIENT_DATA"
+        face_cache["_used"] = int(face_cache.get("_used") or 0) + 1
+        res = discover.ai_audit_faceless_channel(
+            {
+                "name": meta.get("name", ""),
+                "language": "English",
+                "category": meta.get("category", ""),
+                "sample_vids": sample_vids,
+            },
+            gkey,
+        )
+        status = str(res.get("status") or "UNVERIFIED").upper()
+        if status in ("CONFIRMED", "REJECTED"):
+            face_cache[cache_id] = {"status": status, "date": today_str}
+            return status == "CONFIRMED", status
+        return False, status
+
+    def _vid_id_from_url(url: str) -> str:
+        m = re.search(r"(?:v=|youtu\.be/)([\w-]{11})", url or "")
+        return m.group(1) if m else ""
+
+    for key, msg in new_alerts:
+        if sent_now >= 5:
+            break
+        # Build lightweight metadata for faceless verification from alert text
+        title_line = ""
+        name_line = ""
+        url_line = ""
+        for ln in msg.splitlines():
+            clean_ln = re.sub(r"<[^>]+>", "", ln).strip()
+            if clean_ln.startswith("🎬 "):
+                title_line = clean_ln[2:].strip()
+            elif clean_ln.startswith("🔗 "):
+                url_line = clean_ln[2:].strip()
+            elif not name_line and "·" in clean_ln and not clean_ln.startswith(("⚡", "🧩", "🚀", "🔄", "🔥", "Topic:")):
+                name_line = clean_ln.split("·")[0].strip()
+        vid_id = _vid_id_from_url(url_line)
+        sample_vids = [(vid_id, title_line)] if vid_id else []
+        ok_face, face_status = verify_faceless_for_alert(
+            key,
+            {"cache_id": vid_id or key, "name": name_line, "title": title_line, "sample_vids": sample_vids},
+        )
+        if not ok_face:
+            continue
+        if send_tg(token, chat_id, msg + "\n✅ Faceless verified"):
             sent.add(key)
             sent_now += 1
+    try:
+        face_cache_path.parent.mkdir(exist_ok=True)
+        face_cache_path.write_text(json.dumps(face_cache, indent=2), encoding="utf-8")
+    except Exception:
+        pass
 
     SENT_PATH.write_text(json.dumps(sorted(sent), indent=2), encoding="utf-8")
     print(f"Telegram alerts sent: {sent_now} (total tracked sent={len(sent)})")

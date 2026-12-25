@@ -711,23 +711,24 @@
       justify-content: center;
       text-align: center;
       padding: 8px 10px;
-      cursor: pointer;
+      cursor: grab;
       user-select: none;
+      touch-action: none;
       border: 1px solid rgba(255, 255, 255, 0.16);
-      backdrop-filter: blur(6px);
-      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease, margin-left 0.55s cubic-bezier(0.22, 1, 0.36, 1), margin-top 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-      animation: orbFloat 10s ease-in-out infinite;
-    }
-
-    .bubble-orb:hover {
-      animation-play-state: paused;
-      border-color: rgba(255, 255, 255, 0.75);
-      box-shadow: 0 0 22px rgba(255, 255, 255, 0.25);
-      z-index: 10;
+      transition: border-color 0.15s ease;
+      animation: none;
     }
 
     .bubble-orb.dragging {
-      animation-play-state: paused;
+      cursor: grabbing;
+      transition: none;
+    }
+
+    .bubble-orb:hover,
+    .bubble-orb:focus-visible {
+      border-color: rgba(255, 255, 255, 0.9);
+      outline: 2px solid rgba(255, 255, 255, 0.65);
+      outline-offset: 2px;
     }
 
     .bubble-orb.active-orb {
@@ -762,24 +763,7 @@
       text-overflow: ellipsis;
     }
 
-    @keyframes orbFloat {
-      0%, 100% {
-        transform: translate(-50%, -50%) translate(0px, 0px) scale(1);
-        filter: brightness(0.96);
-      }
-      25% {
-        transform: translate(-50%, -50%) translate(7px, -6px) scale(1.025);
-        filter: brightness(1.03);
-      }
-      50% {
-        transform: translate(-50%, -50%) translate(0px, -11px) scale(1.04);
-        filter: brightness(1.06);
-      }
-      75% {
-        transform: translate(-50%, -50%) translate(-7px, -5px) scale(1.02);
-        filter: brightness(1.01);
-      }
-    }
+
 
     @keyframes focusFlash {
       0%, 100% { box-shadow: 0 0 10px rgba(56, 189, 248, 0.18); border-color: rgba(56, 189, 248, 0.45); }
@@ -1219,18 +1203,6 @@
 
     .tab-panel.active {
       display: block;
-    }
-
-    .bubble-orb {
-      cursor: grab;
-      touch-action: none;
-    }
-
-    .bubble-orb.dragging {
-      cursor: grabbing;
-      animation: none !important;
-      z-index: 20 !important;
-      transition: none !important;
     }
 
     .app-shell {
@@ -1679,7 +1651,7 @@
             <span class="filter-dot dot-live"></span> Niche Intelligence — Market Map
           </div>
           <div style="font-size:0.78rem;color:var(--muted);">
-            <strong style="color:#4ade80;">↖ Top-Left = Best Zone</strong> (High Demand · Low Competition) · Size = Channels · Click any orb to explore
+            <strong style="color:#4ade80;">↖ Top-Left = Best Zone</strong> (High Demand · Low Competition) · Size = Channels · Drag to move · Click to explore · Spaced to avoid overlap
           </div>
         </div>
         <div class="bubble-stage" id="nicheBubbleStage"></div>
@@ -2956,42 +2928,47 @@
       const stage = document.getElementById("nicheBubbleStage");
       if (stage) {
         const stageW = Math.max(680, stage.clientWidth || 1000);
-        const stageH = 310;
         const maxCh = Math.max(1, ...rows.map((r) => r.totalCh));
         const maxHot = Math.max(1, ...rows.map((r) => r.hot30));
         const nodes = rows.map((r, idx) => {
           const size = Math.round(68 + (r.totalCh / maxCh) * 44);
-          const rad = size / 2;
-          const x = ((14 + ((100 - r.smallPct) / 100) * 72) / 100) * stageW + ((idx % 3) - 1) * 18;
-          const y = ((76 - (r.hot30 / maxHot) * 52) / 100) * stageH + (idx % 2 ? -14 : 14);
-          return { r, idx, size, rad, x, y };
+          return { r, idx, size, rad: size / 2, x: 0, y: 0 };
         });
-        // Collision-avoidance relaxation so zero bubbles ever overlap
-        const pad = 10;
-        for (let iter = 0; iter < 60; iter++) {
-          for (let i = 0; i < nodes.length; i++) {
-            for (let j = i + 1; j < nodes.length; j++) {
-              const a = nodes[i];
-              const b = nodes[j];
-              let dx = b.x - a.x;
-              let dy = b.y - a.y;
-              let dist = Math.hypot(dx, dy) || 0.1;
-              const minDist = a.rad + b.rad + pad;
-              if (dist < minDist) {
-                const push = (minDist - dist) / 2;
-                dx /= dist;
-                dy /= dist;
-                a.x -= dx * push;
-                a.y -= dy * push;
-                b.x += dx * push;
-                b.y += dy * push;
-              }
+        // Deterministic static placement. Keep market axes as the targets,
+        // reserve space for labels and grow the canvas rather than overlap.
+        const gap = 12, inset = 16, axisPad = 34, step = 10;
+        const packingOrder = [...nodes].sort((a, b) =>
+          b.size - a.size || a.r.cat.localeCompare(b.r.cat));
+        const totalArea = nodes.reduce((n, item) => n + (item.size + gap) ** 2, 0);
+        let stageH = Math.max(360, Math.ceil(totalArea / (stageW * 0.62)) + 2 * axisPad);
+        for (;;) {
+          const placed = [];
+          let fits = true;
+          for (const n of packingOrder) {
+            const loX = n.rad + inset, hiX = stageW - n.rad - inset;
+            const loY = n.rad + axisPad, hiY = stageH - n.rad - axisPad;
+            const targetX = Math.max(loX, Math.min(hiX,
+              ((14 + (100 - n.r.smallPct) * 0.72) / 100) * stageW));
+            const targetY = Math.max(loY, Math.min(hiY,
+              ((76 - n.r.hot30 / maxHot * 52) / 100) * stageH));
+            let best = null, bestCost = Infinity;
+            const consider = (x, y) => {
+              const cost = 2 * (x - targetX) ** 2 + (y - targetY) ** 2;
+              if (cost >= bestCost) return;
+              if (placed.some(p => (p.x - x) ** 2 + (p.y - y) ** 2 <
+                (p.rad + n.rad + gap) ** 2)) return;
+              best = { x, y }; bestCost = cost;
+            };
+            consider(targetX, targetY);
+            if (bestCost !== 0) {
+              for (let y = loY; y <= hiY; y += step)
+                for (let x = loX; x <= hiX; x += step) consider(x, y);
             }
+            if (!best) { fits = false; break; }
+            n.x = best.x; n.y = best.y; placed.push(n);
           }
-          for (const n of nodes) {
-            n.x = Math.max(n.rad + 14, Math.min(stageW - n.rad - 14, n.x));
-            n.y = Math.max(n.rad + 28, Math.min(stageH - n.rad - 28, n.y));
-          }
+          if (fits) break;
+          stageH += 84;
         }
         const orbPalettes = [
           ["radial-gradient(circle at 30% 28%, rgba(34,197,94,0.72), rgba(21,128,61,0.42))", "0 4px 16px rgba(34,197,94,0.28)"],
@@ -3007,106 +2984,79 @@
         ];
         const orbs = nodes
           .map(({ r, idx, size, x, y }) => {
-            const xPct = (x / stageW) * 100;
-            const yPct = (y / stageH) * 100;
             const [bg, glow] = orbPalettes[idx % orbPalettes.length];
             const shortName = r.cat.split(" / ")[0];
             const isAct = state.category === r.cat ? "active-orb" : "";
-            const durSec = (6.5 + (idx % 4) * 0.9).toFixed(1);
-            return `<div class="bubble-orb ${isAct}" data-intel-cat="${escapeHtml(r.cat)}" title="${escapeHtml(r.cat)}: ${r.score}/100 (${r.verdict}) · ${r.totalCh} ch · ${r.hot30} hot · ${r.monPct}% monetized" style="left:${xPct.toFixed(1)}%;top:${yPct.toFixed(1)}%;width:${size}px;height:${size}px;background:${bg};box-shadow:${glow};animation-duration:${durSec}s;animation-delay:-${(idx * 0.6).toFixed(2)}s;"><span class="bubble-orb-name">${escapeHtml(shortName)}</span><span class="bubble-orb-sub">${r.score} · ${r.totalCh}ch</span></div>`;
+            return `<div class="bubble-orb ${isAct}" data-intel-cat="${escapeHtml(r.cat)}" role="button" tabindex="0" aria-label="${escapeHtml(r.cat)}" title="${escapeHtml(r.cat)}: ${r.score}/100 (${r.verdict}) · ${r.totalCh} ch · ${r.hot30} hot · ${r.monPct}% monetized" style="left:${x.toFixed(2)}px;top:${y.toFixed(2)}px;width:${size}px;height:${size}px;background:${bg};box-shadow:${glow};"><span class="bubble-orb-name">${escapeHtml(shortName)}</span><span class="bubble-orb-sub">${r.score} · ${r.totalCh}ch</span></div>`;
           })
           .join("");
-        stage.innerHTML = `<div class="bubble-canvas" style="width:${stageW}px;"><div class="bubble-axis-y">↑ HIGH DEMAND (VIRAL)</div>${orbs}<div class="bubble-axis-x"><span>🟢 OPEN / ENTER NOW</span><span>🔴 CROWDED / MATURE</span></div></div>`;
+        stage.innerHTML = `<div class="bubble-canvas" style="width:${stageW}px;height:${stageH}px;"><div class="bubble-axis-y">↑ HIGH DEMAND (VIRAL)</div>${orbs}<div class="bubble-axis-x"><span>🟢 OPEN / ENTER NOW</span><span>🔴 CROWDED / MATURE</span></div></div>`;
 
+        if (window._orbDriftRaf) {
+          cancelAnimationFrame(window._orbDriftRaf);
+          window._orbDriftRaf = null;
+        }
+        // Handle actual pointer movement only; no running animation or drag timer.
         const canvas = stage.querySelector(".bubble-canvas");
-        let activeDragOrb = null;
-        let dragMoved = false;
-        let startX = 0;
-        let startY = 0;
-        let origLeftPct = 0;
-        let origTopPct = 0;
-
-        stage.querySelectorAll("[data-intel-cat]").forEach((orb) => {
-          orb.addEventListener("pointerdown", (e) => {
-            activeDragOrb = orb;
-            dragMoved = false;
-            startX = e.clientX;
-            startY = e.clientY;
-            origLeftPct = parseFloat(orb.style.left);
-            origTopPct = parseFloat(orb.style.top);
-            orb.classList.add("dragging");
+        const nodeByCat = new Map(nodes.map(n => [n.r.cat, n]));
+        stage.querySelectorAll("[data-intel-cat]").forEach(orb => {
+          const n = nodeByCat.get(orb.dataset.intelCat);
+          if (!n || !canvas) return;
+          let drag = null, suppressClick = false;
+          const open = () => focusNicheFromIntel(orb.dataset.intelCat);
+          const isClear = (x, y) => nodes.every(p => p === n ||
+            (p.x - x) ** 2 + (p.y - y) ** 2 >= (p.rad + n.rad + gap) ** 2);
+          orb.addEventListener("pointerdown", e => {
+            if (!e.isPrimary || e.button !== 0) return;
+            suppressClick = false;
+            const rect = canvas.getBoundingClientRect();
+            drag = { id: e.pointerId, sx: e.clientX, sy: e.clientY,
+              x: n.x, y: n.y, scaleX: rect.width / stageW || 1,
+              scaleY: rect.height / stageH || 1, moved: false };
             orb.setPointerCapture(e.pointerId);
           });
-          orb.addEventListener("pointermove", (e) => {
-            if (activeDragOrb !== orb || !canvas) return;
-            const dx = e.clientX - startX;
-            const dy = e.clientY - startY;
-            if (Math.hypot(dx, dy) > 5) dragMoved = true;
-            const rect = canvas.getBoundingClientRect();
-            const newL = Math.max(6, Math.min(94, origLeftPct + (dx / rect.width) * 100));
-            const newT = Math.max(14, Math.min(86, origTopPct + (dy / rect.height) * 100));
-            orb.style.left = `${newL.toFixed(2)}%`;
-            orb.style.top = `${newT.toFixed(2)}%`;
+          orb.addEventListener("pointermove", e => {
+            if (!drag || drag.id !== e.pointerId) return;
+            const dx = e.clientX - drag.sx, dy = e.clientY - drag.sy;
+            if (!drag.moved && Math.hypot(dx, dy) < 5) return;
+            drag.moved = true;
+            suppressClick = true;
+            orb.classList.add("dragging");
+            const x = Math.max(n.rad + inset, Math.min(stageW - n.rad - inset, drag.x + dx / drag.scaleX));
+            const y = Math.max(n.rad + axisPad, Math.min(stageH - n.rad - axisPad, drag.y + dy / drag.scaleY));
+            // Try the requested point, then slide along either free axis. If
+            // blocked by another orb, keep the last non-overlapping position.
+            const choices = [[x, y], [x, n.y], [n.x, y]]
+              .filter(([a, b]) => isClear(a, b))
+              .sort((a, b) => (a[0] - x) ** 2 + (a[1] - y) ** 2 -
+                ((b[0] - x) ** 2 + (b[1] - y) ** 2));
+            if (choices.length) {
+              [n.x, n.y] = choices[0];
+              orb.style.left = `${n.x.toFixed(2)}px`;
+              orb.style.top = `${n.y.toFixed(2)}px`;
+            }
           });
-          orb.addEventListener("pointerup", (e) => {
-            if (activeDragOrb !== orb) return;
+          const endDrag = e => {
+            if (!drag || drag.id !== e.pointerId) return;
+            drag = null;
             orb.classList.remove("dragging");
-            orb.releasePointerCapture(e.pointerId);
-            const wasDrag = dragMoved;
-            activeDragOrb = null;
-            if (!wasDrag) {
-              focusNicheFromIntel(orb.dataset.intelCat);
+            if (orb.hasPointerCapture(e.pointerId)) orb.releasePointerCapture(e.pointerId);
+          };
+          orb.addEventListener("pointerup", endDrag);
+          orb.addEventListener("pointercancel", endDrag);
+          orb.addEventListener("lostpointercapture", endDrag);
+          orb.addEventListener("click", e => {
+            if (suppressClick && e.detail !== 0) { suppressClick = false; return; }
+            suppressClick = false;
+            open();
+          });
+          orb.addEventListener("keydown", e => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              open();
             }
           });
         });
-
-        // Smooth GPU sub-pixel ambient floating drift (zero layout jitter, pauses on hover/drag)
-        if (window._orbDriftRaf) cancelAnimationFrame(window._orbDriftRaf);
-        if (canvas) {
-          const rect0 = canvas.getBoundingClientRect();
-          const cW = Math.max(600, rect0.width || 1000);
-          const cH = Math.max(240, rect0.height || 300);
-          const orbNodes = Array.from(canvas.querySelectorAll(".bubble-orb"));
-          const driftMeta = orbNodes.map((el, i) => {
-            el.style.animation = "none";
-            el.style.transition = "box-shadow 0.2s ease, border-color 0.2s ease";
-            el.style.willChange = "transform";
-            const baseX = ((parseFloat(el.style.left) || 50) / 100) * cW;
-            const baseY = ((parseFloat(el.style.top) || 50) / 100) * cH;
-            return {
-              el,
-              baseX,
-              baseY,
-              dx: 0,
-              dy: 0,
-              vx: ((i % 2 === 0 ? 1 : -1) * (0.024 + (i % 5) * 0.008)),
-              vy: (((i % 3 === 0) ? 1 : -1) * (0.018 + (i % 4) * 0.006)),
-              hovered: false,
-            };
-          });
-          driftMeta.forEach((m) => {
-            m.el.addEventListener("mouseenter", () => { m.hovered = true; });
-            m.el.addEventListener("mouseleave", () => { m.hovered = false; });
-          });
-          function stepOrbDrift() {
-            if (!document.body.contains(canvas)) return;
-            const minX = cW * 0.06, maxX = cW * 0.94;
-            const minY = cH * 0.15, maxY = cH * 0.85;
-            for (const m of driftMeta) {
-              if (m.hovered || activeDragOrb === m.el) continue;
-              m.dx += m.vx;
-              m.dy += m.vy;
-              const curX = m.baseX + m.dx;
-              const curY = m.baseY + m.dy;
-              if (curX <= minX || curX >= maxX) m.vx = -m.vx;
-              if (curY <= minY || curY >= maxY) m.vy = -m.vy;
-              m.el.style.transform = `translate3d(calc(-50% + ${m.dx.toFixed(2)}px), calc(-50% + ${m.dy.toFixed(2)}px), 0)`;
-            }
-            window._orbDriftRaf = requestAnimationFrame(stepOrbDrift);
-          }
-          window._orbDriftRaf = requestAnimationFrame(stepOrbDrift);
-        }
-
       }
 
       const banner = document.getElementById("nicheFocusBanner");
@@ -4111,36 +4061,72 @@
           </article>`).join('')+'</div>'+(d.pivot_breakouts?.length?'':'<p>No channel pivots in this scan.</p>');
       }else if(mode==='predicted'){
         const scan=w.formats||{}, batch=scan.rows||[], refs=scan.references||[];
+        const legacyRe=/\b(body\s*cam|body-worn\s+camera|dash\s*cam|police\s+stop|traffic\s+stop|arrest\s+footage|officer\s+camera|law\s+enforcement\s+footage)\b/i;
+        const isLegacy=r=>['Bodycam','AI Drama'].includes(r.field)||r.status==='EXCLUDED LEGACY'||legacyRe.test([r.title,r.channel,r.topic,r.format_name,r.visual_style,r.storytelling_mechanic,r.mechanic,r.opening,r.middle].join(' '));
         const ok=batch.filter(x=>x.model);
-        const stamp=(r,k,text)=>`<a style="color:#83ceff" target="_blank" rel="noopener" href="https://youtu.be/${encodeURIComponent(r.id)}?t=${Number(k)}">${Math.floor(k/60)}:${String(k%60).padStart(2,'0')} · ${e(text)}</a>`;
-        const labels=r=>[r.layout,r.host+' host',r.visual,r.audio,r.device].join(' · ');
-        const evidence=r=>`<p>${stamp(r,r.startSec,r.opening)}</p><p>${stamp(r,r.midSec,r.middle)}</p><p>Audio · ${e(r.sound)}</p><p>${e(r.model)} · ${e(r.published)}</p>`;
-        const sets=new Map();
-        for(const r of ok.filter(x=>!x.old)){
-          const key=[r.field,r.layout,r.host,r.visual,r.audio,r.device].map(keyOf).join('|');
-          if(!sets.has(key))sets.set(key,[]);
-          sets.get(key).push(r);
+        const viewsOf=x=>Number(String(x.views??lookup.get(x.id)?.view_count??0).replace(/,/g,''))||0;
+        const vpdOf=x=>{
+          if(x.views_per_day!=null&&Number(x.views_per_day)>0)return Math.round(Number(x.views_per_day));
+          const lv=lookup.get(x.id);
+          if(lv?.views_per_day!=null&&Number(lv.views_per_day)>0)return Math.round(Number(lv.views_per_day));
+          const pub=Date.parse(x.published||'');
+          const days=isNaN(pub)?1:Math.max(1,Math.floor((Date.now()-pub)/86400000));
+          return Math.round(viewsOf(x)/days);
+        };
+        const stamp=(r,k,text)=>`<a style="color:#83ceff" target="_blank" rel="noopener" href="https://youtu.be/${encodeURIComponent(r.id)}?t=${Number(k||0)}">${Math.floor((k||0)/60)}:${String((k||0)%60).padStart(2,'0')} · ${e(text)}</a>`;
+        const evidence=r=>[
+          r.topic?`<p><b>Topic:</b> ${e(r.topic)}</p>`:'',
+          r.visual_style?`<p><b>Visual style:</b> ${e(r.visual_style)}</p>`:'',
+          (r.storytelling_mechanic||r.mechanic)?`<p><b>Mechanic:</b> ${e(r.storytelling_mechanic||r.mechanic)}</p>`:'',
+          r.opening?`<p>${stamp(r,r.startSec,r.opening)}</p>`:'',
+          r.middle?`<p>${stamp(r,r.midSec,r.middle)}</p>`:'',
+          r.sound?`<p><b>Audio:</b> ${e(r.sound)}</p>`:'',
+          `<p style="opacity:0.75">${e(r.model)} · ${e(r.published)}${r.field?' · '+e(r.field):''}</p>`
+        ].join('');
+        const formatKeyOf=r=>r.format_key||keyOf([r.field,r.format_name||'',r.visual_style||'',r.storytelling_mechanic||r.mechanic||''].join(' '));
+        const activeFresh=ok.filter(x=>!x.old&&!isLegacy(x));
+        const isPromising=r=>r.status==='EMERGING CANDIDATE'||r.status==='EARLY LEAD';
+        const byFormat=new Map();
+        for(const r of activeFresh.filter(isPromising)){
+          const fk=formatKeyOf(r);
+          if(!byFormat.has(fk))byFormat.set(fk,[]);
+          byFormat.get(fk).push(r);
         }
-        const groups=[...sets.values()];
-        const cards=groups.map(group=>{
-          const samples=uniqueBy(group,x=>x.id);
-          const viewsOf=x=>Number(String(x.views??lookup.get(x.id)?.view_count??0).replace(/,/g,''))||0;
-          const r=[...samples].sort((a,b)=>viewsOf(b)-viewsOf(a))[0];
-          const channels=new Set(samples.map(x=>x.cid).filter(Boolean)).size;
-          const ref=['Previously observed','Earlier visual match'].includes(r.status)?refs.find(y=>y.id===r.reference&&y.field===r.field):null;
-          return `<article class="nc formatView"><small>${e(r.field)} · ${e(r.status)}</small>
-            <h3 style="text-transform:capitalize">${e(r.layout)} · ${e(r.visual)} · ${e(r.device)}</h3><p>${e(r.mechanic)}</p>
+        const pickBest=list=>[...uniqueBy(list,x=>x.id)].sort((a,b)=>(b.status==='EMERGING CANDIDATE'?1:0)-(a.status==='EMERGING CANDIDATE'?1:0)||vpdOf(b)-vpdOf(a)||viewsOf(b)-viewsOf(a))[0];
+        const statusColor=s=>s==='EMERGING CANDIDATE'?'#4ade80':s==='EARLY LEAD'?'#facc15':s==='PREVIOUSLY OBSERVED'?'#94a3b8':'#fb923c';
+        const renderFormatCard=(r,countInGroup)=>{
+          const ref=r.reference?refs.find(y=>y.id===r.reference):null;
+          const vpd=vpdOf(r);
+          const chCount=Math.max(1,(Number(r.peers)||0)+1,countInGroup||1);
+          const whatIsNew=r.novelty_note||(r.diff_tokens?.length?'Distinct cues: '+r.diff_tokens.join(', '):r.reason||'Concrete visual and mechanic difference observed vs archive.');
+          return `<article class="nc formatView">
+            <small style="display:flex;justify-content:space-between;gap:8px;align-items:center;"><span>${e(r.field)}</span><span style="color:${statusColor(r.status)};font-weight:800;">${e(r.status||'UNVERIFIED')}</span></small>
+            <h3>${e(r.format_name||r.visual_style||([r.layout,r.visual,r.device].filter(Boolean).join(' · ')))}</h3>
+            <p><b>What is new:</b> ${e(whatIsNew)}</p>
+            <p style="font-size:0.78rem;opacity:0.9;"><b>${num(vpd)} views/day</b> · ${e(r.channel||'Unknown')} · ${e(r.published||'')}${r.status==='EMERGING CANDIDATE'?' · '+chCount+' channels':''}</p>
             ${videos([r])}
-            ${channels>1?'<p>'+channels+' channels in this scan with the same observed format.</p>':''}
-            ${fold('Video evidence',e(labels(r))+evidence(r))}
-            ${ref?'<p>Earlier comparable format: '+e(ref.published)+'</p>':''}
-            <div class="na">${['Previously observed','Earlier visual match'].includes(r.status)?'Already seen in the sample. Look for a different execution.':r.peers?'Compare more old uploads before calling this new.':'Wait for another channel to repeat this format.'}</div></article>`;
-        });
-        grid.innerHTML=head('Format discovery', (scan.date||'Pending')+' · '+ok.length+' of '+batch.length+' videos analyzed · '+ok.filter(x=>x.old).length+' older samples · Gemini visual and audio observations')+
-          '<p class="nf">A repeated pattern is a lead. No claim of first use on YouTube. Shortlisted videos are 1–14 days old. Archive samples are at least 90 days old.</p>'+
-          group(cards.filter((_,i)=>new Set(groups[i].map(x=>x.cid).filter(Boolean)).size>1 || groups[i].some(x=>x.peers>0)))+fold('Other observations · not verified',group(cards.filter((_,i)=>!(new Set(groups[i].map(x=>x.cid).filter(Boolean)).size>1 || groups[i].some(x=>x.peers>0)))))+fold('How comparisons work','Visual matches allow different audio. Exact matches require the same layout, presenter role, visual style, audio and storytelling device. Archive comparisons span topics. A different earlier example is not proof of novelty. Sampled frames can miss quick cuts. A visible host does not prove a human or an avatar.')+
-          fold('Earlier examples',videos(ok.filter(x=>x.old)))+
-          (batch.length>ok.length?fold('Unavailable video evidence · '+(batch.length-ok.length),videos(batch.filter(x=>!x.model))):'')+
+            ${fold('Visual & mechanic evidence',evidence(r))}
+            ${ref?`<p style="font-size:0.76rem;opacity:0.85;">Archive comparison (${e(ref.published)}): <a style="color:#83ceff" target="_blank" rel="noopener" href="https://youtu.be/${encodeURIComponent(ref.id)}">${e(ref.title||ref.id)}</a></p>`:''}
+            <div class="na">${e(r.reason||(r.status==='EMERGING CANDIDATE'?'Repeated across independent channels and differs from matched 90+d archive.':r.status==='EARLY LEAD'?'Single strong example with archive difference. Watch for a 2nd independent channel.':'Needs more archive comparison evidence.'))}</div>
+          </article>`;
+        };
+        const promisingBest=[...byFormat.values()].map(list=>({r:pickBest(list),n:new Set(list.map(x=>x.cid).filter(Boolean)).size}));
+        const emergingCards=promisingBest.filter(x=>x.r.status==='EMERGING CANDIDATE').map(x=>renderFormatCard(x.r,x.n));
+        const earlyCards=promisingBest.filter(x=>x.r.status==='EARLY LEAD').map(x=>renderFormatCard(x.r,x.n));
+        const unverifiedRows=uniqueBy(activeFresh.filter(x=>!isPromising(x)&&x.status!=='PREVIOUSLY OBSERVED'),x=>x.id);
+        const oldOrExcluded=uniqueBy(ok.filter(x=>!x.old&&(isLegacy(x)||x.status==='PREVIOUSLY OBSERVED')),x=>x.id);
+        const archiveSamples=uniqueBy(ok.filter(x=>x.old),x=>x.id);
+        const unavailableRows=uniqueBy(batch.filter(x=>!x.model),x=>x.id);
+        const budgetNote=(scan.attempts_limit?` · ${Number(scan.attempts_used||0)}/${Number(scan.attempts_limit)} Gemini attempts`:'')+(scan.queue_remaining?` · ${Number(scan.queue_remaining)} queued`:'')+(scan.stopped_reason?` · stopped: ${e(scan.stopped_reason)}`:'');
+        grid.innerHTML=head('Emerging formats', (scan.date||'Pending')+' · '+ok.length+' of '+batch.length+' videos analyzed · '+archiveSamples.length+' archive samples'+budgetNote)+
+          '<p class="nf">One best video per concrete format. Generic tags alone (single, footage, story) never prove a new format. Never claims first use on YouTube. Legacy formats (including Bodycam) are excluded from candidates.</p>'+
+          (emergingCards.length?'<h3 style="margin:12px 0 8px;">Emerging candidates (2+ independent channels)</h3>'+group(emergingCards):'<p style="opacity:0.8;margin:8px 0;">No verified emerging candidates in this scan yet.</p>')+
+          (earlyCards.length?'<h3 style="margin:16px 0 8px;">Early leads (1 strong channel · separate signal)</h3>'+group(earlyCards):'')+
+          (unverifiedRows.length?fold('Unverified / missing archive evidence · '+unverifiedRows.length,group(unverifiedRows.map(r=>renderFormatCard(r,1)))):'')+
+          (oldOrExcluded.length?fold('Previously observed & excluded legacy · '+oldOrExcluded.length,group(oldOrExcluded.map(r=>renderFormatCard(r,1)))):'')+
+          (archiveSamples.length?fold('Archive comparison samples (90+ days) · '+archiveSamples.length,videos(archiveSamples)):'')+
+          (unavailableRows.length?fold('Unavailable video evidence · '+unavailableRows.length,videos(unavailableRows)):'')+
+          fold('How verification works','EMERGING CANDIDATE requires 2+ independent channels sharing concrete visual style and storytelling mechanic AND a topic/format-matched 90+ day archive comparison showing a concrete difference. EARLY LEAD is 1 strong breakout example with an archive difference. UNVERIFIED lacks enough archive proof or concrete visual/mechanic evidence. PREVIOUSLY OBSERVED matches an older comparable video. Bodycam and AI Drama are excluded.')+
           '<button type="button" class="pill-btn" onclick="setPivotSubView(&quot;verified&quot;)">Review growing topics</button>';
       }else if(mode==='ideas'){
         const evidence=(v)=>v?v.count+' channels · '+(v.median??'—')+' median views/day':'Check incomplete';
