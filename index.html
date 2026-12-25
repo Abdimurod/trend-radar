@@ -1698,6 +1698,11 @@
           <button class="pill-btn" data-vsort="views_per_day" type="button">🚀 Views / Day</button>
           <button class="pill-btn" data-vsort="view_count" type="button">👁️ Total Views</button>
           <button class="pill-btn" data-vsort="newest" type="button">🆕 Newest</button>
+          <button class="pill-btn" data-vsort="fresh" type="button">⚡ Fresh (≤7d)</button>
+          <button class="pill-btn" data-vsort="recent" type="button">📅 Recent (≤30d)</button>
+          <button class="pill-btn" data-vsort="historical" type="button">🕰️ Historical</button>
+          <button class="pill-btn" id="btnVideoBalanced" type="button" title="Deduplicate repeated channel/format & interleave categories">⚖️ Balanced</button>
+          <button class="pill-btn" id="btnVideoFullDb" type="button" title="Reset balancing and browse full database">📚 Full DB</button>
         </div>
         <select id="sortSelect" aria-label="Sort videos" style="display:none;">
           <option value="multiplier">Sort: Multiplier</option>
@@ -1705,6 +1710,9 @@
           <option value="views_per_day">Sort: Views / Day</option>
           <option value="view_count">Sort: Total Views</option>
           <option value="newest">Sort: Newest</option>
+          <option value="fresh">Sort: Fresh (≤7d)</option>
+          <option value="recent">Sort: Recent (≤30d)</option>
+          <option value="historical">Sort: Historical</option>
         </select>
       </div>
 
@@ -1839,6 +1847,11 @@
         <button class="pill-btn" id="btnChMultiOutlier" type="button">🎯 3+ Outliers</button>
         <button class="pill-btn" id="btnChNewest" type="button">🆕 Newest</button>
         <button class="pill-btn" id="btnChLatestAdded" type="button">🤖 Latest Added</button>
+        <button class="pill-btn" data-chsort="fresh" type="button">⚡ Fresh (≤7d)</button>
+        <button class="pill-btn" data-chsort="recent" type="button">📅 Recent (≤30d)</button>
+        <button class="pill-btn" data-chsort="historical" type="button">🕰️ Historical</button>
+        <button class="pill-btn" id="btnChBalanced" type="button" title="Interleave categories so no single niche dominates">⚖️ Balanced</button>
+        <button class="pill-btn" id="btnChFullDb" type="button" title="Disable balancing and show full channel database">📚 Full DB</button>
         <button class="pill-btn" id="btnChSavedOnly" type="button" style="color:#fbbf24;border-color:rgba(251,191,36,0.4);">⭐ Saved (<span id="savedChCount">0</span>)</button>
       </div>
       <details id="chCatDrawer" style="margin-top:4px;">
@@ -1955,6 +1968,7 @@
       preset: "all",
       monetizedOnly: false,
       sort: "multiplier",
+      balanced: false,
       search: "",
       visibleCount: 60,
       lastFilterKey: "",
@@ -2051,9 +2065,58 @@
       multiOutlierOnly: false,
       newestFirst: false,
       latestAdded: false,
+      sortMode: "default",
+      balanced: false,
+      visibleCount: 60,
+      lastFilterKey: "",
       savedOnly: false,
       groupBy: "cards",
     };
+
+    function balanceAcrossCategories(items, getCat, getDedupKey) {
+      const buckets = new Map();
+      const seenKeys = new Set();
+      const deferred = [];
+      for (const item of items) {
+        const dk = getDedupKey ? getDedupKey(item) : "";
+        if (dk && seenKeys.has(dk)) {
+          deferred.push(item);
+          continue;
+        }
+        if (dk) seenKeys.add(dk);
+        const cat = getCat(item) || "Other";
+        if (!buckets.has(cat)) buckets.set(cat, []);
+        buckets.get(cat).push(item);
+      }
+      const out = [];
+      const keys = Array.from(buckets.keys());
+      let added = true;
+      let idx = 0;
+      while (added) {
+        added = false;
+        for (const k of keys) {
+          const arr = buckets.get(k);
+          if (idx < arr.length) {
+            out.push(arr[idx]);
+            added = true;
+          }
+        }
+        idx += 1;
+      }
+      return out.concat(deferred);
+    }
+
+    function videoFormatKey(v) {
+      const titleNorm = String(v.title || "")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, " ")
+        .trim()
+        .split(/\s+/)
+        .filter((w) => w.length >= 4)
+        .slice(0, 3)
+        .join(" ");
+      return `${v.category || "Other"}|${v.channel_id || ""}|${titleNorm}`;
+    }
 
     function buildSparklineSvg(vids) {
       if (!vids || vids.length < 2) {
@@ -2332,6 +2395,27 @@
         const allCh = state.data?.channels || [];
         const chIndexMap = new Map(allCh.map((ch, idx) => [ch.channel_id, idx]));
         const sortedCards = [...filtered].sort((a, b) => {
+          const aVids = vidsByCh.get(a.channel_id) || [];
+          const bVids = vidsByCh.get(b.channel_id) || [];
+          const aMinAge = aVids.length ? Math.min(...aVids.map((v) => v.age_days ?? 99999)) : (a.channel_age_days ?? 99999);
+          const bMinAge = bVids.length ? Math.min(...bVids.map((v) => v.age_days ?? 99999)) : (b.channel_age_days ?? 99999);
+          const ma = Math.max(0, ...aVids.map((v) => v.multiplier || 0));
+          const mb = Math.max(0, ...bVids.map((v) => v.multiplier || 0));
+          if (chState.sortMode === "fresh") {
+            const af = aMinAge <= 7 ? 0 : (aMinAge <= 30 ? 1 : 2);
+            const bf = bMinAge <= 7 ? 0 : (bMinAge <= 30 ? 1 : 2);
+            return af - bf || aMinAge - bMinAge || mb - ma;
+          }
+          if (chState.sortMode === "recent") {
+            const ar = aMinAge <= 30 ? 0 : 1;
+            const br = bMinAge <= 30 ? 0 : 1;
+            return ar - br || aMinAge - bMinAge || mb - ma;
+          }
+          if (chState.sortMode === "historical") {
+            const ah = aMinAge > 30 ? 0 : 1;
+            const bh = bMinAge > 30 ? 0 : 1;
+            return ah - bh || bMinAge - aMinAge || mb - ma;
+          }
           if (chState.latestAdded) {
             return (chIndexMap.get(b.channel_id) ?? -1) - (chIndexMap.get(a.channel_id) ?? -1);
           }
@@ -2341,11 +2425,31 @@
           const ca = (a.median_views || 0) >= 5000 ? 1 : 0;
           const cb = (b.median_views || 0) >= 5000 ? 1 : 0;
           if (cb !== ca) return cb - ca;
-          const ma = Math.max(0, ...(vidsByCh.get(a.channel_id) || []).map((v) => v.multiplier || 0));
-          const mb = Math.max(0, ...(vidsByCh.get(b.channel_id) || []).map((v) => v.multiplier || 0));
           return mb - ma;
         });
-        container.innerHTML = `<div class="ch-card-grid">${sortedCards.slice(0, 60).map((c) => renderChannelShowcaseCard(c, vidsByCh.get(c.channel_id) || [])).join("")}</div>`;
+        const displayCards = chState.balanced
+          ? balanceAcrossCategories(sortedCards, (c) => c.category || "Other", (c) => c.channel_id)
+          : sortedCards;
+        const chFilterKey = `${chState.category}|${chState.language}|${chState.monetizedOnly}|${chState.consistentOnly}|${chState.longOnly}|${chState.multiOutlierOnly}|${chState.newestFirst}|${chState.latestAdded}|${chState.sortMode}|${chState.balanced}|${chState.savedOnly}|${q}`;
+        if (chFilterKey !== chState.lastFilterKey) {
+          chState.visibleCount = 60;
+          chState.lastFilterKey = chFilterKey;
+        }
+        const shownCards = displayCards.slice(0, chState.visibleCount);
+        const remainingCh = displayCards.length - shownCards.length;
+        const chMetaHtml = `<div class="results-meta" style="margin-bottom:10px;">Showing <strong>${shownCards.length}</strong> of <strong>${displayCards.length}</strong> channels (${channels.length} total DB)${chState.sortMode !== "default" ? " · sort: " + escapeHtml(chState.sortMode) : ""}${chState.balanced ? " · balanced categories" : ""}</div>`;
+        const chPagerHtml = remainingCh > 0
+          ? `<div style="display:flex;gap:10px;justify-content:center;margin:20px 0 10px;flex-wrap:wrap;"><button class="pill-btn active" id="chLoadMoreBtn" type="button" style="padding:10px 22px;font-size:0.9rem;">Load More (+${Math.min(60, remainingCh)} of ${remainingCh} remaining)</button><button class="pill-btn" id="chShowAllBtn" type="button" style="padding:10px 18px;font-size:0.86rem;">Show All (${displayCards.length})</button></div>`
+          : "";
+        container.innerHTML = `${chMetaHtml}<div class="ch-card-grid">${shownCards.map((c) => renderChannelShowcaseCard(c, vidsByCh.get(c.channel_id) || [])).join("")}</div>${chPagerHtml}`;
+        document.getElementById("chLoadMoreBtn")?.addEventListener("click", () => {
+          chState.visibleCount += 60;
+          renderBaselines(state.data.channels || []);
+        });
+        document.getElementById("chShowAllBtn")?.addEventListener("click", () => {
+          chState.visibleCount = displayCards.length;
+          renderBaselines(state.data.channels || []);
+        });
         container.querySelectorAll("[data-open-ch-vids]").forEach((btn) => {
           btn.addEventListener("click", () => {
             state.search = btn.dataset.openChVids;
@@ -2470,9 +2574,45 @@
       chState.latestAdded = !chState.latestAdded;
       if (chState.latestAdded) {
         chState.newestFirst = false;
+        chState.sortMode = "default";
         document.getElementById("btnChNewest")?.classList.remove("active");
+        document.querySelectorAll("[data-chsort]").forEach((b) => b.classList.remove("active"));
       }
       e.currentTarget.classList.toggle("active", chState.latestAdded);
+      if (state.data) renderBaselines(state.data.channels || []);
+    });
+    document.querySelectorAll("[data-chsort]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const mode = btn.getAttribute("data-chsort") || "default";
+        chState.sortMode = chState.sortMode === mode ? "default" : mode;
+        if (chState.sortMode !== "default") {
+          chState.newestFirst = false;
+          chState.latestAdded = false;
+          document.getElementById("btnChNewest")?.classList.remove("active");
+          document.getElementById("btnChLatestAdded")?.classList.remove("active");
+        }
+        document.querySelectorAll("[data-chsort]").forEach((b) => b.classList.toggle("active", b.getAttribute("data-chsort") === chState.sortMode));
+        if (state.data) renderBaselines(state.data.channels || []);
+      });
+    });
+    document.getElementById("btnChBalanced")?.addEventListener("click", (e) => {
+      chState.balanced = !chState.balanced;
+      e.currentTarget.classList.toggle("active", chState.balanced);
+      if (state.data) renderBaselines(state.data.channels || []);
+    });
+    document.getElementById("btnChFullDb")?.addEventListener("click", () => {
+      chState.balanced = false;
+      chState.sortMode = "default";
+      chState.category = "All";
+      chState.language = "All";
+      chState.search = "";
+      chState.visibleCount = 60;
+      const csi = document.getElementById("chSearchInput");
+      if (csi) csi.value = "";
+      document.getElementById("btnChBalanced")?.classList.remove("active");
+      document.querySelectorAll("[data-chsort]").forEach((b) => b.classList.remove("active"));
+      setActive("#chCategoryPills", "chcat", "All");
+      setActive("#chLanguagePills", "chlang", "All");
       if (state.data) renderBaselines(state.data.channels || []);
     });
     document.querySelectorAll("#chGroupPills button").forEach((b) => {
@@ -2555,10 +2695,29 @@
         if (state.sort === "views_per_day") return (b.views_per_day || 0) - (a.views_per_day || 0);
         if (state.sort === "view_count") return b.view_count - a.view_count;
         if (state.sort === "newest") return (a.age_days ?? 99999) - (b.age_days ?? 99999);
+        if (state.sort === "fresh") {
+          const af = (a.age_days ?? 99999) <= 7 ? 0 : ((a.age_days ?? 99999) <= 30 ? 1 : 2);
+          const bf = (b.age_days ?? 99999) <= 7 ? 0 : ((b.age_days ?? 99999) <= 30 ? 1 : 2);
+          return af - bf || (b.views_per_day || 0) - (a.views_per_day || 0) || (b.multiplier || 0) - (a.multiplier || 0);
+        }
+        if (state.sort === "recent") {
+          const ar = (a.age_days ?? 99999) <= 30 ? 0 : 1;
+          const br = (b.age_days ?? 99999) <= 30 ? 0 : 1;
+          return ar - br || (a.age_days ?? 99999) - (b.age_days ?? 99999) || (b.multiplier || 0) - (a.multiplier || 0);
+        }
+        if (state.sort === "historical") {
+          const ah = (a.age_days ?? 0) > 30 ? 0 : 1;
+          const bh = (b.age_days ?? 0) > 30 ? 0 : 1;
+          return ah - bh || (b.age_days ?? 0) - (a.age_days ?? 0) || (b.multiplier || 0) - (a.multiplier || 0);
+        }
         return b.multiplier - a.multiplier || b.view_count - a.view_count;
       });
 
-      const filterKey = `${state.category}|${state.language}|${state.window}|${state.tier}|${state.preset}|${state.monetizedOnly}|${state.sort}|${q}`;
+      if (state.balanced) {
+        list = balanceAcrossCategories(list, (v) => v.category || "Other", videoFormatKey);
+      }
+
+      const filterKey = `${state.category}|${state.language}|${state.window}|${state.tier}|${state.preset}|${state.monetizedOnly}|${state.sort}|${state.balanced}|${q}`;
       if (filterKey !== state.lastFilterKey) {
         state.visibleCount = 60;
         state.lastFilterKey = filterKey;
@@ -4833,6 +4992,32 @@
         document.querySelectorAll("#videoSortPills [data-vsort]").forEach((b) => b.classList.toggle("active", b === btn));
         renderVideos();
       });
+    });
+    document.getElementById("btnVideoBalanced")?.addEventListener("click", (e) => {
+      state.balanced = !state.balanced;
+      e.currentTarget.classList.toggle("active", state.balanced);
+      renderVideos();
+    });
+    document.getElementById("btnVideoFullDb")?.addEventListener("click", () => {
+      state.balanced = false;
+      state.category = "All";
+      state.language = "All";
+      state.window = "all";
+      state.tier = "all";
+      state.preset = "all";
+      state.monetizedOnly = false;
+      state.search = "";
+      state.visibleCount = 60;
+      const si = document.getElementById("searchInput");
+      if (si) si.value = "";
+      document.getElementById("btnVideoBalanced")?.classList.remove("active");
+      document.getElementById("btnMonetizedOnly")?.classList.remove("active");
+      setActive("#categoryPills", "cat", "All");
+      setActive("#languagePills", "lang", "All");
+      setActive("#windowPills", "window", "all");
+      setActive("#tierPills", "tier", "all");
+      setActive("#nichePresetPills", "preset", "all");
+      renderVideos();
     });
 
     document.querySelectorAll("#nicheLangPills [data-nlang]").forEach((btn) => {
