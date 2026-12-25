@@ -9400,5 +9400,35 @@
     "language": "Spanish",
     "country": "ES",
     "enabled": true
+  },
+  {
+    "name": "Drama999",
+    "handle": "@drama999-es",
+    "channel_id": "UCi7-7apUzedNA9t9mb6UuYQ",
+    "url": "https://www.youtube.com/@drama999-es/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "English",
+    "country": "ES",
+    "enabled": true
+  },
+  {
+    "name": "Top 5 Unknowns Magyarul",
+    "handle": "@top5unknowns_hu",
+    "channel_id": "UCaTBVBeE2Fuvu_VALNoNArA",
+    "url": "https://www.youtube.com/@top5unknowns_hu/videos",
+    "category": "True Crime",
+    "language": "English",
+    "country": "HU",
+    "enabled": true
+  },
+  {
+    "name": "Не По Сценарию | Драмы",
+    "handle": "@neposcenariyudrama",
+    "channel_id": "UCV8e66wyw0G_qcXUAPTbE8w",
+    "url": "https://www.youtube.com/@neposcenariyudrama/videos",
+    "category": "AI Drama",
+    "language": "Russian",
+    "country": "KZ",
+    "enabled": true
   }
 ]
