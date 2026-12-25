@@ -9778,5 +9778,108 @@
     "faceless_reason": "Independent gaming lore narration style.",
     "faceless_source": "channel_thumbnail_audit",
     "enabled": true
+  },
+  {
+    "name": "Shayne, No One Cares",
+    "handle": "@shaynenoonecares",
+    "channel_id": "UCP50Hi9Mqx3RRfu3FXQZtfg",
+    "url": "https://www.youtube.com/@shaynenoonecares/videos",
+    "category": "Gaming Lore & 3D Stories",
+    "language": "English",
+    "country": "US",
+    "source_query": "game lore explained",
+    "source_queries": [
+      "game lore explained"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent gaming lore videos",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Dormir et Savoir",
+    "handle": "@dormiretsavoir",
+    "channel_id": "UCrGVMTP0dbGVqA7ZRsJEDdw",
+    "url": "https://www.youtube.com/@dormiretsavoir/videos",
+    "category": "Human History",
+    "language": "French",
+    "country": "FR",
+    "source_query": "la vie au moyen age",
+    "source_queries": [
+      "la vie au moyen age",
+      "vie au moyen age"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI historical narration bedtime stories",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "GUMI 기계탐험가",
+    "handle": "@기계탐험가-1910",
+    "channel_id": "UCYxsUnpAlMnjNTuwKnFKWHw",
+    "url": "https://www.youtube.com/@기계탐험가-1910/videos",
+    "category": "Megaprojects & Engineering",
+    "language": "Korean",
+    "country": "KR",
+    "source_query": "세계에서 가장 큰 배",
+    "source_queries": [
+      "세계에서 가장 큰 배"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Megaprojects and engineering documentary channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "The Last Clue ES",
+    "handle": "@lastcluecaseses",
+    "channel_id": "UCdwtCIE1OwRKBN5acnDvG7A",
+    "url": "https://www.youtube.com/@lastcluecaseses/videos",
+    "category": "True Crime",
+    "language": "Spanish",
+    "country": "BR",
+    "source_query": "crimenes reales resueltos",
+    "source_queries": [
+      "crimenes reales resueltos"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent true crime documentary channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Prueba de Cargo",
+    "handle": "@pruebadecargotv",
+    "channel_id": "UC2wVzZFnttxvG8742o-3bEg",
+    "url": "https://www.youtube.com/@pruebadecargotv/videos",
+    "category": "True Crime",
+    "language": "Spanish",
+    "country": "",
+    "source_query": "crimenes reales resueltos",
+    "source_queries": [
+      "crimenes reales resueltos"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Indie true crime documentary style.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Quien Fue",
+    "handle": "@quienfue312",
+    "channel_id": "UCNRdpzzwMBi721xrObam6SA",
+    "url": "https://www.youtube.com/@quienfue312/videos",
+    "category": "True Crime",
+    "language": "Spanish",
+    "country": "AR",
+    "source_query": "crimen sin resolver misterio",
+    "source_queries": [
+      "crimen sin resolver misterio"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent documentary style true crime",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
   }
 ]
