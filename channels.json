@@ -9430,5 +9430,125 @@
     "language": "Russian",
     "country": "KZ",
     "enabled": true
+  },
+  {
+    "name": "Downcut",
+    "handle": "@downcut-hd",
+    "channel_id": "UCu0FL1s-daidgrIBo2ivZ4w",
+    "url": "https://www.youtube.com/@downcut-hd/videos",
+    "category": "Megaprojects & Engineering",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "The Queen Arena",
+    "handle": "@thequeenarena",
+    "channel_id": "UCUJq0nj4iDft-u_QVWkCn8g",
+    "url": "https://www.youtube.com/@thequeenarena/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "GB",
+    "enabled": true
+  },
+  {
+    "name": "Everline Stories Studio",
+    "handle": "@everlinestories888",
+    "channel_id": "UCbEvlO81KL5NLbv1ggpKZwQ",
+    "url": "https://www.youtube.com/@everlinestories888/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Antonio Bushcraft Survival",
+    "handle": "@antoniobushkraft",
+    "channel_id": "UCvMpvJYWLFIejbOJMMf6bMg",
+    "url": "https://www.youtube.com/@antoniobushkraft/videos",
+    "category": "Disasters & Survival",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "Beyond Survival",
+    "handle": "@beyondsurvival68",
+    "channel_id": "UCuFptQhYGG584OSbY1-gIyQ",
+    "url": "https://www.youtube.com/@beyondsurvival68/videos",
+    "category": "Disasters & Survival",
+    "language": "English",
+    "country": "US",
+    "enabled": true
+  },
+  {
+    "name": "Marvis Nonso ",
+    "handle": "@marvis_nonso",
+    "channel_id": "UC7JAzALkEgyEoTjAe3tHNVA",
+    "url": "https://www.youtube.com/@marvis_nonso/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "SportStoff - simpel und einfach erklärt",
+    "handle": "@sportstoff",
+    "channel_id": "UC37KDB5qUlbstkTN_Z8h2tA",
+    "url": "https://www.youtube.com/@sportstoff/videos",
+    "category": "Health & Longevity",
+    "language": "German",
+    "country": "DE",
+    "enabled": true
+  },
+  {
+    "name": "Wilde Horizonte",
+    "handle": "@wildehorizonte",
+    "channel_id": "UCozpctRUv8tZslPjVH9lHAg",
+    "url": "https://www.youtube.com/@wildehorizonte/videos",
+    "category": "Nature & Wildlife",
+    "language": "Portuguese",
+    "country": "PT",
+    "enabled": true
+  },
+  {
+    "name": "VAYRO | Мир Загадок ",
+    "handle": "@its.vayro.official",
+    "channel_id": "UCKuQinoGq_D1f5gLsxqEezg",
+    "url": "https://www.youtube.com/@its.vayro.official/videos",
+    "category": "Nature & Wildlife",
+    "language": "Russian",
+    "country": "",
+    "enabled": true
+  },
+  {
+    "name": "El Viajero Dormido",
+    "handle": "@elviajerodormido",
+    "channel_id": "UCa2zbeo1Wb4aw3GI6Kq2bZA",
+    "url": "https://www.youtube.com/@elviajerodormido/videos",
+    "category": "Sleep History",
+    "language": "Spanish",
+    "country": "ES",
+    "enabled": true
+  },
+  {
+    "name": "Mundo Silvestre",
+    "handle": "@mundosilvestre-y7m",
+    "channel_id": "UCFLBziH2kaF_36D5_NVNpxQ",
+    "url": "https://www.youtube.com/@mundosilvestre-y7m/videos",
+    "category": "Nature & Wildlife",
+    "language": "Spanish",
+    "country": "ES",
+    "enabled": true
+  },
+  {
+    "name": "Curiosidades Infinitas 360",
+    "handle": "@curiosidadesinfinitas360",
+    "channel_id": "UCuJoKCXEBEC9nTKkEBMVP9Q",
+    "url": "https://www.youtube.com/@curiosidadesinfinitas360/videos",
+    "category": "Sleep History",
+    "language": "Spanish",
+    "country": "ES",
+    "enabled": true
   }
 ]
