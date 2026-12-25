@@ -9676,5 +9676,107 @@
     "faceless_reason": "Independent faceless economic documentary",
     "faceless_source": "channel_thumbnail_audit",
     "enabled": true
+  },
+  {
+    "name": "IFreason",
+    "handle": "@ifreason",
+    "channel_id": "UCoXY-7zy5WUbxsWEGTOUUmA",
+    "url": "https://www.youtube.com/@ifreason/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "English",
+    "country": "",
+    "source_query": "what if you were born as documentary",
+    "source_queries": [
+      "what if you were born as documentary"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI sci fi cartoon series",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Dingus vs Wild",
+    "handle": "@dingusvswild",
+    "channel_id": "UCAzSw2cCifGhv4XvG0-QU8w",
+    "url": "https://www.youtube.com/@dingusvswild/videos",
+    "category": "Nature & Wildlife",
+    "language": "English",
+    "country": "US",
+    "source_query": "wild animals attack wildlife doc",
+    "source_queries": [
+      "wild animals attack wildlife doc"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Authentic nature documentary style content",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Grant on Flights",
+    "handle": "@grantonflights",
+    "channel_id": "UCR619-5l3SNVwoOtEIG7RSQ",
+    "url": "https://www.youtube.com/@grantonflights/videos",
+    "category": "Disasters & Survival",
+    "language": "English",
+    "country": "US",
+    "source_query": "plane crash investigation 3d reconstruction",
+    "source_queries": [
+      "plane crash investigation 3d reconstruction"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "narrated aviation disasters documentary",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Little Dex",
+    "handle": "@littledextales",
+    "channel_id": "UCT_bfbdIP_Oj2FC67YS1FWg",
+    "url": "https://www.youtube.com/@littledextales/videos",
+    "category": "AI Horror",
+    "language": "English",
+    "country": "",
+    "source_query": "japanese urban legend what if story",
+    "source_queries": [
+      "japanese urban legend what if story"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent animated horror stories.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Blacksticks Animations",
+    "handle": "@blacksticksanimations",
+    "channel_id": "UCbmZUPk9Lp5SdRSCDuNMUPw",
+    "url": "https://www.youtube.com/@blacksticksanimations/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "English",
+    "country": "CA",
+    "source_query": "what if you were born as documentary",
+    "source_queries": [
+      "what if you were born as documentary"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent AI animated storytelling channel.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Navi",
+    "handle": "@explainedbynavi",
+    "channel_id": "UCLnv2HjaJE-5UgGMFVtQMnA",
+    "url": "https://www.youtube.com/@explainedbynavi/videos",
+    "category": "Gaming Lore & 3D Stories",
+    "language": "English",
+    "country": "US",
+    "source_query": "ゲーム 隠された lore",
+    "source_queries": [
+      "ゲーム 隠された lore"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent gaming lore narration style.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
   }
 ]
