@@ -35,11 +35,9 @@ EMERGING_MIN_VPD = 1000
 IDEAS_MIN_CHANNELS = 2
 IDEAS_MIN_MEDIAN_VPD = 500
 
-NON_FACELESS_RE = re.compile(
-    r"\b(vlog|podcast|interview|talk\s+show|live\s+stream|livestream|reaction|street\s+interview|"
-    r"news\s+desk|pbs|bbc|cnn|fox\s+news|dw\s+news|nat\s*geo|watchmojo|disney)\b",
-    re.I,
-)
+import faceless_filter
+
+NON_FACELESS_RE = faceless_filter.NON_FACELESS_RE
 
 
 def _atomic_write_json(path: Path, payload: dict[str, Any]) -> None:
@@ -97,12 +95,7 @@ def _num(val: Any, default: float = 0.0) -> float:
 
 
 def _is_faceless_ok(item: dict[str, Any]) -> bool:
-    if item.get("faceless") is False or item.get("is_faceless") is False or item.get("faceless_verified") is False:
-        return False
-    if str(item.get("faceless_status") or "").upper() == "REJECTED":
-        return False
-    blob = " ".join(str(item.get(k) or "") for k in ("channel_name", "title", "top_video_title", "format_signal"))
-    return not bool(NON_FACELESS_RE.search(blob))
+    return faceless_filter.is_allowed(item)
 
 
 def _apply_evidence_gate(
@@ -409,7 +402,8 @@ def evaluate_tracks(
         if not vid:
             continue
         ev_sig = _sig("early", vid, int(_num(e.get("views")) // 25000))
-        early_cands.append((f"video:{vid}", ev_sig, {"kind": "early_video", **e}))
+        f_res = faceless_filter.classify_faceless(e)
+        early_cands.append((f"video:{vid}", ev_sig, {"kind": "early_video", "faceless_status": f_res["status"], "faceless_reason": f_res["reason"], **e}))
 
     for b in (baby or {}).get("channels") or []:
         if b.get("category") in EXCLUDED_CATEGORIES or not _is_faceless_ok(b):
@@ -423,7 +417,8 @@ def evaluate_tracks(
         if not cid:
             continue
         ev_sig = _sig("baby", cid, b.get("top_video_id") or b.get("top_video_title") or "", int(views // 50000))
-        early_cands.append((f"baby:{cid}", ev_sig, {"kind": "baby_channel", **b}))
+        f_res = faceless_filter.classify_faceless(b)
+        early_cands.append((f"baby:{cid}", ev_sig, {"kind": "baby_channel", "faceless_status": f_res["status"], "faceless_reason": f_res["reason"], **b}))
 
     early_res = _apply_evidence_gate("early_baby", early_cands, seen_tracks, seeding_now, baseline_ids)
     early_res["purpose"] = "Spot brand-new young faceless channels breaking out early"
@@ -434,6 +429,8 @@ def evaluate_tracks(
     grow_cands: list[tuple[str, str, dict[str, Any]]] = []
     grow_insufficient = 0
     for row in em.get("rows") or []:
+        if not _is_faceless_ok(row):
+            continue
         growth_ev = row.get("growthEvidence") or []
         if not growth_ev and data is not None:
             growth_ev, g_status = compute_growth_evidence(data, row, view_history=view_history, format_map=format_map, today=now)
@@ -473,7 +470,7 @@ def evaluate_tracks(
         st = str(r.get("status") or "")
         if st not in ("EMERGING CANDIDATE", "EARLY LEAD"):
             continue
-        if r.get("field") in EXCLUDED_CATEGORIES:
+        if r.get("field") in EXCLUDED_CATEGORIES or not _is_faceless_ok(r):
             continue
         pub = _parse_date(r.get("published"))
         if pub is None or (now - pub).days > MAX_AGE_RECENT_DAYS:
@@ -496,7 +493,8 @@ def evaluate_tracks(
         clean = {k: v for k, v in r.items() if k != "_rank"}
         peer_ids = sorted(clean.get("peer_ids") or [])
         ev_sig = _sig("fmt", fkey, clean.get("status"), ",".join(peer_ids), clean.get("reference") or "")
-        fmt_cands.append((f"fmt:{fkey}", ev_sig, clean))
+        f_res = faceless_filter.classify_faceless(clean)
+        fmt_cands.append((f"fmt:{fkey}", ev_sig, {**clean, "faceless_status": f_res["status"], "faceless_reason": f_res["reason"]}))
 
     fmt_res = _apply_evidence_gate(
         "emerging_formats", fmt_cands, seen_tracks, seeding_now, baseline_ids, upstream_unavailable=fmt_unavailable
@@ -521,9 +519,12 @@ def evaluate_tracks(
                 continue
             if int(_num(me.get("count"))) < IDEAS_MIN_CHANNELS or _num(me.get("median")) < IDEAS_MIN_MEDIAN_VPD:
                 continue
+            if not _is_faceless_ok(idea):
+                continue
             ikey = f"idea:{name.lower()}"
             ev_sig = _sig("idea", name.lower(), decision, int(_num(me.get("count"))), int(_num(me.get("median"))))
-            idea_cands.append((ikey, ev_sig, idea))
+            f_res = faceless_filter.classify_faceless(idea)
+            idea_cands.append((ikey, ev_sig, {**idea, "faceless_status": f_res["status"], "faceless_reason": f_res["reason"]}))
 
     idea_res = _apply_evidence_gate(
         "ideas", idea_cands, seen_tracks, seeding_now, baseline_ids, upstream_unavailable=ideas_unavailable

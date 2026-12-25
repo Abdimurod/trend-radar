@@ -106,10 +106,9 @@ LOW_RPM_MARKERS_RE = re.compile(
     r"\b(hindi|urdu|katha|kahani|bharat|pakistan|bangla|tamil|telugu|marathi|dubbed in hindi)\b",
     re.IGNORECASE,
 )
-NON_FACELESS_RE = re.compile(
-    r"\b(pbs|bbc|dw documentary|arte|nat geo|national geographic|fox news|cnn|cna insider|history channel|discovery|disney|watchmojo|rmc story|terra x|ebs|kbs|abema|bsyoshimoto|kro-ncrv|cinenet|movie vault|artflix|bigmood films|cinema|podcast|talk show|diary of a ceo|bsmt|geopop|world view - documentary|forgotten empires|timeline deutschland|geopolitical - amp|cnbc|bloomberg|wall street journal|wsj|financial times|forbes|business insider|insider|vox|vice|abc news|nbc news|cbs news|sky news|al jazeera|euronews|yahoo finance|motley fool|valuetainment|huberman|lex fridman|joe rogan|dave ramsey|graham stephan|andrei jikh|tedx|ted-ed|real stories|timeline|le figaro|super fund|joe navarro|brighter super|moris_dieckonomics|morisdieck|expat|apartment tours|gta 6|k-1|macron|musik-album|rachid wolf|gunner goes global|wick gta|fluxryt|black & best|mj en español|michael jackson|киношки|history max|la cara oculta del mundo|mozizzvelünk|películas cristianas|cărți pentru copii|scolarul istet|adriano santos|illán torres|isaac lopez|bruce chancellor|teljes film|película dramática|personas sin hogar|homeless crisis|a true story|교양 voyage)\b| - amp\b",
-    re.IGNORECASE,
-)
+import faceless_filter
+
+NON_FACELESS_RE = faceless_filter.NON_FACELESS_RE
 
 # (lang_code, language_label, regionCode, category, query)
 ALL_QUERIES: list[tuple[str, str, str, str, str]] = [

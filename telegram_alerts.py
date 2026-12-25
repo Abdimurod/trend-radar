@@ -50,23 +50,13 @@ def _topic_phrases(title: str) -> list[str]:
     return list(dict.fromkeys(phrases))
 
 
-NON_FACELESS_RE = re.compile(
-    r"\b(podcast|interview|vlog|reaction|reacts to|face reveal|talking head|live stream|q&a|watchmojo|"
-    r"bbc|cnn|pbs|natgeo|national geographic|fox news|discovery|history channel|msnbc|cbs news|abc news|nbc)\b",
-    re.I,
-)
+import faceless_filter
+
+NON_FACELESS_RE = faceless_filter.NON_FACELESS_RE
 
 
 def _is_faceless_candidate(v: dict) -> bool:
-    if v.get("faceless") is False or v.get("is_faceless") is False or v.get("faceless_verified") is False:
-        return False
-    if str(v.get("faceless_status") or "").upper() == "REJECTED":
-        return False
-    text = " ".join(
-        str(v.get(k) or "")
-        for k in ("channel_name", "title", "visual_format", "format", "format_description")
-    )
-    return not bool(NON_FACELESS_RE.search(text))
+    return faceless_filter.is_allowed(v)
 
 
 def _detect_format_tag(title: str) -> str:
