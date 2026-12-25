@@ -3116,8 +3116,9 @@
           const size = Math.round(68 + (r.totalCh / maxCh) * 44);
           return { r, idx, size, rad: size / 2, x: 0, y: 0 };
         });
-        // Deterministic static placement. Keep market axes as the targets,
-        // reserve space for labels and grow the canvas rather than overlap.
+        // Deterministic static placement. Preserve manual drag positions (scaled to new width),
+        // reserve space for labels, and grow the canvas rather than overlap.
+        const savedDrag = window.__nicheOrbDragPos || (window.__nicheOrbDragPos = new Map());
         const gap = 12, inset = 16, axisPad = 34, step = 10;
         const packingOrder = [...nodes].sort((a, b) =>
           b.size - a.size || a.r.cat.localeCompare(b.r.cat));
@@ -3129,10 +3130,11 @@
           for (const n of packingOrder) {
             const loX = n.rad + inset, hiX = stageW - n.rad - inset;
             const loY = n.rad + axisPad, hiY = stageH - n.rad - axisPad;
+            const dragged = savedDrag.get(n.r.cat);
             const targetX = Math.max(loX, Math.min(hiX,
-              ((14 + (100 - n.r.smallPct) * 0.72) / 100) * stageW));
+              dragged ? dragged.fx * stageW : ((14 + (100 - n.r.smallPct) * 0.72) / 100) * stageW));
             const targetY = Math.max(loY, Math.min(hiY,
-              ((76 - n.r.hot30 / maxHot * 52) / 100) * stageH));
+              dragged ? dragged.fy * stageH : ((76 - n.r.hot30 / maxHot * 52) / 100) * stageH));
             let best = null, bestCost = Infinity;
             const consider = (x, y) => {
               const cost = 2 * (x - targetX) ** 2 + (y - targetY) ** 2;
@@ -3216,6 +3218,7 @@
               [n.x, n.y] = choices[0];
               orb.style.left = `${n.x.toFixed(2)}px`;
               orb.style.top = `${n.y.toFixed(2)}px`;
+              savedDrag.set(n.r.cat, { fx: n.x / stageW, fy: n.y / stageH });
             }
           });
           const endDrag = e => {
@@ -3239,6 +3242,22 @@
             }
           });
         });
+        if (!window.__nicheResizeBound) {
+          window.__nicheResizeBound = true;
+          window.__nicheLastWidth = stage.clientWidth || 0;
+          let rTimer = null;
+          window.addEventListener("resize", () => {
+            clearTimeout(rTimer);
+            rTimer = setTimeout(() => {
+              const st = document.getElementById("nicheBubbleStage");
+              const wNow = st?.clientWidth || 0;
+              if (wNow > 0 && Math.abs(wNow - (window.__nicheLastWidth || 0)) >= 8) {
+                window.__nicheLastWidth = wNow;
+                renderNicheIntel();
+              }
+            }, 120);
+          });
+        }
       }
 
       const banner = document.getElementById("nicheFocusBanner");
@@ -3427,12 +3446,7 @@
         renderCategoryPills(data.videos || []);
         renderLanguagePills(data.videos || []);
         renderBaselines(data.channels || []);
-        if (!state.quickApplied) {
-          state.quickApplied = true;
-          applyQuick("best");
-        } else {
-          renderVideos();
-        }
+        renderVideos();
       } catch (err) {
         document.getElementById("updatedAt").textContent = `Failed to load data.json: ${err.message}`;
         document.getElementById("videoGrid").innerHTML = `<div class="empty">Run <code>python fetch.py</code> first to generate <code>data.json</code>.</div>`;
