@@ -188,22 +188,112 @@ def _apply_evidence_gate(
     }
 
 
-def compute_growth_evidence(data: dict[str, Any] | None, row: dict[str, Any]) -> tuple[list[dict[str, Any]], str]:
-    """Compute real growthEvidence from data.json same-age baselines (never fabricate numbers).
+def record_view_history(
+    data: dict[str, Any] | None,
+    history_path: str | Path,
+    today: date | None = None,
+    max_days: int = 30,
+) -> dict[str, Any]:
+    """Record daily view-count snapshots (0 API calls) for real 7d/14d same-age comparisons."""
+    now_str = str(today or date.today())
+    hp = Path(history_path)
+    hist: dict[str, Any] = {"version": 1, "snapshots": {}}
+    if hp.exists():
+        try:
+            raw = json.loads(hp.read_text(encoding="utf-8"))
+            if isinstance(raw, dict) and isinstance(raw.get("snapshots"), dict):
+                hist = raw
+        except Exception:
+            hist = {"version": 1, "snapshots": {}}
 
-    Returns (evidence_list, status) where status is 'verified' (>=2 independent channels >=3x)
-    or 'insufficient_evidence'.
+    snaps: dict[str, dict[str, int]] = hist["snapshots"]
+    day_snap: dict[str, int] = snaps.get(now_str) if isinstance(snaps.get(now_str), dict) else {}
+    for v in (data or {}).get("videos") or []:
+        vid = v.get("id")
+        if not vid or v.get("language") != "English" or (v.get("duration") or 0) < 480:
+            continue
+        views = int(_num(v.get("view_count")))
+        if views >= 0:
+            day_snap[str(vid)] = views
+    snaps[now_str] = day_snap
+    # Keep newest max_days snapshots
+    keep_dates = sorted(snaps.keys())[-max_days:]
+    hist["snapshots"] = {d: snaps[d] for d in keep_dates}
+    _atomic_write_json(hp, hist)
+    return hist
+
+
+def _video_format_id(v: dict[str, Any], format_map: dict[str, str] | None = None) -> str:
+    """Return a REAL format identifier (NEVER fall back to category!)."""
+    vid = str(v.get("id") or "")
+    if format_map and vid in format_map and format_map[vid]:
+        return str(format_map[vid]).strip().lower()
+    for key in ("format_key", "verified_format_id", "visual_format", "format_tag"):
+        val = str(v.get(key) or "").strip().lower()
+        if val:
+            return val
+    return ""
+
+
+def _same_age_7d_baseline(
+    ch_id: str,
+    videos: list[dict[str, Any]],
+    view_history: dict[str, Any] | None,
+    today: date,
+) -> float | None:
+    """Compute a REAL 7-day/14-day same-age median from recorded view-history snapshots.
+
+    Returns None when real historical snapshots do not exist (never fabricates from lifetime median).
+    """
+    snaps = (view_history or {}).get("snapshots") if isinstance(view_history, dict) else None
+    if not isinstance(snaps, dict) or len(snaps) < 2:
+        return None
+    # Collect earlier channel videos that have a recorded snapshot at least 7 days old
+    target_dates = [d for d in sorted(snaps.keys()) if (_parse_date(d) is not None and (today - _parse_date(d)).days >= 7)]
+    if not target_dates:
+        return None
+    older_snap = snaps[target_dates[-1]]
+    vals: list[float] = []
+    for ov in videos:
+        if str(ov.get("channel_id") or "") != ch_id:
+            continue
+        age = ov.get("age_days")
+        if age is None or int(age) < 14:
+            continue
+        ovid = str(ov.get("id") or "")
+        if ovid in older_snap and int(older_snap[ovid]) > 0:
+            vals.append(float(older_snap[ovid]))
+    if len(vals) < 2:
+        return None
+    vals.sort()
+    mid = len(vals) // 2
+    return vals[mid] if len(vals) % 2 == 1 else (vals[mid - 1] + vals[mid]) / 2.0
+
+
+def compute_growth_evidence(
+    data: dict[str, Any] | None,
+    row: dict[str, Any],
+    view_history: dict[str, Any] | None = None,
+    format_map: dict[str, str] | None = None,
+    today: date | None = None,
+) -> tuple[list[dict[str, Any]], str]:
+    """Compute real growthEvidence requiring BOTH:
+      1. Matching REAL format identifier (NEVER category proxy!)
+      2. Real 7d/14d same-age baseline from view_history snapshots (NEVER lifetime median!)
+
+    Lifetime multiplier is kept strictly as 'lifetime_multiplier_hint' (estimate only).
     """
     if not data or not isinstance(data.get("videos"), list):
         return [], "insufficient_evidence"
+    now = today or date.today()
     phrase = str(row.get("search") or row.get("query") or "").lower().strip()
     tokens = [t for t in re.findall(r"[a-z0-9]+", phrase) if len(t) >= 3]
     if len(tokens) < 2:
         return [], "insufficient_evidence"
 
-    # Match recent English 8+ min videos covering ALL phrase tokens (excluding legacy categories)
+    videos = data["videos"]
     by_ch: dict[str, dict[str, Any]] = {}
-    for v in data["videos"]:
+    for v in videos:
         if v.get("language") != "English" or (v.get("duration") or 0) < 480:
             continue
         if v.get("category") in EXCLUDED_CATEGORIES:
@@ -217,31 +307,37 @@ def compute_growth_evidence(data: dict[str, Any] | None, row: dict[str, Any]) ->
         title_low = str(v.get("title") or "").lower()
         if not all(t in title_low for t in tokens):
             continue
-        # Real baseline required (never fabricate!)
-        baseline = _num(v.get("channel_median_8m") or v.get("channel_median"))
-        mult = _num(v.get("multiplier_8m") or v.get("multiplier"))
-        if baseline <= 0 or mult <= 0:
+        fmt_id = _video_format_id(v, format_map)
+        if not fmt_id:
+            # Missing verified format -> cannot assert sameFormat!
             continue
+        views = int(_num(v.get("view_count")))
+        same_age_base = _same_age_7d_baseline(cid, videos, view_history, now)
+        if same_age_base is None or same_age_base <= 0:
+            # No real 7/14d history -> insufficient evidence (keep lifetime mult as hint only)
+            continue
+        same_age_mult = round(views / same_age_base, 2)
         prev = by_ch.get(cid)
-        if prev is None or mult > prev["sameAgeMultiple"]:
+        if prev is None or same_age_mult > prev["sameAgeMultiple"]:
             by_ch[cid] = {
                 "channelId": cid,
                 "videoId": v.get("id"),
-                "category": v.get("category") or "",
+                "formatId": fmt_id,
                 "exactTopic": True,
                 "sameFormat": True,
-                "baseline": round(baseline, 1),
-                "views": int(_num(v.get("view_count"))),
-                "sameAgeMultiple": round(mult, 2),
+                "sameAgeBaseline": round(same_age_base, 1),
+                "views": views,
+                "sameAgeMultiple": same_age_mult,
+                "lifetime_multiplier_hint": round(_num(v.get("multiplier_8m") or v.get("multiplier")), 2),
             }
 
-    # Require same dominant category (format proxy) and >=2 independent channels >=3x
     if len(by_ch) < 2:
         return list(by_ch.values()), "insufficient_evidence"
-    cats = {}
+    # Group strictly by REAL formatId (NEVER category!)
+    by_fmt: dict[str, list[dict[str, Any]]] = {}
     for ev in by_ch.values():
-        cats.setdefault(ev["category"], []).append(ev)
-    best_group = max(cats.values(), key=len)
+        by_fmt.setdefault(ev["formatId"], []).append(ev)
+    best_group = max(by_fmt.values(), key=len)
     strong = [ev for ev in best_group if ev["sameAgeMultiple"] >= 3.0]
     if len(strong) >= 2:
         return strong, "verified"
@@ -258,6 +354,8 @@ def evaluate_tracks(
     seed_baseline: bool = True,
     ledger_path: str | Path | None = None,
     data: dict[str, Any] | None = None,
+    view_history: dict[str, Any] | None = None,
+    format_map: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     """Evaluate all 4 Stage 3 tracks with separate purpose & strict evidence gates."""
     now = today or date.today()
@@ -308,7 +406,7 @@ def evaluate_tracks(
     for row in em.get("rows") or []:
         growth_ev = row.get("growthEvidence") or []
         if not growth_ev and data is not None:
-            growth_ev, g_status = compute_growth_evidence(data, row)
+            growth_ev, g_status = compute_growth_evidence(data, row, view_history=view_history, format_map=format_map, today=now)
             if g_status != "verified":
                 grow_insufficient += 1
                 continue
@@ -422,13 +520,23 @@ def evaluate_tracks(
 def main(base_dir: str | Path | None = None) -> int:
     base = Path(base_dir) if base_dir is not None else Path(__file__).resolve().parent
     load = lambda name: json.loads((base / name).read_text(encoding="utf-8")) if (base / name).exists() else None
+    data = load("data.json")
+    view_hist = record_view_history(data, base / "logs" / "view_history_snapshots.json")
+    fmt_hist = load("format_history_local.json") or {}
+    format_map = {
+        str(x["id"]): str(x.get("format_key") or x.get("visual_style") or "")
+        for x in (fmt_hist.get("history") or []) + (fmt_hist.get("rows") or [])
+        if isinstance(x, dict) and x.get("id") and (x.get("format_key") or x.get("visual_style"))
+    }
     out = evaluate_tracks(
         early=load("early_radar.json"),
         baby=load("baby_breakouts.json"),
         predicted=load("predicted_niches.json"),
         seen_path=base / "logs" / "stage3_seen.json",
         ledger_path=base / "logs" / "signal_ledger.json",
-        data=load("data.json"),
+        data=data,
+        view_history=view_hist,
+        format_map=format_map,
         persist=True,
     )
     _atomic_write_json(base / "stage3_signals.json", out)

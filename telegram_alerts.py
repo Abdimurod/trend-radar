@@ -275,6 +275,35 @@ def main() -> int:
             )
             new_alerts.append((key, msg))
 
+        # Restore verified NEW NICHE CLUSTER alerts (non-legacy, young channels, strong velocity)
+        for c in edata.get("niche_clusters") or []:
+            cat = str(c.get("category") or "")
+            if cat in ("Bodycam", "AI Drama"):
+                continue
+            ch_cnt = int(c.get("channel_count") or 0)
+            avg_vpd = float(c.get("avg_views_per_day") or 0)
+            examples = c.get("examples") or []
+            if ch_cnt < 2 or avg_vpd < 1000 or not examples:
+                continue
+            if any((ex.get("channel_age_days") or 999) > 90 for ex in examples):
+                continue
+            phrase = str(c.get("phrase") or "").strip()
+            if not phrase or NON_FACELESS_RE.search(f"{cat} {phrase} {' '.join(c.get('channels') or [])}"):
+                continue
+            key = f"cluster:{cat}:{phrase}"
+            if key in sent:
+                continue
+            ch_list = ", ".join((c.get("channels") or [])[:3])
+            ex0 = examples[0]
+            msg = (
+                f"🧩 <b>NEW NICHE CLUSTER ({ch_cnt} young channels · {cat})</b>\n"
+                f"Topic: <b>{phrase}</b> · avg <b>{int(avg_vpd):,} views/day</b>\n"
+                f"Channels: {ch_list}\n"
+                f"🎬 {ex0.get('title', phrase)}\n"
+                f"🔗 {ex0.get('url', '')}"
+            )
+            new_alerts.append((key, msg))
+
     baby_p = BASE / "baby_breakouts.json"
     if baby_p.exists():
         bdata = json.loads(baby_p.read_text(encoding="utf-8"))

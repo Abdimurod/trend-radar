@@ -118,18 +118,44 @@ def test_format_scan_ignores_format_name_in_topic_match() -> None:
 
 
 def test_compute_growth_evidence() -> None:
-    data = {
-        "videos": [
-            {"id": "g1", "channel_id": "c1", "category": "Engineering", "language": "English", "duration": 900, "age_days": 4, "title": "Underground Tunnel Collapse Explained", "view_count": 40000, "channel_median_8m": 10000, "multiplier_8m": 4.0},
-            {"id": "g2", "channel_id": "c2", "category": "Engineering", "language": "English", "duration": 1000, "age_days": 5, "title": "Subway Tunnel Collapse Blueprint", "view_count": 35000, "channel_median_8m": 10000, "multiplier_8m": 3.5},
-            {"id": "nobase", "channel_id": "c3", "category": "History", "language": "English", "duration": 900, "age_days": 4, "title": "Lost City Found", "view_count": 20000, "channel_median_8m": 0, "multiplier_8m": 0},
+    snap_date_old = str(TODAY - timedelta(days=10))
+    view_history = {
+        "snapshots": {
+            snap_date_old: {"old_c1_a": 10000, "old_c1_b": 10000, "old_c2_a": 8000, "old_c2_b": 12000},
+            str(TODAY): {"old_c1_a": 12000, "old_c1_b": 12000, "old_c2_a": 9000, "old_c2_b": 13000},
+        }
+    }
+    base_old = [
+        {"id": "old_c1_a", "channel_id": "c1", "category": "History", "language": "English", "duration": 900, "age_days": 30, "title": "Old1", "view_count": 12000},
+        {"id": "old_c1_b", "channel_id": "c1", "category": "History", "language": "English", "duration": 900, "age_days": 40, "title": "Old2", "view_count": 12000},
+        {"id": "old_c2_a", "channel_id": "c2", "category": "History", "language": "English", "duration": 900, "age_days": 30, "title": "Old3", "view_count": 9000},
+        {"id": "old_c2_b", "channel_id": "c2", "category": "History", "language": "English", "duration": 900, "age_days": 40, "title": "Old4", "view_count": 13000},
+    ]
+
+    # A. Documentary vs Animated Quiz in SAME category -> MUST be insufficient_evidence!
+    diff_fmt_data = {
+        "videos": base_old + [
+            {"id": "g1", "channel_id": "c1", "category": "History", "language": "English", "duration": 900, "age_days": 4, "title": "Roman Tunnel Collapse", "view_count": 40000, "multiplier_8m": 4.0, "format_key": "documentary_cutaway"},
+            {"id": "g2", "channel_id": "c2", "category": "History", "language": "English", "duration": 900, "age_days": 5, "title": "Roman Tunnel Collapse Quiz", "view_count": 40000, "multiplier_8m": 4.0, "format_key": "animated_quiz"},
         ]
     }
-    ev_ok, st_ok = s3.compute_growth_evidence(data, {"search": "tunnel collapse"})
-    assert st_ok == "verified" and len(ev_ok) == 2, (ev_ok, st_ok)
-    ev_no, st_no = s3.compute_growth_evidence(data, {"search": "lost city"})
-    assert st_no == "insufficient_evidence", (ev_no, st_no)
-    print("[PASS] 4. Real compute_growth_evidence(): verified 2+ ch >=3x, missing baseline -> insufficient_evidence")
+    _, st_diff = s3.compute_growth_evidence(diff_fmt_data, {"search": "tunnel collapse"}, view_history=view_history, today=TODAY)
+    assert st_diff == "insufficient_evidence", f"Doc vs quiz falsely matched: {st_diff}"
+
+    # B. Lifetime multiplier_8m=4.0 WITHOUT 7/14d view history -> MUST be insufficient_evidence!
+    same_fmt_data = {
+        "videos": base_old + [
+            {"id": "g1", "channel_id": "c1", "category": "History", "language": "English", "duration": 900, "age_days": 4, "title": "Roman Tunnel Collapse", "view_count": 40000, "multiplier_8m": 4.0, "format_key": "documentary_cutaway"},
+            {"id": "g2", "channel_id": "c2", "category": "History", "language": "English", "duration": 900, "age_days": 5, "title": "Subway Tunnel Collapse", "view_count": 40000, "multiplier_8m": 4.0, "format_key": "documentary_cutaway"},
+        ]
+    }
+    _, st_no_hist = s3.compute_growth_evidence(same_fmt_data, {"search": "tunnel collapse"}, view_history=None, today=TODAY)
+    assert st_no_hist == "insufficient_evidence", f"Lifetime mult treated as same-age: {st_no_hist}"
+
+    # C. Same REAL format + REAL 7/14d snapshot baseline (>=3x on 2 independent channels) -> verified!
+    ev_ok, st_ok = s3.compute_growth_evidence(same_fmt_data, {"search": "tunnel collapse"}, view_history=view_history, today=TODAY)
+    assert st_ok == "verified" and len(ev_ok) == 2 and all(e["lifetime_multiplier_hint"] == 4.0 for e in ev_ok), (ev_ok, st_ok)
+    print("[PASS] 4. Real compute_growth_evidence(): doc vs quiz rejected, lifetime-only rejected, real 7d history+format verified")
 
 
 def test_early_radar_gen_no_truncation() -> None:
@@ -175,7 +201,33 @@ def test_telegram_filters_before_cap_and_fails_closed() -> None:
             }
             for i in range(10)
         ]
-        (td / "early_radar.json").write_text(json.dumps({"early_signals": early_signals}), encoding="utf-8")
+        (td / "early_radar.json").write_text(
+            json.dumps({
+                "early_signals": early_signals,
+                "niche_clusters": [
+                    {
+                        "category": "History",
+                        "phrase": "roman tunnel",
+                        "channel_count": 2,
+                        "avg_views_per_day": 4500,
+                        "channels": ["TunnelA", "TunnelB"],
+                        "examples": [
+                            {"channel_age_days": 40, "title": "Roman Tunnel Secret", "url": "https://youtu.be/clu11111111"},
+                            {"channel_age_days": 60, "title": "Roman Tunnel Map", "url": "https://youtu.be/clu22222222"},
+                        ],
+                    },
+                    {
+                        "category": "Bodycam",
+                        "phrase": "police stop",
+                        "channel_count": 3,
+                        "avg_views_per_day": 9000,
+                        "channels": ["BadA", "BadB"],
+                        "examples": [{"channel_age_days": 20, "title": "Stop", "url": "https://youtu.be/bad11111111"}],
+                    },
+                ],
+            }),
+            encoding="utf-8",
+        )
 
         orig = (ta.BASE, ta.SENT_PATH, ta.EARLY_OUT_PATH)
         ta.BASE, ta.SENT_PATH, ta.EARLY_OUT_PATH = td, td / "alerts_sent.json", td / "early_radar.json"
@@ -205,7 +257,8 @@ def test_telegram_filters_before_cap_and_fails_closed() -> None:
             assert len(sent_msgs) == 5, len(sent_msgs)
             assert all(f"tgv{i:08d}" not in "".join(sent_msgs) for i in range(4))
             q = json.loads((td / "logs" / "telegram_queue.json").read_text(encoding="utf-8"))
-            assert len(q) == 1 and q[0]["key"] == "early:tgv00000009", q
+            assert len(q) == 2 and q[0]["key"] == "early:tgv00000009" and q[1]["key"] == "cluster:History:roman tunnel", q
+            assert all("Bodycam" not in x["key"] for x in q)
         finally:
             ta.BASE, ta.SENT_PATH, ta.EARLY_OUT_PATH = orig
     print("[PASS] 6. telegram_alerts fails closed when stage3 missing, filters before 5-cap, queues overflow")
@@ -247,11 +300,15 @@ global.fmtNum = (n) => String(n ?? 0);
   if (!activePart1.includes("No new signals")) throw new Error("Case 1 missing No new signals");
   if (!els.babyGrid.innerHTML.includes("Previous / archived signals (1)")) throw new Error("Case 1 missing archived fold");
 
-  // Case 2: active=[1 new] -> exactly 1 active card
-  global.fetch = async () => ({ ok: true, json: async () => ({ tracks: { early_baby: { status: "active", active: [{ kind: "baby_channel", channel_name: "NewCh", top_video_title: "NewVid", age_days: 5, top_video_min: 12, top_video_views: 60000, top_video_url: "https://youtu.be/bbbbbbbbbbb", channel_url: "https://youtube.com/@new" }], archived: [] } } }) });
+  // Case 2: active=[1 baby_channel + 1 early_video] -> renders BOTH (2 cards!)
+  global.fetch = async () => ({ ok: true, json: async () => ({ tracks: { early_baby: { status: "active", active: [
+    { kind: "baby_channel", channel_name: "NewCh", top_video_title: "NewVid", age_days: 5, top_video_min: 12, top_video_views: 60000, top_video_url: "https://youtu.be/bbbbbbbbbbb", channel_url: "https://youtube.com/@new" },
+    { kind: "early_video", video_id: "ccccccccccc", channel_name: "EarlyCh", title: "EarlyVid", age_days: 3, subs: 1200, duration_min: 10, views_per_day: 5000, url: "https://youtu.be/ccccccccccc" }
+  ], archived: [] } } }) });
   await loadBabyBreakouts();
   const cardMatches = (els.babyGrid.innerHTML.match(/<article/g) || []).length;
-  if (cardMatches !== 1) throw new Error("Case 2 expected 1 card, got " + cardMatches);
+  if (cardMatches !== 2) throw new Error("Case 2 expected 2 cards (baby + early), got " + cardMatches);
+  if (!els.babyGrid.innerHTML.includes("EARLY 3d")) throw new Error("Case 2 missing early video badge");
 
   // Case 3: fetch fails -> Scan unavailable, 0 cards
   global.fetch = async () => ({ ok: false });

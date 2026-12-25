@@ -4111,7 +4111,9 @@
         return;
       }
       const list = (ebTrack.active || []).filter((x) => x.kind === "baby_channel");
+      const earlyVids = (ebTrack.active || []).filter((x) => x.kind === "early_video");
       const archived = (ebTrack.archived || []).filter((x) => x.kind === "baby_channel");
+      const archivedEarly = (ebTrack.archived || []).filter((x) => x.kind === "early_video");
       const _decEnt = (s) => {
         const t = document.createElement("textarea");
         t.innerHTML = String(s || "");
@@ -4146,15 +4148,38 @@
           </div>
         </article>`;
       };
+      const renderEarlyCard = (ev) => {
+        const vidId = ev.video_id || "";
+        const thumbUrl = vidId ? `https://i.ytimg.com/vi/${vidId}/hqdefault.jpg` : "";
+        return `
+        <article class="card">
+          ${thumbUrl ? `<a class="thumb-wrap" href="${escapeHtml(ev.url || ('https://youtu.be/' + vidId))}" target="_blank" rel="noopener noreferrer">
+            <img class="thumb" src="${thumbUrl}" alt="" loading="lazy" />
+            <span class="badge-mult" style="background:rgba(250,204,21,0.94);color:#422006;font-weight:800;">⚡ EARLY ${ev.age_days}d</span>
+            <span class="badge-dur">${ev.duration_min}m</span>
+          </a>` : ""}
+          <div class="card-body" style="padding:14px;">
+            <a class="card-title" href="${escapeHtml(ev.url || ('https://youtu.be/' + vidId))}" target="_blank" rel="noopener noreferrer" style="margin-bottom:6px;display:block;">${escapeHtml(_decEnt(ev.title))}</a>
+            <div style="font-size:0.82rem;color:var(--muted);">
+              <strong style="color:var(--text);">${escapeHtml(_decEnt(ev.channel_name))}</strong> · ${fmtNum(ev.subs)} subs · <strong style="color:#facc15;">${fmtNum(ev.views_per_day)} views/day</strong>
+            </div>
+          </div>
+        </article>`;
+      };
+      const totalActive = list.length + earlyVids.length;
       if (meta) {
-        meta.innerHTML = list.length
-          ? `Showing <strong style="color:#4ade80;font-weight:800;">${list.length}</strong> new verified Stage 3 baby channels`
+        meta.innerHTML = totalActive
+          ? `Showing <strong style="color:#4ade80;font-weight:800;">${list.length}</strong> baby channels · <strong style="color:#facc15;font-weight:800;">${earlyVids.length}</strong> early videos (Stage 3 verified)`
           : (ebTrack.status === "baseline_seeded" ? escapeHtml(ebTrack.message || "Baseline initialized — waiting for new signals") : "No new signals");
       }
-      const archivedHtml = archived.length
-        ? `<details style="grid-column:1/-1;margin-top:12px;"><summary>Previous / archived signals (${archived.length})</summary><div class="grid" style="margin-top:10px;">${archived.map(renderBabyCard).join("")}</div></details>`
+      const archivedTotal = archived.length + archivedEarly.length;
+      const archivedHtml = archivedTotal
+        ? `<details style="grid-column:1/-1;margin-top:12px;"><summary>Previous / archived signals (${archivedTotal})</summary><div class="grid" style="margin-top:10px;">${archived.map(renderBabyCard).join("")}${archivedEarly.map(renderEarlyCard).join("")}</div></details>`
         : "";
-      grid.innerHTML = (list.length ? list.map(renderBabyCard).join("") : `<div class="empty">${escapeHtml(ebTrack.status === "baseline_seeded" ? (ebTrack.message || "Baseline initialized") : "No new signals")}</div>`) + archivedHtml;
+      const activeHtml = totalActive
+        ? list.map(renderBabyCard).join("") + earlyVids.map(renderEarlyCard).join("")
+        : `<div class="empty">${escapeHtml(ebTrack.status === "baseline_seeded" ? (ebTrack.message || "Baseline initialized") : "No new signals")}</div>`;
+      grid.innerHTML = activeHtml + archivedHtml;
     }
 
     let pivotDataCache = null;
