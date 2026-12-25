@@ -1,11 +1,12 @@
 """Unified Faceless Filter — single source of truth across all Trend Radar tracks & Telegram.
 
-Explicit evidence states (never confuses regex-clean with visually confirmed!):
-  - CONFIRMED:  Real visual audit evidence (Gemini Vision / format_scan host=='none') OR explicit
-                faceless_status=='CONFIRMED' / faceless_verified=True.
-  - REJECTED:   Explicit rejection flag OR matches unified NON_FACELESS_RE (podcasts, talk shows,
-                interviews, vlogs, reactions, corporate TV/news networks, face-on-camera hosts).
-  - UNVERIFIED: No rejection match, but NO real visual audit evidence exists yet.
+Evidence precedence (strictly separates CONFIRMED / REJECTED / UNVERIFIED):
+  1. Explicit REJECTED flag (faceless=False / faceless_verified=False / faceless_status='REJECTED') -> REJECTED.
+  2. Real visual audit CONFIRMED (cached vision audit, faceless_status='CONFIRMED',
+     faceless_verified=True, faceless_ok=True, or format_scan model + host=='none') -> CONFIRMED.
+     NOTE: A topic word like 'timeline' or a face in a thumbnail NEVER overrides a real CONFIRMED audit.
+  3. Multilingual NON_FACELESS_RE (podcasts, talk clubs, interviews, vlogs, reactions, corporate TV/news) -> REJECTED.
+  4. Otherwise (no real visual audit evidence yet) -> UNVERIFIED.
 
 Zero external API calls. Never deletes videos or channels from the underlying database.
 """
@@ -19,19 +20,21 @@ STATUS_REJECTED = "REJECTED"
 STATUS_UNVERIFIED = "UNVERIFIED"
 
 NON_FACELESS_RE = re.compile(
-    r"\b("
-    # Podcasts, interviews, talk shows, vlogs, reactions, live streams
-    r"podcast|diary of a ceo|talk show|street interview|studio panel|panel discussion|"
+    r"(?:"
+    # English word-boundary patterns (podcasts, talk shows, interviews, vlogs, reactions, live streams)
+    r"\b(?:"
+    r"podcast|diary of a ceo|talk show|talk club|global talk club|street interview|"
+    r"studio panel|panel discussion|roundtable|sit-down|hosted by|with host|"
     r"interview|q&a|fireside chat|vlog|day in my life|grwm|get ready with me|"
     r"face reveal|face cam|facecam|talking head|reaction|reacts to|live stream|livestream|"
     r"stand-up|standup|late night|tonight show|reality tv|full episode|"
-    # Corporate TV, news networks, broadcasters, aggregators
+    # Corporate TV, news networks, broadcasters, aggregators (NOTE: bare 'timeline' removed!)
     r"pbs|bbc|dw documentary|dw news|arte|nat ?geo|national geographic|fox news|cnn|msnbc|"
     r"cna insider|cna|history channel|discovery|disney|watchmojo|rmc story|terra x|"
     r"ebs|kbs|abema|bsyoshimoto|kro-ncrv|cinenet|movie vault|artflix|bigmood films|cinema|"
     r"cnbc|bloomberg|wall street journal|wsj|financial times|forbes|business insider|insider|"
     r"vox|vice|abc news|nbc news|cbs news|nbc|sky news|al jazeera|euronews|yahoo finance|"
-    r"motley fool|valuetainment|le figaro|real stories|timeline deutschland|timeline|"
+    r"motley fool|valuetainment|le figaro|real stories|timeline deutschland|"
     # Known face-on-camera creators / non-faceless channels
     r"huberman|lex fridman|joe rogan|dave ramsey|graham stephan|andrei jikh|tedx|ted-ed|"
     r"joe navarro|bsmt|geopop|world view - documentary|forgotten empires|geopolitical - amp|"
@@ -40,8 +43,16 @@ NON_FACELESS_RE = re.compile(
     r"black & best|mj en español|michael jackson|киношки|history max|la cara oculta del mundo|"
     r"mozizzvelünk|películas cristianas|cărți pentru copii|scolarul istet|adriano santos|"
     r"illán torres|isaac lopez|bruce chancellor|teljes film|película dramática|"
-    r"personas sin hogar|homeless crisis|a true story|교양 voyage"
-    r")\b| - amp\b",
+    r"personas sin hogar|homeless crisis|a true story|"
+    # Multilingual European/Russian/Spanish/French/German talk/podcast/vlog/interview markers
+    r"entrevista|charla|reacción|talkrunde|gespräch|unterhaltungsshow|"
+    r"подкаст|интервью|влог|реакция|ток-шоу|стрим|підкаст|інтерв'ю"
+    r")\b"
+    r"| - amp\b"
+    # CJK (Korean/Japanese) non-word-boundary patterns
+    r"|글로벌\s*토크\s*클럽|토크\s*클럽|토크쇼|팟캐스트|브이로그|인터뷰|리액션|라이브\s*토크|교양 voyage"
+    r"|ポッドキャスト|トーク番組|対談|インタビュー|ラジオ|生配信|リアクション|ブイログ"
+    r")",
     re.IGNORECASE,
 )
 
@@ -84,13 +95,8 @@ def classify_faceless(
     ):
         return {"status": STATUS_REJECTED, "reason": "explicit_non_faceless_flag", "source": "explicit_flag"}
 
-    # 2. Check unified NON_FACELESS_RE across all descriptive fields
-    blob = " ".join(str(item.get(k) or "") for k in _TEXT_KEYS)
-    m = NON_FACELESS_RE.search(blob)
-    if m:
-        return {"status": STATUS_REJECTED, "reason": f"matched_non_faceless:{m.group(0).lower()}", "source": "regex"}
-
-    # 3. Real visual audit evidence from cache (by video_id / id / channel_id)
+    # 2. Real visual audit evidence (checked BEFORE regex so topic words like 'timeline'
+    #    or a face in a thumbnail NEVER falsely reject a visually-confirmed faceless video!)
     if isinstance(verified_cache, dict):
         for k in (item.get("video_id"), item.get("id"), item.get("channel_id"), item.get("cid")):
             if not k:
@@ -103,7 +109,6 @@ def classify_faceless(
                 if cst == STATUS_CONFIRMED:
                     return {"status": STATUS_CONFIRMED, "reason": "cached_vision_confirmed", "source": "vision_audit"}
 
-    # 4. Real visual audit evidence directly on the item
     if (
         str(item.get("faceless_status") or "").upper() == STATUS_CONFIRMED
         or item.get("faceless_verified") is True
@@ -112,7 +117,13 @@ def classify_faceless(
     ):
         return {"status": STATUS_CONFIRMED, "reason": "visual_audit_confirmed", "source": "vision_audit"}
 
-    # 5. Regex-clean does NOT mean CONFIRMED — honestly tag UNVERIFIED!
+    # 3. Multilingual NON_FACELESS_RE across normalized descriptive fields
+    blob = re.sub(r"\s+", " ", " ".join(str(item.get(k) or "") for k in _TEXT_KEYS)).strip()
+    m = NON_FACELESS_RE.search(blob)
+    if m:
+        return {"status": STATUS_REJECTED, "reason": f"matched_non_faceless:{m.group(0).lower()}", "source": "regex"}
+
+    # 4. Regex-clean does NOT mean CONFIRMED — honestly tag UNVERIFIED!
     return {"status": STATUS_UNVERIFIED, "reason": "no_visual_audit_evidence", "source": "none"}
 
 

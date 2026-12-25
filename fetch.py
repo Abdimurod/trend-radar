@@ -804,6 +804,50 @@ def main() -> int:
         v["monetization"] = mon_status
         v["is_monetized"] = mon_status == "monetized"
 
+    # Preserve existing visual faceless confirmations without spending API quota
+    import faceless_filter
+    verified_cache: dict[str, dict] = {}
+    for cache_file in (BASE_DIR / "logs" / "faceless_alert_cache.json",):
+        if cache_file.exists():
+            try:
+                raw_fc = json.loads(cache_file.read_text(encoding="utf-8"))
+                if isinstance(raw_fc, dict):
+                    for k, val in raw_fc.items():
+                        if isinstance(val, dict) and val.get("status") in ("CONFIRMED", "REJECTED"):
+                            verified_cache[str(k)] = val
+            except Exception:
+                pass
+    if DATA_PATH.exists():
+        try:
+            old_data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
+            for ov in (old_data.get("videos") or []):
+                if ov.get("id") and ov.get("faceless_status") in ("CONFIRMED", "REJECTED"):
+                    verified_cache.setdefault(str(ov["id"]), {"status": ov["faceless_status"]})
+            for oc in (old_data.get("channels") or []):
+                if oc.get("channel_id") and oc.get("faceless_status") in ("CONFIRMED", "REJECTED"):
+                    verified_cache.setdefault(str(oc["channel_id"]), {"status": oc["faceless_status"]})
+        except Exception:
+            pass
+    fmt_p = BASE_DIR / "format_history_local.json"
+    if fmt_p.exists():
+        try:
+            fh = json.loads(fmt_p.read_text(encoding="utf-8"))
+            for fx in (fh.get("history") or []) + (fh.get("rows") or []):
+                if isinstance(fx, dict) and fx.get("id") and fx.get("model") and str(fx.get("host") or "").lower() == "none":
+                    verified_cache.setdefault(str(fx["id"]), {"status": "CONFIRMED"})
+        except Exception:
+            pass
+    for c in channel_summaries:
+        fc = faceless_filter.classify_faceless(c, verified_cache=verified_cache)
+        c["faceless_status"] = fc["status"]
+        c["faceless_reason"] = fc["reason"]
+        c["faceless_source"] = fc["source"]
+    for v in all_videos:
+        fc = faceless_filter.classify_faceless(v, verified_cache=verified_cache)
+        v["faceless_status"] = fc["status"]
+        v["faceless_reason"] = fc["reason"]
+        v["faceless_source"] = fc["source"]
+
     order_map = {cfg["name"]: idx for idx, cfg in enumerate(enabled_channels)}
     channel_summaries.sort(key=lambda c: order_map.get(c["name"], 999))
     all_videos.sort(key=lambda v: (v["multiplier"], v["view_count"]), reverse=True)

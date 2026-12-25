@@ -4124,8 +4124,10 @@
         grid.innerHTML = `<div class="empty">Scan unavailable</div>`;
         return;
       }
-      const list = (ebTrack.active || []).filter((x) => x.kind === "baby_channel");
-      const earlyVids = (ebTrack.active || []).filter((x) => x.kind === "early_video");
+      const list = (ebTrack.active || []).filter((x) => x.kind === "baby_channel" && x.faceless_status === "CONFIRMED");
+      const earlyVids = (ebTrack.active || []).filter((x) => x.kind === "early_video" && x.faceless_status === "CONFIRMED");
+      const unvBaby = (ebTrack.unverified || []).filter((x) => x.kind === "baby_channel");
+      const unvEarly = (ebTrack.unverified || []).filter((x) => x.kind === "early_video");
       const archived = (ebTrack.archived || []).filter((x) => x.kind === "baby_channel");
       const archivedEarly = (ebTrack.archived || []).filter((x) => x.kind === "early_video");
       const _decEnt = (s) => {
@@ -4186,6 +4188,10 @@
           ? `Showing <strong style="color:#4ade80;font-weight:800;">${list.length}</strong> baby channels · <strong style="color:#facc15;font-weight:800;">${earlyVids.length}</strong> early videos (Stage 3 verified)`
           : (ebTrack.status === "baseline_seeded" ? escapeHtml(ebTrack.message || "Baseline initialized — waiting for new signals") : "No new signals");
       }
+      const unvTotal = unvBaby.length + unvEarly.length;
+      const unvHtml = unvTotal
+        ? `<details style="grid-column:1/-1;margin-top:12px;"><summary>Unverified faceless (${unvTotal})</summary><div class="grid" style="margin-top:10px;">${unvBaby.map(renderBabyCard).join("")}${unvEarly.map(renderEarlyCard).join("")}</div></details>`
+        : "";
       const archivedTotal = archived.length + archivedEarly.length;
       const archivedHtml = archivedTotal
         ? `<details style="grid-column:1/-1;margin-top:12px;"><summary>Previous / archived signals (${archivedTotal})</summary><div class="grid" style="margin-top:10px;">${archived.map(renderBabyCard).join("")}${archivedEarly.map(renderEarlyCard).join("")}</div></details>`
@@ -4193,7 +4199,7 @@
       const activeHtml = totalActive
         ? list.map(renderBabyCard).join("") + earlyVids.map(renderEarlyCard).join("")
         : `<div class="empty">${escapeHtml(ebTrack.status === "baseline_seeded" ? (ebTrack.message || "Baseline initialized") : "No new signals")}</div>`;
-      grid.innerHTML = activeHtml + archivedHtml;
+      grid.innerHTML = activeHtml + unvHtml + archivedHtml;
     }
 
     let pivotDataCache = null;
@@ -4295,7 +4301,8 @@
       const details=fold('Independent sample method · 19 Dec 2026','One-time YouTube search check. Prior 90 days, 8+ minutes. Excludes nine seed channels. Manually screened titles. Counts show channels reaching 50K views on at least one matched video. Separate from the automated scores. Channel IDs do not prove independent ownership.');
       if(mode==='verified'){
         const gtTrack=s3Tracks.growing_topics;
-        const gtActive=Array.isArray(gtTrack?.active)?gtTrack.active:[];
+        const gtActive=(Array.isArray(gtTrack?.active)?gtTrack.active:[]).filter(x=>x.faceless_status==='CONFIRMED');
+        const gtUnv=Array.isArray(gtTrack?.unverified)?gtTrack.unverified:[];
         const gtArchived=Array.isArray(gtTrack?.archived)?gtTrack.archived:[];
         const renderTopicCard=r=>{
           const a=r.ai||{},sample=(r.sources||[]).map((id,i)=>({id,title:r.titles?.[i]}));
@@ -4306,8 +4313,9 @@
             videos(sample.slice(0,1)),fold('Search notes',e(r.aliases?.join(' · ')||'')),r.search||r.query);
         };
         const activeCards=gtActive.map(renderTopicCard);
+        const unvCards=gtUnv.map(renderTopicCard);
         const archivedCards=gtArchived.map(renderTopicCard);
-        grid.innerHTML=head('Growing topics','Purpose: confirm rising demand across 2+ independent channels in the same window.')+trackNote('growing_topics')+(activeCards.length?group(activeCards):'')+(archivedCards.length?fold('Previous / archived verified topics ('+archivedCards.length+')',group(archivedCards)):'')+fold('Keyword leads & history ('+keywordLeads.length+')',group(keywordLeads))+fold('Search shortlist (unverified)',group(pick))+details;
+        grid.innerHTML=head('Growing topics','Purpose: confirm rising demand across 2+ independent channels in the same window.')+trackNote('growing_topics')+(activeCards.length?group(activeCards):'')+(unvCards.length?fold('Unverified faceless ('+unvCards.length+')',group(unvCards)):'')+(archivedCards.length?fold('Previous / archived verified topics ('+archivedCards.length+')',group(archivedCards)):'')+fold('Keyword leads & history ('+keywordLeads.length+')',group(keywordLeads))+fold('Search shortlist (unverified)',group(pick))+details;
       }else if(mode==='pivots'){
         grid.innerHTML=head('Channel pivots',(d.pivot_breakouts||[]).length+' breakout videos · New for those channels, not necessarily a new niche.')+
         '<div class="grid">'+(d.pivot_breakouts||[]).map(p=>`
@@ -4397,7 +4405,8 @@
         const archiveSamples=uniqueBy(ok.filter(x=>x.old),x=>x.id);
         const unavailableRows=uniqueBy(batch.filter(x=>!x.model),x=>x.id);
         const efTrack=s3Tracks.emerging_formats;
-        const efActive=Array.isArray(efTrack?.active)?efTrack.active:[];
+        const efActive=(Array.isArray(efTrack?.active)?efTrack.active:[]).filter(x=>x.faceless_status==='CONFIRMED');
+        const efUnv=Array.isArray(efTrack?.unverified)?efTrack.unverified:[];
         const efArchived=Array.isArray(efTrack?.archived)?efTrack.archived:[];
         const emergingActive=efActive.filter(x=>x.status==='EMERGING CANDIDATE').map(x=>renderFormatCard(x,Math.max(2,(Number(x.peers)||0)+1)));
         const earlyActive=efActive.filter(x=>x.status==='EARLY LEAD').map(x=>renderFormatCard(x,1));
@@ -4406,6 +4415,7 @@
           '<p class="nf">One best video per concrete format. Generic tags alone (single, footage, story) never prove a new format. Never claims first use on YouTube. Legacy formats (including Bodycam) are excluded from candidates.</p>'+trackNote('emerging_formats')+
           (emergingActive.length?'<h3 style="margin:12px 0 8px;">Emerging candidates (2+ independent channels)</h3>'+group(emergingActive):'')+
           (earlyActive.length?'<h3 style="margin:16px 0 8px;">Early leads (1 strong channel · separate signal)</h3>'+group(earlyActive):'')+
+          (efUnv.length?fold('Unverified faceless · '+efUnv.length,group(efUnv.map(r=>renderFormatCard(r,1)))):'')+
           (efArchived.length?fold('Previous / archived format signals · '+efArchived.length,group(efArchived.map(r=>renderFormatCard(r,1)))):'')+
           (unverifiedRows.length?fold('Unverified / missing archive evidence · '+unverifiedRows.length,group(unverifiedRows.map(r=>renderFormatCard(r,1)))):'')+
           (oldOrExcluded.length?fold('Previously observed & excluded legacy · '+oldOrExcluded.length,group(oldOrExcluded.map(r=>renderFormatCard(r,1)))):'')+
@@ -4416,7 +4426,8 @@
       }else if(mode==='ideas'){
         const evidence=(v)=>v?v.count+' channels · '+(v.median??'—')+' median views/day':'Check incomplete';
         const idTrack=s3Tracks.ideas;
-        const validIdeas=Array.isArray(idTrack?.active)?idTrack.active:[];
+        const validIdeas=(Array.isArray(idTrack?.active)?idTrack.active:[]).filter(x=>x.faceless_status==='CONFIRMED');
+        const unvIdeas=Array.isArray(idTrack?.unverified)?idTrack.unverified:[];
         const archivedIdeas=Array.isArray(idTrack?.archived)?idTrack.archived:[];
         const renderIdeaCard=x=>card(x.decision,x.name+" · "+x.market,x.rule,'Demand · '+evidence(x.marketEvidence)+'. Similar formats · '+evidence(x.exactEvidence),
           (x.decision==='Pilot candidate'?'Test one episode. ':'Hold production. ')+(x.risk||''),
@@ -4424,6 +4435,7 @@
           fold('Pilot, audience & format',`<p>${e(x.need)}</p><p>${e(x.transfer)}</p><p>${e(x.opening)}</p>${(x.episodes||[]).map(t=>'<p>'+e(t)+'</p>').join('')}`),x.market);
         grid.innerHTML=head('Ideas to verify','Purpose: testable pilot concepts backed by viewer questions & live demand.')+trackNote('ideas')+
         (validIdeas.length?group(validIdeas.map(renderIdeaCard)):'')+
+        (unvIdeas.length?fold('Unverified faceless ('+unvIdeas.length+')',group(unvIdeas.map(renderIdeaCard))):'')+
         (archivedIdeas.length?fold('Previous / archived ideas ('+archivedIdeas.length+')',group(archivedIdeas.map(renderIdeaCard))):'')+
         fold('Inspiration only · unverified',group((d.predicted_niches||[]).map(x=>card('Reference · '+x.parent_format,x.niche,x.format_dna,'No exact topics or formats confirmed.','Check the audience before production.','',fold('Episode ideas',e(x.ideas.join(' · '))),x.search_query))));
       }else{

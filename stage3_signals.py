@@ -106,14 +106,26 @@ def _apply_evidence_gate(
     baseline_ids: set[str],
     upstream_unavailable: bool = False,
 ) -> dict[str, Any]:
-    """Filter candidates so unchanged/baseline signals never re-surface as 'new'."""
+    """Filter candidates strictly:
+      - REJECTED faceless items are dropped completely.
+      - UNVERIFIED faceless items are separated into 'unverified' (NEVER mixed into 'active'!).
+      - Only CONFIRMED faceless items can appear in 'active'.
+      - Unchanged/baseline items never re-surface as 'new'.
+    """
     track_seen = seen_tracks.setdefault(track_name, {})
     active: list[dict[str, Any]] = []
     archived: list[dict[str, Any]] = []
+    unverified: list[dict[str, Any]] = []
     suppressed = 0
     baseline_cnt = 0
 
     for key, ev_sig, item in candidates:
+        f_status = str(item.get("faceless_status") or faceless_filter.classify_faceless(item)["status"]).upper()
+        if f_status == faceless_filter.STATUS_REJECTED:
+            continue
+        if f_status != faceless_filter.STATUS_CONFIRMED:
+            unverified.append({**item, "faceless_status": faceless_filter.STATUS_UNVERIFIED})
+            continue
         prev_sig = track_seen.get(key)
         # First-run baseline seeding
         if prev_sig is None and seeding_now:
@@ -144,39 +156,51 @@ def _apply_evidence_gate(
         return {
             "status": "unavailable",
             "message": SCAN_UNAVAILABLE_MSG,
+            "confirmed_only": True,
             "active_count": 0,
+            "unverified_count": len(unverified),
             "baseline_count": baseline_cnt,
             "suppressed_unchanged": suppressed,
             "active": [],
+            "unverified": unverified[:30],
             "archived": archived[:30],
         }
     if seeding_now:
         return {
             "status": "baseline_seeded",
             "message": BASELINE_MSG,
+            "confirmed_only": True,
             "active_count": 0,
+            "unverified_count": len(unverified),
             "baseline_count": baseline_cnt,
             "suppressed_unchanged": suppressed,
             "active": [],
+            "unverified": unverified[:30],
             "archived": archived[:30],
         }
     if not active:
         return {
             "status": "no_new_signals",
             "message": NO_NEW_SIGNALS_MSG,
+            "confirmed_only": True,
             "active_count": 0,
+            "unverified_count": len(unverified),
             "baseline_count": baseline_cnt,
             "suppressed_unchanged": suppressed,
             "active": [],
+            "unverified": unverified[:30],
             "archived": archived[:30],
         }
     return {
         "status": "active",
-        "message": f"{len(active)} verified signal(s)",
+        "message": f"{len(active)} confirmed faceless signal(s)",
+        "confirmed_only": True,
         "active_count": len(active),
+        "unverified_count": len(unverified),
         "baseline_count": baseline_cnt,
         "suppressed_unchanged": suppressed,
         "active": active,
+        "unverified": unverified[:30],
         "archived": archived[:30],
     }
 

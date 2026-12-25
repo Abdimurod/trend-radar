@@ -97,8 +97,8 @@ def test_duplicate_format_collapses_to_one_card() -> None:
             "emerging": {
                 "formats": {
                     "rows": [
-                        {"id": "low1", "format_key": "eng|fmt-shared", "field": "Engineering", "status": "EARLY LEAD", "published": str(TODAY - timedelta(days=2)), "views_per_day": 1500, "reference": "a1", "diff_tokens": ["grid"]},
-                        {"id": "best1", "format_key": "eng|fmt-shared", "field": "Engineering", "status": "EMERGING CANDIDATE", "published": str(TODAY - timedelta(days=2)), "views_per_day": 6000, "reference": "a1", "diff_tokens": ["grid"], "peer_ids": ["p1"]},
+                        {"id": "low1", "format_key": "eng|fmt-shared", "field": "Engineering", "status": "EARLY LEAD", "published": str(TODAY - timedelta(days=2)), "views_per_day": 1500, "reference": "a1", "diff_tokens": ["grid"], "faceless_status": "CONFIRMED"},
+                        {"id": "best1", "format_key": "eng|fmt-shared", "field": "Engineering", "status": "EMERGING CANDIDATE", "published": str(TODAY - timedelta(days=2)), "views_per_day": 6000, "reference": "a1", "diff_tokens": ["grid"], "peer_ids": ["p1"], "faceless_status": "CONFIRMED"},
                     ]
                 }
             }
@@ -319,15 +319,21 @@ global.fmtNum = (n) => String(n ?? 0);
   if (!activePart1.includes("No new signals")) throw new Error("Case 1 missing No new signals");
   if (!els.babyGrid.innerHTML.includes("Previous / archived signals (1)")) throw new Error("Case 1 missing archived fold");
 
-  // Case 2: active=[1 baby_channel + 1 early_video] -> renders BOTH (2 cards!)
+  // Case 2: active=[1 CONFIRMED baby + 1 CONFIRMED early + 1 UNVERIFIED baby] -> ONLY 2 active cards, 1 in Unverified fold!
   global.fetch = async () => ({ ok: true, json: async () => ({ tracks: { early_baby: { status: "active", active: [
-    { kind: "baby_channel", channel_name: "NewCh", top_video_title: "NewVid", age_days: 5, top_video_min: 12, top_video_views: 60000, top_video_url: "https://youtu.be/bbbbbbbbbbb", channel_url: "https://youtube.com/@new" },
-    { kind: "early_video", video_id: "ccccccccccc", channel_name: "EarlyCh", title: "EarlyVid", age_days: 3, subs: 1200, duration_min: 10, views_per_day: 5000, url: "https://youtu.be/ccccccccccc" }
+    { kind: "baby_channel", faceless_status: "CONFIRMED", channel_name: "NewCh", top_video_title: "NewVid", age_days: 5, top_video_min: 12, top_video_views: 60000, top_video_url: "https://youtu.be/bbbbbbbbbbb", channel_url: "https://youtube.com/@new" },
+    { kind: "early_video", faceless_status: "CONFIRMED", video_id: "ccccccccccc", channel_name: "EarlyCh", title: "EarlyVid", age_days: 3, subs: 1200, duration_min: 10, views_per_day: 5000, url: "https://youtu.be/ccccccccccc" },
+    { kind: "baby_channel", faceless_status: "UNVERIFIED", channel_name: "UnvLeak", top_video_title: "ShouldNotBeActive", age_days: 5, top_video_min: 12, top_video_views: 60000, top_video_url: "https://youtu.be/ddddddddddd", channel_url: "https://youtube.com/@unv" }
+  ], unverified: [
+    { kind: "baby_channel", faceless_status: "UNVERIFIED", channel_name: "UnvCh", top_video_title: "UnvVid", age_days: 5, top_video_min: 12, top_video_views: 60000, top_video_url: "https://youtu.be/eeeeeeeeeee", channel_url: "https://youtube.com/@unv2" }
   ], archived: [] } } }) });
   await loadBabyBreakouts();
-  const cardMatches = (els.babyGrid.innerHTML.match(/<article/g) || []).length;
-  if (cardMatches !== 2) throw new Error("Case 2 expected 2 cards (baby + early), got " + cardMatches);
-  if (!els.babyGrid.innerHTML.includes("EARLY 3d")) throw new Error("Case 2 missing early video badge");
+  const activePart2 = els.babyGrid.innerHTML.split("<details")[0];
+  const cardMatches = (activePart2.match(/<article/g) || []).length;
+  if (cardMatches !== 2) throw new Error("Case 2 expected 2 CONFIRMED active cards, got " + cardMatches);
+  if (!activePart2.includes("EARLY 3d")) throw new Error("Case 2 missing early video badge");
+  if (activePart2.includes("ShouldNotBeActive")) throw new Error("Case 2 leaked UNVERIFIED into active!");
+  if (!els.babyGrid.innerHTML.includes("Unverified faceless (1)")) throw new Error("Case 2 missing Unverified fold");
 
   // Case 3: fetch fails -> Scan unavailable, 0 cards
   global.fetch = async () => ({ ok: false });

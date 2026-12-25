@@ -93,6 +93,59 @@ def test_stage3_blocks_podcasts_across_all_4_tracks() -> None:
     print("[PASS] 3. Podcasts / interviews / talk shows blocked across ALL 4 Stage 3 tracks")
 
 
+def test_multilingual_talk_club_and_timeline_preservation() -> None:
+    # 1. Exact Codex Korean Global Talk Club video (Ck5RhY7L9og) MUST be REJECTED
+    ko_vid = {
+        "id": "Ck5RhY7L9og",
+        "title": '"너무 무서워요.." 유럽 전역에 싹 다 퍼진 한국에 대한 충격적인 소문 \xa0| 글로벌 토크 클럽 (정토리 / 1부)',
+        "channel_name": "웅달 책방",
+    }
+    ko_res = ff.classify_faceless(ko_vid)
+    assert ko_res["status"] == ff.STATUS_REJECTED, ko_res
+
+    # 2. Multilingual podcasts, interviews, vlogs, talk shows -> REJECTED
+    for bad in [
+        {"title": "歴史ポッドキャスト 第10回", "channel_name": "JP Talk"},
+        {"title": "Исторический подкаст с гостем", "channel_name": "RU Show"},
+        {"title": "Entrevista con experto", "channel_name": "Canal ES"},
+        {"title": "Talkrunde zur Geschichte", "channel_name": "DE Rundfunk"},
+        {"title": "Global Talk Club Episode 5", "channel_name": "HostShow"},
+    ]:
+        assert ff.classify_faceless(bad)["status"] == ff.STATUS_REJECTED, bad
+
+    # 3. Bare topic word 'timeline' MUST NOT reject even without CONFIRMED!
+    tl_unv = ff.classify_faceless({"title": "The Complete Timeline of the Roman Empire", "channel_name": "History Lab"})
+    assert tl_unv["status"] == ff.STATUS_UNVERIFIED, tl_unv
+
+    # 4. Visually CONFIRMED faceless video stays CONFIRMED even with topic word 'timeline' or 'interview'
+    tl_conf = ff.classify_faceless({
+        "id": "tl_ok_1",
+        "title": "Timeline of an Ancient Interview Scroll",
+        "channel_name": "History Lab",
+        "faceless_status": "CONFIRMED",
+    })
+    assert tl_conf["status"] == ff.STATUS_CONFIRMED, tl_conf
+    print("[PASS] 5. Ck5RhY7L9og rejected, multilingual non-faceless rejected, 'timeline' & CONFIRMED preserved")
+
+
+def test_stage3_separates_confirmed_and_unverified() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        seen = Path(tmp) / "stage3_seen.json"
+        seen.write_text(json.dumps({"version": 2, "initialized": True, "tracks": {}}), encoding="utf-8")
+        early = {
+            "early_signals": [
+                {"video_id": "conf1", "category": "History", "age_days": 2, "subs": 1000, "views_per_day": 5000, "duration_min": 12, "title": "Roman Timeline", "faceless_status": "CONFIRMED"},
+                {"video_id": "unv1", "category": "History", "age_days": 2, "subs": 1000, "views_per_day": 5000, "duration_min": 12, "title": "Ancient Bridges"},
+                {"video_id": "rej1", "category": "History", "age_days": 2, "subs": 1000, "views_per_day": 5000, "duration_min": 12, "title": "글로벌 토크 클럽 Ep 1"},
+            ]
+        }
+        res = s3.evaluate_tracks(early, None, None, seen, today=TODAY)
+        eb = res["tracks"]["early_baby"]
+        assert [x["video_id"] for x in eb["active"]] == ["conf1"], eb
+        assert [x["video_id"] for x in eb["unverified"]] == ["unv1"], eb
+    print("[PASS] 6. Stage 3 keeps ONLY CONFIRMED in active, separates UNVERIFIED, drops REJECTED")
+
+
 def test_real_db_audit_preserves_all_videos_and_channels() -> None:
     main_dir = Path(r"D:\MRDM2N\YT\trend-radar")
     data_p = main_dir / "data.json"
@@ -114,5 +167,7 @@ if __name__ == "__main__":
     test_unified_single_source_of_truth()
     test_evidence_states_confirmed_rejected_unverified()
     test_stage3_blocks_podcasts_across_all_4_tracks()
+    test_multilingual_talk_club_and_timeline_preservation()
+    test_stage3_separates_confirmed_and_unverified()
     test_real_db_audit_preserves_all_videos_and_channels()
-    print("\nALL 4 UNIFIED FACELESS TESTS PASSED (0 API SPEND, main UNTOUCHED).")
+    print("\nALL 6 UNIFIED FACELESS TESTS PASSED (0 API SPEND, main UNTOUCHED).")
