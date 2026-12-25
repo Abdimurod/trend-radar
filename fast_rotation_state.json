@@ -1,7 +1,7 @@
 {
-  "offset": 16,
-  "runs": 1,
-  "last_run": "2026-12-25T08:28:22.881336+00:00",
+  "offset": 0,
+  "runs": 2,
+  "last_run": "2026-12-25T12:28:22.922982+00:00",
   "total_queries": 32,
   "retry_queue": []
 }

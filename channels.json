@@ -9580,5 +9580,33 @@
     "language": "Korean",
     "country": "KR",
     "enabled": true
+  },
+  {
+    "name": "The Unseen Realm",
+    "handle": "@theunseenrealm79",
+    "channel_id": "UCeUqSLF4kvigpwNT3AHP8eg",
+    "url": "https://www.youtube.com/@theunseenrealm79/videos",
+    "category": "Documentary / History",
+    "language": "English",
+    "country": "US",
+    "source_query": "hidden country life travel documentary",
+    "source_queries": [
+      "hidden country life travel documentary"
+    ],
+    "enabled": true
+  },
+  {
+    "name": "Explainer Lee",
+    "handle": "@explainerlee07",
+    "channel_id": "UCW3GIUdKHDp6jjjk22-ECtw",
+    "url": "https://www.youtube.com/@explainerlee07/videos",
+    "category": "True Crime",
+    "language": "English",
+    "country": "US",
+    "source_query": "Crimenes Reales Cops Uncover",
+    "source_queries": [
+      "Crimenes Reales Cops Uncover"
+    ],
+    "enabled": true
   }
 ]
