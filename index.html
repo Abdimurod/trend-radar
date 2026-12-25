@@ -2106,6 +2106,32 @@
       return out.concat(deferred);
     }
 
+    const NON_FACELESS_UI_RE = /(?:\b(?:podcast|diary of a ceo|talk show|talk club|global talk club|street interview|studio panel|panel discussion|roundtable|sit-down|hosted by|with host|interview|q&a|fireside chat|vlog|day in my life|grwm|get ready with me|face reveal|face cam|facecam|talking head|reaction|reacts to|live stream|livestream|stand-up|standup|late night|tonight show|reality tv|full episode|pbs|bbc|dw documentary|dw news|arte|nat ?geo|national geographic|fox news|cnn|msnbc|cna insider|cna|history channel|discovery|disney|watchmojo|rmc story|terra x|ebs|kbs|cnbc|bloomberg|wall street journal|wsj|financial times|forbes|business insider|insider|vox|vice|abc news|nbc news|cbs news|nbc|sky news|al jazeera|euronews|yahoo finance|motley fool|valuetainment|le figaro|real stories|timeline deutschland|huberman|lex fridman|joe rogan|dave ramsey|graham stephan|andrei jikh|tedx|ted-ed|joe navarro|entrevista|charla|reacción|talkrunde|gespräch|подкаст|интервью|влог|реакция|ток-шоу|стрим|підкаст|інтерв'ю)\b|글로벌\s*토크\s*클럽|토크\s*클럽|토크쇼|팟캐스트|브이로그|인터뷰|리액션|라이브\s*토크|ポッドキャスト|トーク番組|対談|インタビュー|ラジオ|生配信|リアクション|ブイログ)/i;
+
+    function classifyFacelessUi(item) {
+      if (!item || typeof item !== "object") return "UNVERIFIED";
+      if (
+        item.faceless === false ||
+        item.is_faceless === false ||
+        item.faceless_verified === false ||
+        String(item.faceless_status || "").toUpperCase() === "REJECTED"
+      ) return "REJECTED";
+      if (
+        String(item.faceless_status || "").toUpperCase() === "CONFIRMED" ||
+        item.faceless_verified === true ||
+        item.faceless_ok === true ||
+        (item.model && String(item.host || "").toLowerCase() === "none")
+      ) return "CONFIRMED";
+      const blob = [
+        item.name, item.channel_name, item.channel, item.title, item.top_video_title,
+        item.description, item.format_signal, item.visual_format, item.format,
+        item.format_description, item.topic, item.format_name, item.visual_style,
+        item.storytelling_mechanic, item.mechanic, item.phrase, item.search, item.query,
+      ].map((x) => String(x || "")).join(" ").replace(/\s+/g, " ").trim();
+      if (NON_FACELESS_UI_RE.test(blob)) return "REJECTED";
+      return "UNVERIFIED";
+    }
+
     function videoFormatKey(v) {
       const verified = String(v.format_key || v.verified_format_id || "").trim();
       if (verified) return `fmt:${verified}`;
@@ -2312,7 +2338,10 @@
         vidsByChAll.get(v.channel_id).push(v);
       }
       const q = chState.search.trim().toLowerCase();
+      const unvChannels = [];
       const filtered = channels.filter((c) => {
+        const fst = classifyFacelessUi(c);
+        if (fst === "REJECTED") return false;
         if (chState.category !== "All" && (c.category || "Other") !== chState.category) return false;
         if (chState.language !== "All" && (c.language || "English") !== chState.language) return false;
         if (chState.monetizedOnly && !c.is_monetized) return false;
@@ -2336,6 +2365,10 @@
           if (chState.sortMode === "historical" && (minAge === null || minAge <= 30)) return false;
         }
         if (q && !`${c.name} ${c.handle} ${c.category}`.toLowerCase().includes(q)) return false;
+        if (fst !== "CONFIRMED") {
+          unvChannels.push(c);
+          return false;
+        }
         return true;
       });
 
@@ -2442,7 +2475,10 @@
         const chPagerHtml = remainingCh > 0
           ? `<div style="display:flex;gap:10px;justify-content:center;margin:20px 0 10px;flex-wrap:wrap;"><button class="pill-btn active" id="chLoadMoreBtn" type="button" style="padding:10px 22px;font-size:0.9rem;">Load More (+${Math.min(60, remainingCh)} of ${remainingCh} remaining)</button><button class="pill-btn" id="chShowAllBtn" type="button" style="padding:10px 18px;font-size:0.86rem;">Show All (${displayCards.length})</button></div>`
           : "";
-        container.innerHTML = `${chMetaHtml}<div class="ch-card-grid">${shownCards.map((c) => renderChannelShowcaseCard(c, vidsByCh.get(c.channel_id) || [])).join("")}</div>${chPagerHtml}`;
+        const chUnvHtml = unvChannels.length
+          ? `<details style="margin-top:16px;"><summary>Unverified faceless channels (${unvChannels.length})</summary><div class="ch-card-grid" style="margin-top:10px;">${unvChannels.slice(0, 60).map((c) => renderChannelShowcaseCard(c, vidsByCh.get(c.channel_id) || [])).join("")}</div></details>`
+          : "";
+        container.innerHTML = `${chMetaHtml}<div class="ch-card-grid">${shownCards.map((c) => renderChannelShowcaseCard(c, vidsByCh.get(c.channel_id) || [])).join("")}</div>${chPagerHtml}${chUnvHtml}`;
         document.getElementById("chLoadMoreBtn")?.addEventListener("click", () => {
           chState.visibleCount += 60;
           renderBaselines(state.data.channels || []);
@@ -2647,7 +2683,10 @@
       const q = state.search.trim().toLowerCase();
 
       const chVidCount = new Map((state.data.channels || []).map((c) => [c.channel_id, c.total_video_count || 999999]));
+      const unvVideos = [];
       let list = state.data.videos.filter((v) => {
+        const fst = classifyFacelessUi(v);
+        if (fst === "REJECTED") return false;
         if (state.category !== "All" && v.category !== state.category) return false;
         if (state.language !== "All" && (v.language || "English") !== state.language) return false;
         if (state.window === "7" && (v.age_days === null || v.age_days > 7)) return false;
@@ -2708,6 +2747,10 @@
         if (q) {
           const hay = `${v.title} ${v.channel_name} ${v.category}`.toLowerCase();
           if (!hay.includes(q)) return false;
+        }
+        if (classifyFacelessUi(v) !== "CONFIRMED") {
+          unvVideos.push(v);
+          return false;
         }
         return true;
       });
@@ -2864,7 +2907,10 @@
       }
 
       grid.className = "grid";
-      grid.innerHTML = shown.map(renderCard).join("");
+      const vUnvHtml = unvVideos.length
+        ? `<details style="grid-column:1/-1;margin-top:16px;"><summary>Unverified faceless videos (${unvVideos.length})</summary><div class="grid" style="margin-top:10px;">${unvVideos.slice(0, 60).map(renderCard).join("")}</div></details>`
+        : "";
+      grid.innerHTML = (shown.length ? shown.map(renderCard).join("") : `<div class="empty">No confirmed faceless videos match current filters.</div>`) + vUnvHtml;
 
       if (list.length > shown.length) {
         const remaining = list.length - shown.length;
@@ -3059,10 +3105,10 @@
       const container = document.getElementById("nicheIntelGrid");
       if (!container || !state.data) return;
       const chs = state.data.channels.filter(
-        (c) => state.language === "All" || (c.language || "English") === state.language
+        (c) => (state.language === "All" || (c.language || "English") === state.language) && classifyFacelessUi(c) === "CONFIRMED"
       );
       const vids = state.data.videos.filter(
-        (v) => state.language === "All" || (v.language || "English") === state.language
+        (v) => (state.language === "All" || (v.language || "English") === state.language) && classifyFacelessUi(v) === "CONFIRMED"
       );
       const byCat = new Map();
       for (const c of chs) {
@@ -4317,8 +4363,10 @@
         const archivedCards=gtArchived.map(renderTopicCard);
         grid.innerHTML=head('Growing topics','Purpose: confirm rising demand across 2+ independent channels in the same window.')+trackNote('growing_topics')+(activeCards.length?group(activeCards):'')+(unvCards.length?fold('Unverified faceless ('+unvCards.length+')',group(unvCards)):'')+(archivedCards.length?fold('Previous / archived verified topics ('+archivedCards.length+')',group(archivedCards)):'')+fold('Keyword leads & history ('+keywordLeads.length+')',group(keywordLeads))+fold('Search shortlist (unverified)',group(pick))+details;
       }else if(mode==='pivots'){
-        grid.innerHTML=head('Channel pivots',(d.pivot_breakouts||[]).length+' breakout videos · New for those channels, not necessarily a new niche.')+
-        '<div class="grid">'+(d.pivot_breakouts||[]).map(p=>`
+        const allPivots=(d.pivot_breakouts||[]).filter(p=>classifyFacelessUi(p)!=='REJECTED');
+        const confPivots=allPivots.filter(p=>classifyFacelessUi(p)==='CONFIRMED');
+        const unvPivots=allPivots.filter(p=>classifyFacelessUi(p)!=='CONFIRMED');
+        const renderPivotCard=p=>`
           <article class="card">
             <a class="thumb-wrap" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">
               <img class="thumb" src="${escapeHtml(p.thumbnail)}" alt="" loading="lazy" />
@@ -4345,7 +4393,10 @@
                 <a class="pill-btn" href="https://www.youtube.com/channel/${escapeHtml(p.channel_id)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;font-size:0.71rem;padding:5px 7px;white-space:nowrap;" title="Open channel on YouTube">▶ Open YT</a>
               </div>
             </div>
-          </article>`).join('')+'</div>'+(d.pivot_breakouts?.length?'':'<p>No channel pivots in this scan.</p>');
+          </article>`;
+        grid.innerHTML=head('Channel pivots',confPivots.length+' confirmed breakout videos · New for those channels, not necessarily a new niche.')+
+        (confPivots.length?'<div class="grid">'+confPivots.map(renderPivotCard).join('')+'</div>':'<p class="nf">No confirmed faceless channel pivots in this scan.</p>')+
+        (unvPivots.length?fold('Unverified faceless pivots ('+unvPivots.length+')','<div class="grid">'+unvPivots.map(renderPivotCard).join('')+'</div>'):'');
       }else if(mode==='predicted'){
         const scan=w.formats||{}, batch=scan.rows||[], refs=scan.references||[];
         const legacyRe=/\b(body\s*cam|body-worn\s+camera|dash\s*cam|police\s+stop|traffic\s+stop|arrest\s+footage|officer\s+camera|law\s+enforcement\s+footage)\b/i;

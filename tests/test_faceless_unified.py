@@ -146,6 +146,52 @@ def test_stage3_separates_confirmed_and_unverified() -> None:
     print("[PASS] 6. Stage 3 keeps ONLY CONFIRMED in active, separates UNVERIFIED, drops REJECTED")
 
 
+def test_ui_classify_and_all_renderers_wired() -> None:
+    import os
+    import re
+    import subprocess
+
+    html = (ROOT / "index.html").read_text(encoding="utf-8")
+    # 1. Full JS syntax check
+    scripts = re.findall(r"<script(?![^>]*src=)[^>]*>(.*?)</script>", html, re.S | re.I)
+    with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False, encoding="utf-8") as f:
+        f.write("\n;\n".join(scripts))
+        tmp_js = f.name
+    try:
+        r = subprocess.run(["node", "--check", tmp_js], capture_output=True, text=True)
+        assert r.returncode == 0, r.stderr
+    finally:
+        os.unlink(tmp_js)
+
+    # 2. Verify all 4 renderers actually invoke classifyFacelessUi()
+    assert "if (classifyFacelessUi(v) !== \"CONFIRMED\")" in html
+    assert "if (fst !== \"CONFIRMED\") {\n          unvChannels.push(c);" in html
+    assert "classifyFacelessUi(c) === \"CONFIRMED\"" in html
+    assert "classifyFacelessUi(p)!=='REJECTED'" in html
+    assert "Unverified faceless videos (" in html
+    assert "Unverified faceless channels (" in html
+    assert "Unverified faceless pivots (" in html
+
+    # 3. Extract REAL classifyFacelessUi + NON_FACELESS_UI_RE and run in Node against Ck5RhY7L9og!
+    m = re.search(r"(const NON_FACELESS_UI_RE = .*?\n    function classifyFacelessUi\(item\) \{.*?\n    \})", html, re.S)
+    assert m, "classifyFacelessUi not found"
+    js_test = (
+        m.group(1)
+        + """
+const ko = { id: "Ck5RhY7L9og", title: '"너무 무서워요.." 유럽 전역에 싹 다 퍼진 한국에 대한 충격적인 소문 \\xa0| 글로벌 토크 클럽 (정토리 / 1부)', channel_name: "웅달 책방" };
+if (classifyFacelessUi(ko) !== "REJECTED") throw new Error("Ck5RhY7L9og not REJECTED in UI!");
+const unv = { id: "u1", title: "Ancient Roman Aqueducts", channel_name: "HistLab" };
+if (classifyFacelessUi(unv) !== "UNVERIFIED") throw new Error("unverified wrongly classified!");
+const conf = { id: "c1", title: "Complete Timeline of Rome", channel_name: "HistLab", faceless_status: "CONFIRMED" };
+if (classifyFacelessUi(conf) !== "CONFIRMED") throw new Error("CONFIRMED timeline wrongly rejected!");
+console.log("UI_FACELESS_NODE_PASS");
+"""
+    )
+    r2 = subprocess.run(["node", "-e", js_test], capture_output=True, text=True)
+    assert r2.returncode == 0 and "UI_FACELESS_NODE_PASS" in r2.stdout, (r2.stdout, r2.stderr)
+    print("[PASS] 7. Real JS classifyFacelessUi() executed in Node: Ck5RhY7L9og REJECTED, UNVERIFIED separated, CONFIRMED timeline kept, all 4 renderers wired")
+
+
 def test_real_db_audit_preserves_all_videos_and_channels() -> None:
     main_dir = Path(r"D:\MRDM2N\YT\trend-radar")
     data_p = main_dir / "data.json"
@@ -169,5 +215,6 @@ if __name__ == "__main__":
     test_stage3_blocks_podcasts_across_all_4_tracks()
     test_multilingual_talk_club_and_timeline_preservation()
     test_stage3_separates_confirmed_and_unverified()
+    test_ui_classify_and_all_renderers_wired()
     test_real_db_audit_preserves_all_videos_and_channels()
-    print("\nALL 6 UNIFIED FACELESS TESTS PASSED (0 API SPEND, main UNTOUCHED).")
+    print("\nALL 7 UNIFIED FACELESS TESTS PASSED (0 API SPEND, main UNTOUCHED).")
