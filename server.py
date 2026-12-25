@@ -109,6 +109,8 @@ PUBLIC_STATIC_FILES = {
     "evergreen_data.json",
     "baby_breakouts.json",
     "predicted_niches.json",
+    "stage3_signals.json",
+    "signal_provenance_summary.json",
     "scan_report.json",
 }
 PUBLIC_ASSET_EXTS = {".png", ".jpg", ".jpeg", ".svg", ".ico", ".webp", ".css", ".js"}
