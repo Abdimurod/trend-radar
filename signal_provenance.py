@@ -231,13 +231,17 @@ def _assess_first_hit_channel(
         return False, "missing_channel_id"
     if cid in seen_channels:
         return False, "already_in_ledger"
-    hist = ch_history.get(cid) or {}
+    hist = ch_history.get(cid)
+    if not hist or int(hist.get("total_videos") or 0) == 0:
+        return False, "unknown_channel_history"
     if hist.get("has_older_gt_14d"):
         return False, "has_older_videos_gt_14d"
     if int(hist.get("long_videos") or 0) > FIRST_HIT_MAX_EXISTING_LONG_VIDS:
         return False, "established_5plus_long_videos"
-    ch_age = int(cand.get("channel_age_days") or 0)
-    if ch_age > FIRST_HIT_MAX_CHANNEL_AGE_DAYS:
+    raw_age = cand.get("channel_age_days")
+    if raw_age is None or int(raw_age) <= 0:
+        return False, "unknown_channel_age"
+    if int(raw_age) > FIRST_HIT_MAX_CHANNEL_AGE_DAYS:
         return False, "old_channel_gt_180d"
     return True, "true_first_hit"
 
@@ -476,3 +480,45 @@ def record_discover_provenance(path: str | Path, run_summary: dict[str, Any]) ->
     existing["latest"] = run_summary
     _atomic_write_json(p, existing)
     return existing
+
+
+def main(base_dir: str | Path | None = None) -> int:
+    """CLI entrypoint for daily_update.py (0 API calls)."""
+    base = Path(base_dir) if base_dir is not None else Path(__file__).resolve().parent
+    data_p = base / "data.json"
+    if not data_p.exists():
+        print("signal_provenance skipped: data.json not found")
+        return 0
+    data = json.loads(data_p.read_text(encoding="utf-8"))
+    early_p = base / "early_radar.json"
+    baby_p = base / "baby_breakouts.json"
+    early = json.loads(early_p.read_text(encoding="utf-8")) if early_p.exists() else None
+    baby = json.loads(baby_p.read_text(encoding="utf-8")) if baby_p.exists() else None
+    ledger_p = base / "logs" / "signal_ledger.json"
+    result = process_snapshot(data, ledger_p, early=early, baby=baby, persist=True)
+    summary = {
+        "date": result["date"],
+        "run_number": result["run_number"],
+        "baseline_seeded_this_run": result["baseline_seeded_this_run"],
+        "api_calls": 0,
+        "counts": result["counts"],
+        "zero_coverage_categories": result["zero_coverage_categories"],
+        "concentration_warnings": result["concentration_warnings"],
+        "warnings": result["warnings"],
+        "first_hit_channels": result["first_hit_channels"][:25],
+        "new_signals_preview": result["new_signals"][:25],
+        "updated_signals_preview": result["updated_signals"][:25],
+        "category_coverage": result["category_coverage"],
+    }
+    _atomic_write_json(base / "signal_provenance_summary.json", summary)
+    c = result["counts"]
+    print(
+        f"Signal provenance saved: baseline={c['baseline']} | new={c['new']} | "
+        f"updated={c['updated']} | previously_shown={c['previously_shown']} | "
+        f"first_hit={c['first_hit_channels']}"
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -885,23 +885,25 @@ def main() -> int:
     print(f"Hunting Top-7 high-RPM outliers ({', '.join(sorted(target_codes))}) across {len(active_queries)} queries...")
 
     vid_meta: dict[str, tuple[str, str, str]] = {}
+    vid_sources: dict[str, list[str]] = defaultdict(list)
     failed_queries: list[list[str]] = []
     prov_queries: list[dict[str, Any]] = []
     prov_drops: dict[str, int] = defaultdict(int)
     prov_cat_cov: dict[str, dict[str, int]] = defaultdict(
-        lambda: {"queries": 0, "failed_queries": 0, "search_hits": 0, "candidates": 0, "added": 0, "dropped": 0}
+        lambda: {"queries": 0, "failed_queries": 0, "raw_hits": 0, "unique_hits": 0, "candidates": 0, "added": 0, "dropped": 0}
     )
     prov_candidates: list[dict[str, Any]] = []
 
-    def _prov_drop(category: str, stage: str, reason: str, ch_id: str = "", source_query: str = "") -> None:
+    def _prov_drop(category: str, stage: str, reason: str, ch_id: str = "", source_queries: list[str] | str = "") -> None:
         prov_drops[f"{stage}:{reason}"] += 1
         prov_cat_cov[category]["dropped"] += 1
-        if ch_id and len(prov_candidates) < 200:
+        if ch_id and len(prov_candidates) < 250:
+            sq = [source_queries] if isinstance(source_queries, str) and source_queries else list(source_queries or [])
             prov_candidates.append(
                 {
                     "channel_id": ch_id,
                     "category": category,
-                    "source_query": source_query,
+                    "source_queries": sq,
                     "stage": stage,
                     "outcome": "dropped",
                     "drop_reason": reason,
@@ -925,19 +927,26 @@ def main() -> int:
             if args.min_duration >= 1200:
                 search_params["videoDuration"] = "long"
             res = api_get_json("search", search_params)
-            hits = 0
+            raw_hits = 0
+            unique_hits = 0
             for item in res.get("items") or []:
                 vid_id = item.get("id", {}).get("videoId")
                 title = item.get("snippet", {}).get("title") or ""
-                if vid_id and vid_id not in vid_meta and is_clean_for_language(title, lang_label):
+                if not vid_id or not is_clean_for_language(title, lang_label):
+                    continue
+                raw_hits += 1
+                if query not in vid_sources[vid_id]:
+                    vid_sources[vid_id].append(query)
+                if vid_id not in vid_meta:
                     vid_meta[vid_id] = (category, lang_label, query)
-                    hits += 1
-            prov_cat_cov[category]["search_hits"] += hits
-            prov_queries.append({"query": query, "lang": lang_code, "category": category, "hits": hits, "status": "ok"})
+                    unique_hits += 1
+            prov_cat_cov[category]["raw_hits"] += raw_hits
+            prov_cat_cov[category]["unique_hits"] += unique_hits
+            prov_queries.append({"query": query, "lang": lang_code, "category": category, "raw_hits": raw_hits, "unique_hits": unique_hits, "hits": raw_hits, "status": "ok"})
         except Exception as exc:
             failed_queries.append([lang_code, lang_label, region_code, category, query])
             prov_cat_cov[category]["failed_queries"] += 1
-            prov_queries.append({"query": query, "lang": lang_code, "category": category, "hits": 0, "status": sanitize_error(str(exc))[:60]})
+            prov_queries.append({"query": query, "lang": lang_code, "category": category, "raw_hits": 0, "unique_hits": 0, "hits": 0, "status": sanitize_error(str(exc))[:60]})
             print(f"  [WARN] search '{query}' ({lang_code}) failed: {sanitize_error(str(exc))}")
 
     if rot_path_for_retry is not None and (failed_queries or remaining_retry):
@@ -977,23 +986,24 @@ def main() -> int:
         for item in v_res.get("items") or []:
             vid_id = item.get("id")
             cat, expected_lang, src_query = vid_meta.get(vid_id, ("Documentary / History", "English", ""))
+            src_queries = list(vid_sources.get(vid_id) or ([src_query] if src_query else []))
             dur_sec = parse_iso_duration(item.get("contentDetails", {}).get("duration"))
             if dur_sec is None or dur_sec < args.min_duration:
-                _prov_drop(cat, "videos_filter", "short_duration", source_query=src_query)
+                _prov_drop(cat, "videos_filter", "short_duration", source_queries=src_queries)
                 continue
             min_views = MIN_VIEWS_BY_LANG.get(expected_lang, 50_000)
             if args.max_subs > 0 and args.max_subs <= 50_000:
                 min_views = min(min_views, args.fresh_min_views)
             raw_views = item.get("statistics", {}).get("viewCount")
             if raw_views is None:
-                _prov_drop(cat, "videos_filter", "missing_views", source_query=src_query)
+                _prov_drop(cat, "videos_filter", "missing_views", source_queries=src_queries)
                 continue
             views_val = int(raw_views)
             if views_val < min_views:
-                _prov_drop(cat, "videos_filter", "low_views", source_query=src_query)
+                _prov_drop(cat, "videos_filter", "low_views", source_queries=src_queries)
                 continue
             if args.max_seed_views > 0 and views_val > args.max_seed_views:
-                _prov_drop(cat, "videos_filter", "above_max_seed_views", source_query=src_query)
+                _prov_drop(cat, "videos_filter", "above_max_seed_views", source_queries=src_queries)
                 continue
 
             snippet = item.get("snippet", {})
@@ -1001,23 +1011,26 @@ def main() -> int:
             ch_title = snippet.get("channelTitle") or ""
             detected_lang = detect_top7_lang(snippet, expected_lang)
             if detected_lang is None:
-                _prov_drop(cat, "videos_filter", "wrong_language", source_query=src_query)
+                _prov_drop(cat, "videos_filter", "wrong_language", source_queries=src_queries)
                 continue
             if not (is_clean_for_language(title, detected_lang) and is_clean_for_language(ch_title, detected_lang)):
-                _prov_drop(cat, "videos_filter", "dirty_title_or_channel", source_query=src_query)
+                _prov_drop(cat, "videos_filter", "dirty_title_or_channel", source_queries=src_queries)
                 continue
 
             ch_id = snippet.get("channelId")
             if not ch_id:
-                _prov_drop(cat, "videos_filter", "missing_channel_id", source_query=src_query)
+                _prov_drop(cat, "videos_filter", "missing_channel_id", source_queries=src_queries)
                 continue
             if ch_id in known_ids:
-                _prov_drop(cat, "videos_filter", "already_tracked", ch_id=ch_id, source_query=src_query)
+                _prov_drop(cat, "videos_filter", "already_tracked", ch_id=ch_id, source_queries=src_queries)
                 continue
             if ch_id in rejected_cache:
-                _prov_drop(cat, "videos_filter", "rejected_cache", ch_id=ch_id, source_query=src_query)
+                _prov_drop(cat, "videos_filter", "rejected_cache", ch_id=ch_id, source_queries=src_queries)
                 continue
             if ch_id in candidate_channels:
+                for q in src_queries:
+                    if q not in candidate_channels[ch_id]["source_queries"]:
+                        candidate_channels[ch_id]["source_queries"].append(q)
                 continue
 
             prov_cat_cov[cat]["candidates"] += 1
@@ -1027,6 +1040,7 @@ def main() -> int:
                 "language": detected_lang,
                 "seed_views": int(raw_views),
                 "source_query": src_query,
+                "source_queries": src_queries,
             }
 
     # Per-language balanced selection
@@ -1038,6 +1052,14 @@ def main() -> int:
     for lang, items in by_lang_cids.items():
         items.sort(key=lambda x: x["seed_views"], reverse=True)
         chosen = items[:MAX_CANDIDATES_PER_LANG]
+        for dropped_cand in items[MAX_CANDIDATES_PER_LANG:]:
+            _prov_drop(
+                dropped_cand["category"],
+                "shortlist",
+                "capped_per_lang",
+                ch_id=dropped_cand["channel_id"],
+                source_queries=dropped_cand.get("source_queries", []),
+            )
         print(f"  {lang:<9}: {len(chosen)} candidate channels queued")
         ordered_cids.extend(x["channel_id"] for x in chosen)
 
@@ -1065,31 +1087,37 @@ def main() -> int:
                 continue
             raw_subs = ch.get("statistics", {}).get("subscriberCount")
             sub_count = int(raw_subs) if raw_subs is not None else 0
+            c_cat = candidate_channels[ch_id]["category"]
+            c_sqs = candidate_channels[ch_id].get("source_queries", [])
             if args.max_subs > 0 and sub_count > args.max_subs:
+                _prov_drop(c_cat, "channels_filter", "above_max_subs", ch_id=ch_id, source_queries=c_sqs)
                 continue
             if args.min_views_per_sub > 0 and sub_count <= 0:
+                _prov_drop(c_cat, "channels_filter", "zero_subs", ch_id=ch_id, source_queries=c_sqs)
                 continue
             ch_age_days = compute_age_days(snippet.get("publishedAt"), now_utc)
             if args.max_channel_age_days > 0 and (ch_age_days is None or ch_age_days > args.max_channel_age_days):
+                _prov_drop(c_cat, "channels_filter", "above_max_channel_age", ch_id=ch_id, source_queries=c_sqs)
                 continue
             lang = candidate_channels[ch_id]["language"]
             ch_name = snippet.get("title") or ch_id
             ch_desc = snippet.get("description") or ""
             if NON_FACELESS_RE.search(ch_name) or NON_FACELESS_RE.search(ch_desc[:500]):
                 rejected_cache[ch_id] = int(time.time())
-                _prov_drop(candidate_channels[ch_id]["category"], "channels_filter", "non_faceless_regex", ch_id=ch_id, source_query=candidate_channels[ch_id].get("source_query", ""))
+                _prov_drop(c_cat, "channels_filter", "non_faceless_regex", ch_id=ch_id, source_queries=c_sqs)
                 continue
             if not (is_clean_for_language(ch_name, lang) and is_clean_for_language(ch_desc[:400], lang)):
-                _prov_drop(candidate_channels[ch_id]["category"], "channels_filter", "dirty_channel_lang", ch_id=ch_id, source_query=candidate_channels[ch_id].get("source_query", ""))
+                _prov_drop(c_cat, "channels_filter", "dirty_channel_lang", ch_id=ch_id, source_queries=c_sqs)
                 continue
 
             uploads_id = ch.get("contentDetails", {}).get("relatedPlaylists", {}).get("uploads")
             if not ch_id or not uploads_id:
+                _prov_drop(c_cat, "channels_filter", "missing_uploads", ch_id=ch_id, source_queries=c_sqs)
                 continue
             raw_custom = (snippet.get("customUrl") or "").strip()
             handle = raw_custom if raw_custom.startswith("@") else (f"@{raw_custom}" if raw_custom else "")
             if handle and handle.lower() in known_handles:
-                _prov_drop(candidate_channels[ch_id]["category"], "channels_filter", "already_tracked_handle", ch_id=ch_id, source_query=candidate_channels[ch_id].get("source_query", ""))
+                _prov_drop(c_cat, "channels_filter", "already_tracked_handle", ch_id=ch_id, source_queries=c_sqs)
                 continue
             url = (
                 f"https://www.youtube.com/{handle}/videos"
@@ -1103,18 +1131,19 @@ def main() -> int:
                     "channel_id": ch_id,
                     "uploads_playlist_id": uploads_id,
                     "url": url,
-                    "category": candidate_channels[ch_id]["category"],
+                    "category": c_cat,
                     "language": lang,
                     "country": country,
                     "subscriber_count": sub_count,
                     "channel_age_days": ch_age_days,
                     "source_query": candidate_channels[ch_id].get("source_query", ""),
+                    "source_queries": c_sqs,
                 }
             )
 
     evaluated: list[dict[str, Any]] = []
     with ThreadPoolExecutor(max_workers=8) as pool:
-        futures = [
+        future_meta = {
             pool.submit(
                 scan_candidate_channel,
                 meta,
@@ -1122,13 +1151,22 @@ def main() -> int:
                 args.fresh_days,
                 args.fresh_min_views,
                 args.min_views_per_sub,
-            )
+            ): meta
             for meta in enriched_candidates
-        ]
-        for fut in as_completed(futures):
+        }
+        for fut in as_completed(future_meta):
+            meta = future_meta[fut]
             res = fut.result()
             if res is not None:
                 evaluated.append(res)
+            else:
+                _prov_drop(
+                    meta["category"],
+                    "candidate_scan",
+                    "failed_5vid_or_threshold",
+                    ch_id=meta["channel_id"],
+                    source_queries=meta.get("source_queries", []),
+                )
 
     # Keep up to MAX_KEEP_PER_LANG per language (preferring >=5x, falling back to >=2.5x)
     eval_by_lang: dict[str, list[dict[str, Any]]] = defaultdict(list)
@@ -1144,6 +1182,14 @@ def main() -> int:
             strong = [x for x in items if x["max_multiplier"] >= FALLBACK_OUTLIER]
         if not strong:
             strong = items[:3]
+        for dropped_keep in strong[MAX_KEEP_PER_LANG:]:
+            _prov_drop(
+                dropped_keep["category"],
+                "keep_cap",
+                "exceeded_keep_per_lang",
+                ch_id=dropped_keep["channel_id"],
+                source_queries=dropped_keep.get("source_queries", []),
+            )
         for item in strong[:MAX_KEEP_PER_LANG]:
             ch_id = item["channel_id"]
             handle = item["handle"]
@@ -1153,11 +1199,11 @@ def main() -> int:
             if audit_res["status"] == "REJECTED":
                 print(f"  [AI-REJECT] {item['name']} ({audit_res['reason']})")
                 rejected_cache[ch_id] = int(time.time())
-                _prov_drop(item["category"], "ai_audit", "non_faceless_ai", ch_id=ch_id, source_query=item.get("source_query", ""))
+                _prov_drop(item["category"], "ai_audit", "non_faceless_ai", ch_id=ch_id, source_queries=item.get("source_queries", []))
                 continue
             if audit_res["status"] != "CONFIRMED":
                 print(f"  [AI-{audit_res['status']}] {item['name']} ({audit_res['reason']}) — skipped without blacklisting")
-                _prov_drop(item["category"], "ai_audit", str(audit_res["status"]).lower(), ch_id=ch_id, source_query=item.get("source_query", ""))
+                _prov_drop(item["category"], "ai_audit", str(audit_res["status"]).lower(), ch_id=ch_id, source_queries=item.get("source_queries", []))
                 continue
             known_ids.add(ch_id)
             known_handles.add(handle.lower())
@@ -1172,17 +1218,18 @@ def main() -> int:
                     "language": item["language"],
                     "country": item["country"],
                     "source_query": item.get("source_query", ""),
+                    "source_queries": item.get("source_queries", []),
                     "enabled": True,
                 }
             )
             prov_cat_cov[item["category"]]["added"] += 1
-            if len(prov_candidates) < 200:
+            if len(prov_candidates) < 250:
                 prov_candidates.append(
                     {
                         "channel_id": ch_id,
                         "channel_name": item["name"],
                         "category": item["category"],
-                        "source_query": item.get("source_query", ""),
+                        "source_queries": item.get("source_queries", []),
                         "stage": "ai_audit",
                         "outcome": "added",
                         "drop_reason": "",

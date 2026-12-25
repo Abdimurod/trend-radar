@@ -1889,6 +1889,7 @@
     <div id="tab-pivots" class="tab-panel">
 <nav class="nt" aria-label="Niche Explorer views"><button type="button" class="pill-btn" id="btnShowVerified" data-view="verified" onclick="setPivotSubView('verified')">Growing topics</button><button type="button" class="pill-btn" id="btnShowPivots" data-view="pivots" onclick="setPivotSubView('pivots')">Channel pivots</button><button type="button" class="pill-btn" id="btnShowPredicted" data-view="predicted" onclick="setPivotSubView('predicted')">Emerging formats</button><button type="button" class="pill-btn" id="btnShowIdeas" data-view="ideas" onclick="setPivotSubView('ideas')">Ideas to verify</button><button type="button" class="pill-btn" id="btnShowForecast" data-view="forecast" onclick="setPivotSubView('forecast')">Signal history</button></nav>      <div class="results-meta" id="pivotsMeta" style="margin-bottom:12px;">
         <span id="pivotsMetaText">Loading niche research…</span>
+        <span id="provenanceBadge" style="margin-left:10px;font-size:0.78rem;color:var(--muted);"></span>
       </div>
       <div id="pivotsGrid"></div>
     </div>
@@ -3993,6 +3994,15 @@
       });
       const date=d.updated_at?.slice(0,10)||'Unknown date';
       document.getElementById('pivotsMetaText').textContent='Updated '+date+' · English long-form research';
+      const pBadge=document.getElementById('provenanceBadge');
+      if(pBadge&&!pBadge.dataset.loaded){
+        pBadge.dataset.loaded='1';
+        fetch('./signal_provenance_summary.json?_='+Date.now()).then(r=>r.ok?r.json():null).then(p=>{
+          if(!p||!p.counts)return;
+          const c=p.counts;
+          pBadge.textContent='· Ledger: '+c.new+' new · '+c.updated+' updated · '+c.previously_shown+' seen · '+c.first_hit_channels+' first-hit';
+        }).catch(()=>{});
+      }
       const growthProof=r=>{
         const matches=(r.growthEvidence||[]).filter(v=>v.exactTopic===true&&v.sameFormat===true&&v.channelId&&Number(v.sameAgeMultiple)>=3);
         return new Set(matches.map(v=>v.channelId)).size;
