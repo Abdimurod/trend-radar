@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import json
 import re
+import time
 import urllib.request
 from datetime import date
 from pathlib import Path
@@ -841,6 +842,17 @@ def scan(
             "HTTP 403",
             "daily_limit",
         }
+        recovery_used = bool(state.get("recovery_used")) if same_day else False
+        if same_day and state.get("stopped_reason") == "HTTP 503":
+            retry_after = float(state.get("retry_after") or 0)
+            if not retry_after:
+                # Legacy saved errors have no cooldown timestamp. Start it now.
+                retry_after = time.time() + 4 * 3600
+                state["retry_after"] = retry_after
+            if not recovery_used and time.time() >= retry_after and attempts_used < MAX_DAILY_ATTEMPTS:
+                halted_today = False
+                recovery_used = True
+                state["pending"] = True
         if halted_today or (state.get("date") == today_str and not state.get("pending") and not queue):
             rows, refs = classify_rows(state.get("rows") or [], history, today=now)
             state["rows"] = rows
@@ -898,6 +910,7 @@ def scan(
             "attempts_used": attempts_used,
             "attempts_limit": MAX_DAILY_ATTEMPTS,
             "stopped_reason": None,
+            "recovery_used": recovery_used,
         }
         reliability.atomic_write_json(path, state)
 
@@ -942,6 +955,8 @@ def scan(
             else:
                 # Transient error (429/503/limit) or auth: keep in queue for retry later
                 stopped_reason = stop
+                if stop == "HTTP 503":
+                    state["retry_after"] = time.time() + 4 * 3600
                 remaining_queue.append(
                     {"id": v["id"], "old": (v.get("age_days") or 0) >= ARCHIVE_MIN_AGE_DAYS}
                 )

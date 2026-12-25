@@ -152,7 +152,7 @@ def main() -> int:
         seen.add(link)
         try:
             d = analyzer.analyze_url(link)
-            if not d.get("ok") or not d.get("faceless_ok"):
+            if not d.get("ok") or d.get("faceless_ok") is not True or d.get("faceless_status") != "CONFIRMED":
                 continue
             m = d.get("market_audit") or {}
             score = int(m.get("overall_score") or 0)

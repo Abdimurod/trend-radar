@@ -1654,6 +1654,7 @@
             <strong style="color:#4ade80;">↖ Top-Left = Best Zone</strong> (High Demand · Low Competition) · Size = Channels · Drag to move · Click to explore · Spaced to avoid overlap
           </div>
         </div>
+        <div class="results-meta" id="nicheEvidenceNote" style="margin-bottom:8px;"></div>
         <div class="bubble-stage" id="nicheBubbleStage"></div>
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:14px;">
           <div class="pill-group" id="intelSortPills">
@@ -1962,7 +1963,7 @@
     const state = {
       data: null,
       category: "All",
-      language: "All",
+      language: "English",
       window: "all",
       tier: "all",
       preset: "all",
@@ -2058,7 +2059,7 @@
     const chState = {
       search: "",
       category: "All",
-      language: "All",
+      language: "English",
       monetizedOnly: false,
       consistentOnly: false,
       longOnly: true,
@@ -2104,6 +2105,33 @@
         idx += 1;
       }
       return out.concat(deferred);
+    }
+
+    const NON_FACELESS_UI_RE = /(?:\b(?:podcast|diary of a ceo|talk show|talk club|global talk club|street interview|studio panel|panel discussion|roundtable|sit-down|hosted by|with host|interview|q&a|fireside chat|vlog|day in my life|grwm|get ready with me|face reveal|face cam|facecam|talking head|reaction|reacts to|live stream|livestream|stand-up|standup|late night|tonight show|reality tv|full episode|pbs|bbc|dw documentary|dw news|arte|nat ?geo|national geographic|fox news|cnn|msnbc|cna insider|cna|history channel|discovery|disney|watchmojo|rmc story|terra x|ebs|kbs|cnbc|bloomberg|wall street journal|wsj|financial times|forbes|business insider|insider|vox|vice|abc news|nbc news|cbs news|nbc|sky news|al jazeera|euronews|yahoo finance|motley fool|valuetainment|le figaro|real stories|timeline deutschland|huberman|lex fridman|joe rogan|dave ramsey|graham stephan|andrei jikh|tedx|ted-ed|joe navarro|entrevista|charla|reacción|talkrunde|gespräch|подкаст|интервью|влог|реакция|ток-шоу|стрим|підкаст|інтерв'ю)\b|글로벌\s*토크\s*클럽|토크\s*클럽|토크쇼|팟캐스트|브이로그|인터뷰|리액션|라이브\s*토크|ポッドキャスト|トーク番組|対談|インタビュー|ラジオ|生配信|リアクション|ブイログ)/i;
+
+    function classifyFacelessUi(item) {
+      if (!item || typeof item !== "object") return "UNVERIFIED";
+      if (
+        item.faceless === false ||
+        item.is_faceless === false ||
+        item.faceless_verified === false ||
+        item.faceless_ok === false ||
+        String(item.faceless_status || "").toUpperCase() === "REJECTED"
+      ) return "REJECTED";
+      if (
+        String(item.faceless_status || "").toUpperCase() === "CONFIRMED" ||
+        item.faceless_verified === true ||
+        item.faceless_ok === true ||
+        (item.model && String(item.host || "").toLowerCase() === "none")
+      ) return "CONFIRMED";
+      const blob = [
+        item.name, item.channel_name, item.channel, item.title, item.top_video_title,
+        item.description, item.format_signal, item.visual_format, item.format,
+        item.format_description, item.topic, item.format_name, item.visual_style,
+        item.storytelling_mechanic, item.mechanic, item.phrase, item.search, item.query,
+      ].map((x) => String(x || "")).join(" ").replace(/\s+/g, " ").trim();
+      if (NON_FACELESS_UI_RE.test(blob)) return "REJECTED";
+      return "UNVERIFIED";
     }
 
     function videoFormatKey(v) {
@@ -2274,6 +2302,22 @@
         </div>`;
     }
 
+    // Keep unverified evidence accessible without presenting it as confirmed.
+    function unverifiedPanel(kind, items, render, owner, confirmedCount, rerender) {
+      if (!items.length) return {html:"", bind(){}};
+      const id = kind === "channels" ? "chUnverified" : "videoUnverified";
+      const count = Math.min(items.length, owner.unverifiedVisible || 60);
+      const open = !confirmedCount || !!owner.unverifiedOpen;
+      const remaining = items.length - count;
+      return {
+        html: `<details id="${id}" style="grid-column:1/-1;margin-top:16px;" ${open?"open":""}><summary>Unverified faceless ${kind} (${items.length})</summary><p class="results-meta" style="margin:10px 0;">Visual verification pending. Showing ${count} of ${items.length}; these are leads, not confirmed results.</p><div class="${kind==="channels"?"ch-card-grid":"grid"}">${items.slice(0,count).map(render).join("")}</div>${remaining>0?`<div style="margin:12px 0;text-align:center"><button class="pill-btn" id="${id}More" type="button">Load More (+${Math.min(60,remaining)} of ${remaining} remaining)</button></div>`:""}</details>`,
+        bind() {
+          const more=document.getElementById(id+"More");
+          more?.addEventListener("click",()=>{owner.unverifiedVisible=count+60;owner.unverifiedOpen=true;rerender();});
+          document.getElementById(id)?.addEventListener("toggle",e=>{owner.unverifiedOpen=e.currentTarget.open;});
+        }
+      };
+    }
     function renderBaselines(channels) {
       const container = document.getElementById("channelsContainer");
       if (!container) return;
@@ -2312,7 +2356,10 @@
         vidsByChAll.get(v.channel_id).push(v);
       }
       const q = chState.search.trim().toLowerCase();
+      const unvChannels = [];
       const filtered = channels.filter((c) => {
+        const fst = classifyFacelessUi(c);
+        if (fst === "REJECTED") return false;
         if (chState.category !== "All" && (c.category || "Other") !== chState.category) return false;
         if (chState.language !== "All" && (c.language || "English") !== chState.language) return false;
         if (chState.monetizedOnly && !c.is_monetized) return false;
@@ -2336,6 +2383,10 @@
           if (chState.sortMode === "historical" && (minAge === null || minAge <= 30)) return false;
         }
         if (q && !`${c.name} ${c.handle} ${c.category}`.toLowerCase().includes(q)) return false;
+        if (fst !== "CONFIRMED") {
+          unvChannels.push(c);
+          return false;
+        }
         return true;
       });
 
@@ -2382,7 +2433,23 @@
         }
       }
 
-      if (!filtered.length) {
+      const chFilterKey = `${chState.category}|${chState.language}|${chState.monetizedOnly}|${chState.consistentOnly}|${chState.longOnly}|${chState.multiOutlierOnly}|${chState.newestFirst}|${chState.latestAdded}|${chState.sortMode}|${chState.balanced}|${chState.savedOnly}|${q}`;
+      if (chFilterKey !== chState.lastFilterKey) {
+        chState.visibleCount = 60;
+        chState.unverifiedVisible = 60;
+        chState.lastFilterKey = chFilterKey;
+      }
+      const chUnvSorted = [...unvChannels].sort((a,b)=>{
+        const av=vidsByChAll.get(a.channel_id)||[], bv=vidsByChAll.get(b.channel_id)||[];
+        const age=x=>Math.min(99999,...x.map(v=>v.age_days??99999));
+        if(chState.sortMode==="fresh"||chState.sortMode==="recent") return age(av)-age(bv);
+        if(chState.sortMode==="historical") return age(bv)-age(av);
+        if(chState.newestFirst) return (a.channel_age_days??99999)-(b.channel_age_days??99999);
+        return Math.max(0,...bv.map(v=>v.multiplier||0))-Math.max(0,...av.map(v=>v.multiplier||0));
+      });
+      const chUnv = unverifiedPanel("channels", chState.balanced?balanceAcrossCategories(chUnvSorted,c=>c.category||"Other",c=>c.channel_id):chUnvSorted,
+        c=>renderChannelShowcaseCard(c,vidsByChAll.get(c.channel_id)||[]),chState,filtered.length,()=>renderBaselines(state.data.channels||[]));
+      if (!filtered.length && !unvChannels.length) {
         container.innerHTML = `<div class="empty">No channels match your filters.</div>`;
         return;
       }
@@ -2431,18 +2498,14 @@
         const displayCards = chState.balanced
           ? balanceAcrossCategories(sortedCards, (c) => c.category || "Other", (c) => c.channel_id)
           : sortedCards;
-        const chFilterKey = `${chState.category}|${chState.language}|${chState.monetizedOnly}|${chState.consistentOnly}|${chState.longOnly}|${chState.multiOutlierOnly}|${chState.newestFirst}|${chState.latestAdded}|${chState.sortMode}|${chState.balanced}|${chState.savedOnly}|${q}`;
-        if (chFilterKey !== chState.lastFilterKey) {
-          chState.visibleCount = 60;
-          chState.lastFilterKey = chFilterKey;
-        }
         const shownCards = displayCards.slice(0, chState.visibleCount);
         const remainingCh = displayCards.length - shownCards.length;
         const chMetaHtml = `<div class="results-meta" style="margin-bottom:10px;">Showing <strong>${shownCards.length}</strong> of <strong>${displayCards.length}</strong> channels (${channels.length} total DB)${chState.sortMode !== "default" ? " · sort: " + escapeHtml(chState.sortMode) : ""}${chState.balanced ? " · balanced categories" : ""}</div>`;
         const chPagerHtml = remainingCh > 0
           ? `<div style="display:flex;gap:10px;justify-content:center;margin:20px 0 10px;flex-wrap:wrap;"><button class="pill-btn active" id="chLoadMoreBtn" type="button" style="padding:10px 22px;font-size:0.9rem;">Load More (+${Math.min(60, remainingCh)} of ${remainingCh} remaining)</button><button class="pill-btn" id="chShowAllBtn" type="button" style="padding:10px 18px;font-size:0.86rem;">Show All (${displayCards.length})</button></div>`
           : "";
-        container.innerHTML = `${chMetaHtml}<div class="ch-card-grid">${shownCards.map((c) => renderChannelShowcaseCard(c, vidsByCh.get(c.channel_id) || [])).join("")}</div>${chPagerHtml}`;
+        container.innerHTML = `${chMetaHtml}<div class="ch-card-grid">${shownCards.map((c) => renderChannelShowcaseCard(c, vidsByCh.get(c.channel_id) || [])).join("")}</div>${chPagerHtml}${chUnv.html}`;
+        chUnv.bind();
         document.getElementById("chLoadMoreBtn")?.addEventListener("click", () => {
           chState.visibleCount += 60;
           renderBaselines(state.data.channels || []);
@@ -2472,7 +2535,8 @@
       }
 
       if (chState.groupBy === "flat") {
-        container.innerHTML = `<div class="baselines" style="margin-top:0;padding:12px 16px;background:var(--surface);border:1px solid var(--border);border-radius:12px;">${renderChannelTableHtml(filtered)}</div>`;
+        container.innerHTML = `<div class="baselines" style="margin-top:0;padding:12px 16px;background:var(--surface);border:1px solid var(--border);border-radius:12px;">${renderChannelTableHtml(filtered)}</div>` + chUnv.html;
+        chUnv.bind();
         return;
       }
 
@@ -2498,7 +2562,8 @@
               </div>
             </details>`;
         })
-        .join("");
+        .join("") + chUnv.html;
+      chUnv.bind();
       container.querySelectorAll("[data-open-ch-vids]").forEach((btn) => {
         btn.addEventListener("click", () => {
           state.search = btn.dataset.openChVids;
@@ -2647,7 +2712,10 @@
       const q = state.search.trim().toLowerCase();
 
       const chVidCount = new Map((state.data.channels || []).map((c) => [c.channel_id, c.total_video_count || 999999]));
+      const unvVideos = [];
       let list = state.data.videos.filter((v) => {
+        const fst = classifyFacelessUi(v);
+        if (fst === "REJECTED") return false;
         if (state.category !== "All" && v.category !== state.category) return false;
         if (state.language !== "All" && (v.language || "English") !== state.language) return false;
         if (state.window === "7" && (v.age_days === null || v.age_days > 7)) return false;
@@ -2709,10 +2777,14 @@
           const hay = `${v.title} ${v.channel_name} ${v.category}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
+        if (classifyFacelessUi(v) !== "CONFIRMED") {
+          unvVideos.push(v);
+          return false;
+        }
         return true;
       });
 
-      list.sort((a, b) => {
+      const compareVideos = (a, b) => {
         if (state.sort === "views_per_sub") return (b.views_per_sub || 0) - (a.views_per_sub || 0);
         if (state.sort === "views_per_day") return (b.views_per_day || 0) - (a.views_per_day || 0);
         if (state.sort === "view_count") return b.view_count - a.view_count;
@@ -2733,7 +2805,9 @@
           return ah - bh || (b.age_days ?? 0) - (a.age_days ?? 0) || (b.multiplier || 0) - (a.multiplier || 0);
         }
         return b.multiplier - a.multiplier || b.view_count - a.view_count;
-      });
+      };
+      list.sort(compareVideos);
+      unvVideos.sort(compareVideos);
 
       if (state.balanced) {
         list = balanceAcrossCategories(list, (v) => v.category || "Other", videoFormatKey);
@@ -2742,6 +2816,7 @@
       const filterKey = `${state.category}|${state.language}|${state.window}|${state.tier}|${state.preset}|${state.monetizedOnly}|${state.sort}|${state.balanced}|${q}`;
       if (filterKey !== state.lastFilterKey) {
         state.visibleCount = 60;
+        state.unverifiedVisible = 60;
         state.lastFilterKey = filterKey;
       }
 
@@ -2761,7 +2836,7 @@
       }
 
       renderNicheIntel();
-      if (!list.length) {
+      if (!list.length && !unvVideos.length) {
         grid.innerHTML = `<div class="empty">No videos match the current filters. Try switching the time window to <strong>All Tracked</strong> or clearing filters.</div>`;
         loadMoreWrap.innerHTML = "";
         return;
@@ -2823,6 +2898,7 @@
           `;
       }
 
+      const vUnv = unverifiedPanel("videos",state.balanced?balanceAcrossCategories(unvVideos,v=>v.category||"Other",videoFormatKey):unvVideos,renderCard,state,list.length,renderVideos);
       if (state.viewMode === "category" || state.viewMode === "language") {
         grid.className = "";
         loadMoreWrap.innerHTML = "";
@@ -2843,7 +2919,8 @@
               <div class="grid">${items.slice(0, 8).map(renderCard).join("")}</div>
             </section>
           `)
-          .join("");
+          .join("") + vUnv.html;
+        vUnv.bind();
         grid.querySelectorAll("[data-open-group]").forEach((btn) => {
           btn.addEventListener("click", () => {
             const val = btn.dataset.openGroup;
@@ -2864,7 +2941,8 @@
       }
 
       grid.className = "grid";
-      grid.innerHTML = shown.map(renderCard).join("");
+      grid.innerHTML = (shown.length ? shown.map(renderCard).join("") : `<div class="empty">No confirmed faceless videos match current filters.</div>`) + vUnv.html;
+      vUnv.bind();
 
       if (list.length > shown.length) {
         const remaining = list.length - shown.length;
@@ -3013,7 +3091,7 @@
 
     function focusNicheFromIntel(catName) {
       chState.category = catName;
-      chState.language = "All";
+      chState.language = state.language;
       chState.monetizedOnly = false;
       chState.consistentOnly = false;
       chState.multiOutlierOnly = false;
@@ -3024,7 +3102,7 @@
       document.getElementById("btnChConsistent")?.classList.remove("active");
       document.getElementById("btnChMultiOutlier")?.classList.remove("active");
       setActive("#chCategoryPills", "chcat", catName);
-      setActive("#chLanguagePills", "chlang", "All");
+      setActive("#chLanguagePills", "chlang", chState.language);
       switchTab("channels");
       if (state.data) renderBaselines(state.data.channels || []);
       const navTitle = document.getElementById("sectionNavTitle");
@@ -3059,11 +3137,13 @@
       const container = document.getElementById("nicheIntelGrid");
       if (!container || !state.data) return;
       const chs = state.data.channels.filter(
-        (c) => state.language === "All" || (c.language || "English") === state.language
+        (c) => (state.language === "All" || (c.language || "English") === state.language) && classifyFacelessUi(c) !== "REJECTED"
       );
       const vids = state.data.videos.filter(
-        (v) => state.language === "All" || (v.language || "English") === state.language
+        (v) => (state.language === "All" || (v.language || "English") === state.language) && classifyFacelessUi(v) !== "REJECTED"
       );
+      const note=document.getElementById("nicheEvidenceNote");
+      if(note) note.textContent=`Market sample: ${chs.filter(c=>classifyFacelessUi(c)==="CONFIRMED").length} confirmed channels / ${chs.length} candidates; ${vids.filter(v=>classifyFacelessUi(v)==="CONFIRMED").length} confirmed videos / ${vids.length} candidates. Scores are exploratory, not recommendations.`;
       const byCat = new Map();
       for (const c of chs) {
         const cat = c.category || "Other";
@@ -3099,7 +3179,7 @@
         const freshBadge = newPct >= 40 ? ["NEW", "#4f46e5"] : newPct >= 15 ? ["GROWING", "#7c3aed"] : ["MATURE", "#64748b"];
         const compBadge = smallPct >= 60 ? ["OPEN", "#059669"] : smallPct >= 35 ? ["MEDIUM", "#d97706"] : ["CROWDED", "#e11d48"];
         const demBadge = hot30 >= 5 ? ["HIGH DEMAND", "#d97706"] : hot30 >= 2 ? ["ACTIVE", "#9333ea"] : ["QUIET", "#64748b"];
-        const verdict = totalCh < 3 ? "SMALL SAMPLE" : (score >= 65 ? "ENTER NOW" : score >= 45 ? "GOOD" : "COMPETITIVE");
+        const verdict = "EXPLORATORY";
         const scoreBg = score >= 65 ? "rgba(16,185,129,0.16)" : score >= 45 ? "rgba(79,70,229,0.14)" : "rgba(225,29,72,0.14)";
         const scoreCol = score >= 65 ? "#059669" : score >= 45 ? "#4f46e5" : "#e11d48";
 
@@ -4124,8 +4204,10 @@
         grid.innerHTML = `<div class="empty">Scan unavailable</div>`;
         return;
       }
-      const list = (ebTrack.active || []).filter((x) => x.kind === "baby_channel");
-      const earlyVids = (ebTrack.active || []).filter((x) => x.kind === "early_video");
+      const list = (ebTrack.active || []).filter((x) => x.kind === "baby_channel" && x.faceless_status === "CONFIRMED");
+      const earlyVids = (ebTrack.active || []).filter((x) => x.kind === "early_video" && x.faceless_status === "CONFIRMED");
+      const unvBaby = (ebTrack.unverified || []).filter((x) => x.kind === "baby_channel");
+      const unvEarly = (ebTrack.unverified || []).filter((x) => x.kind === "early_video");
       const archived = (ebTrack.archived || []).filter((x) => x.kind === "baby_channel");
       const archivedEarly = (ebTrack.archived || []).filter((x) => x.kind === "early_video");
       const _decEnt = (s) => {
@@ -4186,6 +4268,10 @@
           ? `Showing <strong style="color:#4ade80;font-weight:800;">${list.length}</strong> baby channels · <strong style="color:#facc15;font-weight:800;">${earlyVids.length}</strong> early videos (Stage 3 verified)`
           : (ebTrack.status === "baseline_seeded" ? escapeHtml(ebTrack.message || "Baseline initialized — waiting for new signals") : "No new signals");
       }
+      const unvTotal = unvBaby.length + unvEarly.length;
+      const unvHtml = unvTotal
+        ? `<details style="grid-column:1/-1;margin-top:12px;"><summary>Unverified faceless (${unvTotal})</summary><div class="grid" style="margin-top:10px;">${unvBaby.map(renderBabyCard).join("")}${unvEarly.map(renderEarlyCard).join("")}</div></details>`
+        : "";
       const archivedTotal = archived.length + archivedEarly.length;
       const archivedHtml = archivedTotal
         ? `<details style="grid-column:1/-1;margin-top:12px;"><summary>Previous / archived signals (${archivedTotal})</summary><div class="grid" style="margin-top:10px;">${archived.map(renderBabyCard).join("")}${archivedEarly.map(renderEarlyCard).join("")}</div></details>`
@@ -4193,7 +4279,7 @@
       const activeHtml = totalActive
         ? list.map(renderBabyCard).join("") + earlyVids.map(renderEarlyCard).join("")
         : `<div class="empty">${escapeHtml(ebTrack.status === "baseline_seeded" ? (ebTrack.message || "Baseline initialized") : "No new signals")}</div>`;
-      grid.innerHTML = activeHtml + archivedHtml;
+      grid.innerHTML = activeHtml + unvHtml + archivedHtml;
     }
 
     let pivotDataCache = null;
@@ -4295,7 +4381,8 @@
       const details=fold('Independent sample method · 19 Dec 2026','One-time YouTube search check. Prior 90 days, 8+ minutes. Excludes nine seed channels. Manually screened titles. Counts show channels reaching 50K views on at least one matched video. Separate from the automated scores. Channel IDs do not prove independent ownership.');
       if(mode==='verified'){
         const gtTrack=s3Tracks.growing_topics;
-        const gtActive=Array.isArray(gtTrack?.active)?gtTrack.active:[];
+        const gtActive=(Array.isArray(gtTrack?.active)?gtTrack.active:[]).filter(x=>x.faceless_status==='CONFIRMED');
+        const gtUnv=Array.isArray(gtTrack?.unverified)?gtTrack.unverified:[];
         const gtArchived=Array.isArray(gtTrack?.archived)?gtTrack.archived:[];
         const renderTopicCard=r=>{
           const a=r.ai||{},sample=(r.sources||[]).map((id,i)=>({id,title:r.titles?.[i]}));
@@ -4306,11 +4393,14 @@
             videos(sample.slice(0,1)),fold('Search notes',e(r.aliases?.join(' · ')||'')),r.search||r.query);
         };
         const activeCards=gtActive.map(renderTopicCard);
+        const unvCards=gtUnv.map(renderTopicCard);
         const archivedCards=gtArchived.map(renderTopicCard);
-        grid.innerHTML=head('Growing topics','Purpose: confirm rising demand across 2+ independent channels in the same window.')+trackNote('growing_topics')+(activeCards.length?group(activeCards):'')+(archivedCards.length?fold('Previous / archived verified topics ('+archivedCards.length+')',group(archivedCards)):'')+fold('Keyword leads & history ('+keywordLeads.length+')',group(keywordLeads))+fold('Search shortlist (unverified)',group(pick))+details;
+        grid.innerHTML=head('Growing topics','Purpose: confirm rising demand across 2+ independent channels in the same window.')+trackNote('growing_topics')+(activeCards.length?group(activeCards):'')+(unvCards.length?fold('Unverified faceless ('+unvCards.length+')',group(unvCards)):'')+(archivedCards.length?fold('Previous / archived verified topics ('+archivedCards.length+')',group(archivedCards)):'')+fold('Keyword leads & history ('+keywordLeads.length+')',group(keywordLeads))+fold('Search shortlist (unverified)',group(pick))+details;
       }else if(mode==='pivots'){
-        grid.innerHTML=head('Channel pivots',(d.pivot_breakouts||[]).length+' breakout videos · New for those channels, not necessarily a new niche.')+
-        '<div class="grid">'+(d.pivot_breakouts||[]).map(p=>`
+        const allPivots=(d.pivot_breakouts||[]).filter(p=>classifyFacelessUi(p)!=='REJECTED');
+        const confPivots=allPivots.filter(p=>classifyFacelessUi(p)==='CONFIRMED');
+        const unvPivots=allPivots.filter(p=>classifyFacelessUi(p)!=='CONFIRMED');
+        const renderPivotCard=p=>`
           <article class="card">
             <a class="thumb-wrap" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">
               <img class="thumb" src="${escapeHtml(p.thumbnail)}" alt="" loading="lazy" />
@@ -4337,7 +4427,10 @@
                 <a class="pill-btn" href="https://www.youtube.com/channel/${escapeHtml(p.channel_id)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;font-size:0.71rem;padding:5px 7px;white-space:nowrap;" title="Open channel on YouTube">▶ Open YT</a>
               </div>
             </div>
-          </article>`).join('')+'</div>'+(d.pivot_breakouts?.length?'':'<p>No channel pivots in this scan.</p>');
+          </article>`;
+        grid.innerHTML=head('Channel pivots',confPivots.length+' confirmed breakout videos · New for those channels, not necessarily a new niche.')+
+        (confPivots.length?'<div class="grid">'+confPivots.map(renderPivotCard).join('')+'</div>':'<p class="nf">No confirmed faceless channel pivots in this scan.</p>')+
+        (unvPivots.length?fold('Unverified faceless pivots ('+unvPivots.length+')','<div class="grid">'+unvPivots.map(renderPivotCard).join('')+'</div>'):'');
       }else if(mode==='predicted'){
         const scan=w.formats||{}, batch=scan.rows||[], refs=scan.references||[];
         const legacyRe=/\b(body\s*cam|body-worn\s+camera|dash\s*cam|police\s+stop|traffic\s+stop|arrest\s+footage|officer\s+camera|law\s+enforcement\s+footage)\b/i;
@@ -4397,7 +4490,8 @@
         const archiveSamples=uniqueBy(ok.filter(x=>x.old),x=>x.id);
         const unavailableRows=uniqueBy(batch.filter(x=>!x.model),x=>x.id);
         const efTrack=s3Tracks.emerging_formats;
-        const efActive=Array.isArray(efTrack?.active)?efTrack.active:[];
+        const efActive=(Array.isArray(efTrack?.active)?efTrack.active:[]).filter(x=>x.faceless_status==='CONFIRMED');
+        const efUnv=Array.isArray(efTrack?.unverified)?efTrack.unverified:[];
         const efArchived=Array.isArray(efTrack?.archived)?efTrack.archived:[];
         const emergingActive=efActive.filter(x=>x.status==='EMERGING CANDIDATE').map(x=>renderFormatCard(x,Math.max(2,(Number(x.peers)||0)+1)));
         const earlyActive=efActive.filter(x=>x.status==='EARLY LEAD').map(x=>renderFormatCard(x,1));
@@ -4406,6 +4500,7 @@
           '<p class="nf">One best video per concrete format. Generic tags alone (single, footage, story) never prove a new format. Never claims first use on YouTube. Legacy formats (including Bodycam) are excluded from candidates.</p>'+trackNote('emerging_formats')+
           (emergingActive.length?'<h3 style="margin:12px 0 8px;">Emerging candidates (2+ independent channels)</h3>'+group(emergingActive):'')+
           (earlyActive.length?'<h3 style="margin:16px 0 8px;">Early leads (1 strong channel · separate signal)</h3>'+group(earlyActive):'')+
+          (efUnv.length?fold('Unverified faceless · '+efUnv.length,group(efUnv.map(r=>renderFormatCard(r,1)))):'')+
           (efArchived.length?fold('Previous / archived format signals · '+efArchived.length,group(efArchived.map(r=>renderFormatCard(r,1)))):'')+
           (unverifiedRows.length?fold('Unverified / missing archive evidence · '+unverifiedRows.length,group(unverifiedRows.map(r=>renderFormatCard(r,1)))):'')+
           (oldOrExcluded.length?fold('Previously observed & excluded legacy · '+oldOrExcluded.length,group(oldOrExcluded.map(r=>renderFormatCard(r,1)))):'')+
@@ -4416,7 +4511,8 @@
       }else if(mode==='ideas'){
         const evidence=(v)=>v?v.count+' channels · '+(v.median??'—')+' median views/day':'Check incomplete';
         const idTrack=s3Tracks.ideas;
-        const validIdeas=Array.isArray(idTrack?.active)?idTrack.active:[];
+        const validIdeas=(Array.isArray(idTrack?.active)?idTrack.active:[]).filter(x=>x.faceless_status==='CONFIRMED');
+        const unvIdeas=Array.isArray(idTrack?.unverified)?idTrack.unverified:[];
         const archivedIdeas=Array.isArray(idTrack?.archived)?idTrack.archived:[];
         const renderIdeaCard=x=>card(x.decision,x.name+" · "+x.market,x.rule,'Demand · '+evidence(x.marketEvidence)+'. Similar formats · '+evidence(x.exactEvidence),
           (x.decision==='Pilot candidate'?'Test one episode. ':'Hold production. ')+(x.risk||''),
@@ -4424,6 +4520,7 @@
           fold('Pilot, audience & format',`<p>${e(x.need)}</p><p>${e(x.transfer)}</p><p>${e(x.opening)}</p>${(x.episodes||[]).map(t=>'<p>'+e(t)+'</p>').join('')}`),x.market);
         grid.innerHTML=head('Ideas to verify','Purpose: testable pilot concepts backed by viewer questions & live demand.')+trackNote('ideas')+
         (validIdeas.length?group(validIdeas.map(renderIdeaCard)):'')+
+        (unvIdeas.length?fold('Unverified faceless ('+unvIdeas.length+')',group(unvIdeas.map(renderIdeaCard))):'')+
         (archivedIdeas.length?fold('Previous / archived ideas ('+archivedIdeas.length+')',group(archivedIdeas.map(renderIdeaCard))):'')+
         fold('Inspiration only · unverified',group((d.predicted_niches||[]).map(x=>card('Reference · '+x.parent_format,x.niche,x.format_dna,'No exact topics or formats confirmed.','Check the audience before production.','',fold('Episode ideas',e(x.ideas.join(' · '))),x.search_query))));
       }else{

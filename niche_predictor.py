@@ -641,7 +641,11 @@ def main() -> int:
             lab = prior.get("concepts", {})
             if archive.exists() and local.get("concepts", {}).get("attempt", "") > lab.get("attempt", ""):
                 lab = local["concepts"]
-            if lab.get("attempt", "") != wave.get("date") and wave.get("date") == str(emerging.day(data["generated_at"])):
+            retry_at = lab.get("retry_after", "")
+            recovery_due = (lab.get("attempt") == wave.get("date") and lab.get("status") == "unavailable"
+                            and "HTTP 503" in str(lab.get("error", "")) and not lab.get("recovery_used")
+                            and bool(retry_at) and datetime.now(timezone.utc).isoformat() >= retry_at)
+            if (lab.get("attempt", "") != wave.get("date") or recovery_due) and wave.get("date") == str(emerging.day(data["generated_at"])):
                 try:
                     import invention
                     lab = invention.generate(data)
@@ -656,6 +660,8 @@ def main() -> int:
                         "error": f"{type(err).__name__}: {str(err)[:120]}",
                         "ideas": [],
                         "previous_ideas_count": len(lab.get("ideas") or []),
+                        "recovery_used": bool(recovery_due),
+                        "retry_after": (datetime.now(timezone.utc) + timedelta(hours=4)).isoformat(),
                     }
             wave["concepts"] = lab
             try:
