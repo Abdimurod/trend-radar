@@ -1693,16 +1693,16 @@
         <input type="search" id="searchInput" placeholder="Filter videos by title, channel, or URL..." style="flex:0 0 460px;max-width:460px;" />
         <button class="pill-btn" id="btnToggleVidFilters" type="button" onclick="const d=document.getElementById('videoFiltersDrawer'); if(d) d.open=!d.open;" style="background:rgba(16,185,129,0.16);border-color:rgba(16,185,129,0.55);color:#4ade80;padding:7px 14px;">⚙️ Filters</button>
         <div class="pill-group" id="videoSortPills" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-          <button class="pill-btn active" data-vsort="multiplier" type="button">🔥 Multiplier</button>
+          <button class="pill-btn" data-vsort="multiplier" type="button">🔥 Multiplier</button>
           <button class="pill-btn" data-vsort="views_per_sub" type="button">⚡ Views / Subs</button>
           <button class="pill-btn" data-vsort="views_per_day" type="button">🚀 Views / Day</button>
           <button class="pill-btn" data-vsort="view_count" type="button">👁️ Total Views</button>
           <button class="pill-btn" data-vsort="newest" type="button">🆕 Newest</button>
           <button class="pill-btn" data-vsort="fresh" type="button">⚡ Fresh (≤7d)</button>
-          <button class="pill-btn" data-vsort="recent" type="button">📅 Recent (≤30d)</button>
+          <button class="pill-btn active" data-vsort="recent" type="button">📅 Recent (≤30d)</button>
           <button class="pill-btn" data-vsort="historical" type="button">🕰️ Historical</button>
-          <button class="pill-btn" id="btnVideoBalanced" type="button" title="Deduplicate repeated channel/format & interleave categories">⚖️ Balanced</button>
-          <button class="pill-btn" id="btnVideoFullDb" type="button" title="Reset balancing and browse full database">📚 Full DB</button>
+          <button class="pill-btn active" id="btnVideoBalanced" type="button" title="Group by verified format ID (or channel ID if unknown) & interleave categories">⚖️ Balanced</button>
+          <button class="pill-btn" id="btnVideoFullDb" type="button" title="Reset ALL filters and balancing to browse full database">📚 Full DB</button>
         </div>
         <select id="sortSelect" aria-label="Sort videos" style="display:none;">
           <option value="multiplier">Sort: Multiplier</option>
@@ -1848,10 +1848,10 @@
         <button class="pill-btn" id="btnChNewest" type="button">🆕 Newest</button>
         <button class="pill-btn" id="btnChLatestAdded" type="button">🤖 Latest Added</button>
         <button class="pill-btn" data-chsort="fresh" type="button">⚡ Fresh (≤7d)</button>
-        <button class="pill-btn" data-chsort="recent" type="button">📅 Recent (≤30d)</button>
+        <button class="pill-btn active" data-chsort="recent" type="button">📅 Recent (≤30d)</button>
         <button class="pill-btn" data-chsort="historical" type="button">🕰️ Historical</button>
-        <button class="pill-btn" id="btnChBalanced" type="button" title="Interleave categories so no single niche dominates">⚖️ Balanced</button>
-        <button class="pill-btn" id="btnChFullDb" type="button" title="Disable balancing and show full channel database">📚 Full DB</button>
+        <button class="pill-btn active" id="btnChBalanced" type="button" title="Interleave categories so no single niche dominates">⚖️ Balanced</button>
+        <button class="pill-btn" id="btnChFullDb" type="button" title="Reset ALL filters and balancing to show full channel database">📚 Full DB</button>
         <button class="pill-btn" id="btnChSavedOnly" type="button" style="color:#fbbf24;border-color:rgba(251,191,36,0.4);">⭐ Saved (<span id="savedChCount">0</span>)</button>
       </div>
       <details id="chCatDrawer" style="margin-top:4px;">
@@ -1967,8 +1967,8 @@
       tier: "all",
       preset: "all",
       monetizedOnly: false,
-      sort: "multiplier",
-      balanced: false,
+      sort: "recent",
+      balanced: true,
       search: "",
       visibleCount: 60,
       lastFilterKey: "",
@@ -2065,8 +2065,8 @@
       multiOutlierOnly: false,
       newestFirst: false,
       latestAdded: false,
-      sortMode: "default",
-      balanced: false,
+      sortMode: "recent",
+      balanced: true,
       visibleCount: 60,
       lastFilterKey: "",
       savedOnly: false,
@@ -2107,15 +2107,9 @@
     }
 
     function videoFormatKey(v) {
-      const titleNorm = String(v.title || "")
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, " ")
-        .trim()
-        .split(/\s+/)
-        .filter((w) => w.length >= 4)
-        .slice(0, 3)
-        .join(" ");
-      return `${v.category || "Other"}|${v.channel_id || ""}|${titleNorm}`;
+      const verified = String(v.format_key || v.verified_format_id || "").trim();
+      if (verified) return `fmt:${verified}`;
+      return v.channel_id ? `ch:${v.channel_id}` : "";
     }
 
     function buildSparklineSvg(vids) {
@@ -2324,15 +2318,22 @@
         if (chState.monetizedOnly && !c.is_monetized) return false;
         if (chState.savedOnly && !isChannelSaved(c.channel_id)) return false;
         if (chState.consistentOnly && (c.median_views || 0) < 10000) return false;
+        const cv = vidsByChAll.get(c.channel_id) || [];
         if (chState.longOnly) {
-          const cv = vidsByChAll.get(c.channel_id) || [];
           const durs = cv.map((v) => v.duration || 0).filter((x) => x > 0);
           const avgD = durs.length ? durs.reduce((a, b) => a + b, 0) / durs.length : 0;
           if (avgD < 480) return false;
         }
         if (chState.multiOutlierOnly) {
-          const hitCnt = (vidsByChAll.get(c.channel_id) || []).filter((v) => (v.multiplier || 0) >= 5).length;
+          const hitCnt = cv.filter((v) => (v.multiplier || 0) >= 5).length;
           if (hitCnt < 3) return false;
+        }
+        if (chState.sortMode === "fresh" || chState.sortMode === "recent" || chState.sortMode === "historical") {
+          const ages = cv.map((v) => v.age_days).filter((x) => x !== null && x !== undefined);
+          const minAge = ages.length ? Math.min(...ages) : null;
+          if (chState.sortMode === "fresh" && (minAge === null || minAge > 7)) return false;
+          if (chState.sortMode === "recent" && (minAge === null || minAge > 30)) return false;
+          if (chState.sortMode === "historical" && (minAge === null || minAge <= 30)) return false;
         }
         if (q && !`${c.name} ${c.handle} ${c.category}`.toLowerCase().includes(q)) return false;
         return true;
@@ -2605,11 +2606,27 @@
       chState.sortMode = "default";
       chState.category = "All";
       chState.language = "All";
+      chState.monetizedOnly = false;
+      chState.consistentOnly = false;
+      chState.longOnly = false;
+      chState.multiOutlierOnly = false;
+      chState.newestFirst = false;
+      chState.latestAdded = false;
+      chState.savedOnly = false;
       chState.search = "";
       chState.visibleCount = 60;
       const csi = document.getElementById("chSearchInput");
       if (csi) csi.value = "";
-      document.getElementById("btnChBalanced")?.classList.remove("active");
+      [
+        "btnChMonetized",
+        "btnChConsistent",
+        "btnChLongOnly",
+        "btnChMultiOutlier",
+        "btnChNewest",
+        "btnChLatestAdded",
+        "btnChSavedOnly",
+        "btnChBalanced",
+      ].forEach((id) => document.getElementById(id)?.classList.remove("active"));
       document.querySelectorAll("[data-chsort]").forEach((b) => b.classList.remove("active"));
       setActive("#chCategoryPills", "chcat", "All");
       setActive("#chLanguagePills", "chlang", "All");
@@ -2635,6 +2652,9 @@
         if (state.window === "30" && (v.age_days === null || v.age_days > 30)) return false;
         if (state.window === "90" && (v.age_days === null || v.age_days > 90)) return false;
         if (state.window === "365" && (v.age_days === null || v.age_days > 365)) return false;
+        if (state.sort === "fresh" && (v.age_days === null || v.age_days === undefined || v.age_days > 7)) return false;
+        if (state.sort === "recent" && (v.age_days === null || v.age_days === undefined || v.age_days > 30)) return false;
+        if (state.sort === "historical" && (v.age_days === null || v.age_days === undefined || v.age_days <= 30)) return false;
         if (state.preset === "new5xsubs") {
           if (
             v.channel_age_days === null ||
@@ -5000,6 +5020,7 @@
     });
     document.getElementById("btnVideoFullDb")?.addEventListener("click", () => {
       state.balanced = false;
+      state.sort = "multiplier";
       state.category = "All";
       state.language = "All";
       state.window = "all";
@@ -5010,8 +5031,11 @@
       state.visibleCount = 60;
       const si = document.getElementById("searchInput");
       if (si) si.value = "";
+      const sel = document.getElementById("sortSelect");
+      if (sel) sel.value = "multiplier";
       document.getElementById("btnVideoBalanced")?.classList.remove("active");
       document.getElementById("btnMonetizedOnly")?.classList.remove("active");
+      document.querySelectorAll("#videoSortPills [data-vsort]").forEach((b) => b.classList.toggle("active", b.getAttribute("data-vsort") === "multiplier"));
       setActive("#categoryPills", "cat", "All");
       setActive("#languagePills", "lang", "All");
       setActive("#windowPills", "window", "all");
