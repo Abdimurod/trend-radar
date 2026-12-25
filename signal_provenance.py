@@ -1,5 +1,5 @@
-"""Stage 1: Candidate provenance, category coverage, first-hit channels,
-and new/updated/previously-shown signal tracking.
+"""Stage 1: Candidate provenance, category coverage, real first-hit channels,
+and baseline-aware new/updated/previously-shown signal tracking.
 
 Zero external API calls. Operates purely on local Trend Radar snapshots.
 Never modifies main data.json or live logs; writes only to the specified ledger path.
@@ -12,6 +12,7 @@ from datetime import date
 from pathlib import Path
 from typing import Any
 
+STATE_BASELINE = "baseline"
 STATE_NEW = "new"
 STATE_UPDATED = "updated"
 STATE_PREVIOUSLY_SHOWN = "previously_shown"
@@ -21,6 +22,9 @@ MEANINGFUL_VIEW_DELTA_PCT = 0.25
 MEANINGFUL_MULT_DELTA = 0.5
 CONCENTRATION_WARN_SHARE = 0.30
 MAX_LEDGER_ITEMS = 50000
+MAX_PROVENANCE_RUNS = 30
+FIRST_HIT_MAX_EXISTING_LONG_VIDS = 4  # >=5 long videos = established channel
+FIRST_HIT_MAX_CHANNEL_AGE_DAYS = 180
 
 
 def _atomic_write_json(path: Path, payload: dict[str, Any]) -> None:
@@ -30,22 +34,60 @@ def _atomic_write_json(path: Path, payload: dict[str, Any]) -> None:
     tmp.replace(path)
 
 
+def _fresh_ledger() -> dict[str, Any]:
+    return {"version": 2, "initialized": False, "items": {}, "channels": {}, "runs": 0}
+
+
 def _load_ledger(path: Path) -> tuple[dict[str, Any], list[str]]:
     warnings: list[str] = []
     if not path.exists():
-        return {"version": 1, "items": {}, "channels": {}, "runs": 0}, warnings
+        return _fresh_ledger(), warnings
     try:
         raw = json.loads(path.read_text(encoding="utf-8"))
-        if not isinstance(raw, dict):
-            raise ValueError("ledger root must be a dict")
-        raw.setdefault("version", 1)
-        raw.setdefault("items", {})
-        raw.setdefault("channels", {})
-        raw.setdefault("runs", 0)
-        return raw, warnings
     except Exception as exc:
-        warnings.append(f"Corrupt ledger ignored safely: {type(exc).__name__}: {exc}")
-        return {"version": 1, "items": {}, "channels": {}, "runs": 0}, warnings
+        warnings.append(f"Corrupt ledger JSON ignored safely: {type(exc).__name__}: {exc}")
+        return _fresh_ledger(), warnings
+
+    if not isinstance(raw, dict):
+        warnings.append(f"Corrupt ledger root ({type(raw).__name__}) ignored safely")
+        return _fresh_ledger(), warnings
+
+    items = raw.get("items")
+    if not isinstance(items, dict):
+        warnings.append(f"Corrupt ledger 'items' ({type(items).__name__}) reset safely")
+        items = {}
+    else:
+        bad_items = [k for k, v in items.items() if not isinstance(v, dict)]
+        if bad_items:
+            warnings.append(f"Removed {len(bad_items)} non-dict entries from ledger 'items'")
+            items = {k: v for k, v in items.items() if isinstance(v, dict)}
+
+    channels = raw.get("channels")
+    if not isinstance(channels, dict):
+        warnings.append(f"Corrupt ledger 'channels' ({type(channels).__name__}) reset safely")
+        channels = {}
+    else:
+        bad_ch = [k for k, v in channels.items() if not isinstance(v, dict)]
+        if bad_ch:
+            warnings.append(f"Removed {len(bad_ch)} non-dict entries from ledger 'channels'")
+            channels = {k: v for k, v in channels.items() if isinstance(v, dict)}
+
+    runs_val = raw.get("runs")
+    if not isinstance(runs_val, int) or isinstance(runs_val, bool) or runs_val < 0:
+        if runs_val is not None:
+            warnings.append(f"Corrupt ledger 'runs' ({type(runs_val).__name__}) reset to 0")
+        runs_val = 0
+
+    initialized = bool(raw.get("initialized")) if isinstance(raw.get("initialized"), bool) else (runs_val > 0 and bool(items))
+
+    return {
+        "version": 2,
+        "initialized": initialized,
+        "items": items,
+        "channels": channels,
+        "runs": runs_val,
+        "last_run_date": str(raw.get("last_run_date") or ""),
+    }, warnings
 
 
 def _num(val: Any, default: float = 0.0) -> float:
@@ -72,6 +114,22 @@ def _is_meaningful_update(prev: dict[str, Any], curr: dict[str, Any]) -> bool:
     return False
 
 
+def _build_channel_history(data: dict[str, Any]) -> dict[str, dict[str, Any]]:
+    stats: dict[str, dict[str, Any]] = {}
+    for v in data.get("videos") or []:
+        cid = v.get("channel_id")
+        if not cid:
+            continue
+        st = stats.setdefault(cid, {"long_videos": 0, "total_videos": 0, "has_older_gt_14d": False})
+        st["total_videos"] += 1
+        if (v.get("duration") or 0) >= 480:
+            st["long_videos"] += 1
+        age = v.get("age_days")
+        if age is not None and int(age) > 14:
+            st["has_older_gt_14d"] = True
+    return stats
+
+
 def _extract_candidates(
     data: dict[str, Any],
     early: dict[str, Any] | None = None,
@@ -79,7 +137,6 @@ def _extract_candidates(
 ) -> list[dict[str, Any]]:
     candidates: dict[str, dict[str, Any]] = {}
 
-    # 1. Breakout videos from data.json (1-14d English 8+ min, multiplier >= 1.5)
     for v in data.get("videos") or []:
         vid = v.get("id")
         if not vid or v.get("language") != "English":
@@ -97,6 +154,7 @@ def _extract_candidates(
             "signal_key": key,
             "id": vid,
             "source_stage": "data_breakout_14d",
+            "source_query": str(v.get("source_query") or ""),
             "category": v.get("category") or "Unknown",
             "channel_id": v.get("channel_id") or "",
             "channel_name": v.get("channel_name") or "",
@@ -110,7 +168,6 @@ def _extract_candidates(
             "channel_age_days": int(_num(v.get("channel_age_days"))),
         }
 
-    # 2. Early Radar signals (enrich provenance if already present, else add)
     for e in (early or {}).get("early_signals") or []:
         vid = e.get("video_id")
         if not vid:
@@ -124,6 +181,7 @@ def _extract_candidates(
                 "signal_key": key,
                 "id": vid,
                 "source_stage": "early_radar",
+                "source_query": str(e.get("source_query") or ""),
                 "category": e.get("category") or "Unknown",
                 "channel_id": e.get("channel_id") or "",
                 "channel_name": e.get("channel_name") or "",
@@ -137,7 +195,6 @@ def _extract_candidates(
                 "channel_age_days": int(_num(e.get("channel_age_days"))),
             }
 
-    # 3. Baby channels (<=35d)
     for b in (baby or {}).get("channels") or []:
         cid = b.get("channel_id")
         if not cid:
@@ -147,6 +204,7 @@ def _extract_candidates(
             "signal_key": key,
             "id": cid,
             "source_stage": "baby_hunter",
+            "source_query": str(b.get("source_query") or ""),
             "category": b.get("category") or "Unknown",
             "channel_id": cid,
             "channel_name": b.get("channel_name") or "",
@@ -163,6 +221,27 @@ def _extract_candidates(
     return list(candidates.values())
 
 
+def _assess_first_hit_channel(
+    cand: dict[str, Any],
+    seen_channels: dict[str, dict[str, Any]],
+    ch_history: dict[str, dict[str, Any]],
+) -> tuple[bool, str]:
+    cid = cand.get("channel_id") or ""
+    if not cid:
+        return False, "missing_channel_id"
+    if cid in seen_channels:
+        return False, "already_in_ledger"
+    hist = ch_history.get(cid) or {}
+    if hist.get("has_older_gt_14d"):
+        return False, "has_older_videos_gt_14d"
+    if int(hist.get("long_videos") or 0) > FIRST_HIT_MAX_EXISTING_LONG_VIDS:
+        return False, "established_5plus_long_videos"
+    ch_age = int(cand.get("channel_age_days") or 0)
+    if ch_age > FIRST_HIT_MAX_CHANNEL_AGE_DAYS:
+        return False, "old_channel_gt_180d"
+    return True, "true_first_hit"
+
+
 def process_snapshot(
     data: dict[str, Any],
     ledger_path: str | Path,
@@ -170,18 +249,26 @@ def process_snapshot(
     early: dict[str, Any] | None = None,
     baby: dict[str, Any] | None = None,
     persist: bool = True,
+    seed_baseline: bool = True,
 ) -> dict[str, Any]:
-    """Classify snapshot signals as new / updated / previously_shown with provenance.
+    """Classify snapshot signals as baseline / new / updated / previously_shown.
 
-    Running twice on identical data produces 0 new signals and 0 updated signals.
+    - On an uninitialized ledger (first run), seed_baseline=True marks all existing
+      signals/channels as 'baseline' so 0 existing videos are falsely flagged 'new'.
+    - Subsequent runs flag genuinely new videos as 'new', meaningful jumps as 'updated',
+      and unchanged signals as 'previously_shown'.
+    - Only young, unestablished channels (<5 long videos, no >14d videos, <=180d age)
+      qualify as true first_hit_channels.
     """
     now_str = str(today or date.today())
     lpath = Path(ledger_path)
     ledger, warnings = _load_ledger(lpath)
     items: dict[str, dict[str, Any]] = ledger["items"]
     seen_channels: dict[str, dict[str, Any]] = ledger["channels"]
+    seeding_now = (not ledger["initialized"]) and seed_baseline
 
-    # Track full category universe in data.json for coverage auditing
+    ch_history = _build_channel_history(data)
+
     all_categories = {
         (v.get("category") or "Unknown")
         for v in (data.get("videos") or [])
@@ -197,6 +284,7 @@ def process_snapshot(
     )
 
     candidates = _extract_candidates(data, early=early, baby=baby)
+    baseline_signals: list[dict[str, Any]] = []
     new_signals: list[dict[str, Any]] = []
     updated_signals: list[dict[str, Any]] = []
     previously_shown: list[dict[str, Any]] = []
@@ -207,6 +295,7 @@ def process_snapshot(
         c: {
             "fresh_14d": fresh_by_cat.get(c, 0),
             "candidates": 0,
+            "baseline": 0,
             "new": 0,
             "updated": 0,
             "previously_shown": 0,
@@ -222,31 +311,53 @@ def process_snapshot(
         cat_stats[cat]["candidates"] += 1
 
         prev = items.get(skey)
-        is_first_hit = bool(cid) and (cid not in seen_channels or cid in new_channel_ids_this_run)
+        is_first_hit = False
+        first_hit_reason = "not_new"
 
-        if prev is None:
-            seen_state = STATE_NEW
+        if prev is None and seeding_now:
+            seen_state = STATE_BASELINE
             first_seen_date = now_str
+            first_hit_reason = "baseline_seed"
             if cid and cid not in seen_channels:
-                new_channel_ids_this_run.add(cid)
                 seen_channels[cid] = {
                     "first_seen_date": now_str,
                     "last_seen_date": now_str,
                     "channel_name": cand.get("channel_name") or "",
                     "category": cat,
+                    "is_baseline": True,
                     "first_signal_key": skey,
                 }
-                first_hit_channels.append(
-                    {
-                        "channel_id": cid,
-                        "channel_name": cand.get("channel_name") or "",
-                        "category": cat,
-                        "first_seen_date": now_str,
-                        "source_stage": cand["source_stage"],
-                        "signal_key": skey,
-                    }
-                )
-                cat_stats[cat]["first_hit_channels"] += 1
+        elif prev is None:
+            seen_state = STATE_NEW
+            first_seen_date = now_str
+            is_first_hit, first_hit_reason = _assess_first_hit_channel(cand, seen_channels, ch_history)
+            if cid and cid not in seen_channels:
+                seen_channels[cid] = {
+                    "first_seen_date": now_str,
+                    "last_seen_date": now_str,
+                    "channel_name": cand.get("channel_name") or "",
+                    "category": cat,
+                    "is_baseline": False,
+                    "is_first_hit": is_first_hit,
+                    "first_hit_reason": first_hit_reason,
+                    "first_signal_key": skey,
+                }
+                if is_first_hit:
+                    new_channel_ids_this_run.add(cid)
+                    first_hit_channels.append(
+                        {
+                            "channel_id": cid,
+                            "channel_name": cand.get("channel_name") or "",
+                            "category": cat,
+                            "first_seen_date": now_str,
+                            "source_stage": cand["source_stage"],
+                            "source_query": cand.get("source_query") or "",
+                            "signal_key": skey,
+                            "existing_long_videos": int((ch_history.get(cid) or {}).get("long_videos") or 0),
+                            "channel_age_days": int(cand.get("channel_age_days") or 0),
+                        }
+                    )
+                    cat_stats[cat]["first_hit_channels"] += 1
         elif _is_meaningful_update(prev, cand):
             seen_state = STATE_UPDATED
             first_seen_date = prev.get("first_seen_date") or now_str
@@ -262,9 +373,11 @@ def process_snapshot(
             "first_seen_date": first_seen_date,
             "last_seen_date": now_str,
             "seen_state": seen_state,
-            "is_first_hit_channel": is_first_hit if seen_state == STATE_NEW else False,
+            "is_first_hit_channel": is_first_hit,
+            "first_hit_reason": first_hit_reason,
             "provenance": {
                 "source_stage": cand["source_stage"],
+                "source_query": cand.get("source_query") or "",
                 "category": cat,
                 "channel_id": cid,
                 "published_date": cand["published_date"],
@@ -279,17 +392,20 @@ def process_snapshot(
             "category": cat,
             "channel_id": cid,
             "source_stage": cand["source_stage"],
+            "source_query": cand.get("source_query") or "",
+            "is_baseline": seen_state == STATE_BASELINE,
         }
 
         cat_stats[cat][seen_state] += 1
-        if seen_state == STATE_NEW:
+        if seen_state == STATE_BASELINE:
+            baseline_signals.append(enriched)
+        elif seen_state == STATE_NEW:
             new_signals.append(enriched)
         elif seen_state == STATE_UPDATED:
             updated_signals.append(enriched)
         else:
             previously_shown.append(enriched)
 
-    # Cap ledger size safely without dropping newest entries
     if len(items) > MAX_LEDGER_ITEMS:
         ordered = sorted(items.items(), key=lambda kv: kv[1].get("last_seen_date", ""), reverse=True)
         ledger["items"] = dict(ordered[:MAX_LEDGER_ITEMS])
@@ -298,6 +414,7 @@ def process_snapshot(
     ledger["channels"] = seen_channels
     ledger["runs"] = int(ledger.get("runs") or 0) + 1
     ledger["last_run_date"] = now_str
+    ledger["initialized"] = True
 
     if persist:
         _atomic_write_json(lpath, ledger)
@@ -317,14 +434,17 @@ def process_snapshot(
     return {
         "date": now_str,
         "run_number": ledger["runs"],
+        "baseline_seeded_this_run": seeding_now,
         "api_calls": 0,
         "counts": {
             "total_candidates": len(candidates),
+            "baseline": len(baseline_signals),
             "new": len(new_signals),
             "updated": len(updated_signals),
             "previously_shown": len(previously_shown),
             "first_hit_channels": len(first_hit_channels),
         },
+        "baseline_signals": baseline_signals,
         "new_signals": new_signals,
         "updated_signals": updated_signals,
         "previously_shown_signals": previously_shown,
@@ -334,3 +454,25 @@ def process_snapshot(
         "concentration_warnings": concentration_warnings,
         "warnings": warnings,
     }
+
+
+def record_discover_provenance(path: str | Path, run_summary: dict[str, Any]) -> dict[str, Any]:
+    """Persist discover.py query coverage, source_query lineage, and drop-off reasons.
+
+    Zero external API calls. Safely recovers from corrupt existing JSON.
+    """
+    p = Path(path)
+    existing: dict[str, Any] = {"version": 1, "runs": []}
+    if p.exists():
+        try:
+            raw = json.loads(p.read_text(encoding="utf-8"))
+            if isinstance(raw, dict) and isinstance(raw.get("runs"), list):
+                existing = raw
+        except Exception:
+            existing = {"version": 1, "runs": []}
+
+    existing["runs"].append(run_summary)
+    existing["runs"] = existing["runs"][-MAX_PROVENANCE_RUNS:]
+    existing["latest"] = run_summary
+    _atomic_write_json(p, existing)
+    return existing
