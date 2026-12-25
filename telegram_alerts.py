@@ -224,6 +224,20 @@ def main() -> int:
 
     new_alerts: list[tuple[str, str]] = []
 
+    # Respect Stage 3 verified/new filter so old/unchanged/unverified signals are never re-sent
+    stage3_allowed_early: set[str] | None = None
+    stage3_allowed_baby: set[str] | None = None
+    s3_p = BASE / "stage3_signals.json"
+    if s3_p.exists():
+        try:
+            s3 = json.loads(s3_p.read_text(encoding="utf-8"))
+            eb_active = ((s3.get("tracks") or {}).get("early_baby") or {}).get("active") or []
+            stage3_allowed_early = {str(x.get("video_id")) for x in eb_active if x.get("kind") == "early_video" and x.get("video_id")}
+            stage3_allowed_baby = {str(x.get("channel_id")) for x in eb_active if x.get("kind") == "baby_channel" and x.get("channel_id")}
+        except Exception:
+            stage3_allowed_early = None
+            stage3_allowed_baby = None
+
     data_p = BASE / "data.json"
     if data_p.exists():
         djson = json.loads(data_p.read_text(encoding="utf-8"))
@@ -245,7 +259,10 @@ def main() -> int:
             encoding="utf-8",
         )
         for e in early_signals[:5]:
-            key = f"early:{e.get('video_id')}"
+            vid_id = str(e.get("video_id") or "")
+            if stage3_allowed_early is not None and vid_id not in stage3_allowed_early:
+                continue
+            key = f"early:{vid_id}"
             if key in sent:
                 continue
             msg = (
@@ -274,7 +291,10 @@ def main() -> int:
     if baby_p.exists():
         bdata = json.loads(baby_p.read_text(encoding="utf-8"))
         for b in bdata.get("channels", []):
-            key = f"baby:{b.get('channel_id')}"
+            ch_id = str(b.get("channel_id") or "")
+            if stage3_allowed_baby is not None and ch_id not in stage3_allowed_baby:
+                continue
+            key = f"baby:{ch_id}"
             if key in sent:
                 continue
             if (b.get("top_video_views") or 0) >= 50000 and (b.get("age_days") or 99) <= 35:

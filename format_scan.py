@@ -123,7 +123,7 @@ def _tokens(text: Any) -> set[str]:
 
 
 def _topic_tokens(v: dict) -> set[str]:
-    return _tokens(" ".join(str(v.get(k) or "") for k in ("topic", "title", "format_name")))
+    return _tokens(" ".join(str(v.get(k) or "") for k in ("topic", "title")))
 
 
 def _visual_tokens(x: dict) -> set[str]:

@@ -1,28 +1,45 @@
-"""Stage 3: Distinct purpose & evidence gates for the 4 Trend Radar tracks.
+"""Stage 3: Distinct purpose & strict evidence gates for the 4 Trend Radar tracks.
 
 Tracks:
-- early_baby:       Brand-new young channels breaking out early (<=35d Baby or <=7d/<=5k sub/>=3k vpd).
-- growing_topics:   Confirmed rising demand across 2+ independent channels in the same window.
-- emerging_formats: Repeatable novel mechanics confirmed vs a genuinely matched 90+d archive.
-- ideas:            Testable pilot concepts backed by viewer questions & live demand (never stale).
+- early_baby:       Brand-new young faceless channels breaking out early (long-form 8+m, real breakout).
+- growing_topics:   Confirmed rising demand across 2+ independent channels (>=3x same-age baseline).
+- emerging_formats: Repeatable novel mechanics confirmed vs a genuinely matched 90+d archive (1 card per format).
+- ideas:            Testable pilot concepts backed by viewer questions & non-zero live demand.
 
 Hard rules:
-- Same format/topic/signal re-surfaces ONLY when NEW evidence arrives (new peer/video ID or status upgrade).
-- When no fresh verified item passes, status is 'no_new_signals' with message 'No new signals'.
-- Unverified, legacy (Bodycam/AI Drama), or stale items NEVER appear in active lists.
+- Baseline seeding on first run (and cross-check with Stage 1 signal_ledger.json) prevents
+  existing/old signals from falsely surfacing as "new".
+- Same format/topic/signal re-surfaces ONLY when NEW evidence arrives.
+- API failure / stale scan reports status='unavailable' ("Scan unavailable"), NOT "No new signals".
+- Clean run with 0 fresh verified items reports status='no_new_signals' ("No new signals").
 - Zero external API calls.
 """
 from __future__ import annotations
 
 import hashlib
 import json
+import re
 from datetime import date
 from pathlib import Path
 from typing import Any
 
 NO_NEW_SIGNALS_MSG = "No new signals"
+SCAN_UNAVAILABLE_MSG = "Scan unavailable"
+BASELINE_MSG = "Baseline initialized — waiting for new signals"
 EXCLUDED_CATEGORIES = {"Bodycam", "AI Drama"}
 MAX_AGE_RECENT_DAYS = 14
+BABY_MIN_DURATION_MIN = 8
+BABY_MIN_VIEWS = 25000
+EARLY_MIN_VPD = 3000
+EMERGING_MIN_VPD = 1000
+IDEAS_MIN_CHANNELS = 2
+IDEAS_MIN_MEDIAN_VPD = 500
+
+NON_FACELESS_RE = re.compile(
+    r"\b(vlog|podcast|interview|talk\s+show|live\s+stream|livestream|reaction|street\s+interview|"
+    r"news\s+desk|pbs|bbc|cnn|fox\s+news|dw\s+news|nat\s*geo|watchmojo|disney)\b",
+    re.I,
+)
 
 
 def _atomic_write_json(path: Path, payload: dict[str, Any]) -> None:
@@ -32,18 +49,30 @@ def _atomic_write_json(path: Path, payload: dict[str, Any]) -> None:
     tmp.replace(path)
 
 
-def _load_seen(path: Path) -> dict[str, dict[str, str]]:
+def _load_seen(path: Path) -> tuple[bool, dict[str, dict[str, str]]]:
     if not path.exists():
-        return {}
+        return False, {}
     try:
         raw = json.loads(path.read_text(encoding="utf-8"))
         if isinstance(raw, dict) and isinstance(raw.get("tracks"), dict):
-            return {
-                k: v for k, v in raw["tracks"].items() if isinstance(v, dict)
-            }
+            tracks = {k: v for k, v in raw["tracks"].items() if isinstance(v, dict)}
+            return bool(raw.get("initialized")), tracks
     except Exception:
         pass
-    return {}
+    return False, {}
+
+
+def _load_baseline_ids(ledger_path: Path | None) -> set[str]:
+    if ledger_path is None or not ledger_path.exists():
+        return set()
+    try:
+        raw = json.loads(ledger_path.read_text(encoding="utf-8"))
+        items = raw.get("items") if isinstance(raw, dict) else None
+        if not isinstance(items, dict):
+            return set()
+        return {k for k, v in items.items() if isinstance(v, dict) and v.get("is_baseline")}
+    except Exception:
+        return set()
 
 
 def _sig(*parts: Any) -> str:
@@ -60,23 +89,54 @@ def _parse_date(val: Any) -> date | None:
         return None
 
 
+def _num(val: Any, default: float = 0.0) -> float:
+    try:
+        return float(val) if val is not None else default
+    except (TypeError, ValueError):
+        return default
+
+
+def _is_faceless_ok(item: dict[str, Any]) -> bool:
+    if item.get("faceless") is False or item.get("is_faceless") is False or item.get("faceless_verified") is False:
+        return False
+    if str(item.get("faceless_status") or "").upper() == "REJECTED":
+        return False
+    blob = " ".join(str(item.get(k) or "") for k in ("channel_name", "title", "top_video_title", "format_signal"))
+    return not bool(NON_FACELESS_RE.search(blob))
+
+
 def _apply_evidence_gate(
     track_name: str,
     candidates: list[tuple[str, str, dict[str, Any]]],
     seen_tracks: dict[str, dict[str, str]],
+    seeding_now: bool,
+    baseline_ids: set[str],
+    upstream_unavailable: bool = False,
 ) -> dict[str, Any]:
-    """Filter candidates so unchanged previously-seen signals do NOT re-surface.
-
-    Each tuple is (item_key, evidence_signature, item_dict).
-    """
+    """Filter candidates so unchanged/baseline signals never re-surface as 'new'."""
     track_seen = seen_tracks.setdefault(track_name, {})
     active: list[dict[str, Any]] = []
+    archived: list[dict[str, Any]] = []
     suppressed = 0
+    baseline_cnt = 0
 
     for key, ev_sig, item in candidates:
         prev_sig = track_seen.get(key)
+        # First-run baseline seeding
+        if prev_sig is None and seeding_now:
+            track_seen[key] = ev_sig
+            baseline_cnt += 1
+            archived.append({**item, "evidence_state": "baseline", "evidence_signature": ev_sig})
+            continue
+        # Respect Stage 1 baseline ledger (if unchanged)
+        if prev_sig is None and key in baseline_ids:
+            track_seen[key] = ev_sig
+            baseline_cnt += 1
+            archived.append({**item, "evidence_state": "baseline", "evidence_signature": ev_sig})
+            continue
         if prev_sig == ev_sig:
             suppressed += 1
+            archived.append({**item, "evidence_state": "previously_shown", "evidence_signature": ev_sig})
             continue
         is_updated = prev_sig is not None
         out_item = {
@@ -87,20 +147,44 @@ def _apply_evidence_gate(
         track_seen[key] = ev_sig
         active.append(out_item)
 
+    if upstream_unavailable:
+        return {
+            "status": "unavailable",
+            "message": SCAN_UNAVAILABLE_MSG,
+            "active_count": 0,
+            "baseline_count": baseline_cnt,
+            "suppressed_unchanged": suppressed,
+            "active": [],
+            "archived": archived[:30],
+        }
+    if seeding_now:
+        return {
+            "status": "baseline_seeded",
+            "message": BASELINE_MSG,
+            "active_count": 0,
+            "baseline_count": baseline_cnt,
+            "suppressed_unchanged": suppressed,
+            "active": [],
+            "archived": archived[:30],
+        }
     if not active:
         return {
             "status": "no_new_signals",
             "message": NO_NEW_SIGNALS_MSG,
             "active_count": 0,
+            "baseline_count": baseline_cnt,
             "suppressed_unchanged": suppressed,
             "active": [],
+            "archived": archived[:30],
         }
     return {
         "status": "active",
         "message": f"{len(active)} verified signal(s)",
         "active_count": len(active),
+        "baseline_count": baseline_cnt,
         "suppressed_unchanged": suppressed,
         "active": active,
+        "archived": archived[:30],
     }
 
 
@@ -111,52 +195,55 @@ def evaluate_tracks(
     seen_path: str | Path,
     today: date | None = None,
     persist: bool = True,
+    seed_baseline: bool = True,
+    ledger_path: str | Path | None = None,
 ) -> dict[str, Any]:
-    """Evaluate all 4 Stage 3 tracks with separate purpose & evidence criteria."""
+    """Evaluate all 4 Stage 3 tracks with separate purpose & strict evidence gates."""
     now = today or date.today()
     spath = Path(seen_path)
-    seen_tracks = _load_seen(spath)
+    initialized, seen_tracks = _load_seen(spath)
+    seeding_now = (not initialized) and seed_baseline
+    baseline_ids = _load_baseline_ids(Path(ledger_path) if ledger_path is not None else None)
 
-    # 1. Early / Baby track
+    # 1. Early / Baby track (faceless + 8+ min + real breakout velocity/views)
     early_cands: list[tuple[str, str, dict[str, Any]]] = []
     for e in (early or {}).get("early_signals") or []:
-        if e.get("category") in EXCLUDED_CATEGORIES:
+        if e.get("category") in EXCLUDED_CATEGORIES or not _is_faceless_ok(e):
             continue
         age = e.get("age_days")
         subs = e.get("subs")
-        vpd = e.get("views_per_day") or 0
-        if age is None or age > 7 or subs is None or subs > 5000 or vpd < 3000:
-            continue
-        if (e.get("duration_min") or 0) < 8:
+        vpd = _num(e.get("views_per_day"))
+        dur_m = _num(e.get("duration_min"))
+        if age is None or age > 7 or subs is None or subs > 5000 or vpd < EARLY_MIN_VPD or dur_m < 8:
             continue
         vid = str(e.get("video_id") or "")
         if not vid:
             continue
-        # Only re-surface if views grew into a new 25K bucket
-        ev_sig = _sig("early", vid, int((e.get("views") or 0) // 25000))
-        early_cands.append((f"early:{vid}", ev_sig, {"kind": "early_video", **e}))
+        ev_sig = _sig("early", vid, int(_num(e.get("views")) // 25000))
+        early_cands.append((f"video:{vid}", ev_sig, {"kind": "early_video", **e}))
 
     for b in (baby or {}).get("channels") or []:
-        if b.get("category") in EXCLUDED_CATEGORIES:
+        if b.get("category") in EXCLUDED_CATEGORIES or not _is_faceless_ok(b):
             continue
         age = b.get("age_days")
-        if age is None or age > 35:
+        dur_m = _num(b.get("top_video_min"))
+        views = _num(b.get("top_video_views"))
+        if age is None or age > 35 or dur_m < BABY_MIN_DURATION_MIN or views < BABY_MIN_VIEWS:
             continue
         cid = str(b.get("channel_id") or "")
         if not cid:
             continue
-        ev_sig = _sig("baby", cid, b.get("top_video_id") or b.get("top_video_title") or "", int((b.get("top_video_views") or 0) // 50000))
+        ev_sig = _sig("baby", cid, b.get("top_video_id") or b.get("top_video_title") or "", int(views // 50000))
         early_cands.append((f"baby:{cid}", ev_sig, {"kind": "baby_channel", **b}))
 
-    early_res = _apply_evidence_gate("early_baby", early_cands, seen_tracks)
-    early_res["purpose"] = "Spot brand-new young channels breaking out early"
-    early_res["evidence_gate"] = "Baby <=35d OR Early <=7d, <=5K subs, >=3K views/day, 8+ min, non-legacy"
+    early_res = _apply_evidence_gate("early_baby", early_cands, seen_tracks, seeding_now, baseline_ids)
+    early_res["purpose"] = "Spot brand-new young faceless channels breaking out early"
+    early_res["evidence_gate"] = "Baby <=35d, 8+m, >=25K views, faceless OR Early <=7d, <=5K subs, >=3K vpd, 8+m, faceless"
 
-    # 2. Growing topics track
+    # 2. Growing topics track (MUST have actual 2+ independent channels >=3x same-age baseline!)
     em = (predicted or {}).get("emerging") or {}
     grow_cands: list[tuple[str, str, dict[str, Any]]] = []
     for row in em.get("rows") or []:
-        status = str(row.get("status") or "").lower()
         growth_ev = row.get("growthEvidence") or []
         strong_cids = sorted(
             {
@@ -165,25 +252,24 @@ def evaluate_tracks(
                 if v.get("exactTopic") is True
                 and v.get("sameFormat") is True
                 and v.get("channelId")
-                and float(v.get("sameAgeMultiple") or 0) >= 3
+                and _num(v.get("sameAgeMultiple")) >= 3.0
             }
         )
-        confirmed = status == "confirmed" or len(strong_cids) >= 2
-        if not confirmed:
+        if len(strong_cids) < 2:
             continue
         topic_key = str(row.get("search") or row.get("query") or "").lower().strip()
         if not topic_key:
             continue
-        ev_sig = _sig("grow", topic_key, status, ",".join(strong_cids), int(row.get("current") or 0))
-        grow_cands.append((f"topic:{topic_key}", ev_sig, row))
+        ev_sig = _sig("grow", topic_key, ",".join(strong_cids), int(_num(row.get("current"))))
+        grow_cands.append((f"topic:{topic_key}", ev_sig, {**row, "verified_channels": strong_cids}))
 
-    grow_res = _apply_evidence_gate("growing_topics", grow_cands, seen_tracks)
+    grow_res = _apply_evidence_gate("growing_topics", grow_cands, seen_tracks, seeding_now, baseline_ids)
     grow_res["purpose"] = "Confirm rising demand across 2+ independent channels in the same window"
-    grow_res["evidence_gate"] = "status=='confirmed' OR 2+ independent channels >=3x same-age baseline"
+    grow_res["evidence_gate"] = "2+ independent channels with exactTopic=True, sameFormat=True, sameAgeMultiple>=3x"
 
-    # 3. Emerging formats track (re-surface same format ONLY on new evidence!)
+    # 3. Emerging formats track (strict real date, velocity, matched archive, 1 BEST CARD per format!)
     fmt = em.get("formats") or {}
-    fmt_cands: list[tuple[str, str, dict[str, Any]]] = []
+    best_by_format: dict[str, dict[str, Any]] = {}
     for r in fmt.get("rows") or []:
         st = str(r.get("status") or "")
         if st not in ("EMERGING CANDIDATE", "EARLY LEAD"):
@@ -191,48 +277,67 @@ def evaluate_tracks(
         if r.get("field") in EXCLUDED_CATEGORIES:
             continue
         pub = _parse_date(r.get("published"))
-        if pub is not None and (now - pub).days > MAX_AGE_RECENT_DAYS:
+        if pub is None or (now - pub).days > MAX_AGE_RECENT_DAYS:
+            continue
+        if _num(r.get("views_per_day")) < EMERGING_MIN_VPD:
+            continue
+        if not str(r.get("reference") or "").strip() or not (r.get("diff_tokens") or []):
             continue
         fkey = str(r.get("format_key") or r.get("id") or "").strip()
         if not fkey:
             continue
-        peer_ids = sorted(r.get("peer_ids") or [])
-        ev_sig = _sig("fmt", fkey, st, ",".join(peer_ids), r.get("reference") or "")
-        fmt_cands.append((f"fmt:{fkey}", ev_sig, r))
+        prev = best_by_format.get(fkey)
+        rank = (1 if st == "EMERGING CANDIDATE" else 0, _num(r.get("views_per_day")), _num(r.get("views")))
+        if prev is None or rank > prev["_rank"]:
+            best_by_format[fkey] = {**r, "_rank": rank}
 
-    fmt_res = _apply_evidence_gate("emerging_formats", fmt_cands, seen_tracks)
+    fmt_unavailable = bool(fmt.get("stopped_reason")) and not best_by_format
+    fmt_cands: list[tuple[str, str, dict[str, Any]]] = []
+    for fkey, r in sorted(best_by_format.items()):
+        clean = {k: v for k, v in r.items() if k != "_rank"}
+        peer_ids = sorted(clean.get("peer_ids") or [])
+        ev_sig = _sig("fmt", fkey, clean.get("status"), ",".join(peer_ids), clean.get("reference") or "")
+        fmt_cands.append((f"fmt:{fkey}", ev_sig, clean))
+
+    fmt_res = _apply_evidence_gate(
+        "emerging_formats", fmt_cands, seen_tracks, seeding_now, baseline_ids, upstream_unavailable=fmt_unavailable
+    )
+    if fmt_unavailable:
+        fmt_res["upstream_reason"] = str(fmt.get("stopped_reason"))
     fmt_res["purpose"] = "Detect repeatable novel visual/mechanic formats vs matched 90+d archive"
-    fmt_res["evidence_gate"] = "EMERGING CANDIDATE (2+ strong channels + archive diff) or EARLY LEAD (1 strong + archive diff); re-surfaces only on new evidence"
+    fmt_res["evidence_gate"] = "Real <=14d date, >=1K vpd, matched 90+d archive + diff_tokens; 1 best card per format"
 
-    # 4. Ideas track (never surface stale/unavailable ideas!)
+    # 4. Ideas track (non-zero live demand; API error = 'unavailable' -> 'Scan unavailable'!)
     lab = em.get("concepts") or {}
+    ideas_unavailable = bool(lab.get("stale")) or str(lab.get("status") or "").lower() == "unavailable"
     idea_cands: list[tuple[str, str, dict[str, Any]]] = []
-    if not lab.get("stale") and str(lab.get("status") or "").lower() != "unavailable":
+    if not ideas_unavailable:
         for idea in lab.get("ideas") or []:
             decision = str(idea.get("decision") or "")
             if decision not in ("Pilot candidate", "Test"):
                 continue
             name = str(idea.get("name") or "").strip()
-            if not name or not idea.get("marketEvidence"):
+            me = idea.get("marketEvidence") or {}
+            if not name or not isinstance(me, dict):
+                continue
+            if int(_num(me.get("count"))) < IDEAS_MIN_CHANNELS or _num(me.get("median")) < IDEAS_MIN_MEDIAN_VPD:
                 continue
             ikey = f"idea:{name.lower()}"
-            me = idea.get("marketEvidence") or {}
-            ev_sig = _sig("idea", name.lower(), decision, me.get("count"), me.get("median"))
+            ev_sig = _sig("idea", name.lower(), decision, int(_num(me.get("count"))), int(_num(me.get("median"))))
             idea_cands.append((ikey, ev_sig, idea))
 
-    idea_res = _apply_evidence_gate("ideas", idea_cands, seen_tracks)
-    if lab.get("stale") or str(lab.get("status") or "").lower() == "unavailable":
-        idea_res["status"] = "no_new_signals"
-        idea_res["upstream_status"] = "unavailable"
-        idea_res["message"] = NO_NEW_SIGNALS_MSG
+    idea_res = _apply_evidence_gate(
+        "ideas", idea_cands, seen_tracks, seeding_now, baseline_ids, upstream_unavailable=ideas_unavailable
+    )
     idea_res["purpose"] = "Testable pilot concepts backed by viewer questions & live demand"
-    idea_res["evidence_gate"] = "Fresh (non-stale), decision in ('Pilot candidate','Test'), marketEvidence present"
+    idea_res["evidence_gate"] = f"Fresh (non-stale), decision in ('Pilot candidate','Test'), marketEvidence >= {IDEAS_MIN_CHANNELS} ch & >= {IDEAS_MIN_MEDIAN_VPD} median vpd"
 
     if persist:
-        _atomic_write_json(spath, {"version": 1, "updated_at": str(now), "tracks": seen_tracks})
+        _atomic_write_json(spath, {"version": 2, "initialized": True, "updated_at": str(now), "tracks": seen_tracks})
 
     return {
         "date": str(now),
+        "baseline_seeded_this_run": seeding_now,
         "api_calls": 0,
         "tracks": {
             "early_baby": early_res,
@@ -251,6 +356,7 @@ def main(base_dir: str | Path | None = None) -> int:
         baby=load("baby_breakouts.json"),
         predicted=load("predicted_niches.json"),
         seen_path=base / "logs" / "stage3_seen.json",
+        ledger_path=base / "logs" / "signal_ledger.json",
         persist=True,
     )
     _atomic_write_json(base / "stage3_signals.json", out)

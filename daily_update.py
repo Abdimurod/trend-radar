@@ -116,9 +116,9 @@ def main() -> int:
         fetch_rc = run_step("fetch.py", [py_exe, str(BASE_DIR / "fetch.py")], log_fh)
         run_step("baby_hunter.py", [py_exe, str(BASE_DIR / "baby_hunter.py")], log_fh)
         run_step("niche_predictor.py", [py_exe, str(BASE_DIR / "niche_predictor.py")], log_fh)
-        run_step("telegram_alerts.py", [py_exe, str(BASE_DIR / "telegram_alerts.py")], log_fh)
         run_step("signal_provenance.py", [py_exe, str(BASE_DIR / "signal_provenance.py")], log_fh)
         run_step("stage3_signals.py", [py_exe, str(BASE_DIR / "stage3_signals.py")], log_fh)
+        run_step("telegram_alerts.py", [py_exe, str(BASE_DIR / "telegram_alerts.py")], log_fh)
         run_step("tg_channel_watcher.py", [py_exe, str(BASE_DIR / "tg_channel_watcher.py")], log_fh)
         if datetime.now().hour in (13, 14):
             run_step("evergreen.py", [py_exe, str(BASE_DIR / "evergreen.py")], log_fh)
