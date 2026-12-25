@@ -188,6 +188,66 @@ def _apply_evidence_gate(
     }
 
 
+def compute_growth_evidence(data: dict[str, Any] | None, row: dict[str, Any]) -> tuple[list[dict[str, Any]], str]:
+    """Compute real growthEvidence from data.json same-age baselines (never fabricate numbers).
+
+    Returns (evidence_list, status) where status is 'verified' (>=2 independent channels >=3x)
+    or 'insufficient_evidence'.
+    """
+    if not data or not isinstance(data.get("videos"), list):
+        return [], "insufficient_evidence"
+    phrase = str(row.get("search") or row.get("query") or "").lower().strip()
+    tokens = [t for t in re.findall(r"[a-z0-9]+", phrase) if len(t) >= 3]
+    if len(tokens) < 2:
+        return [], "insufficient_evidence"
+
+    # Match recent English 8+ min videos covering ALL phrase tokens (excluding legacy categories)
+    by_ch: dict[str, dict[str, Any]] = {}
+    for v in data["videos"]:
+        if v.get("language") != "English" or (v.get("duration") or 0) < 480:
+            continue
+        if v.get("category") in EXCLUDED_CATEGORIES:
+            continue
+        age = v.get("age_days")
+        if age is None or int(age) > MAX_AGE_RECENT_DAYS:
+            continue
+        cid = str(v.get("channel_id") or "")
+        if not cid:
+            continue
+        title_low = str(v.get("title") or "").lower()
+        if not all(t in title_low for t in tokens):
+            continue
+        # Real baseline required (never fabricate!)
+        baseline = _num(v.get("channel_median_8m") or v.get("channel_median"))
+        mult = _num(v.get("multiplier_8m") or v.get("multiplier"))
+        if baseline <= 0 or mult <= 0:
+            continue
+        prev = by_ch.get(cid)
+        if prev is None or mult > prev["sameAgeMultiple"]:
+            by_ch[cid] = {
+                "channelId": cid,
+                "videoId": v.get("id"),
+                "category": v.get("category") or "",
+                "exactTopic": True,
+                "sameFormat": True,
+                "baseline": round(baseline, 1),
+                "views": int(_num(v.get("view_count"))),
+                "sameAgeMultiple": round(mult, 2),
+            }
+
+    # Require same dominant category (format proxy) and >=2 independent channels >=3x
+    if len(by_ch) < 2:
+        return list(by_ch.values()), "insufficient_evidence"
+    cats = {}
+    for ev in by_ch.values():
+        cats.setdefault(ev["category"], []).append(ev)
+    best_group = max(cats.values(), key=len)
+    strong = [ev for ev in best_group if ev["sameAgeMultiple"] >= 3.0]
+    if len(strong) >= 2:
+        return strong, "verified"
+    return list(by_ch.values()), "insufficient_evidence"
+
+
 def evaluate_tracks(
     early: dict[str, Any] | None,
     baby: dict[str, Any] | None,
@@ -197,6 +257,7 @@ def evaluate_tracks(
     persist: bool = True,
     seed_baseline: bool = True,
     ledger_path: str | Path | None = None,
+    data: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Evaluate all 4 Stage 3 tracks with separate purpose & strict evidence gates."""
     now = today or date.today()
@@ -243,8 +304,14 @@ def evaluate_tracks(
     # 2. Growing topics track (MUST have actual 2+ independent channels >=3x same-age baseline!)
     em = (predicted or {}).get("emerging") or {}
     grow_cands: list[tuple[str, str, dict[str, Any]]] = []
+    grow_insufficient = 0
     for row in em.get("rows") or []:
         growth_ev = row.get("growthEvidence") or []
+        if not growth_ev and data is not None:
+            growth_ev, g_status = compute_growth_evidence(data, row)
+            if g_status != "verified":
+                grow_insufficient += 1
+                continue
         strong_cids = sorted(
             {
                 str(v.get("channelId"))
@@ -256,16 +323,20 @@ def evaluate_tracks(
             }
         )
         if len(strong_cids) < 2:
+            grow_insufficient += 1
             continue
         topic_key = str(row.get("search") or row.get("query") or "").lower().strip()
         if not topic_key:
             continue
         ev_sig = _sig("grow", topic_key, ",".join(strong_cids), int(_num(row.get("current"))))
-        grow_cands.append((f"topic:{topic_key}", ev_sig, {**row, "verified_channels": strong_cids}))
+        grow_cands.append((f"topic:{topic_key}", ev_sig, {**row, "growthEvidence": growth_ev, "verified_channels": strong_cids}))
 
     grow_res = _apply_evidence_gate("growing_topics", grow_cands, seen_tracks, seeding_now, baseline_ids)
+    grow_res["insufficient_evidence_count"] = grow_insufficient
+    if not grow_res["active_count"] and grow_res["status"] == "no_new_signals" and grow_insufficient > 0:
+        grow_res["reason"] = "insufficient evidence"
     grow_res["purpose"] = "Confirm rising demand across 2+ independent channels in the same window"
-    grow_res["evidence_gate"] = "2+ independent channels with exactTopic=True, sameFormat=True, sameAgeMultiple>=3x"
+    grow_res["evidence_gate"] = "2+ independent channels with exactTopic=True, sameFormat=True, sameAgeMultiple>=3x (real data.json baseline)"
 
     # 3. Emerging formats track (strict real date, velocity, matched archive, 1 BEST CARD per format!)
     fmt = em.get("formats") or {}
@@ -357,6 +428,7 @@ def main(base_dir: str | Path | None = None) -> int:
         predicted=load("predicted_niches.json"),
         seen_path=base / "logs" / "stage3_seen.json",
         ledger_path=base / "logs" / "signal_ledger.json",
+        data=load("data.json"),
         persist=True,
     )
     _atomic_write_json(base / "stage3_signals.json", out)

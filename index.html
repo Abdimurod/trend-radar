@@ -4087,57 +4087,74 @@
       });
     });
 
+    async function loadStage3Signals() {
+      try {
+        const res = await fetch(`./stage3_signals.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error("stage3_signals.json unavailable");
+        const parsed = await res.json();
+        window.__stage3Data = parsed && typeof parsed === "object" && parsed.tracks ? parsed : null;
+      } catch (_err) {
+        window.__stage3Data = null;
+      }
+      return window.__stage3Data;
+    }
+
     async function loadBabyBreakouts() {
       const meta = document.getElementById("babyMeta");
       const grid = document.getElementById("babyGrid");
       if (!grid) return;
-      try {
-        const res = await fetch(`baby_breakouts.json?t=${Date.now()}`, { cache: "no-store" });
-        if (!res.ok) throw new Error("No baby_breakouts.json yet");
-        const data = await res.json();
-        const list = data.channels || [];
-        if (meta) meta.innerHTML = `Showing <strong style="color:#4ade80;font-weight:800;">${list.length}</strong> brand-new channels <span style="color:#38bdf8;font-weight:600;">(≤35 days old</span> · <span style="color:#fbbf24;font-weight:600;">8+ min</span> · <span style="color:#c084fc;font-weight:600;">10K+ views)</span>`;
-        if (!list.length) {
-          grid.innerHTML = `<div class="empty">No ≤35d breakout channels found yet.</div>`;
-          return;
-        }
-        const _decEnt = (s) => {
-          const t = document.createElement("textarea");
-          t.innerHTML = String(s || "");
-          return t.value;
-        };
-        grid.innerHTML = list.map((b) => {
-          const vidId = (b.top_video_url || "").split("v=")[1]?.split("&")[0] || "";
-          const thumbUrl = vidId ? `https://i.ytimg.com/vi/${vidId}/hqdefault.jpg` : "";
-          const cleanTitle = _decEnt(b.top_video_title);
-          const cleanChName = _decEnt(b.channel_name);
-          return `
-          <article class="card">
-            ${thumbUrl ? `<a class="thumb-wrap" href="${escapeHtml(b.top_video_url)}" target="_blank" rel="noopener noreferrer">
-              <img class="thumb" src="${thumbUrl}" alt="" loading="lazy" />
-              <span class="badge-mult" style="background:rgba(34,197,94,0.94);color:#052e16;font-weight:800;">🍼 ${b.age_days}d old</span>
-              <span class="badge-dur">${b.top_video_min}m</span>
-            </a>` : ""}
-            <div class="card-body" style="padding:14px;">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;flex-wrap:nowrap;overflow:hidden;">
-                ${b.format_signal ? `<span class="cat-badge" style="padding:2px 8px;border-radius:999px;font-size:0.72rem;color:#4ade80;border-color:rgba(34,197,94,0.35);white-space:nowrap;">🍼 ${b.age_days}d · ${escapeHtml(b.created_at || '')}</span>` : ''}
-                <span class="cat-badge" style="padding:2px 8px;border-radius:999px;font-size:0.72rem;white-space:nowrap;">${b.video_count} ${b.video_count === 1 ? 'vid' : 'vids'} · ${b.top_video_min}m</span>
-              </div>
-              <a class="card-title" href="${escapeHtml(b.top_video_url)}" target="_blank" rel="noopener noreferrer" style="margin-bottom:6px;display:block;">${escapeHtml(cleanTitle)}</a>
-              <div style="font-size:0.82rem;color:var(--muted);margin-bottom:10px;">
-                <strong style="color:var(--text);">${escapeHtml(cleanChName)}</strong> · ${fmtNum(b.subs)} subs · <strong style="color:#4ade80;">${fmtNum(b.top_video_views)} views</strong>
-              </div>
-              <div style="display:flex;gap:5px;flex-wrap:nowrap;align-items:center;">
-                <button class="pill-btn active" type="button" style="flex:1;font-size:0.71rem;padding:5px 6px;white-space:nowrap;" onclick="switchTab('videolab'); const vi=document.getElementById('videoLabUrlInput'); if(vi){vi.value='${escapeHtml(b.top_video_url)}';} runVideoDeepDive();">🧪 Video Audit</button>
-                <button class="pill-btn active" type="button" style="flex:1;font-size:0.71rem;padding:5px 6px;white-space:nowrap;" onclick="runUrlAnalysis('${escapeHtml(b.channel_url)}','chUrlAnalysisBox');">🔍 Channel Audit</button>
-                <a class="pill-btn" href="${escapeHtml(b.channel_url)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;font-size:0.71rem;padding:5px 7px;white-space:nowrap;" title="Open channel on YouTube">▶ Open YT</a>
-              </div>
-            </div>
-          </article>`;
-        }).join("");
-      } catch (err) {
-        if (meta) meta.textContent = "Run baby_hunter.py to populate ≤35d breakout channels.";
+      const s3 = await loadStage3Signals();
+      const ebTrack = s3?.tracks?.early_baby || null;
+      if (!ebTrack || ebTrack.status === "unavailable") {
+        if (meta) meta.textContent = "Scan unavailable — stage3_signals.json missing or failed.";
+        grid.innerHTML = `<div class="empty">Scan unavailable</div>`;
+        return;
       }
+      const list = (ebTrack.active || []).filter((x) => x.kind === "baby_channel");
+      const archived = (ebTrack.archived || []).filter((x) => x.kind === "baby_channel");
+      const _decEnt = (s) => {
+        const t = document.createElement("textarea");
+        t.innerHTML = String(s || "");
+        return t.value;
+      };
+      const renderBabyCard = (b) => {
+        const vidId = (b.top_video_url || "").split("v=")[1]?.split("&")[0] || "";
+        const thumbUrl = vidId ? `https://i.ytimg.com/vi/${vidId}/hqdefault.jpg` : "";
+        const cleanTitle = _decEnt(b.top_video_title);
+        const cleanChName = _decEnt(b.channel_name);
+        return `
+        <article class="card">
+          ${thumbUrl ? `<a class="thumb-wrap" href="${escapeHtml(b.top_video_url)}" target="_blank" rel="noopener noreferrer">
+            <img class="thumb" src="${thumbUrl}" alt="" loading="lazy" />
+            <span class="badge-mult" style="background:rgba(34,197,94,0.94);color:#052e16;font-weight:800;">🍼 ${b.age_days}d old</span>
+            <span class="badge-dur">${b.top_video_min}m</span>
+          </a>` : ""}
+          <div class="card-body" style="padding:14px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;flex-wrap:nowrap;overflow:hidden;">
+              ${b.format_signal ? `<span class="cat-badge" style="padding:2px 8px;border-radius:999px;font-size:0.72rem;color:#4ade80;border-color:rgba(34,197,94,0.35);white-space:nowrap;">🍼 ${b.age_days}d · ${escapeHtml(b.created_at || '')}</span>` : ''}
+              <span class="cat-badge" style="padding:2px 8px;border-radius:999px;font-size:0.72rem;white-space:nowrap;">${b.video_count} ${b.video_count === 1 ? 'vid' : 'vids'} · ${b.top_video_min}m</span>
+            </div>
+            <a class="card-title" href="${escapeHtml(b.top_video_url)}" target="_blank" rel="noopener noreferrer" style="margin-bottom:6px;display:block;">${escapeHtml(cleanTitle)}</a>
+            <div style="font-size:0.82rem;color:var(--muted);margin-bottom:10px;">
+              <strong style="color:var(--text);">${escapeHtml(cleanChName)}</strong> · ${fmtNum(b.subs)} subs · <strong style="color:#4ade80;">${fmtNum(b.top_video_views)} views</strong>
+            </div>
+            <div style="display:flex;gap:5px;flex-wrap:nowrap;align-items:center;">
+              <button class="pill-btn active" type="button" style="flex:1;font-size:0.71rem;padding:5px 6px;white-space:nowrap;" onclick="switchTab('videolab'); const vi=document.getElementById('videoLabUrlInput'); if(vi){vi.value='${escapeHtml(b.top_video_url)}';} runVideoDeepDive();">🧪 Video Audit</button>
+              <button class="pill-btn active" type="button" style="flex:1;font-size:0.71rem;padding:5px 6px;white-space:nowrap;" onclick="runUrlAnalysis('${escapeHtml(b.channel_url)}','chUrlAnalysisBox');">🔍 Channel Audit</button>
+              <a class="pill-btn" href="${escapeHtml(b.channel_url)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;font-size:0.71rem;padding:5px 7px;white-space:nowrap;" title="Open channel on YouTube">▶ Open YT</a>
+            </div>
+          </div>
+        </article>`;
+      };
+      if (meta) {
+        meta.innerHTML = list.length
+          ? `Showing <strong style="color:#4ade80;font-weight:800;">${list.length}</strong> new verified Stage 3 baby channels`
+          : (ebTrack.status === "baseline_seeded" ? escapeHtml(ebTrack.message || "Baseline initialized — waiting for new signals") : "No new signals");
+      }
+      const archivedHtml = archived.length
+        ? `<details style="grid-column:1/-1;margin-top:12px;"><summary>Previous / archived signals (${archived.length})</summary><div class="grid" style="margin-top:10px;">${archived.map(renderBabyCard).join("")}</div></details>`
+        : "";
+      grid.innerHTML = (list.length ? list.map(renderBabyCard).join("") : `<div class="empty">${escapeHtml(ebTrack.status === "baseline_seeded" ? (ebTrack.message || "Baseline initialized") : "No new signals")}</div>`) + archivedHtml;
     }
 
     let pivotDataCache = null;
@@ -4178,27 +4195,29 @@
       const pBadge=document.getElementById('provenanceBadge');
       if(pBadge&&!pBadge.dataset.loaded){
         pBadge.dataset.loaded='1';
-        fetch('./signal_provenance_summary.json?_='+Date.now()).then(r=>r.ok?r.json():null).then(p=>{
+        fetch('./signal_provenance_summary.json?_='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(p=>{
           if(!p||!p.counts)return;
           const c=p.counts;
           pBadge.textContent='· Ledger: '+c.new+' new · '+c.updated+' updated · '+c.previously_shown+' seen · '+c.first_hit_channels+' first-hit';
         }).catch(()=>{});
       }
-      if(!window.__stage3Loaded){
-        window.__stage3Loaded='loading';
-        fetch('./stage3_signals.json?_='+Date.now()).then(r=>r.ok?r.json():null).then(s3=>{
-          window.__stage3Data=s3;
-          window.__stage3Loaded='done';
-          if(s3)renderPivotsAndNext();
-        }).catch(()=>{window.__stage3Loaded='done';});
+      if(!window.__stage3RefreshRunning&&!window.__stage3SkipAutoFetch){
+        window.__stage3RefreshRunning=true;
+        loadStage3Signals().then(s3=>{
+          window.__stage3RefreshRunning=false;
+          if(s3&&JSON.stringify(s3)!==window.__stage3LastSig){
+            window.__stage3LastSig=JSON.stringify(s3);
+            renderPivotsAndNext();
+          }
+        }).catch(()=>{window.__stage3RefreshRunning=false;});
       }
       const s3Tracks=window.__stage3Data?.tracks||{};
       const trackNote=k=>{
         const tr=s3Tracks[k];
-        if(!tr)return '';
+        if(!tr)return '<p class="nf" style="border-color:rgba(248,113,113,0.45);color:#fca5a5;">Scan unavailable — stage3_signals.json not loaded.</p>';
         if(tr.status==='unavailable')return '<p class="nf" style="border-color:rgba(248,113,113,0.45);color:#fca5a5;">Scan unavailable'+(tr.upstream_reason?' ('+e(tr.upstream_reason)+')':'')+' — previous signals kept in history.</p>';
         if(tr.status==='baseline_seeded')return '<p class="nf">'+e(tr.message||'Baseline initialized — waiting for new signals')+' ('+Number(tr.baseline_count||0)+' baselined).</p>';
-        if(tr.status==='no_new_signals')return '<p class="nf">No new signals'+(tr.suppressed_unchanged?' · '+Number(tr.suppressed_unchanged)+' unchanged in history':'')+'.</p>';
+        if(tr.status==='no_new_signals')return '<p class="nf">No new signals'+(tr.reason?' ('+e(tr.reason)+')':'')+(tr.suppressed_unchanged?' · '+Number(tr.suppressed_unchanged)+' unchanged in history':'')+'.</p>';
         return '<p class="nf" style="border-color:rgba(74,222,128,0.4);color:#86efac;">Stage 3 verified: '+Number(tr.active_count||0)+' new/updated'+(tr.suppressed_unchanged?' · '+Number(tr.suppressed_unchanged)+' unchanged in history':'')+'.</p>';
       };
       const growthProof=r=>{
@@ -4236,7 +4255,20 @@
       });
       const details=fold('Independent sample method · 19 Dec 2026','One-time YouTube search check. Prior 90 days, 8+ minutes. Excludes nine seed channels. Manually screened titles. Counts show channels reaching 50K views on at least one matched video. Separate from the automated scores. Channel IDs do not prove independent ownership.');
       if(mode==='verified'){
-        grid.innerHTML=head('Growing topics','Purpose: confirm rising demand across 2+ independent channels in the same window.')+trackNote('growing_topics')+(growing.length?group(growing):'<p class="nf">No new signals — keyword matches alone do not prove growth.</p>')+fold('Previous & keyword leads ('+keywordLeads.length+')',group(keywordLeads))+fold('Search shortlist (unverified)',group(pick))+details;
+        const gtTrack=s3Tracks.growing_topics;
+        const gtActive=Array.isArray(gtTrack?.active)?gtTrack.active:[];
+        const gtArchived=Array.isArray(gtTrack?.archived)?gtTrack.archived:[];
+        const renderTopicCard=r=>{
+          const a=r.ai||{},sample=(r.sources||[]).map((id,i)=>({id,title:r.titles?.[i]}));
+          const chCnt=(r.verified_channels||[]).length||growthProof(r);
+          return card('Verified growth · '+chCnt+' channels',a.topic||r.search||r.query,a.idea||r.titles?.[0]||'',
+            chCnt+' independent channels beat their same-age baseline by ≥3×.',
+            'Review the strongest matching example.',
+            videos(sample.slice(0,1)),fold('Search notes',e(r.aliases?.join(' · ')||'')),r.search||r.query);
+        };
+        const activeCards=gtActive.map(renderTopicCard);
+        const archivedCards=gtArchived.map(renderTopicCard);
+        grid.innerHTML=head('Growing topics','Purpose: confirm rising demand across 2+ independent channels in the same window.')+trackNote('growing_topics')+(activeCards.length?group(activeCards):'')+(archivedCards.length?fold('Previous / archived verified topics ('+archivedCards.length+')',group(archivedCards)):'')+fold('Keyword leads & history ('+keywordLeads.length+')',group(keywordLeads))+fold('Search shortlist (unverified)',group(pick))+details;
       }else if(mode==='pivots'){
         grid.innerHTML=head('Channel pivots',(d.pivot_breakouts||[]).length+' breakout videos · New for those channels, not necessarily a new niche.')+
         '<div class="grid">'+(d.pivot_breakouts||[]).map(p=>`
@@ -4325,11 +4357,17 @@
         const oldOrExcluded=uniqueBy(ok.filter(x=>!x.old&&(isLegacy(x)||x.status==='PREVIOUSLY OBSERVED')),x=>x.id);
         const archiveSamples=uniqueBy(ok.filter(x=>x.old),x=>x.id);
         const unavailableRows=uniqueBy(batch.filter(x=>!x.model),x=>x.id);
+        const efTrack=s3Tracks.emerging_formats;
+        const efActive=Array.isArray(efTrack?.active)?efTrack.active:[];
+        const efArchived=Array.isArray(efTrack?.archived)?efTrack.archived:[];
+        const emergingActive=efActive.filter(x=>x.status==='EMERGING CANDIDATE').map(x=>renderFormatCard(x,Math.max(2,(Number(x.peers)||0)+1)));
+        const earlyActive=efActive.filter(x=>x.status==='EARLY LEAD').map(x=>renderFormatCard(x,1));
         const budgetNote=(scan.attempts_limit?` · ${Number(scan.attempts_used||0)}/${Number(scan.attempts_limit)} Gemini attempts`:'')+(scan.queue_remaining?` · ${Number(scan.queue_remaining)} queued`:'')+(scan.stopped_reason?` · stopped: ${e(scan.stopped_reason)}`:'');
         grid.innerHTML=head('Emerging formats', (scan.date||'Pending')+' · '+ok.length+' of '+batch.length+' videos analyzed · '+archiveSamples.length+' archive samples'+budgetNote)+
           '<p class="nf">One best video per concrete format. Generic tags alone (single, footage, story) never prove a new format. Never claims first use on YouTube. Legacy formats (including Bodycam) are excluded from candidates.</p>'+trackNote('emerging_formats')+
-          (emergingCards.length?'<h3 style="margin:12px 0 8px;">Emerging candidates (2+ independent channels)</h3>'+group(emergingCards):(!s3Tracks.emerging_formats?'<p class="nf" style="margin:8px 0;">'+(scan.stopped_reason?'Scan unavailable':'No new signals')+'</p>':''))+
-          (earlyCards.length?'<h3 style="margin:16px 0 8px;">Early leads (1 strong channel · separate signal)</h3>'+group(earlyCards):'')+
+          (emergingActive.length?'<h3 style="margin:12px 0 8px;">Emerging candidates (2+ independent channels)</h3>'+group(emergingActive):'')+
+          (earlyActive.length?'<h3 style="margin:16px 0 8px;">Early leads (1 strong channel · separate signal)</h3>'+group(earlyActive):'')+
+          (efArchived.length?fold('Previous / archived format signals · '+efArchived.length,group(efArchived.map(r=>renderFormatCard(r,1)))):'')+
           (unverifiedRows.length?fold('Unverified / missing archive evidence · '+unverifiedRows.length,group(unverifiedRows.map(r=>renderFormatCard(r,1)))):'')+
           (oldOrExcluded.length?fold('Previously observed & excluded legacy · '+oldOrExcluded.length,group(oldOrExcluded.map(r=>renderFormatCard(r,1)))):'')+
           (archiveSamples.length?fold('Archive comparison samples (90+ days) · '+archiveSamples.length,videos(archiveSamples)):'')+
@@ -4338,14 +4376,16 @@
           '<button type="button" class="pill-btn" onclick="setPivotSubView(&quot;verified&quot;)">Review growing topics</button>';
       }else if(mode==='ideas'){
         const evidence=(v)=>v?v.count+' channels · '+(v.median??'—')+' median views/day':'Check incomplete';
-        const isIdeaDown=lab.stale||String(lab.status||'').toLowerCase()==='unavailable'||s3Tracks.ideas?.status==='unavailable';
-        const validIdeas=isIdeaDown?[]:(lab.ideas||[]).filter(x=>(x.decision==='Pilot candidate'||x.decision==='Test')&&Number(x.marketEvidence?.count||0)>=2&&Number(x.marketEvidence?.median||0)>=500);
+        const idTrack=s3Tracks.ideas;
+        const validIdeas=Array.isArray(idTrack?.active)?idTrack.active:[];
+        const archivedIdeas=Array.isArray(idTrack?.archived)?idTrack.archived:[];
+        const renderIdeaCard=x=>card(x.decision,x.name+" · "+x.market,x.rule,'Demand · '+evidence(x.marketEvidence)+'. Similar formats · '+evidence(x.exactEvidence),
+          (x.decision==='Pilot candidate'?'Test one episode. ':'Hold production. ')+(x.risk||''),
+          videos((x.marketEvidence?.examples||[]).slice(0,2).map(v=>({...v,cid:v.channel,channel:lookup.get(v.id)?.channel_name||''}))),
+          fold('Pilot, audience & format',`<p>${e(x.need)}</p><p>${e(x.transfer)}</p><p>${e(x.opening)}</p>${(x.episodes||[]).map(t=>'<p>'+e(t)+'</p>').join('')}`),x.market);
         grid.innerHTML=head('Ideas to verify','Purpose: testable pilot concepts backed by viewer questions & live demand.')+trackNote('ideas')+
-        (validIdeas.length?group(validIdeas.map(x=>card(x.decision,x.name+" · "+x.market,x.rule,'Demand · '+evidence(x.marketEvidence)+'. Similar formats · '+evidence(x.exactEvidence),
-        (x.decision==='Pilot candidate'?'Test one episode. ':'Hold production. ')+x.risk,
-        videos((x.marketEvidence?.examples||[]).slice(0,2).map(v=>({...v,cid:v.channel,channel:lookup.get(v.id)?.channel_name||''}))),
-        fold('Pilot, audience & format',`<p>${e(x.need)}</p><p>${e(x.transfer)}</p><p>${e(x.opening)}</p>${x.episodes.map(t=>'<p>'+e(t)+'</p>').join('')}${videos([x.audience,x.donor].map(v=>({...v,cid:v.channel,channel:''})))}<a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${encodeURIComponent(x.audience.id)}&lc=${encodeURIComponent(x.comment)}">Viewer question ↗</a>`)+
-        fold('All market & format matches',[x.marketEvidence,x.exactEvidence].map(v=>v?e(v.eligible+' eligible · '+v.active+' at 500/day · top share '+v.share+'%')+videos(v.examples.map(z=>({...z,cid:z.channel,channel:''}))):'No data').join('')),x.market))):(!s3Tracks.ideas?('<p class="nf">'+(isIdeaDown?'Scan unavailable':'No new signals')+'</p>'):''))+
+        (validIdeas.length?group(validIdeas.map(renderIdeaCard)):'')+
+        (archivedIdeas.length?fold('Previous / archived ideas ('+archivedIdeas.length+')',group(archivedIdeas.map(renderIdeaCard))):'')+
         fold('Inspiration only · unverified',group((d.predicted_niches||[]).map(x=>card('Reference · '+x.parent_format,x.niche,x.format_dna,'No exact topics or formats confirmed.','Check the audience before production.','',fold('Episode ideas',e(x.ideas.join(' · '))),x.search_query))));
       }else{
         const historyByKey=new Map();
