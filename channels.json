@@ -9608,5 +9608,73 @@
       "Crimenes Reales Cops Uncover"
     ],
     "enabled": true
+  },
+  {
+    "name": "GrandDocu EN",
+    "handle": "@granddocuen",
+    "channel_id": "UCVVHvyCSB4y2kUKu9vPPJbw",
+    "url": "https://www.youtube.com/@granddocuen/videos",
+    "category": "Military & Geopolitics",
+    "language": "English",
+    "country": "DE",
+    "source_query": "why did collapse",
+    "source_queries": [
+      "why did collapse"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Professional documentary style storytelling content.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "ApexReign Drama",
+    "handle": "@apexreigndrama",
+    "channel_id": "UCFEx4vqR1gVowCHJGWRJ_Ng",
+    "url": "https://www.youtube.com/@apexreigndrama/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "source_query": "billionaire tested his son",
+    "source_queries": [
+      "billionaire tested his son"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI-generated dramatic short videos",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Empreinte Criminelle",
+    "handle": "@empreintecriminelle",
+    "channel_id": "UCjBC20mJCYRwz1rPYyDoVlg",
+    "url": "https://www.youtube.com/@empreintecriminelle/videos",
+    "category": "True Crime",
+    "language": "French",
+    "country": "FR",
+    "source_query": "enquete criminelle choc",
+    "source_queries": [
+      "enquete criminelle choc"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "narrated true crime documentary style",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "中国異変",
+    "handle": "@中国異変56",
+    "channel_id": "UCAK1stJqc5Wvt33SFf0WXvA",
+    "url": "https://www.youtube.com/@中国異変56/videos",
+    "category": "Finance & Business",
+    "language": "Japanese",
+    "country": "JP",
+    "source_query": "ai 映画 崩壊",
+    "source_queries": [
+      "ai 映画 崩壊"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent faceless economic documentary",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
   }
 ]
