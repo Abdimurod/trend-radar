@@ -788,6 +788,8 @@ def main() -> int:
         print(f"No matching languages for --langs={args.langs}", file=sys.stderr)
         return 1
 
+    rot_path_for_retry: Path | None = None
+    remaining_retry: list[list[str]] = []
     if args.rotate > 0 and len(active_queries) > args.rotate:
         rot_state: dict[str, Any] = {}
         if rot_path.exists():
@@ -795,11 +797,26 @@ def main() -> int:
                 rot_state = json.loads(rot_path.read_text(encoding="utf-8"))
             except Exception:
                 rot_state = {}
+        rot_path_for_retry = rot_path
+        prev_retry = [
+            list(r) for r in (rot_state.get("retry_queue") or [])
+            if isinstance(r, list) and len(r) == 5 and str(r[0]) in target_codes
+        ]
+        take_retry = prev_retry[:args.rotate]
+        remaining_retry = prev_retry[args.rotate:]
+        selected: list[tuple[str, str, str, str, str]] = [tuple(str(x) for x in r) for r in take_retry]
+        retry_seen = {r[4].lower().strip() for r in selected}
+
         start_offset = int(rot_state.get("offset", 0)) % len(active_queries)
-        selected: list[tuple[str, str, str, str, str]] = []
-        for idx in range(args.rotate):
-            selected.append(active_queries[(start_offset + idx) % len(active_queries)])
-        next_offset = (start_offset + len(selected)) % len(active_queries)
+        advanced = 0
+        while len(selected) < args.rotate and advanced < len(active_queries):
+            cand = active_queries[(start_offset + advanced) % len(active_queries)]
+            advanced += 1
+            ck = cand[4].lower().strip()
+            if ck not in retry_seen:
+                selected.append(cand)
+                retry_seen.add(ck)
+        next_offset = (start_offset + advanced) % len(active_queries)
         runs = int(rot_state.get("runs", 0)) + 1
         rot_path.write_text(
             json.dumps(
@@ -808,17 +825,18 @@ def main() -> int:
                     "runs": runs,
                     "last_run": datetime.now(timezone.utc).isoformat(),
                     "total_queries": len(active_queries),
+                    "retry_queue": remaining_retry,
                 },
                 indent=2,
             ),
             encoding="utf-8",
         )
         print(
-            f"Rotation batch: {len(selected)} queries (offset {start_offset} -> {next_offset} of {len(active_queries)})"
+            f"Rotation batch: {len(selected)} queries ({len(take_retry)} retried, offset {start_offset} -> {next_offset} of {len(active_queries)})"
         )
         active_queries = selected
 
-        # Autonomously explore 6 brand-new AI-invented faceless queries during wide rotating runs only
+        # Autonomously explore 6 brand-new AI-invented faceless queries + winner chains during wide rotating runs only
         if not args.query_file:
             gkey_early = load_gemini_key()
             auto_new = ai_invent_new_queries(gkey_early, query_pool, count=6)
@@ -830,15 +848,15 @@ def main() -> int:
                         print(f"  + [{q[3]}] ({q[0]}) {q[4]}")
                     active_queries = active_queries + filtered_new
 
-        # Snowball/chain queries from our hottest 8+ min breakout winners
-        chain_new = ai_chain_queries_from_winners(gkey_early, count=6)
-        if chain_new:
-            filtered_chain = [q for q in chain_new if q[0] in target_codes]
-            if filtered_chain:
-                print(f"Winner Chain Discovery: generated {len(filtered_chain)} sibling queries:")
-                for q in filtered_chain:
-                    print(f"  -> [{q[3]}] ({q[0]}) {q[4]}")
-                active_queries = active_queries + filtered_chain
+            # Snowball/chain queries from our hottest 8+ min breakout winners
+            chain_new = ai_chain_queries_from_winners(gkey_early, count=6)
+            if chain_new:
+                filtered_chain = [q for q in chain_new if q[0] in target_codes]
+                if filtered_chain:
+                    print(f"Winner Chain Discovery: generated {len(filtered_chain)} sibling queries:")
+                    for q in filtered_chain:
+                        print(f"  -> [{q[3]}] ({q[0]}) {q[4]}")
+                    active_queries = active_queries + filtered_chain
 
     api_key = load_api_key()
     if not api_key:
@@ -867,6 +885,7 @@ def main() -> int:
     print(f"Hunting Top-7 high-RPM outliers ({', '.join(sorted(target_codes))}) across {len(active_queries)} queries...")
 
     vid_meta: dict[str, tuple[str, str]] = {}
+    failed_queries: list[list[str]] = []
     for lang_code, lang_label, region_code, category, query in active_queries:
         try:
             search_params = {
@@ -889,7 +908,25 @@ def main() -> int:
                 if vid_id and vid_id not in vid_meta and is_clean_for_language(title, lang_label):
                     vid_meta[vid_id] = (category, lang_label)
         except Exception as exc:
+            failed_queries.append([lang_code, lang_label, region_code, category, query])
             print(f"  [WARN] search '{query}' ({lang_code}) failed: {sanitize_error(str(exc))}")
+
+    if rot_path_for_retry is not None and (failed_queries or remaining_retry):
+        try:
+            cur_rot = json.loads(rot_path_for_retry.read_text(encoding="utf-8")) if rot_path_for_retry.exists() else {}
+            dedup_retry: list[list[str]] = []
+            seen_rq: set[str] = set()
+            for r in remaining_retry + failed_queries:
+                rk = f"{r[0]}:{r[4].lower().strip()}"
+                if rk not in seen_rq:
+                    seen_rq.add(rk)
+                    dedup_retry.append(r)
+            cur_rot["retry_queue"] = dedup_retry[:max(1, len(query_pool))]
+            rot_path_for_retry.write_text(json.dumps(cur_rot, indent=2), encoding="utf-8")
+            if failed_queries:
+                print(f"  [RETRY] Re-queued {len(failed_queries)} failed search queries (total retry_queue={len(cur_rot['retry_queue'])})")
+        except Exception as exc:
+            print(f"  [WARN] could not persist retry_queue: {sanitize_error(str(exc))}")
 
     print(f"  Clean candidate videos found: {len(vid_meta)}. Filtering by language view thresholds...")
 
