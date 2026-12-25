@@ -25,6 +25,7 @@ from pathlib import Path
 from typing import Any
 
 import reliability
+import faceless_filter
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -394,6 +395,7 @@ def fetch_channel_api(
                 {
                     "id": vid_id,
                     "title": snippet.get("title") or vid_id,
+                    "source_program_marker": faceless_filter.broadcast_program_marker({"title":snippet.get("title"),"description":snippet.get("description")}),
                     "url": f"https://www.youtube.com/watch?v={vid_id}",
                     "thumbnail": f"https://i.ytimg.com/vi/{vid_id}/hqdefault.jpg",
                     "channel_name": name,
@@ -606,6 +608,7 @@ def fetch_channel_ytdlp(channel_cfg: dict[str, Any], now_utc: datetime) -> tuple
             {
                 "id": vid_id,
                 "title": item.get("title") or vid_id,
+                "source_program_marker": faceless_filter.broadcast_program_marker(item),
                 "url": f"https://www.youtube.com/watch?v={vid_id}",
                 "thumbnail": f"https://i.ytimg.com/vi/{vid_id}/hqdefault.jpg",
                 "channel_name": name,
@@ -838,6 +841,11 @@ def main() -> int:
         except Exception:
             pass
     config_by_id = {str(c.get("channel_id")): c for c in enabled_channels if c.get("channel_id")}
+    screen = faceless_filter.screen_broadcast_channels(all_videos)
+    for row in channel_summaries + all_videos:
+        cid = str(row.get("channel_id") or "")
+        if cid in screen:
+            row["broadcast_screen_reason"] = screen[cid]
     for c in channel_summaries:
         cfg = config_by_id.get(str(c.get("channel_id")), {})
         if cfg.get("faceless_status") in ("CONFIRMED", "REJECTED"):

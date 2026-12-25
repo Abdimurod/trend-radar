@@ -78,6 +78,37 @@ _TEXT_KEYS = (
 )
 
 
+# Narrow source labels, not ordinary science topics or names in prose.
+_BROADCAST_PROGRAM_RE = re.compile(r"\|\s*(?:Brian Cox Documentary|Jim Al-Khalili Documentary|Naked Science|BBC(?: Documentary)?|National Geographic|Discovery Channel)\s*$", re.I)
+_NAKED_SOURCE_RE = re.compile(r"#NakedScience\b", re.I)
+KNOWN_BROADCAST_CHANNELS = {
+    "UC3fOzMSxcmCXZLmAM9vy1IQ": "verified_corporate_publisher:Little Dot Studios",
+    "UCbtmDYz9-FRwz68ONtc2sAw": "observed_broadcast_style:repeated_named_TV_documentaries_and_NakedScience",
+}
+
+def broadcast_program_marker(item: dict[str, Any]) -> str:
+    m = _BROADCAST_PROGRAM_RE.search(str(item.get("title") or ""))
+    if m:
+        return m.group(0).strip()
+    if _NAKED_SOURCE_RE.search(str(item.get("description") or "")):
+        return "#NakedScience"
+    return str(item.get("source_program_marker") or "")
+
+def screen_broadcast_channels(videos: list[dict[str, Any]]) -> dict[str, str]:
+    from collections import Counter
+    totals, hits = Counter(), Counter()
+    for v in videos:
+        cid = str(v.get("channel_id") or "")
+        if not cid:
+            continue
+        totals[cid] += 1
+        if broadcast_program_marker(v):
+            hits[cid] += 1
+    return {**KNOWN_BROADCAST_CHANNELS, **{
+        cid: "repeated_broadcast_program_labels" for cid,n in hits.items()
+        if n >= 2 and n / totals[cid] >= 0.20
+    }}
+
 def classify_faceless(
     item: dict[str, Any],
     verified_cache: dict[str, dict[str, Any]] | None = None,
@@ -87,8 +118,13 @@ def classify_faceless(
         return {"status": STATUS_UNVERIFIED, "reason": "invalid_item", "source": "none"}
 
     # Verified corporate media network identity, not a generic title keyword.
-    if str(item.get("channel_id") or item.get("cid") or item.get("id") or "") == "UC3fOzMSxcmCXZLmAM9vy1IQ":
-        return {"status": STATUS_REJECTED, "reason": "verified_corporate_publisher:Little Dot Studios", "source": "publisher_identity"}
+    cid = str(item.get("channel_id") or item.get("cid") or item.get("id") or "")
+    reason = KNOWN_BROADCAST_CHANNELS.get(cid) or item.get("broadcast_screen_reason")
+    if reason:
+        return {"status": STATUS_REJECTED, "reason": str(reason), "source": "publisher_or_program_evidence"}
+    marker = broadcast_program_marker(item)
+    if marker:
+        return {"status": STATUS_REJECTED, "reason": "broadcast_program_label:" + marker, "source": "program_metadata"}
     # 1. Explicit rejection always wins
     if (
         item.get("faceless") is False

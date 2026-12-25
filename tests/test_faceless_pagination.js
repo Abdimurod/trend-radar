@@ -25,6 +25,7 @@ for(const ranks of [rankCh,rankV]) assert(ranks.every((m,i)=>i===0||ranks[i-1]>=
 assert(!container.innerHTML.includes('UC3fOzMSxcmCXZLmAM9vy1IQ'));
 for(const m of container.innerHTML.matchAll(/data-id="([^"]+)"/g)) assert(!ctx.establishedOpportunityCategory(ctx.st.data.channels.find(c=>c.channel_id===m[1])));
 assert(!grid.innerHTML.includes('rKqTnHGKpGc'));
+assert(!container.innerHTML.includes('UCbtmDYz9-FRwz68ONtc2sAw'));assert(!grid.innerHTML.includes('jXKsil6RGnA'));
 assert.equal(ctx.classifyFacelessUi({channel_id:'UC3fOzMSxcmCXZLmAM9vy1IQ',faceless_status:'CONFIRMED'}),'REJECTED');
 console.log('TOP_OUTLIERS_DESCENDING',rankCh.slice(0,5),rankV.slice(0,5));
 console.log('English legacy channels' ,container.innerHTML.match(/Showing \d+ of \d+; these are leads/)[0]);console.log('English legacy videos',grid.innerHTML.match(/Showing \d+ of \d+; these are leads/)[0]);
@@ -41,3 +42,15 @@ assert(container.innerHTML.includes('data-id="'+ch.channel_id+'"'));
 console.log('Mixed confirmed/unverified/rejected fixture OK');
 ctx.st.language="All";ctx.cs.language="All";ctx.st.opportunityOnly=false;ctx.cs.opportunityOnly=false;ctx.renderBaselines(ctx.st.data.channels);ctx.renderVideos();
 console.log('Full multilingual legacy lists remain accessible');
+// Explicit category selection must override only the default established-format suppression.
+ctx.cs.opportunityOnly=true;ctx.st.opportunityOnly=true;ctx.cs.language="English";ctx.st.language="English";
+for(const cat of ["AI Drama","Bodycam"]){
+ ctx.cs.category=cat;ctx.st.category=cat;ctx.renderBaselines(ctx.st.data.channels);ctx.renderVideos();
+ assert(container.innerHTML.includes('Unverified faceless channels')&&!container.innerHTML.includes('No channels match your filters.'));
+ assert(grid.innerHTML.includes('Unverified faceless videos')&&!grid.innerHTML.includes('No videos match the current filters.'));
+ console.log('EXPLICIT_CATEGORY_WORKS',cat,container.innerHTML.match(/Unverified faceless channels \(\d+\)/)[0],grid.innerHTML.match(/Unverified faceless videos \(\d+\)/)[0]);
+}
+assert.equal(ctx.classifyFacelessUi({title:"Why Brian Cox Studies Gravity"}),"UNVERIFIED");
+assert.equal(ctx.classifyFacelessUi({title:"Gravity | Brian Cox Documentary"}),"REJECTED");
+assert.equal(ctx.classifyFacelessUi({title:"Water",description:"#NakedScience"}),"REJECTED");
+console.log("BROADCAST_METADATA_SCREEN_PASS");

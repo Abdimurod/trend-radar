@@ -2113,9 +2113,14 @@
 
     const NON_FACELESS_UI_RE = /(?:\b(?:podcast|diary of a ceo|talk show|talk club|global talk club|street interview|studio panel|panel discussion|roundtable|sit-down|hosted by|with host|interview|q&a|fireside chat|vlog|day in my life|grwm|get ready with me|face reveal|face cam|facecam|talking head|reaction|reacts to|live stream|livestream|stand-up|standup|late night|tonight show|reality tv|full episode|pbs|bbc|dw documentary|dw news|arte|nat ?geo|national geographic|fox news|cnn|msnbc|cna insider|cna|history channel|discovery|disney|watchmojo|rmc story|terra x|ebs|kbs|cnbc|bloomberg|wall street journal|wsj|financial times|forbes|business insider|insider|vox|vice|abc news|nbc news|cbs news|nbc|sky news|al jazeera|euronews|yahoo finance|motley fool|valuetainment|le figaro|real stories|timeline deutschland|huberman|lex fridman|joe rogan|dave ramsey|graham stephan|andrei jikh|tedx|ted-ed|joe navarro|entrevista|charla|reacción|talkrunde|gespräch|подкаст|интервью|влог|реакция|ток-шоу|стрим|підкаст|інтерв'ю)\b|글로벌\s*토크\s*클럽|토크\s*클럽|토크쇼|팟캐스트|브이로그|인터뷰|리액션|라이브\s*토크|ポッドキャスト|トーク番組|対談|インタビュー|ラジオ|生配信|リアクション|ブイログ)/i;
 
+    function broadcastProgramMarker(item) {
+      const title=String(item?.title||"");
+      const suffix=/\|\s*(?:Brian Cox Documentary|Jim Al-Khalili Documentary|Naked Science|BBC(?: Documentary)?|National Geographic|Discovery Channel)\s*$/i;
+      return !!(item?.source_program_marker || suffix.test(title) || /#NakedScience\b/i.test(String(item?.description||"")));
+    }
     function classifyFacelessUi(item) {
       if (!item || typeof item !== "object") return "UNVERIFIED";
-      if (String(item.channel_id || item.cid || item.id || "") === "UC3fOzMSxcmCXZLmAM9vy1IQ") return "REJECTED"; // War Stories / Little Dot Studios (verified publisher)
+      if (["UC3fOzMSxcmCXZLmAM9vy1IQ","UCbtmDYz9-FRwz68ONtc2sAw"].includes(String(item.channel_id || item.cid || item.id || "")) || item.broadcast_screen_reason || broadcastProgramMarker(item)) return "REJECTED";
       if (
         item.faceless === false ||
         item.is_faceless === false ||
@@ -2183,7 +2188,7 @@
     }
     function channelWindowVideos(vids, mode=chState.sortMode) {
       return vids.filter(v=>classifyFacelessUi(v)!=="REJECTED" &&
-        (!chState.opportunityOnly || !establishedOpportunityCategory(v)) &&
+        (!chState.opportunityOnly || ["Bodycam","AI Drama"].includes(chState.category) || !establishedOpportunityCategory(v)) &&
         (mode==="fresh" ? v.age_days!=null && v.age_days>=0 && v.age_days<=7 :
          mode==="recent" ? v.age_days!=null && v.age_days>=0 && v.age_days<=30 :
          mode==="historical" ? v.age_days!=null && v.age_days>30 : true));
@@ -2382,7 +2387,7 @@
       const filtered = channels.filter((c) => {
         const fst = classifyFacelessUi(c);
         if (fst === "REJECTED") return false;
-        if (chState.opportunityOnly && establishedOpportunityCategory(c)) return false;
+        if (chState.opportunityOnly && !["Bodycam","AI Drama"].includes(chState.category) && establishedOpportunityCategory(c)) return false;
         if (chState.opportunityOnly && !(c.channel_age_days != null && c.channel_age_days >= 0 && c.channel_age_days <= 180 && c.subscriber_count != null && c.subscriber_count > 0 && c.subscriber_count <= 25000)) return false;
         if (chState.category !== "All" && (c.category || "Other") !== chState.category) return false;
         if (chState.language !== "All" && (c.language || "English") !== chState.language) return false;
@@ -2417,7 +2422,7 @@
               <button class="pill-btn active" id="btnChBackToDashboard" type="button" style="font-weight:700;">← Dashboard</button>
               <span class="filter-dot dot-live"></span>
               <strong style="font-size:0.95rem;">🎯 Active Niche: ${escapeHtml(chState.category)}</strong>
-              <span style="color:var(--muted);font-size:0.82rem;">(${filtered.length} ${filtered.length === 1 ? "channel" : "channels"})</span>
+              <span style="color:var(--muted);font-size:0.82rem;">(${filtered.length} confirmed · ${unvChannels.length} unverified)</span>
             </div>
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
               <button class="pill-btn active" id="btnChViewNicheVideos" type="button" style="font-size:0.78rem;">🔥 View Viral Videos</button>
@@ -2707,7 +2712,7 @@
       let list = state.data.videos.filter((v) => {
         const fst = classifyFacelessUi(v);
         if (fst === "REJECTED") return false;
-        if (state.opportunityOnly && establishedOpportunityCategory(v)) return false;
+        if (state.opportunityOnly && !["Bodycam","AI Drama"].includes(state.category) && establishedOpportunityCategory(v)) return false;
         if (state.opportunityOnly && !(v.channel_age_days != null && v.channel_age_days >= 0 && v.channel_age_days <= 180 && v.channel_subs != null && v.channel_subs > 0 && v.channel_subs <= 25000)) return false;
         if (state.category !== "All" && v.category !== state.category) return false;
         if (state.language !== "All" && (v.language || "English") !== state.language) return false;
@@ -2802,9 +2807,7 @@
 
       const shown = list.slice(0, state.visibleCount);
       document.getElementById("resultsMeta").textContent =
-        list.length > shown.length
-          ? `Showing ${shown.length} of ${list.length} matching videos (8m+ baseline · ${state.data.videos.length} loaded)`
-          : `Showing ${list.length} of ${state.data.videos.length} videos (8m+ baseline)`;
+        `Confirmed: ${shown.length} of ${list.length} · Unverified candidates: ${unvVideos.length} · ${state.data.videos.length} loaded`;
 
       const grid = document.getElementById("videoGrid");
       let loadMoreWrap = document.getElementById("loadMoreWrap");
@@ -3452,6 +3455,16 @@
 
     // Project the chosen baseline before any sort, KPI, filter or export.
     function dashboardData(raw) {
+      // Apply the same source screen to old snapshots immediately, without mutating the saved database.
+      const totals=new Map(), programHits=new Map(), blocked=new Set();
+      for(const v of raw.videos||[]) {
+        const cid=v.channel_id;if(!cid)continue;
+        totals.set(cid,(totals.get(cid)||0)+1);
+        if(broadcastProgramMarker(v))programHits.set(cid,(programHits.get(cid)||0)+1);
+      }
+      for(const [cid,n] of programHits) if(n>=2 && n/totals.get(cid)>=0.20)blocked.add(cid);
+      const mark=x=>blocked.has(x.channel_id)?{...x,broadcast_screen_reason:"repeated_broadcast_program_labels"}:x;
+      raw={...raw,videos:(raw.videos||[]).map(mark),channels:(raw.channels||[]).map(mark)};
       if (document.getElementById("baselineMode").value === "all") return raw;
       const videos = raw.videos.filter(v => v.duration >= 480).map(v => {
         const x = v.multiplier_8m ?? null;
