@@ -118,44 +118,63 @@ def test_format_scan_ignores_format_name_in_topic_match() -> None:
 
 
 def test_compute_growth_evidence() -> None:
-    snap_date_old = str(TODAY - timedelta(days=10))
-    view_history = {
+    # A. Codex exact counter-test: 3-day-old video vs 93d and 193d old videos -> MUST be insufficient_evidence!
+    mismatch_hist = {
         "snapshots": {
-            snap_date_old: {"old_c1_a": 10000, "old_c1_b": 10000, "old_c2_a": 8000, "old_c2_b": 12000},
-            str(TODAY): {"old_c1_a": 12000, "old_c1_b": 12000, "old_c2_a": 9000, "old_c2_b": 13000},
+            str(TODAY - timedelta(days=7)): {"old_93": 10000, "old_193": 10000, "old_93b": 10000, "old_193b": 10000}
+        }
+    }
+    mismatch_data = {
+        "videos": [
+            {"id": "old_93", "channel_id": "c1", "category": "History", "language": "English", "duration": 900, "age_days": 100, "published_at": str(TODAY - timedelta(days=100)), "title": "Old93", "view_count": 12000},
+            {"id": "old_193", "channel_id": "c1", "category": "History", "language": "English", "duration": 900, "age_days": 200, "published_at": str(TODAY - timedelta(days=200)), "title": "Old193", "view_count": 12000},
+            {"id": "old_93b", "channel_id": "c2", "category": "History", "language": "English", "duration": 900, "age_days": 100, "published_at": str(TODAY - timedelta(days=100)), "title": "Old93b", "view_count": 12000},
+            {"id": "old_193b", "channel_id": "c2", "category": "History", "language": "English", "duration": 900, "age_days": 200, "published_at": str(TODAY - timedelta(days=200)), "title": "Old193b", "view_count": 12000},
+            {"id": "g1", "channel_id": "c1", "category": "History", "language": "English", "duration": 900, "age_days": 3, "published_at": str(TODAY - timedelta(days=3)), "title": "Roman Tunnel Collapse", "view_count": 40000, "multiplier_8m": 4.0, "format_key": "documentary_cutaway"},
+            {"id": "g2", "channel_id": "c2", "category": "History", "language": "English", "duration": 900, "age_days": 3, "published_at": str(TODAY - timedelta(days=3)), "title": "Subway Tunnel Collapse", "view_count": 40000, "multiplier_8m": 4.0, "format_key": "documentary_cutaway"},
+        ]
+    }
+    _, st_mismatch = s3.compute_growth_evidence(mismatch_data, {"search": "tunnel collapse"}, view_history=mismatch_hist, today=TODAY)
+    assert st_mismatch == "insufficient_evidence", f"3d vs 93/193d falsely verified: {st_mismatch}"
+
+    # B. Real SAME-AGE snapshots: taken when older videos were EXACTLY 7 days old vs a 7-day-old candidate!
+    same_age_hist = {
+        "snapshots": {
+            str(TODAY - timedelta(days=23)): {"old_c1_a": 10000, "old_c2_a": 8000},   # 30d video at snapshot (today-23) => age 7d!
+            str(TODAY - timedelta(days=33)): {"old_c1_b": 10000, "old_c2_b": 12000},  # 40d video at snapshot (today-33) => age 7d!
         }
     }
     base_old = [
-        {"id": "old_c1_a", "channel_id": "c1", "category": "History", "language": "English", "duration": 900, "age_days": 30, "title": "Old1", "view_count": 12000},
-        {"id": "old_c1_b", "channel_id": "c1", "category": "History", "language": "English", "duration": 900, "age_days": 40, "title": "Old2", "view_count": 12000},
-        {"id": "old_c2_a", "channel_id": "c2", "category": "History", "language": "English", "duration": 900, "age_days": 30, "title": "Old3", "view_count": 9000},
-        {"id": "old_c2_b", "channel_id": "c2", "category": "History", "language": "English", "duration": 900, "age_days": 40, "title": "Old4", "view_count": 13000},
+        {"id": "old_c1_a", "channel_id": "c1", "category": "History", "language": "English", "duration": 900, "age_days": 30, "published_at": str(TODAY - timedelta(days=30)), "title": "Old1", "view_count": 25000},
+        {"id": "old_c1_b", "channel_id": "c1", "category": "History", "language": "English", "duration": 900, "age_days": 40, "published_at": str(TODAY - timedelta(days=40)), "title": "Old2", "view_count": 30000},
+        {"id": "old_c2_a", "channel_id": "c2", "category": "History", "language": "English", "duration": 900, "age_days": 30, "published_at": str(TODAY - timedelta(days=30)), "title": "Old3", "view_count": 22000},
+        {"id": "old_c2_b", "channel_id": "c2", "category": "History", "language": "English", "duration": 900, "age_days": 40, "published_at": str(TODAY - timedelta(days=40)), "title": "Old4", "view_count": 28000},
     ]
 
-    # A. Documentary vs Animated Quiz in SAME category -> MUST be insufficient_evidence!
+    # C. Documentary vs Animated Quiz in SAME category -> MUST be insufficient_evidence!
     diff_fmt_data = {
         "videos": base_old + [
-            {"id": "g1", "channel_id": "c1", "category": "History", "language": "English", "duration": 900, "age_days": 4, "title": "Roman Tunnel Collapse", "view_count": 40000, "multiplier_8m": 4.0, "format_key": "documentary_cutaway"},
-            {"id": "g2", "channel_id": "c2", "category": "History", "language": "English", "duration": 900, "age_days": 5, "title": "Roman Tunnel Collapse Quiz", "view_count": 40000, "multiplier_8m": 4.0, "format_key": "animated_quiz"},
+            {"id": "g1", "channel_id": "c1", "category": "History", "language": "English", "duration": 900, "age_days": 7, "published_at": str(TODAY - timedelta(days=7)), "title": "Roman Tunnel Collapse", "view_count": 40000, "multiplier_8m": 4.0, "format_key": "documentary_cutaway"},
+            {"id": "g2", "channel_id": "c2", "category": "History", "language": "English", "duration": 900, "age_days": 7, "published_at": str(TODAY - timedelta(days=7)), "title": "Roman Tunnel Collapse Quiz", "view_count": 40000, "multiplier_8m": 4.0, "format_key": "animated_quiz"},
         ]
     }
-    _, st_diff = s3.compute_growth_evidence(diff_fmt_data, {"search": "tunnel collapse"}, view_history=view_history, today=TODAY)
+    _, st_diff = s3.compute_growth_evidence(diff_fmt_data, {"search": "tunnel collapse"}, view_history=same_age_hist, today=TODAY)
     assert st_diff == "insufficient_evidence", f"Doc vs quiz falsely matched: {st_diff}"
 
-    # B. Lifetime multiplier_8m=4.0 WITHOUT 7/14d view history -> MUST be insufficient_evidence!
+    # D. Lifetime multiplier_8m=4.0 WITHOUT view history -> MUST be insufficient_evidence!
     same_fmt_data = {
         "videos": base_old + [
-            {"id": "g1", "channel_id": "c1", "category": "History", "language": "English", "duration": 900, "age_days": 4, "title": "Roman Tunnel Collapse", "view_count": 40000, "multiplier_8m": 4.0, "format_key": "documentary_cutaway"},
-            {"id": "g2", "channel_id": "c2", "category": "History", "language": "English", "duration": 900, "age_days": 5, "title": "Subway Tunnel Collapse", "view_count": 40000, "multiplier_8m": 4.0, "format_key": "documentary_cutaway"},
+            {"id": "g1", "channel_id": "c1", "category": "History", "language": "English", "duration": 900, "age_days": 7, "published_at": str(TODAY - timedelta(days=7)), "title": "Roman Tunnel Collapse", "view_count": 40000, "multiplier_8m": 4.0, "format_key": "documentary_cutaway"},
+            {"id": "g2", "channel_id": "c2", "category": "History", "language": "English", "duration": 900, "age_days": 7, "published_at": str(TODAY - timedelta(days=7)), "title": "Subway Tunnel Collapse", "view_count": 40000, "multiplier_8m": 4.0, "format_key": "documentary_cutaway"},
         ]
     }
     _, st_no_hist = s3.compute_growth_evidence(same_fmt_data, {"search": "tunnel collapse"}, view_history=None, today=TODAY)
     assert st_no_hist == "insufficient_evidence", f"Lifetime mult treated as same-age: {st_no_hist}"
 
-    # C. Same REAL format + REAL 7/14d snapshot baseline (>=3x on 2 independent channels) -> verified!
-    ev_ok, st_ok = s3.compute_growth_evidence(same_fmt_data, {"search": "tunnel collapse"}, view_history=view_history, today=TODAY)
-    assert st_ok == "verified" and len(ev_ok) == 2 and all(e["lifetime_multiplier_hint"] == 4.0 for e in ev_ok), (ev_ok, st_ok)
-    print("[PASS] 4. Real compute_growth_evidence(): doc vs quiz rejected, lifetime-only rejected, real 7d history+format verified")
+    # E. Same REAL format + REAL EXACT SAME-AGE (7d vs 7d) snapshots (>=3x on 2 independent channels) -> verified!
+    ev_ok, st_ok = s3.compute_growth_evidence(same_fmt_data, {"search": "tunnel collapse"}, view_history=same_age_hist, today=TODAY)
+    assert st_ok == "verified" and len(ev_ok) == 2 and all(e["sameAgeMultiple"] == 4.0 for e in ev_ok), (ev_ok, st_ok)
+    print("[PASS] 4. Exact same-age math: 3d vs 93/193d rejected, doc vs quiz rejected, lifetime-only rejected, true 7d-vs-7d verified")
 
 
 def test_early_radar_gen_no_truncation() -> None:

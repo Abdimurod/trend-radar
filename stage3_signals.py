@@ -237,35 +237,65 @@ def _video_format_id(v: dict[str, Any], format_map: dict[str, str] | None = None
 
 def _same_age_7d_baseline(
     ch_id: str,
+    target_vid_id: str,
+    target_age_days: int,
     videos: list[dict[str, Any]],
     view_history: dict[str, Any] | None,
     today: date,
+    tolerance_days: int = 1,
 ) -> float | None:
-    """Compute a REAL 7-day/14-day same-age median from recorded view-history snapshots.
+    """Compute a REAL same-age median from recorded view-history snapshots.
 
-    Returns None when real historical snapshots do not exist (never fabricates from lifetime median).
+    For each OTHER video on the same channel, computes:
+        age_at_snapshot = (snapshot_date - video_published_date).days
+    Only snapshots where |age_at_snapshot - target_age_days| <= tolerance_days qualify.
+    A 3-day-old video is NEVER compared against a 93-day or 193-day video.
+    Returns None when fewer than 2 same-age historical video snapshots exist.
     """
     snaps = (view_history or {}).get("snapshots") if isinstance(view_history, dict) else None
-    if not isinstance(snaps, dict) or len(snaps) < 2:
+    if not isinstance(snaps, dict) or not snaps or target_age_days < 0:
         return None
-    # Collect earlier channel videos that have a recorded snapshot at least 7 days old
-    target_dates = [d for d in sorted(snaps.keys()) if (_parse_date(d) is not None and (today - _parse_date(d)).days >= 7)]
-    if not target_dates:
+
+    parsed_snaps: list[tuple[date, dict[str, Any]]] = []
+    for d_str, s_map in snaps.items():
+        sd = _parse_date(d_str)
+        if sd is not None and isinstance(s_map, dict):
+            parsed_snaps.append((sd, s_map))
+    if not parsed_snaps:
         return None
-    older_snap = snaps[target_dates[-1]]
-    vals: list[float] = []
+
+    best_by_vid: dict[str, tuple[int, float]] = {}
     for ov in videos:
         if str(ov.get("channel_id") or "") != ch_id:
             continue
-        age = ov.get("age_days")
-        if age is None or int(age) < 14:
-            continue
         ovid = str(ov.get("id") or "")
-        if ovid in older_snap and int(older_snap[ovid]) > 0:
-            vals.append(float(older_snap[ovid]))
-    if len(vals) < 2:
+        if not ovid or ovid == target_vid_id:
+            continue
+        ov_pub = _parse_date(ov.get("published_at"))
+        if ov_pub is None:
+            ov_age = ov.get("age_days")
+            if ov_age is None:
+                continue
+            from datetime import timedelta
+            ov_pub = today - timedelta(days=int(ov_age))
+        for sd, s_map in parsed_snaps:
+            if ovid not in s_map:
+                continue
+            views_at_snap = _num(s_map[ovid])
+            if views_at_snap <= 0:
+                continue
+            age_at_snap = (sd - ov_pub).days
+            if age_at_snap < 0:
+                continue
+            diff = abs(age_at_snap - target_age_days)
+            if diff <= tolerance_days:
+                prev = best_by_vid.get(ovid)
+                if prev is None or diff < prev[0]:
+                    best_by_vid[ovid] = (diff, views_at_snap)
+
+    if len(best_by_vid) < 2:
         return None
-    vals.sort()
+    vals = sorted(v for _, v in best_by_vid.values())
     mid = len(vals) // 2
     return vals[mid] if len(vals) % 2 == 1 else (vals[mid - 1] + vals[mid]) / 2.0
 
@@ -312,9 +342,9 @@ def compute_growth_evidence(
             # Missing verified format -> cannot assert sameFormat!
             continue
         views = int(_num(v.get("view_count")))
-        same_age_base = _same_age_7d_baseline(cid, videos, view_history, now)
+        same_age_base = _same_age_7d_baseline(cid, str(v.get("id") or ""), int(age), videos, view_history, now)
         if same_age_base is None or same_age_base <= 0:
-            # No real 7/14d history -> insufficient evidence (keep lifetime mult as hint only)
+            # No real same-age snapshot history -> insufficient evidence (keep lifetime mult as hint only)
             continue
         same_age_mult = round(views / same_age_base, 2)
         prev = by_ch.get(cid)
