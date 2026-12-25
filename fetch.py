@@ -837,7 +837,11 @@ def main() -> int:
                     verified_cache.setdefault(str(fx["id"]), {"status": "CONFIRMED"})
         except Exception:
             pass
+    config_by_id = {str(c.get("channel_id")): c for c in enabled_channels if c.get("channel_id")}
     for c in channel_summaries:
+        cfg = config_by_id.get(str(c.get("channel_id")), {})
+        if cfg.get("faceless_status") in ("CONFIRMED", "REJECTED"):
+            c["faceless_status"] = cfg["faceless_status"]
         fc = faceless_filter.classify_faceless(c, verified_cache=verified_cache)
         c["faceless_status"] = fc["status"]
         c["faceless_reason"] = fc["reason"]

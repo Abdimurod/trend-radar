@@ -166,10 +166,12 @@ def test_ui_classify_and_all_renderers_wired() -> None:
     # 2. Verify all 4 renderers actually invoke classifyFacelessUi()
     assert "if (classifyFacelessUi(v) !== \"CONFIRMED\")" in html
     assert "if (fst !== \"CONFIRMED\") {\n          unvChannels.push(c);" in html
-    assert "classifyFacelessUi(c) === \"CONFIRMED\"" in html
+    assert 'classifyFacelessUi(c)==="CONFIRMED"' in html
+    assert 'Scores are exploratory, not recommendations.' in html
+    assert 'const verdict = "EXPLORATORY";' in html
     assert "classifyFacelessUi(p)!=='REJECTED'" in html
-    assert "Unverified faceless videos (" in html
-    assert "Unverified faceless channels (" in html
+    assert 'unverifiedPanel("videos",' in html
+    assert 'unverifiedPanel("channels",' in html
     assert "Unverified faceless pivots (" in html
 
     # 3. Extract REAL classifyFacelessUi + NON_FACELESS_UI_RE and run in Node against Ck5RhY7L9og!

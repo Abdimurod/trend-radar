@@ -1654,6 +1654,7 @@
             <strong style="color:#4ade80;">↖ Top-Left = Best Zone</strong> (High Demand · Low Competition) · Size = Channels · Drag to move · Click to explore · Spaced to avoid overlap
           </div>
         </div>
+        <div class="results-meta" id="nicheEvidenceNote" style="margin-bottom:8px;"></div>
         <div class="bubble-stage" id="nicheBubbleStage"></div>
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:14px;">
           <div class="pill-group" id="intelSortPills">
@@ -1962,7 +1963,7 @@
     const state = {
       data: null,
       category: "All",
-      language: "All",
+      language: "English",
       window: "all",
       tier: "all",
       preset: "all",
@@ -2058,7 +2059,7 @@
     const chState = {
       search: "",
       category: "All",
-      language: "All",
+      language: "English",
       monetizedOnly: false,
       consistentOnly: false,
       longOnly: true,
@@ -2114,6 +2115,7 @@
         item.faceless === false ||
         item.is_faceless === false ||
         item.faceless_verified === false ||
+        item.faceless_ok === false ||
         String(item.faceless_status || "").toUpperCase() === "REJECTED"
       ) return "REJECTED";
       if (
@@ -2300,6 +2302,22 @@
         </div>`;
     }
 
+    // Keep unverified evidence accessible without presenting it as confirmed.
+    function unverifiedPanel(kind, items, render, owner, confirmedCount, rerender) {
+      if (!items.length) return {html:"", bind(){}};
+      const id = kind === "channels" ? "chUnverified" : "videoUnverified";
+      const count = Math.min(items.length, owner.unverifiedVisible || 60);
+      const open = !confirmedCount || !!owner.unverifiedOpen;
+      const remaining = items.length - count;
+      return {
+        html: `<details id="${id}" style="grid-column:1/-1;margin-top:16px;" ${open?"open":""}><summary>Unverified faceless ${kind} (${items.length})</summary><p class="results-meta" style="margin:10px 0;">Visual verification pending. Showing ${count} of ${items.length}; these are leads, not confirmed results.</p><div class="${kind==="channels"?"ch-card-grid":"grid"}">${items.slice(0,count).map(render).join("")}</div>${remaining>0?`<div style="margin:12px 0;text-align:center"><button class="pill-btn" id="${id}More" type="button">Load More (+${Math.min(60,remaining)} of ${remaining} remaining)</button></div>`:""}</details>`,
+        bind() {
+          const more=document.getElementById(id+"More");
+          more?.addEventListener("click",()=>{owner.unverifiedVisible=count+60;owner.unverifiedOpen=true;rerender();});
+          document.getElementById(id)?.addEventListener("toggle",e=>{owner.unverifiedOpen=e.currentTarget.open;});
+        }
+      };
+    }
     function renderBaselines(channels) {
       const container = document.getElementById("channelsContainer");
       if (!container) return;
@@ -2415,7 +2433,23 @@
         }
       }
 
-      if (!filtered.length) {
+      const chFilterKey = `${chState.category}|${chState.language}|${chState.monetizedOnly}|${chState.consistentOnly}|${chState.longOnly}|${chState.multiOutlierOnly}|${chState.newestFirst}|${chState.latestAdded}|${chState.sortMode}|${chState.balanced}|${chState.savedOnly}|${q}`;
+      if (chFilterKey !== chState.lastFilterKey) {
+        chState.visibleCount = 60;
+        chState.unverifiedVisible = 60;
+        chState.lastFilterKey = chFilterKey;
+      }
+      const chUnvSorted = [...unvChannels].sort((a,b)=>{
+        const av=vidsByChAll.get(a.channel_id)||[], bv=vidsByChAll.get(b.channel_id)||[];
+        const age=x=>Math.min(99999,...x.map(v=>v.age_days??99999));
+        if(chState.sortMode==="fresh"||chState.sortMode==="recent") return age(av)-age(bv);
+        if(chState.sortMode==="historical") return age(bv)-age(av);
+        if(chState.newestFirst) return (a.channel_age_days??99999)-(b.channel_age_days??99999);
+        return Math.max(0,...bv.map(v=>v.multiplier||0))-Math.max(0,...av.map(v=>v.multiplier||0));
+      });
+      const chUnv = unverifiedPanel("channels", chState.balanced?balanceAcrossCategories(chUnvSorted,c=>c.category||"Other",c=>c.channel_id):chUnvSorted,
+        c=>renderChannelShowcaseCard(c,vidsByChAll.get(c.channel_id)||[]),chState,filtered.length,()=>renderBaselines(state.data.channels||[]));
+      if (!filtered.length && !unvChannels.length) {
         container.innerHTML = `<div class="empty">No channels match your filters.</div>`;
         return;
       }
@@ -2464,21 +2498,14 @@
         const displayCards = chState.balanced
           ? balanceAcrossCategories(sortedCards, (c) => c.category || "Other", (c) => c.channel_id)
           : sortedCards;
-        const chFilterKey = `${chState.category}|${chState.language}|${chState.monetizedOnly}|${chState.consistentOnly}|${chState.longOnly}|${chState.multiOutlierOnly}|${chState.newestFirst}|${chState.latestAdded}|${chState.sortMode}|${chState.balanced}|${chState.savedOnly}|${q}`;
-        if (chFilterKey !== chState.lastFilterKey) {
-          chState.visibleCount = 60;
-          chState.lastFilterKey = chFilterKey;
-        }
         const shownCards = displayCards.slice(0, chState.visibleCount);
         const remainingCh = displayCards.length - shownCards.length;
         const chMetaHtml = `<div class="results-meta" style="margin-bottom:10px;">Showing <strong>${shownCards.length}</strong> of <strong>${displayCards.length}</strong> channels (${channels.length} total DB)${chState.sortMode !== "default" ? " · sort: " + escapeHtml(chState.sortMode) : ""}${chState.balanced ? " · balanced categories" : ""}</div>`;
         const chPagerHtml = remainingCh > 0
           ? `<div style="display:flex;gap:10px;justify-content:center;margin:20px 0 10px;flex-wrap:wrap;"><button class="pill-btn active" id="chLoadMoreBtn" type="button" style="padding:10px 22px;font-size:0.9rem;">Load More (+${Math.min(60, remainingCh)} of ${remainingCh} remaining)</button><button class="pill-btn" id="chShowAllBtn" type="button" style="padding:10px 18px;font-size:0.86rem;">Show All (${displayCards.length})</button></div>`
           : "";
-        const chUnvHtml = unvChannels.length
-          ? `<details style="margin-top:16px;"><summary>Unverified faceless channels (${unvChannels.length})</summary><div class="ch-card-grid" style="margin-top:10px;">${unvChannels.slice(0, 60).map((c) => renderChannelShowcaseCard(c, vidsByCh.get(c.channel_id) || [])).join("")}</div></details>`
-          : "";
-        container.innerHTML = `${chMetaHtml}<div class="ch-card-grid">${shownCards.map((c) => renderChannelShowcaseCard(c, vidsByCh.get(c.channel_id) || [])).join("")}</div>${chPagerHtml}${chUnvHtml}`;
+        container.innerHTML = `${chMetaHtml}<div class="ch-card-grid">${shownCards.map((c) => renderChannelShowcaseCard(c, vidsByCh.get(c.channel_id) || [])).join("")}</div>${chPagerHtml}${chUnv.html}`;
+        chUnv.bind();
         document.getElementById("chLoadMoreBtn")?.addEventListener("click", () => {
           chState.visibleCount += 60;
           renderBaselines(state.data.channels || []);
@@ -2508,7 +2535,8 @@
       }
 
       if (chState.groupBy === "flat") {
-        container.innerHTML = `<div class="baselines" style="margin-top:0;padding:12px 16px;background:var(--surface);border:1px solid var(--border);border-radius:12px;">${renderChannelTableHtml(filtered)}</div>`;
+        container.innerHTML = `<div class="baselines" style="margin-top:0;padding:12px 16px;background:var(--surface);border:1px solid var(--border);border-radius:12px;">${renderChannelTableHtml(filtered)}</div>` + chUnv.html;
+        chUnv.bind();
         return;
       }
 
@@ -2534,7 +2562,8 @@
               </div>
             </details>`;
         })
-        .join("");
+        .join("") + chUnv.html;
+      chUnv.bind();
       container.querySelectorAll("[data-open-ch-vids]").forEach((btn) => {
         btn.addEventListener("click", () => {
           state.search = btn.dataset.openChVids;
@@ -2755,7 +2784,7 @@
         return true;
       });
 
-      list.sort((a, b) => {
+      const compareVideos = (a, b) => {
         if (state.sort === "views_per_sub") return (b.views_per_sub || 0) - (a.views_per_sub || 0);
         if (state.sort === "views_per_day") return (b.views_per_day || 0) - (a.views_per_day || 0);
         if (state.sort === "view_count") return b.view_count - a.view_count;
@@ -2776,7 +2805,9 @@
           return ah - bh || (b.age_days ?? 0) - (a.age_days ?? 0) || (b.multiplier || 0) - (a.multiplier || 0);
         }
         return b.multiplier - a.multiplier || b.view_count - a.view_count;
-      });
+      };
+      list.sort(compareVideos);
+      unvVideos.sort(compareVideos);
 
       if (state.balanced) {
         list = balanceAcrossCategories(list, (v) => v.category || "Other", videoFormatKey);
@@ -2785,6 +2816,7 @@
       const filterKey = `${state.category}|${state.language}|${state.window}|${state.tier}|${state.preset}|${state.monetizedOnly}|${state.sort}|${state.balanced}|${q}`;
       if (filterKey !== state.lastFilterKey) {
         state.visibleCount = 60;
+        state.unverifiedVisible = 60;
         state.lastFilterKey = filterKey;
       }
 
@@ -2804,7 +2836,7 @@
       }
 
       renderNicheIntel();
-      if (!list.length) {
+      if (!list.length && !unvVideos.length) {
         grid.innerHTML = `<div class="empty">No videos match the current filters. Try switching the time window to <strong>All Tracked</strong> or clearing filters.</div>`;
         loadMoreWrap.innerHTML = "";
         return;
@@ -2866,6 +2898,7 @@
           `;
       }
 
+      const vUnv = unverifiedPanel("videos",state.balanced?balanceAcrossCategories(unvVideos,v=>v.category||"Other",videoFormatKey):unvVideos,renderCard,state,list.length,renderVideos);
       if (state.viewMode === "category" || state.viewMode === "language") {
         grid.className = "";
         loadMoreWrap.innerHTML = "";
@@ -2886,7 +2919,8 @@
               <div class="grid">${items.slice(0, 8).map(renderCard).join("")}</div>
             </section>
           `)
-          .join("");
+          .join("") + vUnv.html;
+        vUnv.bind();
         grid.querySelectorAll("[data-open-group]").forEach((btn) => {
           btn.addEventListener("click", () => {
             const val = btn.dataset.openGroup;
@@ -2907,10 +2941,8 @@
       }
 
       grid.className = "grid";
-      const vUnvHtml = unvVideos.length
-        ? `<details style="grid-column:1/-1;margin-top:16px;"><summary>Unverified faceless videos (${unvVideos.length})</summary><div class="grid" style="margin-top:10px;">${unvVideos.slice(0, 60).map(renderCard).join("")}</div></details>`
-        : "";
-      grid.innerHTML = (shown.length ? shown.map(renderCard).join("") : `<div class="empty">No confirmed faceless videos match current filters.</div>`) + vUnvHtml;
+      grid.innerHTML = (shown.length ? shown.map(renderCard).join("") : `<div class="empty">No confirmed faceless videos match current filters.</div>`) + vUnv.html;
+      vUnv.bind();
 
       if (list.length > shown.length) {
         const remaining = list.length - shown.length;
@@ -3059,7 +3091,7 @@
 
     function focusNicheFromIntel(catName) {
       chState.category = catName;
-      chState.language = "All";
+      chState.language = state.language;
       chState.monetizedOnly = false;
       chState.consistentOnly = false;
       chState.multiOutlierOnly = false;
@@ -3070,7 +3102,7 @@
       document.getElementById("btnChConsistent")?.classList.remove("active");
       document.getElementById("btnChMultiOutlier")?.classList.remove("active");
       setActive("#chCategoryPills", "chcat", catName);
-      setActive("#chLanguagePills", "chlang", "All");
+      setActive("#chLanguagePills", "chlang", chState.language);
       switchTab("channels");
       if (state.data) renderBaselines(state.data.channels || []);
       const navTitle = document.getElementById("sectionNavTitle");
@@ -3105,11 +3137,13 @@
       const container = document.getElementById("nicheIntelGrid");
       if (!container || !state.data) return;
       const chs = state.data.channels.filter(
-        (c) => (state.language === "All" || (c.language || "English") === state.language) && classifyFacelessUi(c) === "CONFIRMED"
+        (c) => (state.language === "All" || (c.language || "English") === state.language) && classifyFacelessUi(c) !== "REJECTED"
       );
       const vids = state.data.videos.filter(
-        (v) => (state.language === "All" || (v.language || "English") === state.language) && classifyFacelessUi(v) === "CONFIRMED"
+        (v) => (state.language === "All" || (v.language || "English") === state.language) && classifyFacelessUi(v) !== "REJECTED"
       );
+      const note=document.getElementById("nicheEvidenceNote");
+      if(note) note.textContent=`Market sample: ${chs.filter(c=>classifyFacelessUi(c)==="CONFIRMED").length} confirmed channels / ${chs.length} candidates; ${vids.filter(v=>classifyFacelessUi(v)==="CONFIRMED").length} confirmed videos / ${vids.length} candidates. Scores are exploratory, not recommendations.`;
       const byCat = new Map();
       for (const c of chs) {
         const cat = c.category || "Other";
@@ -3145,7 +3179,7 @@
         const freshBadge = newPct >= 40 ? ["NEW", "#4f46e5"] : newPct >= 15 ? ["GROWING", "#7c3aed"] : ["MATURE", "#64748b"];
         const compBadge = smallPct >= 60 ? ["OPEN", "#059669"] : smallPct >= 35 ? ["MEDIUM", "#d97706"] : ["CROWDED", "#e11d48"];
         const demBadge = hot30 >= 5 ? ["HIGH DEMAND", "#d97706"] : hot30 >= 2 ? ["ACTIVE", "#9333ea"] : ["QUIET", "#64748b"];
-        const verdict = totalCh < 3 ? "SMALL SAMPLE" : (score >= 65 ? "ENTER NOW" : score >= 45 ? "GOOD" : "COMPETITIVE");
+        const verdict = "EXPLORATORY";
         const scoreBg = score >= 65 ? "rgba(16,185,129,0.16)" : score >= 45 ? "rgba(79,70,229,0.14)" : "rgba(225,29,72,0.14)";
         const scoreCol = score >= 65 ? "#059669" : score >= 45 ? "#4f46e5" : "#e11d48";
 

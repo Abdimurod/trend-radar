@@ -1218,6 +1218,9 @@ def main() -> int:
                     "country": item["country"],
                     "source_query": item.get("source_query", ""),
                     "source_queries": item.get("source_queries", []),
+                    "faceless_status": "CONFIRMED",
+                    "faceless_reason": audit_res.get("reason", ""),
+                    "faceless_source": "channel_thumbnail_audit",
                     "enabled": True,
                 }
             )

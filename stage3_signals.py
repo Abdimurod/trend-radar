@@ -120,11 +120,13 @@ def _apply_evidence_gate(
     baseline_cnt = 0
 
     for key, ev_sig, item in candidates:
-        f_status = str(item.get("faceless_status") or faceless_filter.classify_faceless(item)["status"]).upper()
+        f_status = faceless_filter.classify_faceless(item)["status"]
         if f_status == faceless_filter.STATUS_REJECTED:
             continue
         if f_status != faceless_filter.STATUS_CONFIRMED:
             unverified.append({**item, "faceless_status": faceless_filter.STATUS_UNVERIFIED})
+            if seeding_now and key not in track_seen:
+                track_seen[key] = ev_sig
             continue
         prev_sig = track_seen.get(key)
         # First-run baseline seeding
@@ -162,7 +164,7 @@ def _apply_evidence_gate(
             "baseline_count": baseline_cnt,
             "suppressed_unchanged": suppressed,
             "active": [],
-            "unverified": unverified[:30],
+            "unverified": unverified,
             "archived": archived[:30],
         }
     if seeding_now:
@@ -175,7 +177,7 @@ def _apply_evidence_gate(
             "baseline_count": baseline_cnt,
             "suppressed_unchanged": suppressed,
             "active": [],
-            "unverified": unverified[:30],
+            "unverified": unverified,
             "archived": archived[:30],
         }
     if not active:
@@ -188,7 +190,7 @@ def _apply_evidence_gate(
             "baseline_count": baseline_cnt,
             "suppressed_unchanged": suppressed,
             "active": [],
-            "unverified": unverified[:30],
+            "unverified": unverified,
             "archived": archived[:30],
         }
     return {
@@ -200,7 +202,7 @@ def _apply_evidence_gate(
         "baseline_count": baseline_cnt,
         "suppressed_unchanged": suppressed,
         "active": active,
-        "unverified": unverified[:30],
+        "unverified": unverified,
         "archived": archived[:30],
     }
 
@@ -411,6 +413,9 @@ def evaluate_tracks(
     seeding_now = (not initialized) and seed_baseline
     baseline_ids = _load_baseline_ids(Path(ledger_path) if ledger_path is not None else None)
 
+    video_by_id = {str(v.get("id")): v for v in (data or {}).get("videos", []) if v.get("id")}
+    format_rows = (((predicted or {}).get("emerging") or {}).get("formats") or {}).get("rows") or []
+    visual_by_id = {str(v.get("id")): v for v in format_rows if v.get("id") and v.get("model")}
     # 1. Early / Baby track (faceless + 8+ min + real breakout velocity/views)
     early_cands: list[tuple[str, str, dict[str, Any]]] = []
     for e in (early or {}).get("early_signals") or []:
@@ -426,8 +431,11 @@ def evaluate_tracks(
         if not vid:
             continue
         ev_sig = _sig("early", vid, int(_num(e.get("views")) // 25000))
-        f_res = faceless_filter.classify_faceless(e)
-        early_cands.append((f"video:{vid}", ev_sig, {"kind": "early_video", "faceless_status": f_res["status"], "faceless_reason": f_res["reason"], **e}))
+        evidence = video_by_id.get(vid, {})
+        visual = visual_by_id.get(vid, {})
+        statuses = [faceless_filter.classify_faceless(x) for x in (e, evidence, visual)]
+        f_res = next((x for x in statuses if x["status"] == "REJECTED"), None) or next((x for x in statuses if x["status"] == "CONFIRMED"), statuses[0])
+        early_cands.append((f"video:{vid}", ev_sig, {**e, "kind": "early_video", "faceless_status": f_res["status"], "faceless_reason": f_res["reason"]}))
 
     for b in (baby or {}).get("channels") or []:
         if b.get("category") in EXCLUDED_CATEGORIES or not _is_faceless_ok(b):

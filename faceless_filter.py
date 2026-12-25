@@ -91,6 +91,7 @@ def classify_faceless(
         item.get("faceless") is False
         or item.get("is_faceless") is False
         or item.get("faceless_verified") is False
+        or item.get("faceless_ok") is False
         or str(item.get("faceless_status") or "").upper() == STATUS_REJECTED
     ):
         return {"status": STATUS_REJECTED, "reason": "explicit_non_faceless_flag", "source": "explicit_flag"}
@@ -98,7 +99,9 @@ def classify_faceless(
     # 2. Real visual audit evidence (checked BEFORE regex so topic words like 'timeline'
     #    or a face in a thumbnail NEVER falsely reject a visually-confirmed faceless video!)
     if isinstance(verified_cache, dict):
-        for k in (item.get("video_id"), item.get("id"), item.get("channel_id"), item.get("cid")):
+        video_id = item.get("video_id") or (item.get("id") if item.get("channel_id") else None)
+        keys = (video_id,) if video_id else (item.get("id"), item.get("channel_id"), item.get("cid"))
+        for k in keys:
             if not k:
                 continue
             cached = verified_cache.get(str(k))
