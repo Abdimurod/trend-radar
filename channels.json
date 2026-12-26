@@ -10238,5 +10238,73 @@
     "faceless_reason": "Independent documentary history channel.",
     "faceless_source": "channel_thumbnail_audit",
     "enabled": true
+  },
+  {
+    "name": "Manifest Mystique",
+    "handle": "@manifestmystique",
+    "channel_id": "UCfeIYfrkpdQSrpfDICY-x8A",
+    "url": "https://www.youtube.com/@manifestmystique/videos",
+    "category": "Micro-Niches",
+    "language": "English",
+    "country": "US",
+    "source_query": "dark history documentary",
+    "source_queries": [
+      "dark history documentary"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent documentary style videos",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Imágenes Reales de Guerra",
+    "handle": "@imagenesrealesdeguerra",
+    "channel_id": "UCKkJzhx_oC6w29zk8GE2A0A",
+    "url": "https://www.youtube.com/@imagenesrealesdeguerra/videos",
+    "category": "Military & Geopolitics",
+    "language": "Spanish",
+    "country": "MX",
+    "source_query": "historia militar batallas documental",
+    "source_queries": [
+      "historia militar batallas documental"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Historical documentary YouTube channel format.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Guerrita",
+    "handle": "@guerrita-l9n",
+    "channel_id": "UClt_vJY5YdvsnJYK3rhal0w",
+    "url": "https://www.youtube.com/@guerrita-l9n/videos",
+    "category": "Military & Geopolitics",
+    "language": "Spanish",
+    "country": "",
+    "source_query": "historia militar batallas documental",
+    "source_queries": [
+      "historia militar batallas documental"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Engaging historical animated documentary style.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Crímenes Con Rafael",
+    "handle": "@crimenesconrafael",
+    "channel_id": "UCyAjOS5Zbz0VuHcmUjeFymQ",
+    "url": "https://www.youtube.com/@crimenesconrafael/videos",
+    "category": "True Crime",
+    "language": "Spanish",
+    "country": "",
+    "source_query": "misterios sin resolver documental",
+    "source_queries": [
+      "misterios sin resolver documental"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent true crime documentary format.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
   }
 ]
