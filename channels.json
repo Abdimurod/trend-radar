@@ -10000,5 +10000,175 @@
     "faceless_reason": "Generated AI drama series content.",
     "faceless_source": "channel_thumbnail_audit",
     "enabled": true
+  },
+  {
+    "name": "unsignedGio",
+    "handle": "@unsignedgio",
+    "channel_id": "UCpRVlyszbO2-AGpHJ3hKonA",
+    "url": "https://www.youtube.com/@unsignedgio/videos",
+    "category": "Tech & AI",
+    "language": "English",
+    "country": "US",
+    "source_query": "why nobody",
+    "source_queries": [
+      "why nobody"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent tech creator video style.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "BingeBitesDramas",
+    "handle": "@bingebitesdramas",
+    "channel_id": "UCvzOg4jiO0KzQWV2q7YiA0w",
+    "url": "https://www.youtube.com/@bingebitesdramas/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "source_query": "Billionaire Test Son Bride",
+    "source_queries": [
+      "Billionaire Test Son Bride"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI drama channel with stories",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Apex Fauna",
+    "handle": "@apexfaunaa",
+    "channel_id": "UC0EslcnPnGsznMkTU0vSung",
+    "url": "https://www.youtube.com/@apexfaunaa/videos",
+    "category": "Nature & Wildlife",
+    "language": "English",
+    "country": "US",
+    "source_query": "wild animals attack tourists",
+    "source_queries": [
+      "wild animals attack tourists"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Narrated nature survival documentary style.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "ノーマンズ /人が入れない場所",
+    "handle": "@nomans_001",
+    "channel_id": "UCod2sYRtp6DnF7vU9jCQRmg",
+    "url": "https://www.youtube.com/@nomans_001/videos",
+    "category": "Disasters & Survival",
+    "language": "Japanese",
+    "country": "JP",
+    "source_query": "未解決事件の謎",
+    "source_queries": [
+      "未解決事件の謎"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Narrated documentary survival stories",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "AIコスプレシネマ",
+    "handle": "@ai_cosplay_cinema",
+    "channel_id": "UCvSmHHeoD4LwUAD9NIOOIXg",
+    "url": "https://www.youtube.com/@ai_cosplay_cinema/videos",
+    "category": "AI Drama",
+    "language": "Japanese",
+    "country": "JP",
+    "source_query": "ai 映画 ドラマ",
+    "source_queries": [
+      "ai 映画 ドラマ"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI-generated sci-fi drama content.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "覇王AIドラマ館",
+    "handle": "@覇王aiドラマ館",
+    "channel_id": "UCEtlCjdiUqz5jmgAXJDHeYQ",
+    "url": "https://www.youtube.com/@覇王aiドラマ館/videos",
+    "category": "AI Drama",
+    "language": "Japanese",
+    "country": "JP",
+    "source_query": "ai 映画 ドラマ",
+    "source_queries": [
+      "ai 映画 ドラマ"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI-generated dramatic short videos",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "未解決事件Xファイル",
+    "handle": "@xfile2026",
+    "channel_id": "UCa89KiJTci7a--e23y7C-qA",
+    "url": "https://www.youtube.com/@xfile2026/videos",
+    "category": "True Crime",
+    "language": "Japanese",
+    "country": "JP",
+    "source_query": "未解決事件の謎",
+    "source_queries": [
+      "未解決事件の謎"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI narrated true crime documentary",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "ゆっくり解説【ホラー大全】",
+    "handle": "@ゆっくり解説ホラー大全",
+    "channel_id": "UCPU4fad9rX2NAnclb4WfpEw",
+    "url": "https://www.youtube.com/@ゆっくり解説ホラー大全/videos",
+    "category": "True Crime",
+    "language": "Japanese",
+    "country": "JP",
+    "source_query": "未解決事件の謎",
+    "source_queries": [
+      "未解決事件の謎"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent faceless true crime channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Contos de Emely",
+    "handle": "@contosdeemely",
+    "channel_id": "UCaCNBqpEDjMaWoi5zboIBaw",
+    "url": "https://www.youtube.com/@contosdeemely/videos",
+    "category": "AI Drama",
+    "language": "Portuguese",
+    "country": "",
+    "source_query": "millonario prueba a hijo",
+    "source_queries": [
+      "millonario prueba a hijo"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI drama channel with thumbnails",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Crimes e mistérios ",
+    "handle": "@crimesemisterio",
+    "channel_id": "UCS4CwpmsIstL-6iF5FERdVg",
+    "url": "https://www.youtube.com/@crimesemisterio/videos",
+    "category": "True Crime",
+    "language": "Portuguese",
+    "country": "BR",
+    "source_query": "caso criminal resuelto",
+    "source_queries": [
+      "caso criminal resuelto"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent true crime narrative channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
   }
 ]
