@@ -10527,5 +10527,56 @@
     "faceless_reason": "Health advice thumbnails with narration",
     "faceless_source": "channel_thumbnail_audit",
     "enabled": true
+  },
+  {
+    "name": "Unseen Life travel 88",
+    "handle": "@unseenlifetravel88",
+    "channel_id": "UChgNWfaP8iRBveGT7r8MS_g",
+    "url": "https://www.youtube.com/@unseenlifetravel88/videos",
+    "category": "Documentary / History",
+    "language": "English",
+    "country": "US",
+    "source_query": "hidden country life travel documentary",
+    "source_queries": [
+      "hidden country life travel documentary"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI generated travel documentary style",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "MegaProcess 3D",
+    "handle": "@megaprocess3d",
+    "channel_id": "UCOQNKM72kqJXy2SfcrWfQag",
+    "url": "https://www.youtube.com/@megaprocess3d/videos",
+    "category": "Megaprojects & Engineering",
+    "language": "English",
+    "country": "US",
+    "source_query": "how it works 3d animation explained",
+    "source_queries": [
+      "how it works 3d animation explained"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Educational 3d animation video channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "LookOut1D",
+    "handle": "@lookoutid",
+    "channel_id": "UCIdf9KXuD-RrWdkkdyoQZpg",
+    "url": "https://www.youtube.com/@lookoutid/videos",
+    "category": "Gaming Lore & 3D Stories",
+    "language": "English",
+    "country": "US",
+    "source_query": "minecraft horror story movie 3d",
+    "source_queries": [
+      "minecraft horror story movie 3d"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent animated horror gaming channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
   }
 ]
