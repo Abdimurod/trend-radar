@@ -10170,5 +10170,73 @@
     "faceless_reason": "Independent true crime narrative channel",
     "faceless_source": "channel_thumbnail_audit",
     "enabled": true
+  },
+  {
+    "name": "Jake Quiz",
+    "handle": "@jakequiz",
+    "channel_id": "UCoQj0OZI3kcAOABeVLrj8vQ",
+    "url": "https://www.youtube.com/@jakequiz/videos",
+    "category": "Quizzes & Riddles",
+    "language": "English",
+    "country": "US",
+    "source_query": "iq test riddles brain game",
+    "source_queries": [
+      "iq test riddles brain game"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent quiz and riddle channel.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Quillon",
+    "handle": "@quillonyt",
+    "channel_id": "UC-gi89985lZfza_XgFSO29g",
+    "url": "https://www.youtube.com/@quillonyt/videos",
+    "category": "Military & Geopolitics",
+    "language": "English",
+    "country": "",
+    "source_query": "military battle tactics animated history documentary",
+    "source_queries": [
+      "military battle tactics animated history documentary"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent narrated military history channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "DW-2",
+    "handle": "@dw2ust8m",
+    "channel_id": "UCQ0q5VEVVwQreBaUvtDDzQw",
+    "url": "https://www.youtube.com/@dw2ust8m/videos",
+    "category": "Military & Geopolitics",
+    "language": "French",
+    "country": "",
+    "source_query": "la vraie histoire de documentaire",
+    "source_queries": [
+      "la vraie histoire de documentaire"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Narrated historical map documentaries.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "UN + avec KEN",
+    "handle": "@unavecken",
+    "channel_id": "UCeAOAXfGdy-1gfDXta1zigw",
+    "url": "https://www.youtube.com/@unavecken/videos",
+    "category": "Documentary / History",
+    "language": "French",
+    "country": "CA",
+    "source_query": "la vraie histoire de documentaire",
+    "source_queries": [
+      "la vraie histoire de documentaire"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent documentary history channel.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
   }
 ]
