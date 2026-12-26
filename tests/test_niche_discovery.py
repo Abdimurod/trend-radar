@@ -1,0 +1,165 @@
+"""Offline unit & real-database regression tests for niche_discovery.py.
+
+Zero external API calls. Never modifies D:\\MRDM2N\\YT\\trend-radar.
+"""
+from __future__ import annotations
+
+import json
+import sys
+import unittest
+from pathlib import Path
+
+WORKTREE = Path(__file__).resolve().parent.parent
+REAL_BASE = Path(r"D:\MRDM2N\YT\trend-radar")
+
+if str(WORKTREE) not in sys.path:
+    sys.path.insert(0, str(WORKTREE))
+
+import niche_discovery as nd
+
+
+class TestRoundRobin22Lang(unittest.TestCase):
+    def test_interleave_preserves_count_and_covers_all_22_langs(self):
+        qb = json.loads((REAL_BASE / "query_bank.json").read_text(encoding="utf-8"))
+        raw = [tuple(str(x) for x in r) for r in qb if isinstance(r, list) and len(r) == 5]
+        rr = nd.interleave_queries_round_robin(raw)
+        # Same exact query count => zero extra API quota / scan count
+        self.assertEqual(len(rr), len(raw))
+        # First 60 queries (one standard rotation batch) must cover ALL 22 languages!
+        first_60_langs = {q[0] for q in rr[:60]}
+        self.assertEqual(len(first_60_langs), 22, f"Expected 22 langs in first 60, got {len(first_60_langs)}: {sorted(first_60_langs)}")
+        # Compare with old un-interleaved first 60
+        old_first_60_langs = {q[0] for q in raw[:60]}
+        self.assertGreater(len(first_60_langs), len(old_first_60_langs))
+
+
+class TestBabyEarly(unittest.TestCase):
+    def test_0_to_30d_cap_0_to_14d_priority_and_1_to_4_vids_kept(self):
+        videos = [
+            {
+                "id": "v_old_ch", "channel_id": "c_32d", "channel_name": "Too Old",
+                "channel_age_days": 32, "channel_subs": 100, "total_video_count": 3,
+                "duration": 600, "view_count": 900000, "age_days": 5, "language": "English",
+                "title": "Huge hit on 32d channel",
+            },
+            {
+                "id": "v_short", "channel_id": "c_short", "channel_name": "Short Vid",
+                "channel_age_days": 10, "channel_subs": 100, "total_video_count": 2,
+                "duration": 300, "view_count": 500000, "age_days": 3, "language": "English",
+                "title": "Too short 5m video",
+            },
+            {
+                "id": "v_18d", "channel_id": "c_18d", "channel_name": "Mid Baby",
+                "channel_age_days": 18, "channel_subs": 1000, "total_video_count": 10,
+                "duration": 720, "view_count": 200000, "age_days": 4, "language": "Spanish",
+                "title": "El secreto del océano profundo",
+            },
+            {
+                "id": "v_9d_sparse", "channel_id": "c_9d", "channel_name": "Tiny New ES",
+                "channel_age_days": 9, "channel_subs": 200, "total_video_count": 2,
+                "duration": 600, "view_count": 60000, "age_days": 3, "language": "Japanese",
+                "title": "深海の謎を3Dアニメーションで解説",
+            },
+        ]
+        res = nd.detect_baby_early(videos)
+        ids = [r["channel_id"] for r in res]
+        self.assertNotIn("c_32d", ids)      # >30d rejected
+        self.assertNotIn("c_short", ids)    # <8m rejected
+        self.assertEqual(ids, ["c_9d", "c_18d"])  # 0-14d prioritized over 15-30d even with lower total views!
+        self.assertTrue(res[0]["early_sparse_catalog"])  # 1-4 vids NOT rejected
+        self.assertEqual(res[0]["faceless_status"], "UNVERIFIED")
+        self.assertEqual(res[0]["views_7d_velocity"], 20000.0)
+        self.assertEqual(res[0]["views_per_sub"], 300.0)
+
+    def test_text_llm_guess_not_treated_as_verified_faceless(self):
+        babies = [{
+            "channel_id": "c_b1", "channel_name": "Guess Ch", "age_days": 10,
+            "subs": 500, "video_count": 3, "top_video_views": 80000, "top_video_min": 12.0,
+            "top_video_title": "Inside the Deep Trench", "top_video_url": "https://www.youtube.com/watch?v=abc123",
+            "published_at": "2026-12-20", "faceless_verified": True,
+        }]
+        res = nd.detect_baby_early([], baby_breakouts=babies)
+        self.assertEqual(len(res), 1)
+        self.assertEqual(res[0]["faceless_status"], "UNVERIFIED")
+        self.assertFalse(res[0]["faceless_verified"])
+
+
+class TestChannelPivots(unittest.TestCase):
+    def test_rejects_over_14d_and_same_niche_fake_pivots(self):
+        videos = [
+            # Fake pivot: both are collapse/disaster niche
+            {"id": "p_old1", "channel_id": "c_civ", "channel_name": "CIVIL", "language": "English",
+             "duration": 600, "view_count": 2000, "age_days": 40, "title": "CHINA BRIDGE COLLAPSE Explained"},
+            {"id": "p_old2", "channel_id": "c_civ", "channel_name": "CIVIL", "language": "English",
+             "duration": 600, "view_count": 3000, "age_days": 60, "title": "FLORIDA DAM COLLAPSE Disaster"},
+            {"id": "p_new", "channel_id": "c_civ", "channel_name": "CIVIL", "language": "English",
+             "duration": 600, "view_count": 90000, "age_days": 5, "title": "BROOKLYN TUNNEL COLLAPSE Investigation"},
+            # Old outlier (>14d) must be excluded
+            {"id": "o_old1", "channel_id": "c_old", "channel_name": "OldOut", "language": "English",
+             "duration": 600, "view_count": 2000, "age_days": 50, "title": "Guitar lesson beginners"},
+            {"id": "o_old2", "channel_id": "c_old", "channel_name": "OldOut", "language": "English",
+             "duration": 600, "view_count": 2500, "age_days": 70, "title": "Piano chords practice"},
+            {"id": "o_stale", "channel_id": "c_old", "channel_name": "OldOut", "language": "English",
+             "duration": 600, "view_count": 120000, "age_days": 20, "title": "Deep Sea Submarine Mystery"},
+            # Genuine multilingual <=14d pivot
+            {"id": "g_old1", "channel_id": "c_es", "channel_name": "CanalES", "language": "Spanish",
+             "duration": 700, "view_count": 3000, "age_days": 30, "title": "Recetas fáciles de cocina rápida"},
+            {"id": "g_old2", "channel_id": "c_es", "channel_name": "CanalES", "language": "Spanish",
+             "duration": 700, "view_count": 4000, "age_days": 50, "title": "Postres caseros en diez minutos"},
+            {"id": "g_new", "channel_id": "c_es", "channel_name": "CanalES", "language": "Spanish",
+             "duration": 700, "view_count": 60000, "age_days": 6, "title": "Colapso económico del imperio comercial"},
+        ]
+        pivs = nd.detect_channel_pivots(videos)
+        cids = [p["channel_id"] for p in pivs]
+        self.assertNotIn("c_civ", cids)
+        self.assertNotIn("c_old", cids)
+        self.assertEqual(cids, ["c_es"])
+        self.assertEqual(pivs[0]["language"], "Spanish")
+        self.assertLessEqual(pivs[0]["age_days"], 14)
+
+
+class TestNicheExplorer(unittest.TestCase):
+    def test_merges_only_1_and_2_dedupes_and_guards_old_formats(self):
+        baby = [
+            {
+                "source": "data.json", "channel_id": "ch1", "channel_name": "One",
+                "language": "English", "video_id": "v1", "title": "Inside the Submarine Cutaway 3D",
+                "format_key": "3d_cutaway_sim", "format_label": "3D / Cutaway Simulation",
+                "format_source": "title_inferred", "priority_tier": "0-14d", "age_days": 5,
+                "views_7d_velocity": 12000, "views_per_sub": 15.0, "view_count": 60000,
+                "faceless_status": "UNVERIFIED",
+            },
+            {
+                "source": "data.json", "channel_id": "ch3", "channel_name": "Three",
+                "language": "English", "video_id": "v3", "title": "Forgotten Arctic Expedition Survival",
+                "format_key": "deep_lore_mystery", "format_label": "Deep Lore / Mystery File",
+                "format_source": "title_inferred", "priority_tier": "15-30d", "age_days": 10,
+                "views_7d_velocity": 5000, "views_per_sub": 8.0, "view_count": 50000,
+                "faceless_status": "UNVERIFIED",
+            },
+        ]
+        pivots = [
+            {
+                "source": "pivot_14d", "channel_id": "ch2", "channel_name": "Two",
+                "language": "Spanish", "video_id": "v2", "title": "Inside the Submarine Cutaway 3D Explained",
+                "format_key": "3d_cutaway_sim", "format_label": "3D / Cutaway Simulation",
+                "format_source": "title_inferred", "age_days": 4,
+                "views_7d_velocity": 20000, "views_per_sub": 25.0, "view_count": 80000,
+                "faceless_status": "UNVERIFIED",
+            },
+        ]
+        ex = nd.build_niche_explorer(baby, pivots, existing_format_keys={"3d_cutaway_sim"})
+        # 2 distinct micro-niches; ch1 & ch2 merged into 1 primary video
+        self.assertEqual(ex["total_microniches"], 2)
+        self.assertEqual(ex["strong_signal_count"], 1)
+        self.assertEqual(ex["early_candidate_count"], 1)
+        strong = next(m for m in ex["microniches"] if m["signal_tier"] == "STRONG_SIGNAL")
+        self.assertEqual(strong["independent_channel_count"], 2)
+        self.assertEqual(strong["primary_video"]["channel_id"], "ch2")  # higher velocity wins
+        self.assertEqual(strong["format_novelty_status"], "EXISTING_FORMAT")
+        self.assertFalse(strong["is_new_format"])
+        self.assertTrue(strong["faceless_unverified"])
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

@@ -107,15 +107,28 @@ BLOCK_WORDS = [
 def main():
     now = datetime.now(timezone.utc)
     pub_after = (now - timedelta(days=14)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    import niche_discovery
+
+    # Rotate across the 22 Trend Radar languages using the SAME query count (no extra API quota)
+    lang_state_p = BASE / "logs" / "baby_lang_rotation.json"
+    lang_offset = 0
+    if lang_state_p.exists():
+        try:
+            lang_offset = int(json.loads(lang_state_p.read_text(encoding="utf-8")).get("offset", 0))
+        except Exception:
+            lang_offset = 0
+    langs = list(niche_discovery.SUPPORTED_22_LANGS)
+
     cand_vids = {}
-    for q in QUERIES:
+    for q_idx, q in enumerate(QUERIES):
+        lang_code = langs[(lang_offset + q_idx) % len(langs)]
         res = yt_get("search", {
             "part": "snippet",
             "q": q,
             "type": "video",
             "videoDuration": "medium",
             "publishedAfter": pub_after,
-            "relevanceLanguage": "en",
+            "relevanceLanguage": lang_code,
             "order": "viewCount",
             "maxResults": 50,
         })
@@ -129,11 +142,24 @@ def main():
                 continue
             if any(b in tl for b in BLOCK_WORDS):
                 continue
-            # Strictly reject non-Latin / Bengali / Hindi / Arabic / Cyrillic titles
-            if re.search(r"[^\x00-\x7F\u2010-\u2027\u00C0-\u024F]", title):
-                continue
             if vid not in cand_vids:
-                cand_vids[vid] = {"video_id": vid, "channel_id": cid, "title": title, "channel_title": sn.get("channelTitle", ""), "published_at": sn.get("publishedAt", "")}
+                cand_vids[vid] = {
+                    "video_id": vid,
+                    "channel_id": cid,
+                    "title": title,
+                    "channel_title": sn.get("channelTitle", ""),
+                    "published_at": sn.get("publishedAt", ""),
+                    "language": lang_code,
+                }
+
+    try:
+        lang_state_p.parent.mkdir(parents=True, exist_ok=True)
+        lang_state_p.write_text(
+            json.dumps({"offset": (lang_offset + len(QUERIES)) % len(langs)}, indent=2),
+            encoding="utf-8",
+        )
+    except Exception:
+        pass
 
     # Fetch video stats & durations
     vids_list = list(cand_vids.keys())
@@ -175,34 +201,50 @@ def main():
         cv = cand_vids[vid]
         cid = cv["channel_id"]
         ci = ch_info.get(cid)
-        if not ci or ci["age_days"] > 35 or cid in seen_ch:
+        # Strict 0-30 day window; NEVER auto-reject 1-4 video channels
+        if not ci or not (0 <= ci["age_days"] <= 30) or cid in seen_ch:
             continue
         if any(b in ci["title"].lower() for b in BLOCK_WORDS):
             continue
         seen_ch.add(cid)
+        try:
+            pub_dt = datetime.fromisoformat(cv["published_at"].replace("Z", "+00:00"))
+            v_age = max(1, (now - pub_dt).days)
+        except Exception:
+            v_age = max(1, min(ci["age_days"], 14))
+        vel_7d = round(vi["views"] / max(1, min(v_age, 7)), 1)
+        vps = round(vi["views"] / max(1, ci["subs"]), 2)
         babies.append({
             "channel_id": cid,
             "channel_name": ci["title"],
             "channel_url": f"https://www.youtube.com/channel/{cid}",
+            "language": cv.get("language", "en"),
             "age_days": ci["age_days"],
+            "priority_tier": "0-14d" if ci["age_days"] <= 14 else "15-30d",
             "created_at": ci["created_at"],
             "subs": ci["subs"],
             "video_count": ci["video_count"],
+            "early_sparse_catalog": 1 <= ci["video_count"] <= 4,
             "country": ci["country"],
+            "top_video_id": vid,
             "top_video_title": cv["title"],
             "top_video_url": f"https://www.youtube.com/watch?v={vid}",
             "top_video_views": vi["views"],
             "top_video_min": round(vi["dur"] / 60, 1),
+            "views_7d_velocity": vel_7d,
+            "views_per_sub": vps,
             "published_at": cv["published_at"][:10],
             "format_signal": detect_visual_signal(cv["title"]),
+            "faceless_status": "UNVERIFIED",
         })
 
-    babies.sort(key=lambda x: -x["top_video_views"])
+    # Prioritize 0-14d channels first, then 7d view velocity, then views/sub ratio
+    babies.sort(key=lambda x: (0 if x["priority_tier"] == "0-14d" else 1, -x["views_7d_velocity"], -x["views_per_sub"], -x["top_video_views"]))
     out_p = BASE / "baby_breakouts.json"
     out_p.write_text(json.dumps({"generated_at": now.isoformat(), "count": len(babies), "channels": babies}, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(f"SCANNED_VIDEOS={len(cand_vids)} | QUALIFIED_8M_10K={len(v_info)} | BABY_CHANNELS_LE35D={len(babies)}")
+    print(f"SCANNED_VIDEOS={len(cand_vids)} | QUALIFIED_8M_10K={len(v_info)} | BABY_CHANNELS_LE30D={len(babies)}")
     for b in babies[:15]:
-        print(f"{b['age_days']:2d}d | {b['video_count']:2d}v | {b['subs']:6,d} sub | {b['top_video_views']:9,d} views | {b['top_video_min']:4.1f}m | {b['channel_name']} -> {b['top_video_title'][:70]} | {b['channel_url']}")
+        print(f"{b['age_days']:2d}d [{b['priority_tier']}] | {b['language']} | {b['video_count']:2d}v | {b['subs']:6,d} sub | {b['views_7d_velocity']:9,.0f}/d | {b['views_per_sub']:6.1f}x sub | {b['top_video_min']:4.1f}m | {b['channel_name']} -> {b['top_video_title'][:60]} | {b['channel_url']}")
 
 if __name__ == "__main__":
     main()

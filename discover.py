@@ -787,6 +787,14 @@ def main() -> int:
         print(f"No matching languages for --langs={args.langs}", file=sys.stderr)
         return 1
 
+    # Round-robin interleave across all selected languages (e.g. 22 languages) so every
+    # rotation slice covers languages fairly with ZERO extra API calls or scan count.
+    try:
+        import niche_discovery
+        active_queries = niche_discovery.interleave_queries_round_robin(active_queries)
+    except Exception:
+        pass
+
     rot_path_for_retry: Path | None = None
     remaining_retry: list[list[str]] = []
     if args.rotate > 0 and len(active_queries) > args.rotate:
