@@ -10306,5 +10306,73 @@
     "faceless_reason": "Independent true crime documentary format.",
     "faceless_source": "channel_thumbnail_audit",
     "enabled": true
+  },
+  {
+    "name": "World Unveiled 🌍",
+    "handle": "@worldunveiled-h1t",
+    "channel_id": "UC5-tLpW7Upv92Da3w9dgnpg",
+    "url": "https://www.youtube.com/@worldunveiled-h1t/videos",
+    "category": "Documentary / History",
+    "language": "English",
+    "country": "US",
+    "source_query": "היסטוריה דוקומנטרי",
+    "source_queries": [
+      "היסטוריה דוקומנטרי"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI-generated documentary video content",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Remember These Stories",
+    "handle": "@rememberthesestories",
+    "channel_id": "UCt4V76PtxAyniDXDYTXdhCQ",
+    "url": "https://www.youtube.com/@rememberthesestories/videos",
+    "category": "Documentary / History",
+    "language": "English",
+    "country": "HU",
+    "source_query": "היסטוריה דוקומנטרי",
+    "source_queries": [
+      "היסטוריה דוקומנטרי"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Animated documentary channel storytelling.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Somali Nexsus",
+    "handle": "@somalinexsus",
+    "channel_id": "UCMz-oUiFRYnPNXz8eF62hHw",
+    "url": "https://www.youtube.com/@somalinexsus/videos",
+    "category": "Documentary / History",
+    "language": "English",
+    "country": "IT",
+    "source_query": "היסטוריה דוקומנטרי",
+    "source_queries": [
+      "היסטוריה דוקומנטרי"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent historical documentary content style.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Historias Ocultas Latinas",
+    "handle": "@historiasocultaslatinas",
+    "channel_id": "UCPtqVByshH9HI5Ah_oxDbrA",
+    "url": "https://www.youtube.com/@historiasocultaslatinas/videos",
+    "category": "Documentary / History",
+    "language": "Spanish",
+    "country": "BR",
+    "source_query": "historia oculta documental",
+    "source_queries": [
+      "historia oculta documental"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent historical documentary channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
   }
 ]
