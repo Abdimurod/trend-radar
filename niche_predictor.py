@@ -257,10 +257,20 @@ def main() -> int:
         channels=data.get("channels") or [],
     )
 
-    # 2. Strict 14-day Channel Pivots across all 22 languages (real older baseline, no fake pivots)
+    # Load view-history snapshots (0 API calls) for real same-age Pivot comparisons
+    view_history = None
+    vh_path = BASE / "logs" / "view_history_snapshots.json"
+    if vh_path.exists():
+        try:
+            view_history = json.loads(vh_path.read_text(encoding="utf-8"))
+        except Exception:
+            view_history = None
+
+    # 2. Strict 14-day Channel Pivots across all 22 languages (same-age snapshot or honest velocity proxy)
     raw_pivots = niche_discovery.detect_channel_pivots(
         videos,
         format_map=format_map,
+        view_history=view_history,
     )
     pivot_breakouts = []
     for p in raw_pivots:
@@ -300,6 +310,9 @@ def main() -> int:
             "previous_topic_example": p["previous_topic_example"],
             "previous_views": p["previous_views"],
             "older_median_views": p["older_median_views"],
+            "older_vpd_median": p["older_vpd_median"],
+            "comparison_basis": p["comparison_basis"],
+            "same_age_verified": p["same_age_verified"],
             "topic_novelty_pct": nov_pct,
             "pivot_type": p["pivot_type"],
             "faceless_status": p["faceless_status"],

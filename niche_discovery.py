@@ -26,10 +26,14 @@ import faceless_filter
 
 BABY_MAX_AGE_DAYS = 30
 BABY_PRIORITY_AGE_DAYS = 14
+BABY_MAX_VIDEO_AGE_DAYS = 7
 PIVOT_MAX_AGE_DAYS = 14
 MIN_LONG_DURATION_SEC = 480
 MIN_PIVOT_OLDER_VIDEOS = 2
 MIN_PIVOT_OUTLIER = 3.0
+STRONG_SIGNAL_MIN_VIEWS = 10000
+STRONG_SIGNAL_MIN_VPD = 1000.0
+STRONG_SIGNAL_MIN_VPS = 2.0
 
 # 22 Trend Radar languages (order matches query_bank.json)
 SUPPORTED_22_LANGS = (
@@ -262,9 +266,11 @@ def detect_baby_early(
     channels: list[dict[str, Any]] | None = None,
     min_duration_sec: int = MIN_LONG_DURATION_SEC,
     max_channel_age_days: int = BABY_MAX_AGE_DAYS,
+    max_video_age_days: int = BABY_MAX_VIDEO_AGE_DAYS,
 ) -> list[dict[str, Any]]:
-    """Find 0-30d channels across all 22 languages (0-14d prioritized), 8+m videos.
+    """Find 0-30d channels across all 22 languages (0-14d prioritized), 8+m videos <=7d old.
 
+    - Videos older than 7 days are NEVER returned as EARLY Baby candidates.
     - Never auto-rejects 1-4 video channels (marks early_sparse_catalog=True).
     - Sorts by 0-14d priority first, then 7-day view velocity, then views/sub ratio.
     - Deduplicates to 1 best video per channel.
@@ -282,6 +288,12 @@ def detect_baby_early(
             return
         ch_age_i = _int(ch_age, 9999)
         if not (0 <= ch_age_i <= max_channel_age_days):
+            return
+        v_age = candidate.get("age_days")
+        if v_age is None:
+            return
+        v_age_i = _int(v_age, 9999)
+        if not (0 <= v_age_i <= max_video_age_days):
             return
         dur = _int(candidate.get("duration"), 0)
         if dur < min_duration_sec:
@@ -428,6 +440,8 @@ def detect_baby_early(
 def detect_channel_pivots(
     videos: list[dict[str, Any]],
     format_map: dict[str, str] | None = None,
+    view_history: dict[str, Any] | None = None,
+    today: Any = None,
     max_age_days: int = PIVOT_MAX_AGE_DAYS,
     min_duration_sec: int = MIN_LONG_DURATION_SEC,
     min_older_videos: int = MIN_PIVOT_OLDER_VIDEOS,
@@ -436,11 +450,18 @@ def detect_channel_pivots(
     """Detect real <=14d channel pivots across ALL 22 languages.
 
     Compares recent (<=14d) 8+m videos against the SAME channel's older (>14d) videos.
-    - Rejects old outliers (>14d).
-    - Rejects same-niche fake pivots (checks both token overlap AND semantic niche families).
+    - Uses real same-age snapshot baseline when view_history has >=2 matching older snapshots
+      (comparison_basis='same_age_snapshot', same_age_verified=True).
+    - Otherwise compares recent velocity vs older median views/day
+      (comparison_basis='older_velocity_proxy', same_age_verified=False) — NEVER raw lifetime views!
+    - Rejects old outliers (>14d) and same-niche fake pivots.
     - Detects genuine visual format shifts when format_map / format signature changes.
-    - Requires sharp breakout relative to the older videos' median (not just recycling).
     """
+    from datetime import date as _date
+    import stage3_signals as _s3
+
+    today_d = today if isinstance(today, _date) else _date.today()
+
     by_channel: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for v in videos or []:
         cid = str(v.get("channel_id") or "")
@@ -466,7 +487,15 @@ def detect_channel_pivots(
             older_views[mid] if len(older_views) % 2 == 1
             else (older_views[mid - 1] + older_views[mid]) / 2.0
         )
-        if older_median <= 0:
+        older_vpds = sorted(
+            max(0.0, _num(ov.get("views_per_day")) or (_num(ov.get("view_count")) / max(1.0, float(_int(ov.get("age_days"), 1)))))
+            for ov in older
+        )
+        older_vpd_median = (
+            older_vpds[mid] if len(older_vpds) % 2 == 1
+            else (older_vpds[mid - 1] + older_vpds[mid]) / 2.0
+        )
+        if older_median <= 0 or older_vpd_median <= 0:
             continue
 
         # Aggregate older channel baseline: tokens, niche families, and dominant format
@@ -498,8 +527,23 @@ def detect_channel_pivots(
             r_views = max(0, _int(rv.get("view_count"), 0))
             if r_views < 5000:
                 continue
-            # Breakout specifically vs the channel's OLDER (>14d) median!
-            pivot_mult = round(r_views / older_median, 2)
+            r_age = _int(rv.get("age_days"), 0)
+            vel_7d = _compute_7d_velocity(rv)
+            # Prefer real same-age snapshot baseline when available in view_history_snapshots.json
+            same_age_base = _s3._same_age_7d_baseline(
+                cid, str(rv.get("id") or ""), r_age, videos, view_history, today_d
+            )
+            if same_age_base is not None and same_age_base > 0:
+                pivot_mult = round(r_views / same_age_base, 2)
+                comparison_basis = "same_age_snapshot"
+                same_age_verified = True
+                baseline_value = int(round(same_age_base))
+            else:
+                # Honest velocity-based proxy (NOT raw lifetime views!) when snapshot history is incomplete
+                pivot_mult = round(vel_7d / older_vpd_median, 2)
+                comparison_basis = "older_velocity_proxy"
+                same_age_verified = False
+                baseline_value = int(round(older_vpd_median))
             if pivot_mult < min_outlier:
                 continue
 
@@ -538,7 +582,6 @@ def detect_channel_pivots(
 
             sample_old = sorted(older, key=lambda x: _int(x.get("age_days"), 9999))[0]
             subs = max(0, _int(rv.get("channel_subs"), 0))
-            vel_7d = _compute_7d_velocity(rv)
             vps = round(r_views / max(1, subs), 2)
             nov_pct = round((1.0 - overlap) * 100)
 
@@ -562,8 +605,12 @@ def detect_channel_pivots(
                 "views_7d_velocity": vel_7d,
                 "views_per_sub": vps,
                 "older_median_views": int(round(older_median)),
+                "older_vpd_median": int(round(older_vpd_median)),
                 "older_video_count": len(older),
                 "pivot_multiplier": pivot_mult,
+                "comparison_basis": comparison_basis,
+                "same_age_verified": same_age_verified,
+                "baseline_value": baseline_value,
                 "topic_novelty_pct": nov_pct,
                 "topic_shifted": topic_shifted,
                 "format_shifted": format_shifted,
@@ -673,16 +720,34 @@ def build_niche_explorer(
         ]
 
         ch_count = len(unique_channels)
-        signal_tier = "STRONG_SIGNAL" if ch_count >= 2 else "EARLY"
         fmt_src = primary.get("format_source") or "title_inferred"
-        # NEVER call an existing or title-inferred format "new"!
-        # Only a genuinely verified visual format absent from the old archive can be a novel candidate.
-        is_existing_fmt = (
-            fmt_src != "verified_visual"
-            or fmt_key.lower() in old_fmts
-            or fmt_key == "unclassified_longform"
+        is_unknown_fmt = fmt_key == "unclassified_longform"
+        # Count ONLY independent channels with real breakout momentum (never 1-view videos!)
+        qualified_breakout_channels = [
+            x for x in unique_channels
+            if _int(x.get("view_count"), 0) >= STRONG_SIGNAL_MIN_VIEWS
+            and (
+                float(x.get("views_7d_velocity") or 0.0) >= STRONG_SIGNAL_MIN_VPD
+                or float(x.get("views_per_sub") or 0.0) >= STRONG_SIGNAL_MIN_VPS
+            )
+        ]
+        qualified_count = len(qualified_breakout_channels)
+        # Unknown visual format NEVER qualifies as confirmed STRONG_SIGNAL!
+        signal_tier = (
+            "STRONG_SIGNAL"
+            if (qualified_count >= 2 and not is_unknown_fmt)
+            else "EARLY"
         )
-        fmt_novelty = "EXISTING_FORMAT" if is_existing_fmt else "UNSEEN_FORMAT_CANDIDATE"
+        # NEVER call an existing, unknown, or title-inferred format "new"!
+        if is_unknown_fmt:
+            fmt_novelty = "FORMAT_UNVERIFIED"
+            is_existing_fmt = True
+        elif fmt_src != "verified_visual" or fmt_key.lower() in old_fmts:
+            fmt_novelty = "EXISTING_FORMAT"
+            is_existing_fmt = True
+        else:
+            fmt_novelty = "UNSEEN_FORMAT_CANDIDATE"
+            is_existing_fmt = False
         faceless_st = primary.get("faceless_status") or faceless_filter.STATUS_UNVERIFIED
 
         microniches.append({
@@ -691,11 +756,13 @@ def build_niche_explorer(
             "topic_label": unique_channels[0]["_topic_label"],
             "format_key": fmt_key,
             "format_label": primary.get("format_label") or fmt_key,
-            "format_source": primary.get("format_source") or "title_inferred",
+            "format_source": fmt_src,
+            "format_confirmed": (fmt_src == "verified_visual" and not is_unknown_fmt),
             "format_novelty_status": fmt_novelty,
             "is_new_format": not is_existing_fmt,
             "signal_tier": signal_tier,
             "independent_channel_count": ch_count,
+            "qualified_breakout_count": qualified_count,
             "languages_seen": sorted({str(x.get("language") or "Unknown") for x in unique_channels}),
             "sources_seen": sorted({str(x.get("source") or "") for x in unique_channels if x.get("source")}),
             "faceless_status": faceless_st,

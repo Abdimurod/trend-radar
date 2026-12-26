@@ -58,17 +58,15 @@ def main() -> int:
         # Disabled destructive `git pull --rebase --autostash` because conflicts silently stashed local UI/code files.
 
         run_hour = datetime.now().hour
-        # Fast lane (every ~4h on odd schedule hours: 1,5,9,13,17,21): dedicated 32-query bank + separate rotation file
+        # Fast lane (every ~4h on odd schedule hours: 1,5,9,13,17,21): same 16-query budget rotated round-robin across ALL 22 languages
         if run_hour in (1, 5, 9, 13, 17, 21):
             run_step(
                 "discover.py (fast-7d)",
                 [
                     py_exe,
                     str(BASE_DIR / "discover.py"),
-                    "--langs",
-                    "en",
                     "--query-file",
-                    "fast_query_bank.json",
+                    "query_bank.json",
                     "--rotation-file",
                     "fast_rotation_state.json",
                     "--rotate",

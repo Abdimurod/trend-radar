@@ -161,5 +161,84 @@ class TestNicheExplorer(unittest.TestCase):
         self.assertTrue(strong["faceless_unverified"])
 
 
+    def test_video_older_than_7d_not_early(self):
+        videos = [
+            {
+                "id": "v_10d", "channel_id": "c_new_oldvid", "channel_name": "NewCh OldVid",
+                "channel_age_days": 20, "channel_subs": 300, "total_video_count": 3,
+                "duration": 600, "view_count": 150000, "age_days": 10, "language": "English",
+                "title": "10 day old video must NOT be EARLY",
+            },
+            {
+                "id": "v_5d", "channel_id": "c_new_fresh", "channel_name": "NewCh Fresh",
+                "channel_age_days": 20, "channel_subs": 300, "total_video_count": 2,
+                "duration": 600, "view_count": 50000, "age_days": 5, "language": "Spanish",
+                "title": "Video fresco de 5 días",
+            },
+        ]
+        res = nd.detect_baby_early(videos)
+        self.assertEqual([r["channel_id"] for r in res], ["c_new_fresh"])
+        self.assertTrue(res[0]["early_sparse_catalog"])
+
+    def test_low_view_videos_never_strong_signal_and_unknown_format_unverified(self):
+        baby = [
+            {
+                "source": "data.json", "channel_id": "low1", "channel_name": "Low One",
+                "language": "English", "video_id": "lv1", "title": "Inside the Submarine Cutaway 3D",
+                "format_key": "3d_cutaway_sim", "format_label": "3D / Cutaway Simulation",
+                "format_source": "title_inferred", "priority_tier": "0-14d", "age_days": 2,
+                "views_7d_velocity": 0.5, "views_per_sub": 0.01, "view_count": 1,
+                "faceless_status": "UNVERIFIED",
+            },
+            {
+                "source": "data.json", "channel_id": "unk1", "channel_name": "Unk One",
+                "language": "English", "video_id": "uv1", "title": "Random Mystery Story Alpha",
+                "format_key": "unclassified_longform", "format_label": "Unclassified Long-Form",
+                "format_source": "title_inferred", "priority_tier": "0-14d", "age_days": 2,
+                "views_7d_velocity": 25000, "views_per_sub": 50.0, "view_count": 50000,
+                "faceless_status": "CONFIRMED",
+            },
+        ]
+        pivots = [
+            {
+                "source": "pivot_14d", "channel_id": "low2", "channel_name": "Low Two",
+                "language": "Spanish", "video_id": "lv2", "title": "Inside the Submarine Cutaway 3D Explained",
+                "format_key": "3d_cutaway_sim", "format_label": "3D / Cutaway Simulation",
+                "format_source": "title_inferred", "age_days": 3,
+                "views_7d_velocity": 0.3, "views_per_sub": 0.01, "view_count": 1,
+                "faceless_status": "UNVERIFIED",
+            },
+            {
+                "source": "pivot_14d", "channel_id": "unk2", "channel_name": "Unk Two",
+                "language": "French", "video_id": "uv2", "title": "Random Mystery Story Alpha Beta",
+                "format_key": "unclassified_longform", "format_label": "Unclassified Long-Form",
+                "format_source": "title_inferred", "age_days": 3,
+                "views_7d_velocity": 30000, "views_per_sub": 40.0, "view_count": 90000,
+                "faceless_status": "CONFIRMED",
+            },
+        ]
+        ex = nd.build_niche_explorer(baby, pivots)
+        # Neither 1-view pair nor unclassified_longform pair may be STRONG_SIGNAL!
+        self.assertEqual(ex["strong_signal_count"], 0)
+        for m in ex["microniches"]:
+            self.assertEqual(m["signal_tier"], "EARLY")
+            if m["format_key"] == "unclassified_longform":
+                self.assertEqual(m["format_novelty_status"], "FORMAT_UNVERIFIED")
+                self.assertFalse(m["format_confirmed"])
+
+    def test_fast_7d_and_ui_wiring(self):
+        du = (WORKTREE / "daily_update.py").read_text(encoding="utf-8")
+        fast_block = du.split('"discover.py (fast-7d)"', 1)[1].split("run_step(", 1)[0]
+        self.assertNotIn('"fast_query_bank.json"', fast_block)
+        self.assertNotIn('"--langs"', fast_block)
+        self.assertIn('"query_bank.json"', fast_block)
+        idx = (WORKTREE / "index.html").read_text(encoding="utf-8")
+        self.assertIn("d.niche_explorer", idx)
+        self.assertIn("p.comparison_basis", idx)
+        self.assertIn("Faceless UNVERIFIED", idx)
+        bh = (WORKTREE / "baby_hunter.py").read_text(encoding="utf-8")
+        self.assertIn('qb_path = BASE / "query_bank.json"', bh)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

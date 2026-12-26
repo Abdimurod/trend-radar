@@ -109,19 +109,42 @@ def main():
     pub_after = (now - timedelta(days=14)).strftime("%Y-%m-%dT%H:%M:%SZ")
     import niche_discovery
 
-    # Rotate across the 22 Trend Radar languages using the SAME query count (no extra API quota)
-    lang_state_p = BASE / "logs" / "baby_lang_rotation.json"
-    lang_offset = 0
-    if lang_state_p.exists():
+    # Use native-language queries from query_bank.json rotated round-robin across ALL 22 languages
+    # (NEVER send English query text with a foreign relevanceLanguage tag!).
+    # Keeps the EXACT same query count (len(QUERIES)) => 0 extra API calls / quota.
+    qb_path = BASE / "query_bank.json"
+    batch_queries: list[tuple[str, str]] = []
+    if qb_path.exists():
         try:
-            lang_offset = int(json.loads(lang_state_p.read_text(encoding="utf-8")).get("offset", 0))
+            raw_qb = json.loads(qb_path.read_text(encoding="utf-8-sig"))
+            parsed_qb = [tuple(str(x) for x in r) for r in raw_qb if isinstance(r, list) and len(r) == 5]
+            rr_qb = niche_discovery.interleave_queries_round_robin(parsed_qb)
+            lang_state_p = BASE / "logs" / "baby_lang_rotation.json"
+            q_offset = 0
+            if lang_state_p.exists():
+                try:
+                    q_offset = int(json.loads(lang_state_p.read_text(encoding="utf-8")).get("offset", 0))
+                except Exception:
+                    q_offset = 0
+            batch_size = len(QUERIES)
+            for i in range(batch_size):
+                row = rr_qb[(q_offset + i) % len(rr_qb)]
+                batch_queries.append((row[0], row[4]))
+            try:
+                lang_state_p.parent.mkdir(parents=True, exist_ok=True)
+                lang_state_p.write_text(
+                    json.dumps({"offset": (q_offset + batch_size) % len(rr_qb)}, indent=2),
+                    encoding="utf-8",
+                )
+            except Exception:
+                pass
         except Exception:
-            lang_offset = 0
-    langs = list(niche_discovery.SUPPORTED_22_LANGS)
+            batch_queries = []
+    if not batch_queries:
+        batch_queries = [("en", q) for q in QUERIES]
 
     cand_vids = {}
-    for q_idx, q in enumerate(QUERIES):
-        lang_code = langs[(lang_offset + q_idx) % len(langs)]
+    for lang_code, q in batch_queries:
         res = yt_get("search", {
             "part": "snippet",
             "q": q,
@@ -151,15 +174,6 @@ def main():
                     "published_at": sn.get("publishedAt", ""),
                     "language": lang_code,
                 }
-
-    try:
-        lang_state_p.parent.mkdir(parents=True, exist_ok=True)
-        lang_state_p.write_text(
-            json.dumps({"offset": (lang_offset + len(QUERIES)) % len(langs)}, indent=2),
-            encoding="utf-8",
-        )
-    except Exception:
-        pass
 
     # Fetch video stats & durations
     vids_list = list(cand_vids.keys())

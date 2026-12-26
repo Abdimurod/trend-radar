@@ -4406,7 +4406,9 @@
               <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap;">
                 <span class="monetized-yes" style="padding:2px 8px;border-radius:999px;font-size:0.72rem;font-weight:700;">🎯 ${p.sniper_score || 80}/100 · ${escapeHtml(p.format_tag || 'Pivot')}</span>
                 ${p.monetized ? '<span class="monetized-yes" style="padding:2px 8px;border-radius:999px;font-size:0.72rem;" title="Estimated from yt_ad signal — YouTube may also show ads on non-YPP channels">$ Likely Mon.</span>' : ''}
-                <span class="cat-badge" style="padding:2px 8px;border-radius:999px;font-size:0.72rem;">🔄 ${p.topic_novelty_pct}% topic change · ${p.age_days}d ago</span>
+                <span class="cat-badge" style="padding:2px 8px;border-radius:999px;font-size:0.72rem;">🔄 ${p.topic_novelty_pct}% ${escapeHtml(p.pivot_type || 'topic change')} · ${p.age_days}d ago${p.language ? ' · ' + escapeHtml(p.language) : ''}</span>
+                ${p.comparison_basis ? `<span class="cat-badge" style="padding:2px 8px;border-radius:999px;font-size:0.7rem;">${p.same_age_verified ? '✓ same-age' : '≈ velocity proxy'}</span>` : ''}
+                ${classifyFacelessUi(p) !== 'CONFIRMED' ? '<span class="cat-badge" style="padding:2px 8px;border-radius:999px;font-size:0.7rem;">⚠ Faceless UNVERIFIED</span>' : ''}
               </div>
               <a class="card-title" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer" style="margin-bottom:6px;display:block;">${escapeHtml(p.title)}</a>
               <div style="font-size:0.8rem;color:var(--muted);margin-bottom:8px;">
@@ -4491,8 +4493,23 @@
         const emergingActive=efActive.filter(x=>x.status==='EMERGING CANDIDATE').map(x=>renderFormatCard(x,Math.max(2,(Number(x.peers)||0)+1)));
         const earlyActive=efActive.filter(x=>x.status==='EARLY LEAD').map(x=>renderFormatCard(x,1));
         const budgetNote=(scan.attempts_limit?` · ${Number(scan.attempts_used||0)}/${Number(scan.attempts_limit)} Gemini attempts`:'')+(scan.queue_remaining?` · ${Number(scan.queue_remaining)} queued`:'')+(scan.stopped_reason?` · stopped: ${e(scan.stopped_reason)}`:'');
+        const ne=d.niche_explorer||{}, neList=Array.isArray(ne.microniches)?ne.microniches:[];
+        const renderNeCard=m=>{
+          const pv=m.primary_video||{};
+          const tierColor=m.signal_tier==='STRONG_SIGNAL'?'#4ade80':'#facc15';
+          return `<article class="nc formatView">
+            <small style="display:flex;justify-content:space-between;gap:8px;align-items:center;"><span>${e(m.topic_label||m.topic_key)} · ${e((m.languages_seen||[]).join(', '))}</span><span style="color:${tierColor};font-weight:800;">${e(m.signal_tier||'EARLY')}</span></small>
+            <h3>${e(m.format_label||m.format_key)}</h3>
+            <p style="font-size:0.78rem;opacity:0.9;"><b>${e(m.format_novelty_status||'FORMAT_UNVERIFIED')}</b> · ${Number(m.qualified_breakout_count||0)}/${Number(m.independent_channel_count||1)} qualified ch · <b>${m.faceless_unverified?'Faceless UNVERIFIED':'Faceless CONFIRMED'}</b></p>
+            ${pv.video_id?videos([{id:pv.video_id,title:pv.title,channel:pv.channel_name,views:pv.view_count,published:pv.published_at}]):''}
+          </article>`;
+        };
+        const neStrong=neList.filter(m=>m.signal_tier==='STRONG_SIGNAL').map(renderNeCard);
+        const neEarly=neList.filter(m=>m.signal_tier!=='STRONG_SIGNAL').map(renderNeCard);
         grid.innerHTML=head('Emerging formats', (scan.date||'Pending')+' · '+ok.length+' of '+batch.length+' videos analyzed · '+archiveSamples.length+' archive samples'+budgetNote)+
           '<p class="nf">One best video per concrete format. Generic tags alone (single, footage, story) never prove a new format. Never claims first use on YouTube. Legacy formats (including Bodycam) are excluded from candidates.</p>'+trackNote('emerging_formats')+
+          (neStrong.length?'<h3 style="margin:12px 0 8px;">Unified Niche Explorer · Strong signals (2+ qualified ch)</h3>'+group(neStrong):'')+
+          (neEarly.length?fold('Unified Niche Explorer · Early candidates ('+neEarly.length+')',group(neEarly)):'')+
           (emergingActive.length?'<h3 style="margin:12px 0 8px;">Emerging candidates (2+ independent channels)</h3>'+group(emergingActive):'')+
           (earlyActive.length?'<h3 style="margin:16px 0 8px;">Early leads (1 strong channel · separate signal)</h3>'+group(earlyActive):'')+
           (efUnv.length?fold('Unverified faceless · '+efUnv.length,group(efUnv.map(r=>renderFormatCard(r,1)))):'')+

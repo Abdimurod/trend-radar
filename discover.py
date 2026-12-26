@@ -343,8 +343,15 @@ def scan_candidate_channel(
             if len(views_list) >= PLAYLIST_LIMIT:
                 break
 
-        if len(views_list) < MIN_CHANNEL_VIDEOS:
+        if len(views_list) == 0:
             return None
+        is_sparse_early = 1 <= len(views_list) < MIN_CHANNEL_VIDEOS
+        if is_sparse_early:
+            # Never auto-reject strong 1-4 video channels; require real breakout signal instead
+            sub_chk = ch_meta.get("subscriber_count") or 0
+            vps_chk = (best_views / sub_chk) if sub_chk > 0 else 0.0
+            if best_views < max(10000, fresh_min_views) and vps_chk < max(5.0, min_views_per_sub):
+                return None
         if fresh_days > 0 and fresh_best_views < fresh_min_views:
             return None
 
@@ -363,6 +370,8 @@ def scan_candidate_channel(
             **ch_meta,
             "median_views": median_views,
             "video_count": len(views_list),
+            "early_sparse_catalog": is_sparse_early,
+            "signal_tier": "EARLY" if is_sparse_early else "STANDARD",
             "max_multiplier": max_multiplier,
             "best_views": best_views,
             "best_title": best_title,
