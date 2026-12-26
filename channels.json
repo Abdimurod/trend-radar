@@ -9881,5 +9881,124 @@
     "faceless_reason": "Independent documentary style true crime",
     "faceless_source": "channel_thumbnail_audit",
     "enabled": true
+  },
+  {
+    "name": "Night Atlas Media",
+    "handle": "@nightatlasmedia",
+    "channel_id": "UCIdmWa1-xByLmqeucn_XK9g",
+    "url": "https://www.youtube.com/@nightatlasmedia/videos",
+    "category": "Science & Space",
+    "language": "German",
+    "country": "DE",
+    "source_query": "geology earth anomaly mystery documentary",
+    "source_queries": [
+      "geology earth anomaly mystery documentary"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI space documentary series.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Zayn's History",
+    "handle": "@zaynshistory",
+    "channel_id": "UC1iHLHcTCs_5hoKFwpZHPaQ",
+    "url": "https://www.youtube.com/@zaynshistory/videos",
+    "category": "Military & Geopolitics",
+    "language": "English",
+    "country": "IL",
+    "source_query": "why nobody",
+    "source_queries": [
+      "why nobody"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent geopolitical documentary creator",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Mildly Interesting Finance",
+    "handle": "@mildlyinterestingfinance",
+    "channel_id": "UCoLMTfR6IEFAiDs8JGJzChQ",
+    "url": "https://www.youtube.com/@mildlyinterestingfinance/videos",
+    "category": "Finance & Business",
+    "language": "English",
+    "country": "US",
+    "source_query": "why nobody",
+    "source_queries": [
+      "why nobody"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent documentary style finance",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Robert Mitchell",
+    "handle": "@robertmitchellfilms",
+    "channel_id": "UC1FT4SxDQLa_xIIYTvYaVWw",
+    "url": "https://www.youtube.com/@robertmitchellfilms/videos",
+    "category": "Documentary / History",
+    "language": "English",
+    "country": "BR",
+    "source_query": "why nobody",
+    "source_queries": [
+      "why nobody"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent documentary video essays.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Bodycam Lockup",
+    "handle": "@bodycamlockup",
+    "channel_id": "UC5j2n6H-bjof1p4Wt4cPmrg",
+    "url": "https://www.youtube.com/@bodycamlockup/videos",
+    "category": "Bodycam",
+    "language": "English",
+    "country": "US",
+    "source_query": "police chase bodycam",
+    "source_queries": [
+      "police chase bodycam"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Police bodycam video compilation",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "TodoRelajo",
+    "handle": "@todorelajo",
+    "channel_id": "UCDkFC2fYJWn2KD5NbhpEx7w",
+    "url": "https://www.youtube.com/@todorelajo/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "Spanish",
+    "country": "MX",
+    "source_query": "sobrevivir a un desastre",
+    "source_queries": [
+      "sobrevivir a un desastre"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent cinematic narrative storytelling content",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Drama de la Reina",
+    "handle": "@teatroqueen",
+    "channel_id": "UCulxz2KGI5Uw1twfYUQKqqw",
+    "url": "https://www.youtube.com/@teatroqueen/videos",
+    "category": "AI Drama",
+    "language": "Spanish",
+    "country": "ES",
+    "source_query": "sobrevivio al desastre",
+    "source_queries": [
+      "sobrevivio al desastre"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Generated AI drama series content.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
   }
 ]

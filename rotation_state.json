@@ -1,7 +1,106 @@
 {
-  "offset": 555,
-  "runs": 119,
-  "last_run": "2026-12-25T18:28:22.638398+00:00",
-  "total_queries": 671,
-  "retry_queue": []
+  "offset": 615,
+  "runs": 120,
+  "last_run": "2026-12-26T04:49:35.671654+00:00",
+  "total_queries": 675,
+  "retry_queue": [
+    [
+      "ja",
+      "Japanese",
+      "JP",
+      "Quizzes & Riddles",
+      "99 prozent scheitern"
+    ],
+    [
+      "es",
+      "Spanish",
+      "ES",
+      "Disasters & Survival",
+      "sobrevivio un mes solo"
+    ],
+    [
+      "es",
+      "Spanish",
+      "ES",
+      "Disasters & Survival",
+      "sobrevivio 30 dias oceano"
+    ],
+    [
+      "de",
+      "German",
+      "DE",
+      "Ancient & Medieval Life",
+      "geheimes leben im mittelalter"
+    ],
+    [
+      "ja",
+      "Japanese",
+      "JP",
+      "Quizzes & Riddles",
+      "IQ\u30c6\u30b9\u30c8 \u8b0e\u89e3\u304d"
+    ],
+    [
+      "en",
+      "English",
+      "US",
+      "Stoicism & Wisdom",
+      "dark psychology secrets"
+    ],
+    [
+      "fr",
+      "French",
+      "FR",
+      "True Crime",
+      "enquete policiere choc"
+    ],
+    [
+      "en",
+      "English",
+      "US",
+      "Finance & Business",
+      "abandoned real estate development collapse"
+    ],
+    [
+      "en",
+      "English",
+      "US",
+      "Business Collapses",
+      "retail empire collapse business documentary"
+    ],
+    [
+      "en",
+      "English",
+      "US",
+      "Business Collapses",
+      "why retail chain went bankrupt documentary"
+    ],
+    [
+      "ja",
+      "Japanese",
+      "JP",
+      "Stoicism & Wisdom",
+      "dark secret philosophy story"
+    ],
+    [
+      "es",
+      "Spanish",
+      "ES",
+      "Disasters & Survival",
+      "sobrevivio a desastre natural extremo"
+    ],
+    [
+      "en",
+      "English",
+      "US",
+      "Finance & Business",
+      "eddie stobart collapse story"
+    ],
+    [
+      "en",
+      "English",
+      "US",
+      "Bodycam",
+      "cops uncover deadly triangle"
+    ]
+  ]
 }
