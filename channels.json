@@ -10476,5 +10476,56 @@
     "faceless_reason": "AI drama storytelling video content",
     "faceless_source": "channel_thumbnail_audit",
     "enabled": true
+  },
+  {
+    "name": "MENTALIDAD ESTOICA-tv",
+    "handle": "@mentalidad-estoica-h8g",
+    "channel_id": "UC7P-gxjjcooI70ss2NYUSGg",
+    "url": "https://www.youtube.com/@mentalidad-estoica-h8g/videos",
+    "category": "Stoicism & Wisdom",
+    "language": "Spanish",
+    "country": "MX",
+    "source_query": "estoicismo filosofía marco aurelio lecciones",
+    "source_queries": [
+      "estoicismo filosofía marco aurelio lecciones"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI stoicism documentary style",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "CAC - Animais Selvagens",
+    "handle": "@cac-animaisselvagens",
+    "channel_id": "UCwbzPVfVHRtP092ouXLWpAw",
+    "url": "https://www.youtube.com/@cac-animaisselvagens/videos",
+    "category": "Nature & Wildlife",
+    "language": "Spanish",
+    "country": "MX",
+    "source_query": "leones vs bufalo pelea epica",
+    "source_queries": [
+      "leones vs bufalo pelea epica"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent nature wildlife documentary channel.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Laboratorio De Sanacion Natural ",
+    "handle": "@laboratoriodesanacionnatural",
+    "channel_id": "UCvbr3uWoYOQ5gnDF6Q38zQg",
+    "url": "https://www.youtube.com/@laboratoriodesanacionnatural/videos",
+    "category": "Health & Longevity",
+    "language": "Spanish",
+    "country": "ES",
+    "source_query": "salud después de los 60 longevidad",
+    "source_queries": [
+      "salud después de los 60 longevidad"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Health advice thumbnails with narration",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
   }
 ]
