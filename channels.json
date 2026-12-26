@@ -10374,5 +10374,107 @@
     "faceless_reason": "Independent historical documentary channel",
     "faceless_source": "channel_thumbnail_audit",
     "enabled": true
+  },
+  {
+    "name": "Jade Films",
+    "handle": "@jadefilmsofficial",
+    "channel_id": "UCpr_bcdPdnQbuqi7yNB7vIA",
+    "url": "https://www.youtube.com/@jadefilmsofficial/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "source_query": "cinematic ai story full movie",
+    "source_queries": [
+      "cinematic ai story full movie"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI drama channel with stories",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "КОСМОС",
+    "handle": "@kocmocpro",
+    "channel_id": "UC-CBn812DFuIgb4QSr2sDBA",
+    "url": "https://www.youtube.com/@kocmocpro/videos",
+    "category": "Science & Space",
+    "language": "Russian",
+    "country": "",
+    "source_query": "тайны космоса наука документальный",
+    "source_queries": [
+      "тайны космоса наука документальный"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent narrated space documentaries channel.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "StarWard",
+    "handle": "@starw_w",
+    "channel_id": "UCW74CBdXurAYfU9TjYIMMlA",
+    "url": "https://www.youtube.com/@starw_w/videos",
+    "category": "Science & Space",
+    "language": "Russian",
+    "country": "",
+    "source_query": "тайны космоса наука документальный",
+    "source_queries": [
+      "тайны космоса наука документальный"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent space documentary channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Планета Хищников",
+    "handle": "@планетахищников12",
+    "channel_id": "UCm4oRck4Kt73V5Ce5I6rmLQ",
+    "url": "https://www.youtube.com/@планетахищников12/videos",
+    "category": "Nature & Wildlife",
+    "language": "Russian",
+    "country": "RU",
+    "source_query": "дикая природа животные документальный фильм",
+    "source_queries": [
+      "дикая природа животные документальный фильм"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI wildlife documentary shorts format",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "ANGELITO NEGRO 🖤",
+    "handle": "@angelitonegro13",
+    "channel_id": "UCKFqmr6iFNa6Rj2xBwYm9wQ",
+    "url": "https://www.youtube.com/@angelitonegro13/videos",
+    "category": "AI Drama",
+    "language": "Spanish",
+    "country": "",
+    "source_query": "película corta ia historia dramática",
+    "source_queries": [
+      "película corta ia historia dramática"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI drama storytelling channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Yve",
+    "handle": "@yveurs",
+    "channel_id": "UC3ZcQWWlZNxCV_CSACaPlug",
+    "url": "https://www.youtube.com/@yveurs/videos",
+    "category": "AI Drama",
+    "language": "Spanish",
+    "country": "NL",
+    "source_query": "película corta ia historia dramática",
+    "source_queries": [
+      "película corta ia historia dramática"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI drama storytelling video content",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
   }
 ]
