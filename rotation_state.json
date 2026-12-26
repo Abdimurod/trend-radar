@@ -1,7 +1,274 @@
 {
-  "offset": 648,
-  "runs": 122,
-  "last_run": "2026-12-26T18:53:25.260927+00:00",
+  "offset": 36,
+  "runs": 123,
+  "last_run": "2026-12-26T23:41:42.267358+00:00",
   "total_queries": 666,
-  "retry_queue": []
+  "retry_queue": [
+    [
+      "en",
+      "English",
+      "US",
+      "Nature & Wildlife",
+      "wild dogs chased ostrich"
+    ],
+    [
+      "ja",
+      "Japanese",
+      "JP",
+      "Quizzes & Riddles",
+      "iq tamesu nazonazo"
+    ],
+    [
+      "en",
+      "English",
+      "US",
+      "Disasters & Survival",
+      "surviving extreme wilderness"
+    ],
+    [
+      "de",
+      "German",
+      "DE",
+      "Business Collapses",
+      "firma pleite geschichte"
+    ],
+    [
+      "es",
+      "Spanish",
+      "ES",
+      "Disasters & Survival",
+      "sobrevivio solo bosque"
+    ],
+    [
+      "ko",
+      "Korean",
+      "KR",
+      "Gaming Lore",
+      "\uac8c\uc784 \uc2a4\ud1a0\ub9ac \uc694\uc57d"
+    ],
+    [
+      "fr",
+      "French",
+      "FR",
+      "Business Collapses",
+      "Comment Cette Marque a Fait Faillite"
+    ],
+    [
+      "es",
+      "Spanish",
+      "ES",
+      "True Crime",
+      "Crimenes Reales Cops Uncover"
+    ],
+    [
+      "ja",
+      "Japanese",
+      "JP",
+      "Gaming Lore",
+      "Game Hidden Lore Explained"
+    ],
+    [
+      "en",
+      "English",
+      "US",
+      "Ancient & Medieval Life",
+      "Daily Life Ancient King"
+    ],
+    [
+      "de",
+      "German",
+      "DE",
+      "Micro-Niches",
+      "die wahre geschichte von doku"
+    ],
+    [
+      "fr",
+      "French",
+      "FR",
+      "Finance & Business",
+      "comment entreprise faillite histoire business"
+    ],
+    [
+      "en",
+      "English",
+      "US",
+      "Science & Space",
+      "space mystery universe documentary explained"
+    ],
+    [
+      "es",
+      "Spanish",
+      "ES",
+      "Micro-Niches",
+      "la verdadera historia de documental"
+    ],
+    [
+      "en",
+      "English",
+      "US",
+      "Object & Brand Histories",
+      "strange history of everyday objects documentary"
+    ],
+    [
+      "de",
+      "German",
+      "DE",
+      "Finance & Business",
+      "wie konzern scheiterte wirtschaft doku"
+    ],
+    [
+      "en",
+      "English",
+      "US",
+      "Micro-Niches",
+      "what really happened to documentary"
+    ],
+    [
+      "es",
+      "Spanish",
+      "ES",
+      "True Crime",
+      "crimen real documental completo"
+    ],
+    [
+      "en",
+      "English",
+      "US",
+      "Finance & Business",
+      "retirement pension rules finance explained"
+    ],
+    [
+      "it",
+      "Italian",
+      "IT",
+      "Documentary / History",
+      "storia dimenticata documentario"
+    ],
+    [
+      "en",
+      "English",
+      "US",
+      "Mystery / UFO",
+      "unexplained deep sea ocean mystery"
+    ],
+    [
+      "pl",
+      "Polish",
+      "PL",
+      "Documentary / History",
+      "zapomniana historia dokument"
+    ],
+    [
+      "ko",
+      "Korean",
+      "KR",
+      "Mystery / UFO",
+      "\ubbf8\uc2a4\ud130\ub9ac \ub2e4\ud050\uba58\ud130\ub9ac"
+    ],
+    [
+      "en",
+      "English",
+      "US",
+      "Micro-Niches",
+      "the secret history of"
+    ],
+    [
+      "en",
+      "English",
+      "US",
+      "Finance & Business",
+      "biggest corporate frauds history explained"
+    ],
+    [
+      "de",
+      "German",
+      "DE",
+      "Disasters",
+      "ungel\u00f6ster kriminalfall katastrophe doku"
+    ],
+    [
+      "en",
+      "English",
+      "US",
+      "Object & Brand Histories",
+      "how it was really made history explained"
+    ],
+    [
+      "fr",
+      "French",
+      "FR",
+      "Micro-Niches",
+      "la vraie histoire de documentaire"
+    ],
+    [
+      "es",
+      "Spanish",
+      "ES",
+      "Finance & Business",
+      "historia de empresas finanzas documental"
+    ],
+    [
+      "en",
+      "English",
+      "US",
+      "Psychology & Behavior",
+      "dark psychology manipulation tactics explained"
+    ],
+    [
+      "en",
+      "English",
+      "US",
+      "Military & Geopolitics",
+      "cold war secret operations geopolitics documentary"
+    ],
+    [
+      "en",
+      "English",
+      "US",
+      "True Crime",
+      "unsolved true crime documentary faceless"
+    ],
+    [
+      "nl",
+      "Dutch",
+      "NL",
+      "Documentary / History",
+      "vergeten geschiedenis documentaire"
+    ],
+    [
+      "en",
+      "English",
+      "US",
+      "Human History",
+      "ancient civilizations lost city documentary"
+    ],
+    [
+      "de",
+      "German",
+      "DE",
+      "Science & Space",
+      "weltraum universum r\u00e4tsel wissenschaft doku"
+    ],
+    [
+      "en",
+      "English",
+      "US",
+      "Micro-Niches",
+      "rise and fall of documentary"
+    ],
+    [
+      "fr",
+      "French",
+      "FR",
+      "Disasters",
+      "affaire criminelle catastrophe documentaire"
+    ],
+    [
+      "en",
+      "English",
+      "US",
+      "Finance & Business",
+      "psychology of money wealth history explained"
+    ]
+  ]
 }
