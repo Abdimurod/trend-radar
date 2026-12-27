@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-27T11:38:28",
+  "updated_at": "2026-12-27T13:37:52",
   "algorithm_version": "2.1-phase1",
-  "next_scheduled_run": "2026-12-27 13:28",
+  "next_scheduled_run": "2026-12-27 15:28",
   "today_date": "2026-12-27",
-  "today_runs": 4,
-  "today_added_channels": 16,
+  "today_runs": 5,
+  "today_added_channels": 23,
   "configured_rotate_queries": 16,
   "configured_api_keys_count": 10,
   "admission_rules": [
@@ -15,6 +15,19 @@
     "Strict Faceless-only (Gemini CONFIRMED required; TV, news, podcasts, vlogs, and AI errors excluded)"
   ],
   "runs": [
+    {
+      "timestamp": "2026-12-27T13:28:22",
+      "date": "2026-12-27",
+      "time": "13:28",
+      "evaluated": 9,
+      "added": 7,
+      "total_channels": 1043,
+      "total_videos": 17767,
+      "duration_sec": 155.7,
+      "baby_count": null,
+      "pivot_count": null,
+      "status": "OK"
+    },
     {
       "timestamp": "2026-12-27T11:28:22",
       "date": "2026-12-27",
@@ -389,19 +402,6 @@
       "total_videos": 15617,
       "duration_sec": 134.2,
       "baby_count": 23,
-      "pivot_count": 30,
-      "status": "OK"
-    },
-    {
-      "timestamp": "2026-12-24T09:28:22",
-      "date": "2026-12-24",
-      "time": "09:28",
-      "evaluated": 11,
-      "added": 11,
-      "total_channels": 905,
-      "total_videos": 15616,
-      "duration_sec": 142.2,
-      "baby_count": 26,
       "pivot_count": 30,
       "status": "OK"
     }

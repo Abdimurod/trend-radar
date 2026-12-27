@@ -10818,5 +10818,192 @@
     "faceless_reason": "AI drama channel with custom thumbnails",
     "faceless_source": "channel_thumbnail_audit",
     "enabled": true
+  },
+  {
+    "name": "historical archives",
+    "handle": "@historicalarchives3595",
+    "channel_id": "UCBR8nKmH395qk5HYvS0CaaA",
+    "url": "https://www.youtube.com/@historicalarchives3595/videos",
+    "category": "Documentary / History",
+    "language": "English",
+    "country": "",
+    "source_query": "untold story documentary",
+    "source_queries": [
+      "untold story documentary"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent narrated historical documentaries.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Pohjolan tarinat",
+    "handle": "@pohjolantarina",
+    "channel_id": "UCwgJJd27-nGofGhlwanXRQg",
+    "url": "https://www.youtube.com/@pohjolantarina/videos",
+    "category": "Documentary / History",
+    "language": "Finnish",
+    "country": "FI",
+    "source_query": "historia dokumentti",
+    "source_queries": [
+      "historia dokumentti"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI historical documentary shorts channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Die Akte Deutschland",
+    "handle": "@die_akte_deutschland",
+    "channel_id": "UCXD5Aw0uL3f9TPrZxylb3kg",
+    "url": "https://www.youtube.com/@die_akte_deutschland/videos",
+    "category": "Documentary / History",
+    "language": "German",
+    "country": "DE",
+    "source_query": "die wahre geschichte von doku",
+    "source_queries": [
+      "die wahre geschichte von doku"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI historical documentary shorts",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Crónicas del Hampa",
+    "handle": "@cronicashampaoficial",
+    "channel_id": "UC1gIesD-YtXyn_jWBueDa_w",
+    "url": "https://www.youtube.com/@cronicashampaoficial/videos",
+    "category": "True Crime",
+    "language": "Spanish",
+    "country": "ES",
+    "source_query": "la verdadera historia de documental",
+    "source_queries": [
+      "la verdadera historia de documental"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent true crime documentary content",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Ash Cartographer",
+    "handle": "@ashcartographer",
+    "channel_id": "UCN5A1xQgRd6Fi1tZp9bGmjw",
+    "url": "https://www.youtube.com/@ashcartographer/videos",
+    "category": "Documentary / History",
+    "language": "English",
+    "country": "US",
+    "source_query": "rise and fall of documentary",
+    "source_queries": [
+      "rise and fall of documentary"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent historical map documentaries",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "History Suitcase",
+    "handle": "@historysuitcase",
+    "channel_id": "UC483L4SuemzQWgvArrFrXqw",
+    "url": "https://www.youtube.com/@historysuitcase/videos",
+    "category": "Human History",
+    "language": "English",
+    "country": "US",
+    "source_query": "rise and fall of documentary",
+    "source_queries": [
+      "rise and fall of documentary"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent narrated history documentary channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "What Used to Be",
+    "handle": "@officialwhatusedtobe",
+    "channel_id": "UCnMOCidfMTk5GViFIU_dIQw",
+    "url": "https://www.youtube.com/@officialwhatusedtobe/videos",
+    "category": "Documentary / History",
+    "language": "English",
+    "country": "",
+    "source_query": "rise and fall of documentary",
+    "source_queries": [
+      "rise and fall of documentary"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent documentary history channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Captain Mach Atlas",
+    "handle": "@machatlascaptain",
+    "channel_id": "UCYmq5xuUhSXL4RtkiSSZ_wg",
+    "url": "https://www.youtube.com/@machatlascaptain/videos",
+    "category": "Disasters & Survival",
+    "language": "English",
+    "country": "BR",
+    "source_query": "mh370 wreckage tells us",
+    "source_queries": [
+      "mh370 wreckage tells us"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent narrated aviation disaster documentaries.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "マルゲー / ゲームの小ネタ・雑学",
+    "handle": "@marugameee",
+    "channel_id": "UCB36eObElGRP2IcKzJJMAvQ",
+    "url": "https://www.youtube.com/@marugameee/videos",
+    "category": "Gaming Lore & 3D Stories",
+    "language": "Japanese",
+    "country": "JP",
+    "source_query": "rpg dark secrets",
+    "source_queries": [
+      "rpg dark secrets"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent gaming trivia channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Ka'a Selvagem",
+    "handle": "@kaaselvagem",
+    "channel_id": "UCNtNfCNjPkIScWfSecOA9EA",
+    "url": "https://www.youtube.com/@kaaselvagem/videos",
+    "category": "Nature & Wildlife",
+    "language": "Portuguese",
+    "country": "BR",
+    "source_query": "documentário animais natureza selvagem",
+    "source_queries": [
+      "documentário animais natureza selvagem"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent nature wildlife documentary style",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Species en Español",
+    "handle": "@species_es",
+    "channel_id": "UChTNOnP541tcyQyofgTM50g",
+    "url": "https://www.youtube.com/@species_es/videos",
+    "category": "AI Horror",
+    "language": "Spanish",
+    "country": "GB",
+    "source_query": "inteligencia artificial tecnología futuro documental",
+    "source_queries": [
+      "inteligencia artificial tecnología futuro documental"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI horror documentary channel format",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
   }
 ]
