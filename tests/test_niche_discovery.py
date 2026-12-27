@@ -311,6 +311,8 @@ class TestNicheExplorer(unittest.TestCase):
         disc = (WORKTREE / "discover.py").read_text(encoding="utf-8")
         self.assertIn("--fresh-min-vpd", disc)
         self.assertIn("if views_val < min_views and not seed_vpd_ok:", disc)
+        # Ensure now_utc is defined BEFORE videos_filter uses it!
+        self.assertLess(disc.index("now_utc = datetime.now(timezone.utc)"), disc.index("age_days_f = max(1.0, (now_utc - pub_dt)"))
         idx = (WORKTREE / "index.html").read_text(encoding="utf-8")
         self.assertIn("d.niche_explorer", idx)
         self.assertIn("p.comparison_basis", idx)

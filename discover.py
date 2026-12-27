@@ -1015,6 +1015,7 @@ def main() -> int:
 
     print(f"  Clean candidate videos found: {len(vid_meta)}. Filtering by language view thresholds...")
 
+    now_utc = datetime.now(timezone.utc)
     candidate_channels: dict[str, dict[str, Any]] = {}
     for batch in chunked(list(vid_meta.keys()), 50):
         try:
@@ -1121,7 +1122,6 @@ def main() -> int:
         print(f"  {lang:<9}: {len(chosen)} candidate channels queued")
         ordered_cids.extend(x["channel_id"] for x in chosen)
 
-    now_utc = datetime.now(timezone.utc)
     enriched_candidates: list[dict[str, Any]] = []
     for batch in chunked(ordered_cids, 50):
         try:
