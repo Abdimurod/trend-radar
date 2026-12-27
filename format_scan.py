@@ -159,25 +159,8 @@ def _jaccard(a: set[str], b: set[str]) -> float:
 
 
 def is_legacy_excluded(x: dict) -> bool:
-    field = str(x.get("field") or x.get("category") or "").strip()
-    if field in EXCLUDED_CATEGORIES:
-        return True
-    blob = " ".join(
-        str(x.get(k) or "")
-        for k in (
-            "title",
-            "channel",
-            "channel_name",
-            "topic",
-            "format_name",
-            "visual_style",
-            "storytelling_mechanic",
-            "mechanic",
-            "opening",
-            "middle",
-        )
-    )
-    return bool(LEGACY_TEXT_RE.search(blob))
+    import faceless_filter
+    return faceless_filter.is_legacy_police_or_bodycam(x)
 
 
 def has_concrete_evidence(x: dict) -> bool:

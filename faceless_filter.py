@@ -19,6 +19,59 @@ STATUS_CONFIRMED = "CONFIRMED"
 STATUS_REJECTED = "REJECTED"
 STATUS_UNVERIFIED = "UNVERIFIED"
 
+LEGACY_CATEGORIES = {"Bodycam", "AI Drama"}
+LEGACY_POLICE_BODYCAM_RE = re.compile(
+    r"\b(?:"
+    r"body\s*cam|body-worn\s+camera|dash\s*cam|police\s+stop|traffic\s+stop|"
+    r"arrest\s+footage|officer\s+camera|footage\s+of\s+police|law\s+enforcement(?:\s+footage)?|"
+    r"police\s+interactions|cops\s+tell|pulled\s+over\s+in\s+his|"
+    r"shoplift(?:er|ing)?|caught\s+stealing|scam\s+walmart|goes\s+ballistic\s+on\s+cops|"
+    r"cop\s+shoots|bad\s+cop|suspect\s+tape|red\s+handed\s+arrests?|crookstar|"
+    r"interrogation\s+footage|police\s+had\s+video|leads?\s+cops|cops?\s+realize|"
+    r"fool\s+detectives|declassified\s+cam|hidden\s+cam|officers?\s+traumatized|"
+    r"police\s+chase|mugshot"
+    r")\b",
+    re.IGNORECASE,
+)
+
+_LEGACY_TEXT_KEYS = (
+    "name",
+    "channel_name",
+    "channel",
+    "title",
+    "top_video_title",
+    "format_label",
+    "format_key",
+    "format_name",
+    "visual_style",
+    "storytelling_mechanic",
+    "mechanic",
+    "opening",
+    "middle",
+)
+
+
+def legacy_filter_reason(item: dict[str, Any]) -> str:
+    """Single source of truth for legacy Bodycam/police-footage/AI-Drama exclusion.
+
+    Returns a short reason string if excluded from new-signal lists, else ''.
+    Never deletes items from the underlying Full DB.
+    """
+    if not isinstance(item, dict):
+        return ""
+    cat = str(item.get("category") or item.get("field") or "").strip()
+    if cat in LEGACY_CATEGORIES:
+        return f"legacy_category:{cat}"
+    blob = " ".join(str(item.get(k) or "") for k in _LEGACY_TEXT_KEYS)
+    m = LEGACY_POLICE_BODYCAM_RE.search(blob)
+    if m:
+        return f"legacy_police_bodycam:{m.group(0).lower()}"
+    return ""
+
+
+def is_legacy_police_or_bodycam(item: dict[str, Any]) -> bool:
+    return bool(legacy_filter_reason(item))
+
 NON_FACELESS_RE = re.compile(
     r"(?:"
     # English word-boundary patterns (podcasts, talk shows, interviews, vlogs, reactions, live streams)
