@@ -11005,5 +11005,56 @@
     "faceless_reason": "AI horror documentary channel format",
     "faceless_source": "channel_thumbnail_audit",
     "enabled": true
+  },
+  {
+    "name": "Room Nine",
+    "handle": "@roomnineus",
+    "channel_id": "UCo8wmJ6-PbOoM2oSVExrsjQ",
+    "url": "https://www.youtube.com/@roomnineus/videos",
+    "category": "Bodycam",
+    "language": "English",
+    "country": "US",
+    "source_query": "corrupt cop has no idea",
+    "source_queries": [
+      "corrupt cop has no idea"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Consistent true crime bodycam format",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "scarlettuc3",
+    "handle": "@scarlettuc3",
+    "channel_id": "UCPk-GMXN52mOkR-xM7KMNtg",
+    "url": "https://www.youtube.com/@scarlettuc3/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "English",
+    "country": "US",
+    "source_query": "court métrage ia science fiction fantasy",
+    "source_queries": [
+      "court métrage ia science fiction fantasy"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI sci-fi fantasy films",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "A Origem Revelada",
+    "handle": "@aorigem_revelada",
+    "channel_id": "UCXlgJFrpG97EjUsTuhrVd7Q",
+    "url": "https://www.youtube.com/@aorigem_revelada/videos",
+    "category": "Documentary / History",
+    "language": "Portuguese",
+    "country": "BR",
+    "source_query": "história oculta documentário completo",
+    "source_queries": [
+      "história oculta documentário completo"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI narrated historical documentaries",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
   }
 ]
