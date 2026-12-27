@@ -20,26 +20,28 @@ STATUS_REJECTED = "REJECTED"
 STATUS_UNVERIFIED = "UNVERIFIED"
 
 LEGACY_CATEGORIES = {"Bodycam", "AI Drama"}
+# Content-based police/bodycam footage signals ONLY — NO hardcoded channel names!
 LEGACY_POLICE_BODYCAM_RE = re.compile(
     r"\b(?:"
     r"body\s*cam|body-worn\s+camera|dash\s*cam|police\s+stop|traffic\s+stop|"
     r"arrest\s+footage|officer\s+camera|footage\s+of\s+police|law\s+enforcement(?:\s+footage)?|"
     r"police\s+interactions|cops\s+tell|pulled\s+over\s+in\s+his|"
     r"shoplift(?:er|ing)?|caught\s+stealing|scam\s+walmart|goes\s+ballistic\s+on\s+cops|"
-    r"cop\s+shoots|bad\s+cop|suspect\s+tape|red\s+handed\s+arrests?|crookstar|"
-    r"interrogation\s+footage|police\s+had\s+video|leads?\s+cops|cops?\s+realize|"
+    r"cop\s+shoots|interrogation\s+footage|police\s+had\s+video|leads?\s+cops|cops?\s+realize|"
     r"fool\s+detectives|declassified\s+cam|hidden\s+cam|officers?\s+traumatized|"
-    r"police\s+chase|mugshot"
+    r"police\s+chase|police\s+footage|predator\s+arrested|arrested\s+in\s+front\s+of|"
+    r"going\s+to\s+jail\s+for|tracked\s+down\s+a\s+fatal\s+hit-and-run|"
+    r"live\s+tv\s+after\s+secretly\s+killing|mugshot"
     r")\b",
     re.IGNORECASE,
 )
 
+# Video content + visual-audit evidence fields ONLY (intentionally excludes channel name
+# so we never block channels by name — we detect from videos & visual evidence!).
 _LEGACY_TEXT_KEYS = (
-    "name",
-    "channel_name",
-    "channel",
     "title",
     "top_video_title",
+    "description",
     "format_label",
     "format_key",
     "format_name",
@@ -51,14 +53,43 @@ _LEGACY_TEXT_KEYS = (
 )
 
 
-def legacy_filter_reason(item: dict[str, Any]) -> str:
+def screen_legacy_police_channels(
+    videos: list[dict[str, Any]],
+    min_hits: int = 2,
+    min_ratio: float = 0.25,
+) -> set[str]:
+    """Identify legacy police/bodycam channels strictly from their video content & visual evidence."""
+    from collections import Counter
+    totals: Counter[str] = Counter()
+    hits: Counter[str] = Counter()
+    for v in videos or []:
+        cid = str(v.get("channel_id") or v.get("cid") or "")
+        if not cid:
+            continue
+        totals[cid] += 1
+        if legacy_filter_reason(v):
+            hits[cid] += 1
+    return {
+        cid
+        for cid, n in hits.items()
+        if n >= min_hits and (n / max(1, totals[cid])) >= min_ratio
+    }
+
+
+def legacy_filter_reason(
+    item: dict[str, Any],
+    legacy_channel_ids: set[str] | None = None,
+) -> str:
     """Single source of truth for legacy Bodycam/police-footage/AI-Drama exclusion.
 
-    Returns a short reason string if excluded from new-signal lists, else ''.
+    Detects from category, video content, and existing visual evidence (never hardcoded names).
     Never deletes items from the underlying Full DB.
     """
     if not isinstance(item, dict):
         return ""
+    cid = str(item.get("channel_id") or item.get("cid") or "")
+    if legacy_channel_ids and cid in legacy_channel_ids:
+        return "legacy_channel_content_evidence"
     cat = str(item.get("category") or item.get("field") or "").strip()
     if cat in LEGACY_CATEGORIES:
         return f"legacy_category:{cat}"
@@ -69,8 +100,11 @@ def legacy_filter_reason(item: dict[str, Any]) -> str:
     return ""
 
 
-def is_legacy_police_or_bodycam(item: dict[str, Any]) -> bool:
-    return bool(legacy_filter_reason(item))
+def is_legacy_police_or_bodycam(
+    item: dict[str, Any],
+    legacy_channel_ids: set[str] | None = None,
+) -> bool:
+    return bool(legacy_filter_reason(item, legacy_channel_ids=legacy_channel_ids))
 
 NON_FACELESS_RE = re.compile(
     r"(?:"

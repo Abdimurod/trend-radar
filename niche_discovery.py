@@ -349,6 +349,7 @@ def detect_baby_early(
     - Keeps faceless_status honest (UNVERIFIED unless visually confirmed).
     """
     ch_meta = {str(c.get("channel_id") or ""): c for c in (channels or []) if c.get("channel_id")}
+    legacy_cids = faceless_filter.screen_legacy_police_channels(videos or [])
     best_by_cid: dict[str, dict[str, Any]] = {}
 
     def _consider(candidate: dict[str, Any]) -> None:
@@ -372,7 +373,7 @@ def detect_baby_early(
             return
         if candidate.get("faceless_status") == faceless_filter.STATUS_REJECTED:
             return
-        if faceless_filter.is_legacy_police_or_bodycam(candidate):
+        if faceless_filter.is_legacy_police_or_bodycam(candidate, legacy_channel_ids=legacy_cids):
             return
         prev = best_by_cid.get(cid)
         key = (
@@ -536,6 +537,7 @@ def detect_channel_pivots(
 
     today_d = today if isinstance(today, _date) else _date.today()
 
+    legacy_cids = faceless_filter.screen_legacy_police_channels(videos or [])
     by_channel: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for v in videos or []:
         cid = str(v.get("channel_id") or "")
@@ -544,7 +546,7 @@ def detect_channel_pivots(
 
     pivots: list[dict[str, Any]] = []
     for cid, cvids in by_channel.items():
-        if cvids and faceless_filter.is_legacy_police_or_bodycam(cvids[0]):
+        if cvids and faceless_filter.is_legacy_police_or_bodycam(cvids[0], legacy_channel_ids=legacy_cids):
             continue
         older = [
             v for v in cvids
@@ -803,12 +805,15 @@ def build_niche_explorer(
                 "items": [item_copy],
             })
 
+    def _outlier_val(it: dict[str, Any]) -> float:
+        return float(it.get("pivot_multiplier") or it.get("outlier") or it.get("views_per_sub") or 0.0)
+
     microniches: list[dict[str, Any]] = []
     for cl in clusters:
         topic_key = cl["topic_key"]
         fmt_key = cl["format_key"]
         items = cl["items"]
-        # Deduplicate strictly by independent channel_id (1 best video per channel)
+        # Deduplicate strictly by independent channel_id (1 best video per channel, HIGHEST OUTLIER FIRST: 90x > 4x!)
         by_cid: dict[str, dict[str, Any]] = {}
         for it in items:
             cid = str(it.get("channel_id") or "")
@@ -816,9 +821,8 @@ def build_niche_explorer(
                 continue
             prev = by_cid.get(cid)
             rank = (
-                1 if str(it.get("priority_tier") or "") == "0-14d" or _int(it.get("age_days"), 999) <= 14 else 0,
+                _outlier_val(it),
                 float(it.get("views_7d_velocity") or 0.0),
-                float(it.get("views_per_sub") or 0.0),
                 int(it.get("view_count") or 0),
             )
             if prev is None or rank > prev["_rank"]:
@@ -900,9 +904,6 @@ def build_niche_explorer(
             "primary_video": primary,
             "supporting_channels": supporting,
         })
-
-    def _outlier_val(it: dict[str, Any]) -> float:
-        return float(it.get("pivot_multiplier") or it.get("outlier") or it.get("views_per_sub") or 0.0)
 
     microniches.sort(
         key=lambda m: (
