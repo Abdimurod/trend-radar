@@ -10784,5 +10784,39 @@
     "faceless_reason": "Compelling wildlife compilation content.",
     "faceless_source": "channel_thumbnail_audit",
     "enabled": true
+  },
+  {
+    "name": "Sous le Voile du Réel",
+    "handle": "@souslevoiledureel",
+    "channel_id": "UCNi9cJIzv_4v8yAxxaDjOyQ",
+    "url": "https://www.youtube.com/@souslevoiledureel/videos",
+    "category": "Science & Space",
+    "language": "French",
+    "country": "FR",
+    "source_query": "histoire pour dormir documentaire calme",
+    "source_queries": [
+      "histoire pour dormir documentaire calme"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent documentary science channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Тайны Сердец",
+    "handle": "@таинысердец15",
+    "channel_id": "UCRfr0RWVnKDJ8fZoq36hQvg",
+    "url": "https://www.youtube.com/@таинысердец15/videos",
+    "category": "AI Drama",
+    "language": "Russian",
+    "country": "RU",
+    "source_query": "ИИ короткометражка драма история",
+    "source_queries": [
+      "ИИ короткометражка драма история"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI drama channel with custom thumbnails",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
   }
 ]
