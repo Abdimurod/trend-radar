@@ -26,6 +26,8 @@ import discover
 import reliability
 
 MAX_NEW_PER_DAY = 8
+MAX_NEW_EN_PER_DAY = 6
+MAX_NEW_NON_EN_PER_DAY = 2
 MAX_ARCHIVE_PER_DAY = 4
 MAX_DAILY_ATTEMPTS = 12
 RECENT_MAX_AGE_DAYS = 14
@@ -113,13 +115,22 @@ def _parse_date(val: Any) -> date | None:
 def _tokens(text: Any) -> set[str]:
     if not text:
         return set()
-    raw = re.findall(r"[a-z0-9]+", str(text).lower())
+    low = str(text).lower()
+    raw = re.findall(r"[a-z0-9]+", low)
     out = set()
     for t in raw:
         if t in GENERIC_STOPWORDS:
             continue
         if len(t) >= 4 or t in SHORT_TECH_TOKENS:
             out.add(t)
+    # Also support non-Latin scripts (Cyrillic, Arabic, Hebrew, etc.)
+    for t in re.findall(r"[^\W\d_]{3,}", low, flags=re.UNICODE):
+        if t not in GENERIC_STOPWORDS:
+            out.add(t)
+    # Support Hangul/Japanese/CJK 2-char bigrams for topic matching
+    for chunk in re.findall(r"[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]{2,}", low):
+        for i in range(0, min(len(chunk) - 1, 20)):
+            out.add(chunk[i : i + 2])
     return out
 
 
@@ -287,8 +298,6 @@ def _video_priority_key(v: dict) -> tuple:
 
 
 def _is_eligible_recent(v: dict) -> bool:
-    if v.get("language") != "English":
-        return False
     if not v.get("id") or not v.get("channel_id"):
         return False
     if (v.get("duration") or 0) < MIN_DURATION_SEC:
@@ -304,8 +313,6 @@ def _is_eligible_recent(v: dict) -> bool:
 
 
 def _is_eligible_archive(v: dict) -> bool:
-    if v.get("language") != "English":
-        return False
     if not v.get("id") or not v.get("channel_id"):
         return False
     if (v.get("duration") or 0) < MIN_DURATION_SEC:
@@ -318,6 +325,11 @@ def _is_eligible_archive(v: dict) -> bool:
     return True
 
 
+def _is_english(v: dict) -> bool:
+    lang = str(v.get("language") or "English").strip().lower()
+    return lang in ("english", "en")
+
+
 def choose(
     data: dict,
     history: list[dict],
@@ -325,9 +337,12 @@ def choose(
     existing_queue: list[dict] | None = None,
     max_new: int = MAX_NEW_PER_DAY,
     max_archive: int = MAX_ARCHIVE_PER_DAY,
+    max_en: int = MAX_NEW_EN_PER_DAY,
+    max_non_en: int = MAX_NEW_NON_EN_PER_DAY,
 ) -> list[dict]:
-    """Select up to 8 new breakout candidates (rotating niches, small/new channels first)
-    plus up to 4 genuinely topic/format-matched 90+ day archive videos.
+    """Select up to 8 new breakout candidates (6 English + 2 non-English rotating
+    across other languages, backfilling either side if short) plus up to 4 genuinely
+    topic/format-matched 90+ day archive videos.
     Never selects already-inspected video IDs.
     """
     seen_ids = set(checked_ids or set()) | {x["id"] for x in history if x.get("id")}
@@ -356,55 +371,108 @@ def choose(
                 if live.get("channel_id"):
                     used_new_cids.add(live["channel_id"])
 
-    # Recent pool grouped by category for daily cross-niche rotation
-    recent_groups: dict[str, list[dict]] = {}
+    en_groups: dict[str, list[dict]] = {}
+    non_en_by_lang: dict[str, list[dict]] = {}
     archive_pool: list[dict] = []
     for v in videos:
         vid = v.get("id")
         if not vid or vid in seen_ids or vid in used_ids:
             continue
         if _is_eligible_recent(v):
-            recent_groups.setdefault(v.get("category") or "Other", []).append(v)
+            if _is_english(v):
+                en_groups.setdefault(v.get("category") or "Other", []).append(v)
+            else:
+                lang_key = str(v.get("language") or "Unknown").strip()
+                non_en_by_lang.setdefault(lang_key, []).append(v)
         elif _is_eligible_archive(v):
             archive_pool.append(v)
 
-    # Rotate niches least-recently-scanned first
+    # Track last scan dates per category (for EN rotation) and per language (for non-EN rotation)
     last_field_date: dict[str, str] = {}
+    last_lang_date: dict[str, str] = {}
     for h in history:
         f = h.get("field")
         d = h.get("date") or ""
         if f and d > last_field_date.get(f, ""):
             last_field_date[f] = d
+        hl = str(h.get("language") or "").strip()
+        if hl and not _is_english(h) and d > last_lang_date.get(hl, ""):
+            last_lang_date[hl] = d
 
     ordered_fields = sorted(
-        recent_groups.keys(),
-        key=lambda k: (last_field_date.get(k, ""), -len(recent_groups[k])),
+        en_groups.keys(),
+        key=lambda k: (last_field_date.get(k, ""), -len(en_groups[k])),
     )
     for k in ordered_fields:
-        recent_groups[k].sort(key=_video_priority_key)
+        en_groups[k].sort(key=_video_priority_key)
 
-    # Round-robin across niches so all relevant niches get coverage
-    round_idx = 0
-    while len(selected_new) < max_new:
-        added_any = False
-        for k in ordered_fields:
-            if len(selected_new) >= max_new:
+    ordered_langs = sorted(
+        non_en_by_lang.keys(),
+        key=lambda l: (last_lang_date.get(l, ""), -len(non_en_by_lang[l]), l),
+    )
+    for l in ordered_langs:
+        non_en_by_lang[l].sort(key=_video_priority_key)
+
+    def _fill_en(limit: int) -> None:
+        round_idx = 0
+        while len(selected_new) < limit:
+            added_any = False
+            for k in ordered_fields:
+                if len(selected_new) >= limit:
+                    break
+                pool = en_groups[k]
+                while pool:
+                    cand = pool.pop(0)
+                    if cand["id"] in used_ids or cand["channel_id"] in used_new_cids:
+                        continue
+                    selected_new.append(cand)
+                    used_ids.add(cand["id"])
+                    used_new_cids.add(cand["channel_id"])
+                    added_any = True
+                    break
+            if not added_any:
                 break
-            pool = recent_groups[k]
-            while pool:
-                cand = pool.pop(0)
-                if cand["id"] in used_ids or cand["channel_id"] in used_new_cids:
-                    continue
-                selected_new.append(cand)
-                used_ids.add(cand["id"])
-                used_new_cids.add(cand["channel_id"])
-                added_any = True
+            round_idx += 1
+            if round_idx > max_new + 4:
                 break
-        if not added_any:
-            break
-        round_idx += 1
-        if round_idx > max_new + 2:
-            break
+
+    def _fill_non_en(limit: int) -> None:
+        round_idx = 0
+        while len(selected_new) < limit:
+            added_any = False
+            for l in ordered_langs:
+                if len(selected_new) >= limit:
+                    break
+                pool = non_en_by_lang[l]
+                while pool:
+                    cand = pool.pop(0)
+                    if cand["id"] in used_ids or cand["channel_id"] in used_new_cids:
+                        continue
+                    selected_new.append(cand)
+                    used_ids.add(cand["id"])
+                    used_new_cids.add(cand["channel_id"])
+                    added_any = True
+                    break
+            if not added_any:
+                break
+            round_idx += 1
+            if round_idx > max_new + 4:
+                break
+
+    en_used = sum(1 for v in selected_new if _is_english(v))
+    non_en_used = len(selected_new) - en_used
+
+    # 1. Primary quota: up to 6 English + up to 2 non-English (rotating languages)
+    en_target = min(max_new, len(selected_new) + max(0, max_en - en_used))
+    _fill_en(en_target)
+    non_en_target = min(max_new, len(selected_new) + max(0, max_non_en - non_en_used))
+    _fill_non_en(non_en_target)
+
+    # 2. Backfill any unfilled slots from the other group (never waste daily quota)
+    if len(selected_new) < max_new:
+        _fill_non_en(max_new)
+    if len(selected_new) < max_new:
+        _fill_en(max_new)
 
     # Select up to 4 genuinely topic/format-matched 90+ day archive videos
     if selected_new and len(selected_arch) < max_archive:
@@ -480,6 +548,7 @@ def _build_row(v: dict) -> dict:
         "channel": v.get("channel_name") or v.get("channel") or "",
         "cid": v.get("channel_id") or v.get("cid") or "",
         "field": v.get("category") or v.get("field") or "",
+        "language": v.get("language") or "English",
         "published": str(v.get("published_at") or v.get("published") or "")[:10],
         "views": views,
         "views_per_day": vpd,
