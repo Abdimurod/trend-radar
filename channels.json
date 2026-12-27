@@ -11056,5 +11056,177 @@
     "faceless_reason": "AI narrated historical documentaries",
     "faceless_source": "channel_thumbnail_audit",
     "enabled": true
+  },
+  {
+    "name": "Gaslight Manor Studios",
+    "handle": "@gaslightmanorstudios",
+    "channel_id": "UC5Mzcb1-Obgy_sEpRbol_kw",
+    "url": "https://www.youtube.com/@gaslightmanorstudios/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "GB",
+    "source_query": "ai kortfilm drama berättelse",
+    "source_queries": [
+      "ai kortfilm drama berättelse"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI generated fantasy drama films",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Wild Curiosities Project",
+    "handle": "@wildcuriositiesproject",
+    "channel_id": "UCS8C80wGBsba_uJkymsVJ1Q",
+    "url": "https://www.youtube.com/@wildcuriositiesproject/videos",
+    "category": "Nature & Wildlife",
+    "language": "English",
+    "country": "US",
+    "source_query": "documentario animali natura selvaggia",
+    "source_queries": [
+      "documentario animali natura selvaggia"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent nature wildlife documentary.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Quiz igma",
+    "handle": "@quizigma-s1n",
+    "channel_id": "UCIfmNCr_ue3byFyP7rB7fAQ",
+    "url": "https://www.youtube.com/@quizigma-s1n/videos",
+    "category": "Quizzes & Riddles",
+    "language": "English",
+    "country": "",
+    "source_query": "impossible riddles test",
+    "source_queries": [
+      "impossible riddles test"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI thumbnail quiz and riddles",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Quizzy Fox ",
+    "handle": "@quizzyfox1",
+    "channel_id": "UCq9h_o6FTInjgEx2PWfJQfw",
+    "url": "https://www.youtube.com/@quizzyfox1/videos",
+    "category": "Quizzes & Riddles",
+    "language": "English",
+    "country": "",
+    "source_query": "impossible riddles test",
+    "source_queries": [
+      "impossible riddles test"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent visual riddle channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Coral Secrets",
+    "handle": "@coralsecrets",
+    "channel_id": "UC94d8fvVXaOTEYgseJLvxsg",
+    "url": "https://www.youtube.com/@coralsecrets/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "source_query": "billionaire secret test drama",
+    "source_queries": [
+      "billionaire secret test drama"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI drama storytelling channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "BMTV Official",
+    "handle": "@bmtvofficial123",
+    "channel_id": "UC-OSq-ZVEKTKx7zrAIXdpHw",
+    "url": "https://www.youtube.com/@bmtvofficial123/videos",
+    "category": "Nature & Wildlife",
+    "language": "English",
+    "country": "US",
+    "source_query": "predateurs survie nature",
+    "source_queries": [
+      "predateurs survie nature"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent nature documentary channel.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Wildspire Nature",
+    "handle": "@wildspirenature",
+    "channel_id": "UCW0-kwdmYUrbibs-ZVgwCQw",
+    "url": "https://www.youtube.com/@wildspirenature/videos",
+    "category": "Nature & Wildlife",
+    "language": "English",
+    "country": "US",
+    "source_query": "documentario animali natura selvaggia",
+    "source_queries": [
+      "documentario animali natura selvaggia"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent nature documentary channel.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Buzzbible 4K Video",
+    "handle": "@buzzbible4kvideo",
+    "channel_id": "UCd-Gcw5KpoNfzez3jFyT6pw",
+    "url": "https://www.youtube.com/@buzzbible4kvideo/videos",
+    "category": "Nature & Wildlife",
+    "language": "English",
+    "country": "US",
+    "source_query": "predateurs survie nature",
+    "source_queries": [
+      "predateurs survie nature",
+      "documentario animali natura selvaggia"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI nature wildlife documentary style.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Quiz entre Amis",
+    "handle": "@quizentreamis",
+    "channel_id": "UCuubgu8G52mFeWXOfwFkoKw",
+    "url": "https://www.youtube.com/@quizentreamis/videos",
+    "category": "Quizzes & Riddles",
+    "language": "French",
+    "country": "FR",
+    "source_query": "impossible riddles test",
+    "source_queries": [
+      "impossible riddles test",
+      "unmögliche rätsel test"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent quiz and riddle channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Krimi Quiz",
+    "handle": "@krimiquiz",
+    "channel_id": "UCItPlUawPrNX8t3lTl5xkaw",
+    "url": "https://www.youtube.com/@krimiquiz/videos",
+    "category": "Quizzes & Riddles",
+    "language": "German",
+    "country": "BR",
+    "source_query": "unmögliche rätsel test",
+    "source_queries": [
+      "unmögliche rätsel test"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Engaging riddle and quiz content.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
   }
 ]
