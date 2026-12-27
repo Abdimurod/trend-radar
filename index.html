@@ -4425,9 +4425,32 @@
               </div>
             </div>
           </article>`;
+        const PIVOT_PAGE_SIZE = 24;
+        const _pivTotalPages = Math.max(1, Math.ceil(confPivots.length / PIVOT_PAGE_SIZE));
+        const _pivPage = Math.max(1, Math.min(Number(window.__pivotPage || 1), _pivTotalPages));
+        window.__pivotPage = _pivPage;
+        const _pivSlice = confPivots.slice((_pivPage - 1) * PIVOT_PAGE_SIZE, _pivPage * PIVOT_PAGE_SIZE);
+        const _pivPager = _pivTotalPages > 1
+          ? `<div style="display:flex;justify-content:center;align-items:center;gap:10px;margin:14px 0;">
+              <button type="button" class="pill-btn" ${_pivPage<=1?'disabled':''} onclick="window.__pivotPage=${_pivPage-1};renderPivotsAndNext();">← Prev</button>
+              <span style="font-size:0.82rem;color:var(--muted);">Page ${_pivPage} / ${_pivTotalPages} (${confPivots.length} total)</span>
+              <button type="button" class="pill-btn" ${_pivPage>=_pivTotalPages?'disabled':''} onclick="window.__pivotPage=${_pivPage+1};renderPivotsAndNext();">Next →</button>
+            </div>`
+          : '';
+        const _unvTotalPages = Math.max(1, Math.ceil(unvPivots.length / PIVOT_PAGE_SIZE));
+        const _unvPage = Math.max(1, Math.min(Number(window.__pivotUnvPage || 1), _unvTotalPages));
+        window.__pivotUnvPage = _unvPage;
+        const _unvSlice = unvPivots.slice((_unvPage - 1) * PIVOT_PAGE_SIZE, _unvPage * PIVOT_PAGE_SIZE);
+        const _unvPager = _unvTotalPages > 1
+          ? `<div style="display:flex;justify-content:center;align-items:center;gap:10px;margin:14px 0;">
+              <button type="button" class="pill-btn" ${_unvPage<=1?'disabled':''} onclick="window.__pivotUnvPage=${_unvPage-1};renderPivotsAndNext();">← Prev</button>
+              <span style="font-size:0.82rem;color:var(--muted);">Page ${_unvPage} / ${_unvTotalPages} (${unvPivots.length} total)</span>
+              <button type="button" class="pill-btn" ${_unvPage>=_unvTotalPages?'disabled':''} onclick="window.__pivotUnvPage=${_unvPage+1};renderPivotsAndNext();">Next →</button>
+            </div>`
+          : '';
         grid.innerHTML=head('Channel pivots',confPivots.length+' confirmed breakout videos · New for those channels, not necessarily a new niche.')+
-        (confPivots.length?'<div class="grid">'+confPivots.map(renderPivotCard).join('')+'</div>':'<p class="nf">No confirmed faceless channel pivots in this scan.</p>')+
-        (unvPivots.length?fold('Unverified faceless pivots ('+unvPivots.length+')','<div class="grid">'+unvPivots.map(renderPivotCard).join('')+'</div>'):'');
+        (confPivots.length?'<div class="grid">'+_pivSlice.map(renderPivotCard).join('')+'</div>'+_pivPager:'<p class="nf">No confirmed faceless channel pivots in this scan.</p>')+
+        (unvPivots.length?fold('Unverified faceless pivots ('+unvPivots.length+')','<div class="grid">'+_unvSlice.map(renderPivotCard).join('')+'</div>'+_unvPager):'');
       }else if(mode==='predicted'){
         const scan=w.formats||{}, batch=scan.rows||[], refs=scan.references||[];
         const legacyRe=/\b(body\s*cam|body-worn\s+camera|dash\s*cam|police\s+stop|traffic\s+stop|arrest\s+footage|officer\s+camera|law\s+enforcement\s+footage)\b/i;

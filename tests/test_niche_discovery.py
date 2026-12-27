@@ -321,5 +321,57 @@ class TestNicheExplorer(unittest.TestCase):
         self.assertIn('qb_path = BASE / "query_bank.json"', bh)
 
 
+    def test_baby_tg_stage3_wired_and_no_30_pivot_cap(self):
+        s3 = (WORKTREE / "stage3_signals.py").read_text(encoding="utf-8")
+        self.assertIn('baby_22 = (predicted or {}).get("baby_early_22lang")', s3)
+        tg = (WORKTREE / "telegram_alerts.py").read_text(encoding="utf-8")
+        self.assertIn('baby_22 = pred_data_cache.get("baby_early_22lang")', tg)
+        np_src = (WORKTREE / "niche_predictor.py").read_text(encoding="utf-8")
+        self.assertNotIn('"pivot_breakouts": pivot_breakouts[:30]', np_src)
+        idx = (WORKTREE / "index.html").read_text(encoding="utf-8")
+        self.assertIn("PIVOT_PAGE_SIZE = 24", idx)
+        self.assertIn("__pivotPage", idx)
+
+    def test_niche_explorer_excludes_legacy_bodycam_and_dedupes_similar_titles(self):
+        baby = [
+            {
+                "source": "data.json", "channel_id": "bc1", "channel_name": "Declassified Cam",
+                "language": "English", "category": "Bodycam", "video_id": "bv1",
+                "title": "Officers Traumatized By the Worst Oklahoma Stop",
+                "format_key": "unclassified_longform", "format_label": "Unclassified Long-Form",
+                "format_source": "title_inferred", "priority_tier": "0-14d", "age_days": 2,
+                "views_7d_velocity": 100000, "views_per_sub": 100.0, "view_count": 200000,
+                "faceless_status": "UNVERIFIED",
+            },
+            {
+                "source": "data.json", "channel_id": "t1", "channel_name": "Globe One",
+                "language": "English", "category": "Science & Space", "video_id": "tv1",
+                "title": "The Terrifying Side Effect Of Time Travel Nobody Knows",
+                "format_key": "whatif_timejump", "format_label": "What-If / Time-Jump",
+                "format_source": "title_inferred", "priority_tier": "0-14d", "age_days": 3,
+                "views_7d_velocity": 50000, "views_per_sub": 50.0, "view_count": 150000,
+                "faceless_status": "CONFIRMED",
+            },
+        ]
+        pivots = [
+            {
+                "source": "pivot_14d", "channel_id": "t2", "channel_name": "Back Times",
+                "language": "English", "category": "Science & Space", "video_id": "tv2",
+                "title": "Terrifying Side Effect Of Time Travel Explained",
+                "format_key": "whatif_timejump", "format_label": "What-If / Time-Jump",
+                "format_source": "title_inferred", "age_days": 2,
+                "views_7d_velocity": 80000, "views_per_sub": 60.0, "view_count": 160000,
+                "faceless_status": "UNVERIFIED",
+            },
+        ]
+        ex = nd.build_niche_explorer(baby, pivots)
+        # Bodycam excluded, two similar time-travel titles merged into ONE card, title_inferred => EARLY
+        self.assertEqual(ex["legacy_excluded_count"], 1)
+        self.assertEqual(ex["total_microniches"], 1)
+        self.assertEqual(ex["strong_signal_count"], 0)
+        self.assertEqual(ex["microniches"][0]["independent_channel_count"], 2)
+        self.assertEqual(ex["microniches"][0]["primary_video"]["channel_id"], "t2")
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

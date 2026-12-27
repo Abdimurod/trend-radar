@@ -298,25 +298,58 @@ def main() -> int:
             )
             new_alerts.append((key, msg))
 
-    baby_p = BASE / "baby_breakouts.json"
-    if baby_p.exists():
-        bdata = json.loads(baby_p.read_text(encoding="utf-8"))
-        for b in bdata.get("channels", []):
+    # Prefer unified 22-language baby_early_22lang from predicted_niches.json
+    # (channel 0-30d, video <=7d, 8+m, 1-4v strong channels kept).
+    pred_p = BASE / "predicted_niches.json"
+    pred_data_cache = json.loads(pred_p.read_text(encoding="utf-8")) if pred_p.exists() else {}
+    baby_22 = pred_data_cache.get("baby_early_22lang")
+    if isinstance(baby_22, list) and baby_22:
+        for b in baby_22:
             ch_id = str(b.get("channel_id") or "")
             if ch_id not in stage3_allowed_baby:
+                continue
+            ch_age = b.get("channel_age_days")
+            v_age = b.get("age_days")
+            views = int(b.get("view_count") or 0)
+            vel_7d = float(b.get("views_7d_velocity") or 0)
+            if ch_age is None or not (0 <= int(ch_age) <= 30):
+                continue
+            if v_age is None or not (0 <= int(v_age) <= 7):
+                continue
+            if views < 25000 and vel_7d < 5000:
                 continue
             key = f"baby:{ch_id}"
             if key in sent:
                 continue
-            if (b.get("top_video_views") or 0) >= 25000 and (b.get("age_days") or 99) <= 35:
-                msg = (
-                    f"🚀 <b>NEW BABY BREAKOUT ({b.get('age_days')}d old)</b>\n"
-                    f"<b>{b.get('channel_name')}</b> · {b.get('subs'):,} subs · {b.get('video_count')} vids\n"
-                    f"🔥 <b>{b.get('top_video_views'):,} views</b> ({b.get('top_video_min')}m) · ⚡ {b.get('format_signal', 'Long-Form')}\n"
-                    f"🎬 {b.get('top_video_title')}\n"
-                    f"🔗 {b.get('top_video_url')}"
-                )
-                new_alerts.append((key, msg))
+            sparse_tag = " · EARLY (1-4v)" if b.get("early_sparse_catalog") else ""
+            msg = (
+                f"🚀 <b>NEW BABY BREAKOUT ({ch_age}d ch · {v_age}d vid · {b.get('language', 'Unknown')}{sparse_tag})</b>\n"
+                f"<b>{b.get('channel_name')}</b> · {int(b.get('subs') or 0):,} subs · {int(b.get('video_count') or 0)} vids\n"
+                f"🔥 <b>{views:,} views</b> ({int(vel_7d):,}/d · {b.get('duration_min')}m) · ⚡ {b.get('format_label', 'Long-Form')}\n"
+                f"🎬 {b.get('title')}\n"
+                f"🔗 {b.get('url')}"
+            )
+            new_alerts.append((key, msg))
+    else:
+        baby_p = BASE / "baby_breakouts.json"
+        if baby_p.exists():
+            bdata = json.loads(baby_p.read_text(encoding="utf-8"))
+            for b in bdata.get("channels", []):
+                ch_id = str(b.get("channel_id") or "")
+                if ch_id not in stage3_allowed_baby:
+                    continue
+                key = f"baby:{ch_id}"
+                if key in sent:
+                    continue
+                if (b.get("top_video_views") or 0) >= 25000 and (b.get("age_days") or 99) <= 30:
+                    msg = (
+                        f"🚀 <b>NEW BABY BREAKOUT ({b.get('age_days')}d old)</b>\n"
+                        f"<b>{b.get('channel_name')}</b> · {b.get('subs'):,} subs · {b.get('video_count')} vids\n"
+                        f"🔥 <b>{b.get('top_video_views'):,} views</b> ({b.get('top_video_min')}m) · ⚡ {b.get('format_signal', 'Long-Form')}\n"
+                        f"🎬 {b.get('top_video_title')}\n"
+                        f"🔗 {b.get('top_video_url')}"
+                    )
+                    new_alerts.append((key, msg))
 
     # Merge existing queue + newly qualified Stage 3 alerts (dedup by key)
     combined_alerts: list[tuple[str, str]] = []
