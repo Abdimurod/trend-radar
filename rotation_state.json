@@ -1,85 +1,22 @@
 {
   "offset": 366,
-  "runs": 129,
-  "last_run": "2026-12-26T22:28:22.879100+00:00",
-  "total_queries": 706,
+  "runs": 130,
+  "last_run": "2026-12-27T05:18:38.974817+00:00",
+  "total_queries": 709,
   "retry_queue": [
     [
       "en",
       "English",
       "US",
-      "Finance & Business",
-      "investing wealth psychology explained"
-    ],
-    [
-      "ko",
-      "Korean",
-      "KR",
-      "Mystery / UFO",
-      "\uace0\ub300 \uac74\ucd95\ubb3c \ubd88\uac00\uc0ac\uc758"
-    ],
-    [
-      "fr",
-      "French",
-      "FR",
-      "AI Sci-Fi & Fantasy",
-      "Cit\u00e9 perdue Amazonie"
-    ],
-    [
-      "en",
-      "English",
-      "US",
-      "Human History",
-      "brutal reality of medieval"
-    ],
-    [
-      "en",
-      "English",
-      "US",
-      "Object & Brand Histories",
-      "rise and fall of jazz"
-    ],
-    [
-      "es",
-      "Spanish",
-      "ES",
-      "Disasters",
-      "sobrevivir a una catastrofe"
-    ],
-    [
-      "en",
-      "English",
-      "US",
       "Bodycam",
-      "police bodycam footage arrested"
+      "cops uncover deadly love"
     ],
     [
       "en",
       "English",
       "US",
-      "Bodycam",
-      "police interrogation bodycam confession"
-    ],
-    [
-      "en",
-      "English",
-      "US",
-      "Bodycam",
-      "shoplifting police bodycam footage"
-    ],
-    [
-      "en",
-      "English",
-      "US",
-      "AI Horror",
-      "analog horror ai story 8 minutes"
-    ],
-    [
-      "en",
-      "English",
-      "US",
-      "True Crime",
-      "predator caught on sting camera"
+      "Nature & Wildlife",
+      "secretarybird faces striking snake"
     ],
     [
       "de",
@@ -87,13 +24,6 @@
       "DE",
       "Ancient & Medieval Life",
       "das harte leben im mittelalter"
-    ],
-    [
-      "en",
-      "English",
-      "US",
-      "3D What If & Simulations",
-      "what if earth stopped spinning 3d"
     ],
     [
       "es",
@@ -108,34 +38,6 @@
       "US",
       "Sleep History",
       "history of the ancient world ASMR"
-    ],
-    [
-      "en",
-      "English",
-      "US",
-      "AI Drama",
-      "billionaire test bride"
-    ],
-    [
-      "en",
-      "English",
-      "US",
-      "Stoicism & Wisdom",
-      "dark secrets rumi"
-    ],
-    [
-      "en",
-      "English",
-      "US",
-      "Ancient & Medieval Life",
-      "medieval warfare brutality"
-    ],
-    [
-      "en",
-      "English",
-      "US",
-      "Bodycam",
-      "corrupt cop arrested"
     ],
     [
       "fr",
@@ -162,27 +64,6 @@
       "en",
       "English",
       "US",
-      "Nature & Wildlife",
-      "wild dogs ostrich river"
-    ],
-    [
-      "sv",
-      "Swedish",
-      "SE",
-      "Micro-Niches",
-      "yazoo only you story"
-    ],
-    [
-      "en",
-      "English",
-      "US",
-      "Bodycam",
-      "deadly love triangle mailman"
-    ],
-    [
-      "en",
-      "English",
-      "US",
       "Bodycam",
       "women steal police chase"
     ],
@@ -204,43 +85,8 @@
       "en",
       "English",
       "US",
-      "Ancient & Medieval Life",
-      "brutal reality of medieval warfare"
-    ],
-    [
-      "en",
-      "English",
-      "US",
-      "Stoicism & Wisdom",
-      "rumi dark secret changed her life"
-    ],
-    [
-      "en",
-      "English",
-      "US",
       "Bodycam",
       "corrupt cop has no idea"
-    ],
-    [
-      "en",
-      "English",
-      "US",
-      "AI Drama",
-      "groom test waitress wedding"
-    ],
-    [
-      "en",
-      "English",
-      "US",
-      "Disasters & Survival",
-      "surviving mega tsunami"
-    ],
-    [
-      "en",
-      "English",
-      "US",
-      "3D What If & Simulations",
-      "earth stops spinning 3d"
     ],
     [
       "de",
@@ -257,39 +103,11 @@
       "impossible riddles test"
     ],
     [
-      "ja",
-      "Japanese",
-      "JP",
-      "Gaming Lore & 3D Stories",
-      "mario lore analysis"
-    ],
-    [
       "en",
       "English",
       "US",
       "Sleep History",
       "sleep history roman empire"
-    ],
-    [
-      "en",
-      "English",
-      "US",
-      "AI Drama",
-      "billionaire secret test bride"
-    ],
-    [
-      "es",
-      "Spanish",
-      "ES",
-      "Documentary / History",
-      "vida en auschwitz hora por hora"
-    ],
-    [
-      "en",
-      "English",
-      "GB",
-      "Business Collapses",
-      "why did company collapse"
     ],
     [
       "en",
@@ -313,46 +131,11 @@
       "mh370 wreckage tells us"
     ],
     [
-      "es",
-      "Spanish",
-      "ES",
-      "Ancient & Medieval Life",
-      "vida antigua hora por hora"
-    ],
-    [
-      "en",
-      "English",
-      "US",
-      "Stoicism & Wisdom",
-      "dark secret philosophy"
-    ],
-    [
-      "en",
-      "English",
-      "US",
-      "AI Drama",
-      "billionaire secret test"
-    ],
-    [
-      "en",
-      "English",
-      "US",
-      "Business Collapses",
-      "why did collapse full story"
-    ],
-    [
       "en",
       "English",
       "US",
       "AI Sci-Fi & Fantasy",
       "jungle creature survival 4k"
-    ],
-    [
-      "de",
-      "German",
-      "DE",
-      "Documentary / History",
-      "geheimnis aufgedeckt doku"
     ],
     [
       "ja",
@@ -411,32 +194,53 @@
       "rpg dark lore story"
     ],
     [
+      "ja",
+      "Japanese",
+      "JP",
+      "Gaming Lore",
+      "rpg dark secrets"
+    ],
+    [
+      "es",
+      "Spanish",
+      "ES",
+      "True Crime",
+      "crimen misterio resuelto"
+    ],
+    [
+      "ko",
+      "Korean",
+      "KR",
+      "Psychology & Behavior",
+      "\uac00\uc9dc \ubd80\uc790 \ud14c\uc2a4\ud2b8"
+    ],
+    [
       "en",
       "English",
       "US",
       "AI Drama",
-      "billionaire beggar test bride"
+      "Billionaire posed as beggar"
     ],
     [
       "en",
       "English",
       "US",
       "Finance & Business",
-      "eddie stobart collapse story"
+      "Why did company collapse"
+    ],
+    [
+      "sv",
+      "Swedish",
+      "SE",
+      "Micro-Niches",
+      "The only you story"
     ],
     [
       "en",
       "English",
       "US",
-      "Bodycam",
-      "cops uncover deadly love"
-    ],
-    [
-      "en",
-      "English",
-      "US",
-      "Nature & Wildlife",
-      "secretarybird faces striking snake"
+      "Mystery / UFO",
+      "Erotic mystery thriller film"
     ]
   ]
 }

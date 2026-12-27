@@ -10663,5 +10663,126 @@
     "faceless_reason": "Independent true crime documentary content",
     "faceless_source": "channel_thumbnail_audit",
     "enabled": true
+  },
+  {
+    "name": "Red Handed Arrests",
+    "handle": "@redhandedarrests",
+    "channel_id": "UCJdtUBKltoBLFr6e8Yyp56A",
+    "url": "https://www.youtube.com/@redhandedarrests/videos",
+    "category": "True Crime",
+    "language": "English",
+    "country": "",
+    "source_query": "shoplifting police bodycam footage",
+    "source_queries": [
+      "shoplifting police bodycam footage"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Narrated true crime surveillance format.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Bad Cop File",
+    "handle": "@badcopfile",
+    "channel_id": "UCyWt2igp6fKawAq_V9t2xhg",
+    "url": "https://www.youtube.com/@badcopfile/videos",
+    "category": "True Crime",
+    "language": "English",
+    "country": "US",
+    "source_query": "corrupt cop arrested",
+    "source_queries": [
+      "corrupt cop arrested"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "ai true crime thumbnails narration",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Oddly Brutal",
+    "handle": "@oddlybrutal1",
+    "channel_id": "UCJ3xF1ArsKK7Ez2zqsXF1kA",
+    "url": "https://www.youtube.com/@oddlybrutal1/videos",
+    "category": "Human History",
+    "language": "English",
+    "country": "US",
+    "source_query": "brutal reality of medieval",
+    "source_queries": [
+      "brutal reality of medieval",
+      "medieval warfare brutality",
+      "brutal reality of medieval warfare"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Animated historical documentary channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Checkout Bodycam",
+    "handle": "@checkoutbodycam68",
+    "channel_id": "UCxWct016guOjv06CG4HVGQg",
+    "url": "https://www.youtube.com/@checkoutbodycam68/videos",
+    "category": "Bodycam",
+    "language": "English",
+    "country": "US",
+    "source_query": "shoplifting police bodycam footage",
+    "source_queries": [
+      "shoplifting police bodycam footage"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Consistent true crime bodycam style.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Case File Cam",
+    "handle": "@case-filecam",
+    "channel_id": "UCtHdlQASFsqFX5RhmW4HIGg",
+    "url": "https://www.youtube.com/@case-filecam/videos",
+    "category": "Bodycam",
+    "language": "English",
+    "country": "US",
+    "source_query": "corrupt cop arrested",
+    "source_queries": [
+      "corrupt cop arrested"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "independent true crime bodycam channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Endless Heartbeat",
+    "handle": "@endless_heartbeat",
+    "channel_id": "UCNn8kLvfyYFeBgi7bnIcZmA",
+    "url": "https://www.youtube.com/@endless_heartbeat/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "source_query": "billionaire test bride",
+    "source_queries": [
+      "billionaire test bride"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI romance drama YouTube channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "INCLASSABLES",
+    "handle": "@inclassables-l4r",
+    "channel_id": "UCwutTolsjpXda1YxZ6ts-aQ",
+    "url": "https://www.youtube.com/@inclassables-l4r/videos",
+    "category": "Nature & Wildlife",
+    "language": "French",
+    "country": "",
+    "source_query": "attaque animaux sauvage",
+    "source_queries": [
+      "attaque animaux sauvage"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Compelling wildlife compilation content.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
   }
 ]
