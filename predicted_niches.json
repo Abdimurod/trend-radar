@@ -816,7 +816,7 @@
       "parent_format": "Applied Psychology & Hidden Social Systems",
       "signal_score": 49,
       "evidence_status": "unverified",
-      "live_signals_90d": 43,
+      "live_signals_90d": 45,
       "sub_niche_matches": 0,
       "max_outlier_seen": 3296.8,
       "competition": "LOW",
@@ -2228,7 +2228,7 @@
       "date": "2026-12-20",
       "stale": true,
       "status": "unavailable",
-      "error": "ValueError: no distinct concepts",
+      "error": "ValueError: missing key",
       "ideas": [],
       "previous_ideas_count": 0,
       "recovery_used": false,
@@ -2268,9 +2268,9 @@
         }
       ],
       "status": {
-        "RELATED_QUERIES": "budget limit",
-        "RELATED_TOPICS": "budget limit",
-        "TIMESERIES": "budget limit"
+        "RELATED_QUERIES": "missing key or query",
+        "RELATED_TOPICS": "missing key or query",
+        "TIMESERIES": "missing key or query"
       },
       "related": []
     },
