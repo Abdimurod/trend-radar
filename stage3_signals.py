@@ -95,6 +95,8 @@ def _num(val: Any, default: float = 0.0) -> float:
 
 
 def _is_faceless_ok(item: dict[str, Any]) -> bool:
+    if faceless_filter.is_legacy_police_or_bodycam(item):
+        return False
     return faceless_filter.is_allowed(item)
 
 

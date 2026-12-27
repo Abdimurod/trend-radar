@@ -2180,11 +2180,32 @@
         </div>`;
     }
 
-    function establishedOpportunityCategory(item) {
-      if (["Bodycam","AI Drama"].includes(item.category)) return true;
-      // Explicit format markers also catch mislabeled Bodycam videos; no blanket true-crime rejection.
-      const text=[item.name,item.channel_name,item.title,item.visual_format,item.format_tag].filter(Boolean).join(" ");
-      return /\b(?:body[ -]?cam|body[ -]worn camera|police footage)\b/i.test(text);
+    // Content-based police/bodycam footage signals ONLY — NO hardcoded channel names!
+    // Mirrors faceless_filter.py 1-to-1.
+    const LEGACY_POLICE_BODYCAM_UI_RE = /\b(?:body\s*cam|body-worn\s+camera|dash\s*cam|police\s+stop|traffic\s+stop|arrest\s+footage|officer\s+camera|footage\s+of\s+police|law\s+enforcement(?:\s+footage)?|police\s+interactions|cops\s+tell|pulled\s+over\s+in\s+his|shoplift(?:er|ing)?|caught\s+stealing|scam\s+walmart|goes\s+ballistic\s+on\s+cops|cop\s+shoots|interrogation\s+footage|police\s+had\s+video|leads?\s+cops|cops?\s+realize|fool\s+detectives|declassified\s+cam|hidden\s+cam|officers?\s+traumatized|police\s+chase|police\s+footage|predator\s+arrested|arrested\s+in\s+front\s+of|going\s+to\s+jail\s+for|tracked\s+down\s+a\s+fatal\s+hit-and-run|live\s+tv\s+after\s+secretly\s+killing|mugshot)\b/i;
+    function screenLegacyPoliceChannels(videos, minHits = 2, minRatio = 0.25) {
+      const totals = new Map(), hits = new Map();
+      for (const v of (videos || [])) {
+        const cid = String(v?.channel_id || v?.cid || "");
+        if (!cid) continue;
+        totals.set(cid, (totals.get(cid) || 0) + 1);
+        if (establishedOpportunityCategory(v)) hits.set(cid, (hits.get(cid) || 0) + 1);
+      }
+      const out = new Set();
+      for (const [cid, n] of hits.entries()) {
+        if (n >= minHits && (n / Math.max(1, totals.get(cid) || 1)) >= minRatio) out.add(cid);
+      }
+      return out;
+    }
+    function establishedOpportunityCategory(item, legacyChannelIds = null) {
+      if (!item || typeof item !== "object") return false;
+      const cid = String(item.channel_id || item.cid || "");
+      if (legacyChannelIds && legacyChannelIds.has(cid)) return true;
+      const cat = String(item.category || item.field || "").trim();
+      if (["Bodycam","AI Drama"].includes(cat)) return true;
+      // Video content + visual evidence ONLY (no channel-name blocking; animated/faceless true crime stays allowed).
+      const text=[item.title,item.top_video_title,item.description,item.visual_format,item.format_tag,item.format_label,item.format_key,item.format_name,item.visual_style,item.storytelling_mechanic,item.mechanic,item.opening,item.middle].filter(Boolean).join(" ");
+      return LEGACY_POLICE_BODYCAM_UI_RE.test(text);
     }
     function channelWindowVideos(vids, mode=chState.sortMode) {
       return vids.filter(v=>classifyFacelessUi(v)!=="REJECTED" &&
@@ -2384,10 +2405,11 @@
       }
       const q = chState.search.trim().toLowerCase();
       const unvChannels = [];
+      const legacyCids = screenLegacyPoliceChannels(state.data?.videos || []);
       const filtered = channels.filter((c) => {
         const fst = classifyFacelessUi(c);
         if (fst === "REJECTED") return false;
-        if (chState.opportunityOnly && !["Bodycam","AI Drama"].includes(chState.category) && establishedOpportunityCategory(c)) return false;
+        if (chState.opportunityOnly && !["Bodycam","AI Drama"].includes(chState.category) && establishedOpportunityCategory(c, legacyCids)) return false;
         if (chState.opportunityOnly && !(c.channel_age_days != null && c.channel_age_days >= 0 && c.channel_age_days <= 180 && c.subscriber_count != null && c.subscriber_count > 0 && c.subscriber_count <= 25000)) return false;
         if (chState.category !== "All" && (c.category || "Other") !== chState.category) return false;
         if (chState.language !== "All" && (c.language || "English") !== chState.language) return false;
@@ -2709,10 +2731,11 @@
 
       const chVidCount = new Map((state.data.channels || []).map((c) => [c.channel_id, c.total_video_count || 999999]));
       const unvVideos = [];
+      const legacyCids = screenLegacyPoliceChannels(state.data.videos || []);
       let list = state.data.videos.filter((v) => {
         const fst = classifyFacelessUi(v);
         if (fst === "REJECTED") return false;
-        if (state.opportunityOnly && !["Bodycam","AI Drama"].includes(state.category) && establishedOpportunityCategory(v)) return false;
+        if (state.opportunityOnly && !["Bodycam","AI Drama"].includes(state.category) && establishedOpportunityCategory(v, legacyCids)) return false;
         if (state.opportunityOnly && !(v.channel_age_days != null && v.channel_age_days >= 0 && v.channel_age_days <= 180 && v.channel_subs != null && v.channel_subs > 0 && v.channel_subs <= 25000)) return false;
         if (state.category !== "All" && v.category !== state.category) return false;
         if (state.language !== "All" && (v.language || "English") !== state.language) return false;
@@ -4399,7 +4422,7 @@
         const archivedCards=gtArchived.map(renderTopicCard);
         grid.innerHTML=head('Growing topics','Purpose: confirm rising demand across 2+ independent channels in the same window.')+trackNote('growing_topics')+(activeCards.length?group(activeCards):'')+(unvCards.length?fold('Unverified faceless ('+unvCards.length+')',group(unvCards)):'')+(archivedCards.length?fold('Previous / archived verified topics ('+archivedCards.length+')',group(archivedCards)):'')+fold('Keyword leads & history ('+keywordLeads.length+')',group(keywordLeads))+fold('Search shortlist (unverified)',group(pick))+details;
       }else if(mode==='pivots'){
-        const allPivots=(d.pivot_breakouts||[]).filter(p=>classifyFacelessUi(p)!=='REJECTED');
+        const allPivots=(d.pivot_breakouts||[]).filter(p=>classifyFacelessUi(p)!=='REJECTED'&&!establishedOpportunityCategory(p));
         const confPivots=allPivots.filter(p=>classifyFacelessUi(p)==='CONFIRMED');
         const unvPivots=allPivots.filter(p=>classifyFacelessUi(p)!=='CONFIRMED');
         const renderPivotCard=p=>`
@@ -4523,7 +4546,7 @@
         const emergingActive=efActive.filter(x=>x.status==='EMERGING CANDIDATE').map(x=>renderFormatCard(x,Math.max(2,(Number(x.peers)||0)+1)));
         const earlyActive=efActive.filter(x=>x.status==='EARLY LEAD').map(x=>renderFormatCard(x,1));
         const budgetNote=(scan.attempts_limit?` · ${Number(scan.attempts_used||0)}/${Number(scan.attempts_limit)} Gemini attempts`:'')+(scan.queue_remaining?` · ${Number(scan.queue_remaining)} queued`:'')+(scan.stopped_reason?` · stopped: ${e(scan.stopped_reason)}`:'');
-        const ne=d.niche_explorer||{}, neList=Array.isArray(ne.microniches)?ne.microniches:[];
+        const ne=d.niche_explorer||{}, neList=(Array.isArray(ne.microniches)?ne.microniches:[]).filter(m=>!establishedOpportunityCategory(m.primary_video||m));
         const renderNeCard=m=>{
           const pv=m.primary_video||{};
           const tierColor=m.signal_tier==='STRONG_SIGNAL'?'#4ade80':'#facc15';

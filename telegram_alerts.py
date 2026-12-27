@@ -69,6 +69,7 @@ def _detect_format_tag(title: str) -> str:
 
 def detect_early_signals(videos: list[dict]) -> list[dict]:
     """Detect <=7d old, <=5,000 sub, >=3,000 views/day, 8+ min faceless videos across all 22 languages."""
+    legacy_cids = faceless_filter.screen_legacy_police_channels(videos)
     signals: list[dict] = []
     for v in videos:
         dur = int(v.get("duration") or 0)
@@ -80,7 +81,7 @@ def detect_early_signals(videos: list[dict]) -> list[dict]:
             continue
         if not (0 < subs <= 5000) or vpd < 3000:
             continue
-        if not _is_faceless_candidate(v):
+        if not _is_faceless_candidate(v) or faceless_filter.is_legacy_police_or_bodycam(v, legacy_channel_ids=legacy_cids):
             continue
         f_res = faceless_filter.classify_faceless(v)
         signals.append({
@@ -109,6 +110,7 @@ def detect_early_signals(videos: list[dict]) -> list[dict]:
 
 def detect_niche_clusters(videos: list[dict]) -> list[dict]:
     """Detect topics where 2+ distinct young faceless channels (<=90d old, <=10k subs) break out in the SAME format within 7-14 days."""
+    legacy_cids = faceless_filter.screen_legacy_police_channels(videos)
     groups: dict[tuple[str, str, str], dict[str, dict]] = defaultdict(dict)
     for v in videos:
         dur = int(v.get("duration") or 0)
@@ -125,7 +127,7 @@ def detect_niche_clusters(videos: list[dict]) -> list[dict]:
             continue
         if not (0 < subs <= 10000) or vpd < 1000:
             continue
-        if not _is_faceless_candidate(v):
+        if not _is_faceless_candidate(v) or faceless_filter.is_legacy_police_or_bodycam(v, legacy_channel_ids=legacy_cids):
             continue
         fmt_tag = _detect_format_tag(v.get("title") or "")
         for phrase in _topic_phrases(v.get("title") or ""):
@@ -307,7 +309,7 @@ def main() -> int:
     if isinstance(baby_22, list):
         for b in baby_22:
             ch_id = str(b.get("channel_id") or "")
-            if ch_id not in stage3_allowed_baby:
+            if ch_id not in stage3_allowed_baby or faceless_filter.is_legacy_police_or_bodycam(b):
                 continue
             ch_age = b.get("channel_age_days")
             v_age = b.get("age_days")
@@ -370,6 +372,8 @@ def main() -> int:
     if pred_p.exists():
         pdata = json.loads(pred_p.read_text(encoding="utf-8"))
         for p in pdata.get("pivot_breakouts", []):
+            if faceless_filter.is_legacy_police_or_bodycam(p):
+                continue
             key = f"pivot:{p.get('video_id')}"
             if key in sent:
                 continue
