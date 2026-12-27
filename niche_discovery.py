@@ -769,9 +769,18 @@ def build_niche_explorer(
         item_copy["_topic_label"] = topic_label
 
         matched_cluster: dict[str, Any] | None = None
+        is_verified_concrete = (
+            item.get("format_source") == "verified_visual"
+            and fmt_key != "unclassified_longform"
+        )
         for cl in clusters:
             if cl["format_key"] != fmt_key:
                 continue
+            # Same concrete visually verified format (e.g. Lions vs Cheetahs in same doc format)
+            # collapses into ONE card while preserving topic & format evidence!
+            if is_verified_concrete and cl.get("is_verified_concrete"):
+                matched_cluster = cl
+                break
             if cl["topic_key"] == topic_key:
                 matched_cluster = cl
                 break
@@ -785,11 +794,14 @@ def build_niche_explorer(
         if matched_cluster is not None:
             matched_cluster["items"].append(item_copy)
             matched_cluster["tokens"] |= toks
+            matched_cluster["topics_seen"].add(topic_label)
         else:
             clusters.append({
                 "topic_key": topic_key,
                 "topic_label": topic_label,
                 "format_key": fmt_key,
+                "is_verified_concrete": is_verified_concrete,
+                "topics_seen": {topic_label},
                 "tokens": set(toks),
                 "items": [item_copy],
             })
@@ -874,6 +886,7 @@ def build_niche_explorer(
             "micro_niche_id": f"{topic_key}__{fmt_key}",
             "topic_key": topic_key,
             "topic_label": unique_channels[0]["_topic_label"],
+            "topics_seen": sorted(cl.get("topics_seen") or {unique_channels[0]["_topic_label"]}),
             "format_key": fmt_key,
             "format_label": primary.get("format_label") or fmt_key,
             "format_source": fmt_src,

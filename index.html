@@ -4211,30 +4211,37 @@
         return t.value;
       };
       const renderBabyCard = (b) => {
-        const vidId = (b.top_video_url || "").split("v=")[1]?.split("&")[0] || "";
+        const videoUrl = b.url || b.top_video_url || (b.video_id ? `https://www.youtube.com/watch?v=${b.video_id}` : "");
+        const vidId = b.video_id || videoUrl.split("v=")[1]?.split("&")[0] || "";
         const thumbUrl = vidId ? `https://i.ytimg.com/vi/${vidId}/hqdefault.jpg` : "";
-        const cleanTitle = _decEnt(b.top_video_title);
+        const cleanTitle = _decEnt(b.title || b.top_video_title);
         const cleanChName = _decEnt(b.channel_name);
+        const views = b.view_count ?? b.top_video_views ?? 0;
+        const durMin = b.duration_min ?? b.top_video_min ?? 0;
+        const chAge = b.channel_age_days ?? b.age_days;
+        const lang = b.language || "";
+        const fmtBadge = b.format_signal || b.format_label || "";
+        const chUrl = b.channel_url || (b.channel_id ? `https://www.youtube.com/channel/${b.channel_id}` : "");
         return `
         <article class="card">
-          ${thumbUrl ? `<a class="thumb-wrap" href="${escapeHtml(b.top_video_url)}" target="_blank" rel="noopener noreferrer">
+          ${thumbUrl ? `<a class="thumb-wrap" href="${escapeHtml(videoUrl)}" target="_blank" rel="noopener noreferrer">
             <img class="thumb" src="${thumbUrl}" alt="" loading="lazy" />
-            <span class="badge-mult" style="background:rgba(34,197,94,0.94);color:#052e16;font-weight:800;">🍼 ${b.age_days}d old</span>
-            <span class="badge-dur">${b.top_video_min}m</span>
+            <span class="badge-mult" style="background:rgba(34,197,94,0.94);color:#052e16;font-weight:800;">🍼 ${chAge}d old</span>
+            <span class="badge-dur">${durMin}m</span>
           </a>` : ""}
           <div class="card-body" style="padding:14px;">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;flex-wrap:nowrap;overflow:hidden;">
-              ${b.format_signal ? `<span class="cat-badge" style="padding:2px 8px;border-radius:999px;font-size:0.72rem;color:#4ade80;border-color:rgba(34,197,94,0.35);white-space:nowrap;">🍼 ${b.age_days}d · ${escapeHtml(b.created_at || '')}</span>` : ''}
-              <span class="cat-badge" style="padding:2px 8px;border-radius:999px;font-size:0.72rem;white-space:nowrap;">${b.video_count} ${b.video_count === 1 ? 'vid' : 'vids'} · ${b.top_video_min}m</span>
+              ${(fmtBadge || lang) ? `<span class="cat-badge" style="padding:2px 8px;border-radius:999px;font-size:0.72rem;color:#4ade80;border-color:rgba(34,197,94,0.35);white-space:nowrap;">🍼 ${chAge}d${lang ? ' · ' + escapeHtml(lang) : ''}${b.created_at ? ' · ' + escapeHtml(b.created_at) : ''}</span>` : ''}
+              <span class="cat-badge" style="padding:2px 8px;border-radius:999px;font-size:0.72rem;white-space:nowrap;">${b.video_count} ${b.video_count === 1 ? 'vid' : 'vids'} · ${durMin}m</span>
             </div>
-            <a class="card-title" href="${escapeHtml(b.top_video_url)}" target="_blank" rel="noopener noreferrer" style="margin-bottom:6px;display:block;">${escapeHtml(cleanTitle)}</a>
+            <a class="card-title" href="${escapeHtml(videoUrl)}" target="_blank" rel="noopener noreferrer" style="margin-bottom:6px;display:block;">${escapeHtml(cleanTitle)}</a>
             <div style="font-size:0.82rem;color:var(--muted);margin-bottom:10px;">
-              <strong style="color:var(--text);">${escapeHtml(cleanChName)}</strong> · ${fmtNum(b.subs)} subs · <strong style="color:#4ade80;">${fmtNum(b.top_video_views)} views</strong>
+              <strong style="color:var(--text);">${escapeHtml(cleanChName)}</strong> · ${fmtNum(b.subs)} subs · <strong style="color:#4ade80;">${fmtNum(views)} views</strong>
             </div>
             <div style="display:flex;gap:5px;flex-wrap:nowrap;align-items:center;">
-              <button class="pill-btn active" type="button" style="flex:1;font-size:0.71rem;padding:5px 6px;white-space:nowrap;" onclick="switchTab('videolab'); const vi=document.getElementById('videoLabUrlInput'); if(vi){vi.value='${escapeHtml(b.top_video_url)}';} runVideoDeepDive();">🧪 Video Audit</button>
-              <button class="pill-btn active" type="button" style="flex:1;font-size:0.71rem;padding:5px 6px;white-space:nowrap;" onclick="runUrlAnalysis('${escapeHtml(b.channel_url)}','chUrlAnalysisBox');">🔍 Channel Audit</button>
-              <a class="pill-btn" href="${escapeHtml(b.channel_url)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;font-size:0.71rem;padding:5px 7px;white-space:nowrap;" title="Open channel on YouTube">▶ Open YT</a>
+              <button class="pill-btn active" type="button" style="flex:1;font-size:0.71rem;padding:5px 6px;white-space:nowrap;" onclick="switchTab('videolab'); const vi=document.getElementById('videoLabUrlInput'); if(vi){vi.value='${escapeHtml(videoUrl)}';} runVideoDeepDive();">🧪 Video Audit</button>
+              <button class="pill-btn active" type="button" style="flex:1;font-size:0.71rem;padding:5px 6px;white-space:nowrap;" onclick="runUrlAnalysis('${escapeHtml(chUrl)}','chUrlAnalysisBox');">🔍 Channel Audit</button>
+              <a class="pill-btn" href="${escapeHtml(chUrl)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;font-size:0.71rem;padding:5px 7px;white-space:nowrap;" title="Open channel on YouTube">▶ Open YT</a>
             </div>
           </div>
         </article>`;

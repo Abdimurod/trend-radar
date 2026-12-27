@@ -437,9 +437,10 @@ def evaluate_tracks(
         f_res = next((x for x in statuses if x["status"] == "REJECTED"), None) or next((x for x in statuses if x["status"] == "CONFIRMED"), statuses[0])
         early_cands.append((f"video:{vid}", ev_sig, {**e, "kind": "early_video", "faceless_status": f_res["status"], "faceless_reason": f_res["reason"]}))
 
-    # Prefer unified 22-language baby_early_22lang (0-30d channel, <=7d video, 8+m, 1-4v kept)
+    # Prefer unified 22-language baby_early_22lang (0-30d channel, <=7d video, 8+m, 1-4v kept).
+    # When explicitly present as [], do NOT fall back to the legacy 35-day baby_breakouts.json list!
     baby_22 = (predicted or {}).get("baby_early_22lang")
-    if isinstance(baby_22, list) and baby_22:
+    if isinstance(baby_22, list):
         for b in baby_22:
             if b.get("category") in EXCLUDED_CATEGORIES or not _is_faceless_ok(b):
                 continue

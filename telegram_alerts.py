@@ -68,15 +68,15 @@ def _detect_format_tag(title: str) -> str:
 
 
 def detect_early_signals(videos: list[dict]) -> list[dict]:
-    """Detect <=7d old, <=5,000 sub, >=3,000 views/day, 8+ min English faceless videos."""
+    """Detect <=7d old, <=5,000 sub, >=3,000 views/day, 8+ min faceless videos across all 22 languages."""
     signals: list[dict] = []
     for v in videos:
         dur = int(v.get("duration") or 0)
         age = v.get("age_days")
         subs = int(v.get("channel_subs") or 0)
         vpd = float(v.get("views_per_day") or 0)
-        lang = str(v.get("language") or "")
-        if lang != "English" or dur < 480 or age is None or not (0 <= int(age) <= 7):
+        lang = str(v.get("language") or "Unknown")
+        if dur < 480 or age is None or not (0 <= int(age) <= 7):
             continue
         if not (0 < subs <= 5000) or vpd < 3000:
             continue
@@ -92,6 +92,7 @@ def detect_early_signals(videos: list[dict]) -> list[dict]:
             "url": v.get("url") or f"https://www.youtube.com/watch?v={v.get('id')}",
             "channel_id": v.get("channel_id") or "",
             "channel_name": v.get("channel_name") or "",
+            "language": lang,
             "category": v.get("category") or "",
             "format_tag": _detect_format_tag(v.get("title") or ""),
             "channel_age_days": v.get("channel_age_days"),
@@ -298,12 +299,12 @@ def main() -> int:
             )
             new_alerts.append((key, msg))
 
-    # Prefer unified 22-language baby_early_22lang from predicted_niches.json
-    # (channel 0-30d, video <=7d, 8+m, 1-4v strong channels kept).
+    # Prefer unified 22-language baby_early_22lang from predicted_niches.json.
+    # When explicitly present as [], do NOT fall back to the legacy 35-day baby_breakouts.json list!
     pred_p = BASE / "predicted_niches.json"
     pred_data_cache = json.loads(pred_p.read_text(encoding="utf-8")) if pred_p.exists() else {}
     baby_22 = pred_data_cache.get("baby_early_22lang")
-    if isinstance(baby_22, list) and baby_22:
+    if isinstance(baby_22, list):
         for b in baby_22:
             ch_id = str(b.get("channel_id") or "")
             if ch_id not in stage3_allowed_baby:
