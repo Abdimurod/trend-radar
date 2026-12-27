@@ -85,6 +85,8 @@ def main() -> int:
                     "7",
                     "--fresh-min-views",
                     "15000",
+                    "--fresh-min-vpd",
+                    "5000",
                 ],
                 log_fh,
             )

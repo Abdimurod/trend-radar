@@ -267,6 +267,7 @@ def scan_candidate_channel(
     fresh_days: int = 0,
     fresh_min_views: int = 20_000,
     min_views_per_sub: float = 0.0,
+    fresh_min_vpd: float = 0.0,
 ) -> dict[str, Any] | None:
     """Compute true long-form median views and max outlier multiplier for one candidate."""
     uploads_id = ch_meta["uploads_playlist_id"]
@@ -308,6 +309,7 @@ def scan_candidate_channel(
         best_title = ""
         best_views = 0
         fresh_best_views = 0
+        fresh_best_vpd = 0.0
         for item in vid_data.get("items") or []:
             dur_sec = parse_iso_duration(item.get("contentDetails", {}).get("duration"))
             if dur_sec is None or dur_sec < MIN_DURATION_SEC:
@@ -330,8 +332,13 @@ def scan_candidate_channel(
                 if raw_pub:
                     try:
                         pub_dt = datetime.fromisoformat(raw_pub.replace("Z", "+00:00"))
-                        if pub_dt >= fresh_cutoff and views > fresh_best_views:
-                            fresh_best_views = views
+                        if pub_dt >= fresh_cutoff:
+                            if views > fresh_best_views:
+                                fresh_best_views = views
+                            age_f = max(1.0, (datetime.now(timezone.utc) - pub_dt).total_seconds() / 86400.0)
+                            vpd_now = views / age_f
+                            if vpd_now > fresh_best_vpd:
+                                fresh_best_vpd = vpd_now
                     except ValueError:
                         pass
             views_list.append(views)
@@ -352,8 +359,12 @@ def scan_candidate_channel(
             vps_chk = (best_views / sub_chk) if sub_chk > 0 else 0.0
             if best_views < max(10000, fresh_min_views) and vps_chk < max(5.0, min_views_per_sub):
                 return None
-        if fresh_days > 0 and fresh_best_views < fresh_min_views:
-            return None
+        if fresh_days > 0:
+            fresh_ok = (fresh_best_views >= fresh_min_views) or (
+                fresh_min_vpd > 0 and fresh_best_vpd >= fresh_min_vpd
+            )
+            if not fresh_ok:
+                return None
 
         sub_count = ch_meta.get("subscriber_count") or 0
         views_per_sub = round(best_views / sub_count, 2) if sub_count > 0 else None
@@ -739,6 +750,12 @@ def main() -> int:
         help="Optional max channel age in days to target newly opened channels (0 = no cap)",
     )
     parser.add_argument(
+        "--fresh-min-vpd",
+        type=float,
+        default=0.0,
+        help="Optional minimum views/day for fresh videos (e.g. 5000 catches 10K in 1 day; 0 = disabled)",
+    )
+    parser.add_argument(
         "--min-views-per-sub",
         type=float,
         default=0.0,
@@ -814,25 +831,39 @@ def main() -> int:
             except Exception:
                 rot_state = {}
         rot_path_for_retry = rot_path
+        start_offset = int(rot_state.get("offset", 0))
         prev_retry = [
             list(r) for r in (rot_state.get("retry_queue") or [])
             if isinstance(r, list) and len(r) == 5 and str(r[0]) in target_codes
         ]
-        take_retry = prev_retry[:args.rotate]
-        remaining_retry = prev_retry[args.rotate:]
-        selected: list[tuple[str, str, str, str, str]] = [tuple(str(x) for x in r) for r in take_retry]
-        retry_seen = {r[4].lower().strip() for r in selected}
-
-        start_offset = int(rot_state.get("offset", 0)) % len(active_queries)
-        advanced = 0
-        while len(selected) < args.rotate and advanced < len(active_queries):
-            cand = active_queries[(start_offset + advanced) % len(active_queries)]
-            advanced += 1
-            ck = cand[4].lower().strip()
-            if ck not in retry_seen:
-                selected.append(cand)
-                retry_seen.add(ck)
-        next_offset = (start_offset + advanced) % len(active_queries)
+        try:
+            import niche_discovery as _nd
+            selected, remaining_retry, next_offset = _nd.select_fair_rotation_batch(
+                active_queries,
+                args.rotate,
+                offset=start_offset,
+                retry_queue=prev_retry,
+                target_codes=target_codes,
+                max_retry_ratio=0.25,
+            )
+            take_retry_count = len(prev_retry) - len(remaining_retry)
+        except Exception:
+            max_retry = min(len(prev_retry), max(1, args.rotate // 4))
+            take_retry = prev_retry[:max_retry]
+            remaining_retry = prev_retry[max_retry:]
+            take_retry_count = len(take_retry)
+            selected = [tuple(str(x) for x in r) for r in take_retry]
+            retry_seen = {r[4].lower().strip() for r in selected}
+            off = start_offset % len(active_queries)
+            adv = 0
+            while len(selected) < args.rotate and adv < len(active_queries):
+                cand = active_queries[(off + adv) % len(active_queries)]
+                adv += 1
+                ck = cand[4].lower().strip()
+                if ck not in retry_seen:
+                    selected.append(cand)
+                    retry_seen.add(ck)
+            next_offset = (off + adv) % len(active_queries)
         runs = int(rot_state.get("runs", 0)) + 1
         rot_path.write_text(
             json.dumps(
@@ -848,7 +879,7 @@ def main() -> int:
             encoding="utf-8",
         )
         print(
-            f"Rotation batch: {len(selected)} queries ({len(take_retry)} retried, offset {start_offset} -> {next_offset} of {len(active_queries)})"
+            f"Rotation batch: {len(selected)} queries ({take_retry_count} retried [cap 25%], offset {start_offset} -> {next_offset} of {len(active_queries)})"
         )
         active_queries = selected
 
@@ -1167,6 +1198,7 @@ def main() -> int:
                 args.fresh_days,
                 args.fresh_min_views,
                 args.min_views_per_sub,
+                args.fresh_min_vpd,
             ): meta
             for meta in enriched_candidates
         }

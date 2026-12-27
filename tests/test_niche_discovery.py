@@ -125,7 +125,7 @@ class TestNicheExplorer(unittest.TestCase):
                 "source": "data.json", "channel_id": "ch1", "channel_name": "One",
                 "language": "English", "video_id": "v1", "title": "Inside the Submarine Cutaway 3D",
                 "format_key": "3d_cutaway_sim", "format_label": "3D / Cutaway Simulation",
-                "format_source": "title_inferred", "priority_tier": "0-14d", "age_days": 5,
+                "format_source": "verified_visual", "priority_tier": "0-14d", "age_days": 5,
                 "views_7d_velocity": 12000, "views_per_sub": 15.0, "view_count": 60000,
                 "faceless_status": "UNVERIFIED",
             },
@@ -143,7 +143,7 @@ class TestNicheExplorer(unittest.TestCase):
                 "source": "pivot_14d", "channel_id": "ch2", "channel_name": "Two",
                 "language": "Spanish", "video_id": "v2", "title": "Inside the Submarine Cutaway 3D Explained",
                 "format_key": "3d_cutaway_sim", "format_label": "3D / Cutaway Simulation",
-                "format_source": "title_inferred", "age_days": 4,
+                "format_source": "verified_visual", "age_days": 4,
                 "views_7d_velocity": 20000, "views_per_sub": 25.0, "view_count": 80000,
                 "faceless_status": "UNVERIFIED",
             },
@@ -226,12 +226,81 @@ class TestNicheExplorer(unittest.TestCase):
                 self.assertEqual(m["format_novelty_status"], "FORMAT_UNVERIFIED")
                 self.assertFalse(m["format_confirmed"])
 
+    def test_fair_rotation_late_offsets_and_retry_cap_60(self):
+        qb = json.loads((REAL_BASE / "query_bank.json").read_text(encoding="utf-8"))
+        raw = [tuple(str(x) for x in r) for r in qb if isinstance(r, list) and len(r) == 5]
+        # 60 failed retries in queue MUST NOT starve fresh queries!
+        fake_retries = [[q[0], q[1], q[2], q[3], f"retry_{i}_{q[4]}"] for i, q in enumerate(raw[:60])]
+        for off in (0, 220, 440, 660):
+            sel, rem, next_off = nd.select_fair_rotation_batch(raw, 60, offset=off, retry_queue=fake_retries, max_retry_ratio=0.25)
+            self.assertEqual(len(sel), 60)
+            taken_retries = len(fake_retries) - len(rem)
+            self.assertLessEqual(taken_retries, 15, f"Retries exceeded 25% cap at offset={off}: {taken_retries}")
+            fresh_sel = [q for q in sel if not q[4].startswith("retry_")]
+            self.assertGreaterEqual(len(fresh_sel), 45)
+            # Every single rotation slice (even late offsets!) covers ALL 22 languages!
+            self.assertEqual(len({q[0] for q in fresh_sel}), 22, f"Missing languages at offset={off}")
+            self.assertGreater(next_off, off)
+
+    def test_baby_picks_80k_over_12k_regardless_of_order(self):
+        v12 = {
+            "id": "v12", "channel_id": "c_same", "channel_name": "SameCh",
+            "channel_age_days": 10, "channel_subs": 500, "total_video_count": 3,
+            "duration": 600, "view_count": 12000, "age_days": 3, "language": "English",
+            "title": "Video 12K",
+        }
+        v80 = {
+            "id": "v80", "channel_id": "c_same", "channel_name": "SameCh",
+            "channel_age_days": 10, "channel_subs": 500, "total_video_count": 3,
+            "duration": 600, "view_count": 80000, "age_days": 3, "language": "English",
+            "title": "Video 80K",
+        }
+        r1 = nd.detect_baby_early([v12, v80])
+        r2 = nd.detect_baby_early([v80, v12])
+        self.assertEqual(r1[0]["video_id"], "v80")
+        self.assertEqual(r2[0]["video_id"], "v80")
+        # Also verify baby_hunter.py uses best_by_ch (no first-seen bug!)
+        bh = (WORKTREE / "baby_hunter.py").read_text(encoding="utf-8")
+        self.assertIn("best_by_ch", bh)
+        self.assertNotIn("cid in seen_ch", bh)
+
+    def test_title_inferred_3d_not_strong_signal_only_verified_visual(self):
+        inferred_baby = [{
+            "source": "data.json", "channel_id": "i1", "channel_name": "I1",
+            "language": "English", "video_id": "iv1", "title": "Submarine Cutaway 3D",
+            "format_key": "3d_cutaway_sim", "format_label": "3D / Cutaway Simulation",
+            "format_source": "title_inferred", "priority_tier": "0-14d", "age_days": 2,
+            "views_7d_velocity": 25000, "views_per_sub": 50.0, "view_count": 50000,
+            "faceless_status": "CONFIRMED",
+        }]
+        inferred_pivot = [{
+            "source": "pivot_14d", "channel_id": "i2", "channel_name": "I2",
+            "language": "Spanish", "video_id": "iv2", "title": "Submarine Cutaway 3D Explained",
+            "format_key": "3d_cutaway_sim", "format_label": "3D / Cutaway Simulation",
+            "format_source": "title_inferred", "age_days": 2,
+            "views_7d_velocity": 30000, "views_per_sub": 60.0, "view_count": 60000,
+            "faceless_status": "CONFIRMED",
+        }]
+        ex_inf = nd.build_niche_explorer(inferred_baby, inferred_pivot)
+        self.assertEqual(ex_inf["strong_signal_count"], 0)
+        self.assertEqual(ex_inf["microniches"][0]["signal_tier"], "EARLY")
+
+        # When BOTH have real verified_visual format evidence -> STRONG_SIGNAL!
+        ver_baby = [{**inferred_baby[0], "format_source": "verified_visual"}]
+        ver_pivot = [{**inferred_pivot[0], "format_source": "verified_visual"}]
+        ex_ver = nd.build_niche_explorer(ver_baby, ver_pivot)
+        self.assertEqual(ex_ver["strong_signal_count"], 1)
+        self.assertEqual(ex_ver["microniches"][0]["signal_tier"], "STRONG_SIGNAL")
+
     def test_fast_7d_and_ui_wiring(self):
         du = (WORKTREE / "daily_update.py").read_text(encoding="utf-8")
         fast_block = du.split('"discover.py (fast-7d)"', 1)[1].split("run_step(", 1)[0]
         self.assertNotIn('"fast_query_bank.json"', fast_block)
         self.assertNotIn('"--langs"', fast_block)
         self.assertIn('"query_bank.json"', fast_block)
+        self.assertIn('"--fresh-min-vpd"', fast_block)
+        disc = (WORKTREE / "discover.py").read_text(encoding="utf-8")
+        self.assertIn("--fresh-min-vpd", disc)
         idx = (WORKTREE / "index.html").read_text(encoding="utf-8")
         self.assertIn("d.niche_explorer", idx)
         self.assertIn("p.comparison_basis", idx)

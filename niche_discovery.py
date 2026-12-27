@@ -243,6 +243,68 @@ def interleave_queries_round_robin(
     return interleaved
 
 
+def select_fair_rotation_batch(
+    queries: list[tuple[str, str, str, str, str]],
+    rotate: int,
+    offset: int = 0,
+    retry_queue: list[list[str]] | None = None,
+    target_codes: set[str] | None = None,
+    max_retry_ratio: float = 0.25,
+) -> tuple[list[tuple[str, str, str, str, str]], list[list[str]], int]:
+    """Select a fair 22-language batch with capped retries so fresh queries are never starved.
+
+    - Retries are capped at floor(rotate * max_retry_ratio) (e.g. <=15 of 60).
+    - Fresh queries cycle modulo per language bucket (round-robin across ALL languages),
+      preventing the all-English tail that happens in linear slicing when one language
+      has many more queries than the others.
+    """
+    if not queries or rotate <= 0:
+        return list(queries), list(retry_queue or []), 0
+
+    prev_retry = [
+        list(r) for r in (retry_queue or [])
+        if isinstance(r, list) and len(r) == 5 and (target_codes is None or str(r[0]) in target_codes)
+    ]
+    max_retry = min(len(prev_retry), max(0, int(rotate * max_retry_ratio)))
+    take_retry = prev_retry[:max_retry]
+    remaining_retry = prev_retry[max_retry:]
+
+    selected: list[tuple[str, str, str, str, str]] = [tuple(str(x) for x in r) for r in take_retry]
+    seen_q = {(str(r[0]).lower(), r[4].lower().strip()) for r in selected}
+
+    # Group by language in deterministic 22-language order
+    buckets: dict[str, list[tuple[str, str, str, str, str]]] = defaultdict(list)
+    for q in queries:
+        lang = str(q[0]).lower()
+        if target_codes is None or lang in target_codes:
+            buckets[lang].append(q)
+    if not buckets:
+        return selected, remaining_retry, offset
+
+    rank = {code: idx for idx, code in enumerate(SUPPORTED_22_LANGS)}
+    langs = sorted(buckets.keys(), key=lambda c: (rank.get(c, 999), c))
+    n_langs = len(langs)
+
+    # Fair cyclic walk: slot step walks across languages round-robin, wrapping each
+    # language bucket modulo len(bucket) so late slices STILL cover all 22 languages!
+    step = 0
+    max_steps = max(rotate * 4, n_langs * 8)
+    while len(selected) < rotate and step < max_steps:
+        pos = offset + step
+        step += 1
+        lang = langs[pos % n_langs]
+        bucket = buckets[lang]
+        round_idx = pos // n_langs
+        cand = bucket[round_idx % len(bucket)]
+        ck = (lang, cand[4].lower().strip())
+        if ck not in seen_q:
+            selected.append(cand)
+            seen_q.add(ck)
+
+    next_offset = offset + step
+    return selected, remaining_retry, next_offset
+
+
 def _compute_7d_velocity(video: dict[str, Any]) -> float:
     """Estimate recent 7-day daily view velocity (views/day over the active <=7d window)."""
     views = max(0.0, _num(video.get("view_count") or video.get("top_video_views")))
@@ -732,10 +794,11 @@ def build_niche_explorer(
             )
         ]
         qualified_count = len(qualified_breakout_channels)
-        # Unknown visual format NEVER qualifies as confirmed STRONG_SIGNAL!
+        # STRONG_SIGNAL strictly requires >=2 qualified independent channels AND
+        # REAL visually verified format evidence (NEVER title_inferred or unknown format!).
         signal_tier = (
             "STRONG_SIGNAL"
-            if (qualified_count >= 2 and not is_unknown_fmt)
+            if (qualified_count >= 2 and fmt_src == "verified_visual" and not is_unknown_fmt)
             else "EARLY"
         )
         # NEVER call an existing, unknown, or title-inferred format "new"!

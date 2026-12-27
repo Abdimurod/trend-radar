@@ -209,18 +209,16 @@ def main():
                 "country": it.get("snippet", {}).get("country", ""),
             }
 
-    babies = []
-    seen_ch = set()
+    best_by_ch: dict[str, dict] = {}
     for vid, vi in v_info.items():
         cv = cand_vids[vid]
         cid = cv["channel_id"]
         ci = ch_info.get(cid)
         # Strict 0-30 day window; NEVER auto-reject 1-4 video channels
-        if not ci or not (0 <= ci["age_days"] <= 30) or cid in seen_ch:
+        if not ci or not (0 <= ci["age_days"] <= 30):
             continue
         if any(b in ci["title"].lower() for b in BLOCK_WORDS):
             continue
-        seen_ch.add(cid)
         try:
             pub_dt = datetime.fromisoformat(cv["published_at"].replace("Z", "+00:00"))
             v_age = max(1, (now - pub_dt).days)
@@ -228,7 +226,7 @@ def main():
             v_age = max(1, min(ci["age_days"], 14))
         vel_7d = round(vi["views"] / max(1, min(v_age, 7)), 1)
         vps = round(vi["views"] / max(1, ci["subs"]), 2)
-        babies.append({
+        cand = {
             "channel_id": cid,
             "channel_name": ci["title"],
             "channel_url": f"https://www.youtube.com/channel/{cid}",
@@ -250,7 +248,12 @@ def main():
             "published_at": cv["published_at"][:10],
             "format_signal": detect_visual_signal(cv["title"]),
             "faceless_status": "UNVERIFIED",
-        })
+        }
+        prev = best_by_ch.get(cid)
+        rank = (cand["views_7d_velocity"], cand["views_per_sub"], cand["top_video_views"])
+        if prev is None or rank > (prev["views_7d_velocity"], prev["views_per_sub"], prev["top_video_views"]):
+            best_by_ch[cid] = cand
+    babies = list(best_by_ch.values())
 
     # Prioritize 0-14d channels first, then 7d view velocity, then views/sub ratio
     babies.sort(key=lambda x: (0 if x["priority_tier"] == "0-14d" else 1, -x["views_7d_velocity"], -x["views_per_sub"], -x["top_video_views"]))
