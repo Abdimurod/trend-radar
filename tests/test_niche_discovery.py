@@ -457,6 +457,28 @@ class TestNicheExplorer(unittest.TestCase):
         self.assertEqual(ex_wl["microniches"][0]["independent_channel_count"], 2)
         self.assertEqual(len(ex_wl["microniches"][0]["topics_seen"]), 2)
 
+        # 4b. Roman bridges & Ocean sharks BOTH in 3D MUST stay 2 separate cards (NO STRONG_SIGNAL!)
+        roman_bridge = {
+            "source": "data.json", "channel_id": "rb1", "channel_name": "Rome3D",
+            "language": "English", "video_id": "rv_bridge", "title": "How Roman Bridges Were Built in 3D",
+            "format_key": "3d_cutaway_sim", "format_label": "3D / Cutaway Simulation",
+            "format_source": "verified_visual", "priority_tier": "0-14d", "age_days": 3,
+            "views_7d_velocity": 25000, "views_per_sub": 25.0, "view_count": 75000,
+            "faceless_status": "CONFIRMED",
+        }
+        ocean_shark = {
+            "source": "pivot_14d", "channel_id": "os1", "channel_name": "Shark3D",
+            "language": "English", "video_id": "ov_shark", "title": "How Ocean Sharks Hunt in 3D",
+            "format_key": "3d_cutaway_sim", "format_label": "3D / Cutaway Simulation",
+            "format_source": "verified_visual", "age_days": 2,
+            "views_7d_velocity": 30000, "views_per_sub": 30.0, "view_count": 60000,
+            "faceless_status": "CONFIRMED",
+        }
+        ex_diff = nd.build_niche_explorer([roman_bridge], [ocean_shark])
+        self.assertEqual(ex_diff["total_microniches"], 2)
+        self.assertEqual(ex_diff["strong_signal_count"], 0)
+        self.assertTrue(all(m["signal_tier"] == "EARLY" for m in ex_diff["microniches"]))
+
         # 5. Real JS renderBabyCard() check via node (if installed)
         import shutil, subprocess
         if shutil.which("node"):

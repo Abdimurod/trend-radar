@@ -81,7 +81,15 @@ _NICHE_FAMILIES: dict[str, re.Pattern[str]] = {
         re.I,
     ),
     "ancient_tribal_history": re.compile(
-        r"\b(ancient|medieval|roman|empire|dynasty|century|history|tribe|tribal|comanche|pawnee|apache|sioux|viking|pharaoh|aztec|maya|inca|samurai|knight|feudal|historia|antiguo|medieval|histoire|geschichte|история|древн)\b",
+        r"\b(ancient|medieval|roman|rome|empire|dynasty|century|history|tribe|tribal|comanche|pawnee|apache|sioux|viking|pharaoh|aztec|maya|inca|samurai|knight|feudal|historia|antiguo|medieval|histoire|geschichte|история|древн)\b",
+        re.I,
+    ),
+    "wildlife_savanna": re.compile(
+        r"\b(lion|lions|cheetah|cheetahs|leopard|tiger|tigers|wolf|wolves|hyena|zebra|gazelle|savanna|serengeti|safari|wild dogs|ostrich|predator|wildlife)\b",
+        re.I,
+    ),
+    "marine_ocean_life": re.compile(
+        r"\b(shark|sharks|whale|whales|dolphin|octopus|squid|deep sea|ocean|marine|reef|trench|abyss|fish|underwater|sea creature|akula|tiburón|requin|hai|акул)\b",
         re.I,
     ),
     "survival_expedition": re.compile(
@@ -765,23 +773,18 @@ def build_niche_explorer(
         fmt_key = str(item.get("format_key") or "unclassified_longform")
         topic_key, topic_label = _canonical_topic_key(title)
         toks = _tokenize_multilingual(title)
+        fams = _detect_niche_families(title)
         item_copy = dict(item)
         item_copy["_topic_label"] = topic_label
 
         matched_cluster: dict[str, Any] | None = None
-        is_verified_concrete = (
-            item.get("format_source") == "verified_visual"
-            and fmt_key != "unclassified_longform"
-        )
         for cl in clusters:
             if cl["format_key"] != fmt_key:
                 continue
-            # Same concrete visually verified format (e.g. Lions vs Cheetahs in same doc format)
-            # collapses into ONE card while preserving topic & format evidence!
-            if is_verified_concrete and cl.get("is_verified_concrete"):
-                matched_cluster = cl
-                break
-            if cl["topic_key"] == topic_key:
+            # Require BOTH same format AND related topic (never merge by format alone!).
+            same_topic_key = cl["topic_key"] == topic_key
+            shared_family = bool(fams and cl["fams"] and (fams & cl["fams"]))
+            if same_topic_key or shared_family:
                 matched_cluster = cl
                 break
             ctoks = cl["tokens"]
@@ -794,13 +797,14 @@ def build_niche_explorer(
         if matched_cluster is not None:
             matched_cluster["items"].append(item_copy)
             matched_cluster["tokens"] |= toks
+            matched_cluster["fams"] |= fams
             matched_cluster["topics_seen"].add(topic_label)
         else:
             clusters.append({
                 "topic_key": topic_key,
                 "topic_label": topic_label,
                 "format_key": fmt_key,
-                "is_verified_concrete": is_verified_concrete,
+                "fams": set(fams),
                 "topics_seen": {topic_label},
                 "tokens": set(toks),
                 "items": [item_copy],
