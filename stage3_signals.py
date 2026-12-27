@@ -437,24 +437,51 @@ def evaluate_tracks(
         f_res = next((x for x in statuses if x["status"] == "REJECTED"), None) or next((x for x in statuses if x["status"] == "CONFIRMED"), statuses[0])
         early_cands.append((f"video:{vid}", ev_sig, {**e, "kind": "early_video", "faceless_status": f_res["status"], "faceless_reason": f_res["reason"]}))
 
-    for b in (baby or {}).get("channels") or []:
-        if b.get("category") in EXCLUDED_CATEGORIES or not _is_faceless_ok(b):
-            continue
-        age = b.get("age_days")
-        dur_m = _num(b.get("top_video_min"))
-        views = _num(b.get("top_video_views"))
-        if age is None or age > 35 or dur_m < BABY_MIN_DURATION_MIN or views < BABY_MIN_VIEWS:
-            continue
-        cid = str(b.get("channel_id") or "")
-        if not cid:
-            continue
-        ev_sig = _sig("baby", cid, b.get("top_video_id") or b.get("top_video_title") or "", int(views // 50000))
-        f_res = faceless_filter.classify_faceless(b)
-        early_cands.append((f"baby:{cid}", ev_sig, {"kind": "baby_channel", "faceless_status": f_res["status"], "faceless_reason": f_res["reason"], **b}))
+    # Prefer unified 22-language baby_early_22lang (0-30d channel, <=7d video, 8+m, 1-4v kept).
+    # When explicitly present as [], do NOT fall back to the legacy 35-day baby_breakouts.json list!
+    baby_22 = (predicted or {}).get("baby_early_22lang")
+    if isinstance(baby_22, list):
+        for b in baby_22:
+            if b.get("category") in EXCLUDED_CATEGORIES or not _is_faceless_ok(b):
+                continue
+            ch_age = b.get("channel_age_days")
+            v_age = b.get("age_days")
+            dur_m = _num(b.get("duration_min"))
+            views = _num(b.get("view_count"))
+            vel_7d = _num(b.get("views_7d_velocity"))
+            if ch_age is None or not (0 <= int(ch_age) <= 30):
+                continue
+            if v_age is None or not (0 <= int(v_age) <= 7):
+                continue
+            if dur_m < BABY_MIN_DURATION_MIN:
+                continue
+            if views < BABY_MIN_VIEWS and vel_7d < 5000:
+                continue
+            cid = str(b.get("channel_id") or "")
+            if not cid:
+                continue
+            ev_sig = _sig("baby22", cid, b.get("video_id") or b.get("title") or "", int(views // 50000))
+            f_res = faceless_filter.classify_faceless(b)
+            early_cands.append((f"baby:{cid}", ev_sig, {"kind": "baby_channel", "faceless_status": f_res["status"], "faceless_reason": f_res["reason"], **b}))
+    else:
+        for b in (baby or {}).get("channels") or []:
+            if b.get("category") in EXCLUDED_CATEGORIES or not _is_faceless_ok(b):
+                continue
+            age = b.get("age_days")
+            dur_m = _num(b.get("top_video_min"))
+            views = _num(b.get("top_video_views"))
+            if age is None or age > 35 or dur_m < BABY_MIN_DURATION_MIN or views < BABY_MIN_VIEWS:
+                continue
+            cid = str(b.get("channel_id") or "")
+            if not cid:
+                continue
+            ev_sig = _sig("baby", cid, b.get("top_video_id") or b.get("top_video_title") or "", int(views // 50000))
+            f_res = faceless_filter.classify_faceless(b)
+            early_cands.append((f"baby:{cid}", ev_sig, {"kind": "baby_channel", "faceless_status": f_res["status"], "faceless_reason": f_res["reason"], **b}))
 
     early_res = _apply_evidence_gate("early_baby", early_cands, seen_tracks, seeding_now, baseline_ids)
-    early_res["purpose"] = "Spot brand-new young faceless channels breaking out early"
-    early_res["evidence_gate"] = "Baby <=35d, 8+m, >=25K views, faceless OR Early <=7d, <=5K subs, >=3K vpd, 8+m, faceless"
+    early_res["purpose"] = "Spot brand-new young faceless channels breaking out early (22 langs)"
+    early_res["evidence_gate"] = "Baby 0-30d ch, <=7d video, 8+m, >=25K views or >=5K vpd, 1-4v kept, faceless OR Early <=7d, <=5K subs, >=3K vpd, 8+m, faceless"
 
     # 2. Growing topics track (MUST have actual 2+ independent channels >=3x same-age baseline!)
     em = (predicted or {}).get("emerging") or {}

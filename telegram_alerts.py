@@ -68,15 +68,15 @@ def _detect_format_tag(title: str) -> str:
 
 
 def detect_early_signals(videos: list[dict]) -> list[dict]:
-    """Detect <=7d old, <=5,000 sub, >=3,000 views/day, 8+ min English faceless videos."""
+    """Detect <=7d old, <=5,000 sub, >=3,000 views/day, 8+ min faceless videos across all 22 languages."""
     signals: list[dict] = []
     for v in videos:
         dur = int(v.get("duration") or 0)
         age = v.get("age_days")
         subs = int(v.get("channel_subs") or 0)
         vpd = float(v.get("views_per_day") or 0)
-        lang = str(v.get("language") or "")
-        if lang != "English" or dur < 480 or age is None or not (0 <= int(age) <= 7):
+        lang = str(v.get("language") or "Unknown")
+        if dur < 480 or age is None or not (0 <= int(age) <= 7):
             continue
         if not (0 < subs <= 5000) or vpd < 3000:
             continue
@@ -92,6 +92,7 @@ def detect_early_signals(videos: list[dict]) -> list[dict]:
             "url": v.get("url") or f"https://www.youtube.com/watch?v={v.get('id')}",
             "channel_id": v.get("channel_id") or "",
             "channel_name": v.get("channel_name") or "",
+            "language": lang,
             "category": v.get("category") or "",
             "format_tag": _detect_format_tag(v.get("title") or ""),
             "channel_age_days": v.get("channel_age_days"),
@@ -298,25 +299,58 @@ def main() -> int:
             )
             new_alerts.append((key, msg))
 
-    baby_p = BASE / "baby_breakouts.json"
-    if baby_p.exists():
-        bdata = json.loads(baby_p.read_text(encoding="utf-8"))
-        for b in bdata.get("channels", []):
+    # Prefer unified 22-language baby_early_22lang from predicted_niches.json.
+    # When explicitly present as [], do NOT fall back to the legacy 35-day baby_breakouts.json list!
+    pred_p = BASE / "predicted_niches.json"
+    pred_data_cache = json.loads(pred_p.read_text(encoding="utf-8")) if pred_p.exists() else {}
+    baby_22 = pred_data_cache.get("baby_early_22lang")
+    if isinstance(baby_22, list):
+        for b in baby_22:
             ch_id = str(b.get("channel_id") or "")
             if ch_id not in stage3_allowed_baby:
+                continue
+            ch_age = b.get("channel_age_days")
+            v_age = b.get("age_days")
+            views = int(b.get("view_count") or 0)
+            vel_7d = float(b.get("views_7d_velocity") or 0)
+            if ch_age is None or not (0 <= int(ch_age) <= 30):
+                continue
+            if v_age is None or not (0 <= int(v_age) <= 7):
+                continue
+            if views < 25000 and vel_7d < 5000:
                 continue
             key = f"baby:{ch_id}"
             if key in sent:
                 continue
-            if (b.get("top_video_views") or 0) >= 25000 and (b.get("age_days") or 99) <= 35:
-                msg = (
-                    f"🚀 <b>NEW BABY BREAKOUT ({b.get('age_days')}d old)</b>\n"
-                    f"<b>{b.get('channel_name')}</b> · {b.get('subs'):,} subs · {b.get('video_count')} vids\n"
-                    f"🔥 <b>{b.get('top_video_views'):,} views</b> ({b.get('top_video_min')}m) · ⚡ {b.get('format_signal', 'Long-Form')}\n"
-                    f"🎬 {b.get('top_video_title')}\n"
-                    f"🔗 {b.get('top_video_url')}"
-                )
-                new_alerts.append((key, msg))
+            sparse_tag = " · EARLY (1-4v)" if b.get("early_sparse_catalog") else ""
+            msg = (
+                f"🚀 <b>NEW BABY BREAKOUT ({ch_age}d ch · {v_age}d vid · {b.get('language', 'Unknown')}{sparse_tag})</b>\n"
+                f"<b>{b.get('channel_name')}</b> · {int(b.get('subs') or 0):,} subs · {int(b.get('video_count') or 0)} vids\n"
+                f"🔥 <b>{views:,} views</b> ({int(vel_7d):,}/d · {b.get('duration_min')}m) · ⚡ {b.get('format_label', 'Long-Form')}\n"
+                f"🎬 {b.get('title')}\n"
+                f"🔗 {b.get('url')}"
+            )
+            new_alerts.append((key, msg))
+    else:
+        baby_p = BASE / "baby_breakouts.json"
+        if baby_p.exists():
+            bdata = json.loads(baby_p.read_text(encoding="utf-8"))
+            for b in bdata.get("channels", []):
+                ch_id = str(b.get("channel_id") or "")
+                if ch_id not in stage3_allowed_baby:
+                    continue
+                key = f"baby:{ch_id}"
+                if key in sent:
+                    continue
+                if (b.get("top_video_views") or 0) >= 25000 and (b.get("age_days") or 99) <= 30:
+                    msg = (
+                        f"🚀 <b>NEW BABY BREAKOUT ({b.get('age_days')}d old)</b>\n"
+                        f"<b>{b.get('channel_name')}</b> · {b.get('subs'):,} subs · {b.get('video_count')} vids\n"
+                        f"🔥 <b>{b.get('top_video_views'):,} views</b> ({b.get('top_video_min')}m) · ⚡ {b.get('format_signal', 'Long-Form')}\n"
+                        f"🎬 {b.get('top_video_title')}\n"
+                        f"🔗 {b.get('top_video_url')}"
+                    )
+                    new_alerts.append((key, msg))
 
     # Merge existing queue + newly qualified Stage 3 alerts (dedup by key)
     combined_alerts: list[tuple[str, str]] = []

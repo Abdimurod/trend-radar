@@ -321,5 +321,191 @@ class TestNicheExplorer(unittest.TestCase):
         self.assertIn('qb_path = BASE / "query_bank.json"', bh)
 
 
+    def test_baby_tg_stage3_wired_and_no_30_pivot_cap(self):
+        s3 = (WORKTREE / "stage3_signals.py").read_text(encoding="utf-8")
+        self.assertIn('baby_22 = (predicted or {}).get("baby_early_22lang")', s3)
+        tg = (WORKTREE / "telegram_alerts.py").read_text(encoding="utf-8")
+        self.assertIn('baby_22 = pred_data_cache.get("baby_early_22lang")', tg)
+        np_src = (WORKTREE / "niche_predictor.py").read_text(encoding="utf-8")
+        self.assertNotIn('"pivot_breakouts": pivot_breakouts[:30]', np_src)
+        idx = (WORKTREE / "index.html").read_text(encoding="utf-8")
+        self.assertIn("PIVOT_PAGE_SIZE = 24", idx)
+        self.assertIn("__pivotPage", idx)
+
+    def test_niche_explorer_excludes_legacy_bodycam_and_dedupes_similar_titles(self):
+        baby = [
+            {
+                "source": "data.json", "channel_id": "bc1", "channel_name": "Declassified Cam",
+                "language": "English", "category": "Bodycam", "video_id": "bv1",
+                "title": "Officers Traumatized By the Worst Oklahoma Stop",
+                "format_key": "unclassified_longform", "format_label": "Unclassified Long-Form",
+                "format_source": "title_inferred", "priority_tier": "0-14d", "age_days": 2,
+                "views_7d_velocity": 100000, "views_per_sub": 100.0, "view_count": 200000,
+                "faceless_status": "UNVERIFIED",
+            },
+            {
+                "source": "data.json", "channel_id": "t1", "channel_name": "Globe One",
+                "language": "English", "category": "Science & Space", "video_id": "tv1",
+                "title": "The Terrifying Side Effect Of Time Travel Nobody Knows",
+                "format_key": "whatif_timejump", "format_label": "What-If / Time-Jump",
+                "format_source": "title_inferred", "priority_tier": "0-14d", "age_days": 3,
+                "views_7d_velocity": 50000, "views_per_sub": 50.0, "view_count": 150000,
+                "faceless_status": "CONFIRMED",
+            },
+        ]
+        pivots = [
+            {
+                "source": "pivot_14d", "channel_id": "t2", "channel_name": "Back Times",
+                "language": "English", "category": "Science & Space", "video_id": "tv2",
+                "title": "Terrifying Side Effect Of Time Travel Explained",
+                "format_key": "whatif_timejump", "format_label": "What-If / Time-Jump",
+                "format_source": "title_inferred", "age_days": 2,
+                "views_7d_velocity": 80000, "views_per_sub": 60.0, "view_count": 160000,
+                "faceless_status": "UNVERIFIED",
+            },
+        ]
+        ex = nd.build_niche_explorer(baby, pivots)
+        # Bodycam excluded, two similar time-travel titles merged into ONE card, title_inferred => EARLY
+        self.assertEqual(ex["legacy_excluded_count"], 1)
+        self.assertEqual(ex["total_microniches"], 1)
+        self.assertEqual(ex["strong_signal_count"], 0)
+        self.assertEqual(ex["microniches"][0]["independent_channel_count"], 2)
+        self.assertEqual(ex["microniches"][0]["primary_video"]["channel_id"], "t2")
+
+
+    def test_empty_baby_22_does_not_fallback_and_lions_cheetahs_merge(self):
+        import stage3_signals as s3
+        import tempfile
+
+        # 1. baby_early_22lang=[] MUST NOT fall back to legacy 35-day baby_breakouts.json
+        with tempfile.TemporaryDirectory() as td:
+            seen_p = Path(td) / "seen.json"
+            legacy_baby = {"channels": [{
+                "channel_id": "legacy34", "channel_name": "Old34", "age_days": 34,
+                "top_video_min": 12.0, "top_video_views": 90000, "top_video_title": "Old 34d video",
+                "faceless_status": "CONFIRMED",
+            }]}
+            out_empty = s3.evaluate_tracks(
+                early={"early_signals": []},
+                baby=legacy_baby,
+                predicted={"baby_early_22lang": []},
+                seen_path=seen_p,
+                seed_baseline=False,
+                persist=False,
+            )
+            self.assertEqual(out_empty["tracks"]["early_baby"]["active_count"], 0)
+
+        # 2. Spanish 80K Baby passes Stage3 while 34-day-old channel is rejected
+        with tempfile.TemporaryDirectory() as td:
+            seen_p = Path(td) / "seen.json"
+            es_baby = {
+                "channel_id": "es80", "channel_name": "Canal Es", "language": "Spanish",
+                "channel_age_days": 12, "age_days": 3, "duration_min": 10.0,
+                "view_count": 80000, "views_7d_velocity": 26667.0, "subs": 500, "video_count": 2,
+                "early_sparse_catalog": True, "title": "El secreto del océano",
+                "url": "https://www.youtube.com/watch?v=esvid80k001", "faceless_status": "CONFIRMED",
+            }
+            old_34 = {
+                "channel_id": "old34", "channel_name": "Old 34d", "language": "English",
+                "channel_age_days": 34, "age_days": 3, "duration_min": 10.0,
+                "view_count": 120000, "views_7d_velocity": 40000.0, "subs": 500, "video_count": 5,
+                "title": "Too old channel", "url": "https://www.youtube.com/watch?v=oldvid34001",
+                "faceless_status": "CONFIRMED",
+            }
+            out_es = s3.evaluate_tracks(
+                early={"early_signals": []},
+                baby={"channels": []},
+                predicted={"baby_early_22lang": [es_baby, old_34]},
+                seen_path=seen_p,
+                seed_baseline=False,
+                persist=False,
+            )
+            active_cids = [x["channel_id"] for x in out_es["tracks"]["early_baby"]["active"]]
+            self.assertEqual(active_cids, ["es80"])
+
+        # 3. Early Telegram detect_early_signals allows Spanish (22 languages, not EN-only)
+        import telegram_alerts as ta
+        es_vids = [{
+            "id": "esvid80k001", "title": "El secreto del océano", "channel_id": "es80",
+            "channel_name": "Canal Es", "language": "Spanish", "duration": 600,
+            "age_days": 3, "channel_subs": 500, "views_per_day": 26667, "view_count": 80000,
+            "faceless_status": "CONFIRMED",
+        }]
+        self.assertEqual(len(ta.detect_early_signals(es_vids)), 1)
+        self.assertEqual(ta.detect_early_signals(es_vids)[0]["language"], "Spanish")
+
+        # 4. Lions & Cheetahs sharing the same concrete verified_visual format collapse into 1 card
+        lions = {
+            "source": "data.json", "channel_id": "wl1", "channel_name": "SavannaOne",
+            "language": "English", "video_id": "lv_lions", "title": "How Lions Hunt at Night in 3D",
+            "format_key": "wildlife_3d_map", "format_label": "Wildlife 3D Map",
+            "format_source": "verified_visual", "priority_tier": "0-14d", "age_days": 3,
+            "views_7d_velocity": 20000, "views_per_sub": 20.0, "view_count": 60000,
+            "faceless_status": "CONFIRMED",
+        }
+        cheetahs = {
+            "source": "pivot_14d", "channel_id": "wl2", "channel_name": "SavannaTwo",
+            "language": "Spanish", "video_id": "lv_cheetahs", "title": "How Cheetahs Sprint in 3D",
+            "format_key": "wildlife_3d_map", "format_label": "Wildlife 3D Map",
+            "format_source": "verified_visual", "age_days": 2,
+            "views_7d_velocity": 35000, "views_per_sub": 30.0, "view_count": 70000,
+            "faceless_status": "CONFIRMED",
+        }
+        ex_wl = nd.build_niche_explorer([lions], [cheetahs])
+        self.assertEqual(ex_wl["total_microniches"], 1)
+        self.assertEqual(ex_wl["strong_signal_count"], 1)
+        self.assertEqual(ex_wl["microniches"][0]["independent_channel_count"], 2)
+        self.assertEqual(len(ex_wl["microniches"][0]["topics_seen"]), 2)
+
+        # 4b. Roman bridges & Ocean sharks BOTH in 3D MUST stay 2 separate cards (NO STRONG_SIGNAL!)
+        roman_bridge = {
+            "source": "data.json", "channel_id": "rb1", "channel_name": "Rome3D",
+            "language": "English", "video_id": "rv_bridge", "title": "How Roman Bridges Were Built in 3D",
+            "format_key": "3d_cutaway_sim", "format_label": "3D / Cutaway Simulation",
+            "format_source": "verified_visual", "priority_tier": "0-14d", "age_days": 3,
+            "views_7d_velocity": 25000, "views_per_sub": 25.0, "view_count": 75000,
+            "faceless_status": "CONFIRMED",
+        }
+        ocean_shark = {
+            "source": "pivot_14d", "channel_id": "os1", "channel_name": "Shark3D",
+            "language": "English", "video_id": "ov_shark", "title": "How Ocean Sharks Hunt in 3D",
+            "format_key": "3d_cutaway_sim", "format_label": "3D / Cutaway Simulation",
+            "format_source": "verified_visual", "age_days": 2,
+            "views_7d_velocity": 30000, "views_per_sub": 30.0, "view_count": 60000,
+            "faceless_status": "CONFIRMED",
+        }
+        ex_diff = nd.build_niche_explorer([roman_bridge], [ocean_shark])
+        self.assertEqual(ex_diff["total_microniches"], 2)
+        self.assertEqual(ex_diff["strong_signal_count"], 0)
+        self.assertTrue(all(m["signal_tier"] == "EARLY" for m in ex_diff["microniches"]))
+
+        # 5. Real JS renderBabyCard() check via node (if installed)
+        import shutil, subprocess
+        if shutil.which("node"):
+            idx = (WORKTREE / "index.html").read_text(encoding="utf-8")
+            start = idx.index("const renderBabyCard = (b) => {")
+            end = idx.index("const renderEarlyCard = (ev) => {")
+            fn_src = idx[start:end]
+            js = f"""
+const _decEnt = s => String(s || '');
+const escapeHtml = s => String(s || '');
+const fmtNum = n => String(n);
+{fn_src}
+const html = renderBabyCard({{
+  channel_id: 'es80', channel_name: 'Canal Es', language: 'Spanish',
+  channel_age_days: 12, age_days: 3, duration_min: 10.0, view_count: 80000,
+  subs: 500, video_count: 2, title: 'El secreto del océano',
+  video_id: 'esvid80k001', url: 'https://www.youtube.com/watch?v=esvid80k001',
+  format_label: '3D Sim'
+}});
+for (const token of ['El secreto del océano', 'esvid80k001', '80000 views', '10m', '12d old', 'Spanish']) {{
+  if (!html.includes(token)) throw new Error('Missing token: ' + token);
+}}
+console.log('JS_RENDER_BABY_CARD_OK');
+"""
+            res = subprocess.run(["node", "-e", js], capture_output=True, text=True, check=True)
+            self.assertIn("JS_RENDER_BABY_CARD_OK", res.stdout)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

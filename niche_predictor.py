@@ -640,7 +640,7 @@ def main() -> int:
         "summary": {
             "verified_recommendations": len(verified_recs),
             "predicted_niches": len(predictions),
-            "pivot_breakouts": len(pivot_breakouts[:30]),
+            "pivot_breakouts": len(pivot_breakouts),
             "old_channel_new_breakouts": len(old_channel_breakouts[:30]),
             "baby_channels_35d": len(baby_channels),
             "baby_early_22lang_30d": len(baby_early_22lang),
@@ -650,7 +650,7 @@ def main() -> int:
         },
         "verified_recommendations": verified_recs,
         "baby_early_22lang": baby_early_22lang,
-        "pivot_breakouts": pivot_breakouts[:30],
+        "pivot_breakouts": pivot_breakouts,
         "niche_explorer": niche_explorer,
         "predicted_niches": predictions,
         "old_channel_breakouts": old_channel_breakouts[:30],
@@ -733,9 +733,9 @@ def main() -> int:
     reliability.atomic_write_json(out_path, out)
     print(
         f"Saved {out_path.name}: {len(verified_recs)} verified recs, "
-        f"{len(pivot_breakouts[:30])} pivot breakouts, "
+        f"{len(pivot_breakouts)} pivot breakouts, "
         f"{len(predictions)} predicted niches, "
-        f"{len(baby_channels)} baby channels."
+        f"{len(baby_early_22lang)} baby_early_22lang."
     )
     return 0
 

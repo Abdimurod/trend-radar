@@ -35,6 +35,15 @@ STRONG_SIGNAL_MIN_VIEWS = 10000
 STRONG_SIGNAL_MIN_VPD = 1000.0
 STRONG_SIGNAL_MIN_VPS = 2.0
 
+# Legacy / saturated formats that must NEVER appear as "new" or emerging micro-niches
+LEGACY_CATEGORIES = {"Bodycam", "AI Drama"}
+LEGACY_FORMAT_RE = re.compile(
+    r"\b(body\s*cam|body-worn\s+camera|dash\s*cam|police\s+stop|traffic\s+stop|"
+    r"arrest\s+footage|officer\s+camera|law\s+enforcement|shoplift(?:er|ing)?|"
+    r"declassified\s+cam|hidden\s+cam|officers?\s+traumatized)\b",
+    re.I,
+)
+
 # 22 Trend Radar languages (order matches query_bank.json)
 SUPPORTED_22_LANGS = (
     "bg", "cs", "da", "de", "en", "es", "fi", "fr", "he", "hr", "hu",
@@ -72,7 +81,15 @@ _NICHE_FAMILIES: dict[str, re.Pattern[str]] = {
         re.I,
     ),
     "ancient_tribal_history": re.compile(
-        r"\b(ancient|medieval|roman|empire|dynasty|century|history|tribe|tribal|comanche|pawnee|apache|sioux|viking|pharaoh|aztec|maya|inca|samurai|knight|feudal|historia|antiguo|medieval|histoire|geschichte|история|древн)\b",
+        r"\b(ancient|medieval|roman|rome|empire|dynasty|century|history|tribe|tribal|comanche|pawnee|apache|sioux|viking|pharaoh|aztec|maya|inca|samurai|knight|feudal|historia|antiguo|medieval|histoire|geschichte|история|древн)\b",
+        re.I,
+    ),
+    "wildlife_savanna": re.compile(
+        r"\b(lion|lions|cheetah|cheetahs|leopard|tiger|tigers|wolf|wolves|hyena|zebra|gazelle|savanna|serengeti|safari|wild dogs|ostrich|predator|wildlife)\b",
+        re.I,
+    ),
+    "marine_ocean_life": re.compile(
+        r"\b(shark|sharks|whale|whales|dolphin|octopus|squid|deep sea|ocean|marine|reef|trench|abyss|fish|underwater|sea creature|akula|tiburón|requin|hai|акул)\b",
         re.I,
     ),
     "survival_expedition": re.compile(
@@ -715,6 +732,15 @@ def _canonical_topic_key(title: str) -> tuple[str, str]:
     return "topic:general", "General"
 
 
+def _is_legacy_item(item: dict[str, Any]) -> bool:
+    """Return True for legacy/excluded formats (e.g. Bodycam, AI Drama) so they are never labeled new."""
+    cat = str(item.get("category") or "")
+    if cat in LEGACY_CATEGORIES:
+        return True
+    blob = " ".join(str(item.get(k) or "") for k in ("title", "channel_name", "format_label", "format_key"))
+    return bool(LEGACY_FORMAT_RE.search(blob))
+
+
 def build_niche_explorer(
     baby_early: list[dict[str, Any]],
     pivots: list[dict[str, Any]],
@@ -722,28 +748,73 @@ def build_niche_explorer(
 ) -> dict[str, Any]:
     """Merge items ONLY from Baby/Early (#1) and Channel Pivots (#2).
 
-    - Deduplicates by canonical (topic_cluster, real_visual_format_key).
+    - Excludes legacy formats (Bodycam, AI Drama, police bodycam/dashcam/shoplifter cam)
+      so old formats are never surfaced as new micro-niches.
+    - Deduplicates by BOTH canonical topic/format key AND token Jaccard similarity (>=0.45)
+      within the same real format_key so duplicate topic/format items collapse into 1 card.
     - Shows ONE primary video per micro-niche.
-    - Marks STRONG_SIGNAL if >=2 independent channels succeed, else EARLY (1 channel).
-    - Refuses to label any existing format (present in existing_format_keys) as "new".
-    - Explicitly marks unverified faceless status.
+    - Marks STRONG_SIGNAL ONLY when >=2 independent channels EACH have real breakout
+      momentum AND verified_visual format evidence; otherwise EARLY.
+    - Zero extra Gemini API calls.
     """
     old_fmts = {str(k).strip().lower() for k in (existing_format_keys or set()) if k}
     combined = list(baby_early or []) + list(pivots or [])
 
-    groups: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
+    # Cluster within each format_key using canonical topic key OR Jaccard overlap >= 0.45
+    clusters: list[dict[str, Any]] = []
+    legacy_excluded_count = 0
     for item in combined:
         if item.get("faceless_status") == faceless_filter.STATUS_REJECTED:
+            continue
+        if _is_legacy_item(item):
+            legacy_excluded_count += 1
             continue
         title = str(item.get("title") or "")
         fmt_key = str(item.get("format_key") or "unclassified_longform")
         topic_key, topic_label = _canonical_topic_key(title)
+        toks = _tokenize_multilingual(title)
+        fams = _detect_niche_families(title)
         item_copy = dict(item)
         item_copy["_topic_label"] = topic_label
-        groups[(topic_key, fmt_key)].append(item_copy)
+
+        matched_cluster: dict[str, Any] | None = None
+        for cl in clusters:
+            if cl["format_key"] != fmt_key:
+                continue
+            # Require BOTH same format AND related topic (never merge by format alone!).
+            same_topic_key = cl["topic_key"] == topic_key
+            shared_family = bool(fams and cl["fams"] and (fams & cl["fams"]))
+            if same_topic_key or shared_family:
+                matched_cluster = cl
+                break
+            ctoks = cl["tokens"]
+            if toks and ctoks:
+                inter = len(toks & ctoks)
+                union = len(toks | ctoks)
+                if inter >= 2 and (inter / max(1, union)) >= 0.45:
+                    matched_cluster = cl
+                    break
+        if matched_cluster is not None:
+            matched_cluster["items"].append(item_copy)
+            matched_cluster["tokens"] |= toks
+            matched_cluster["fams"] |= fams
+            matched_cluster["topics_seen"].add(topic_label)
+        else:
+            clusters.append({
+                "topic_key": topic_key,
+                "topic_label": topic_label,
+                "format_key": fmt_key,
+                "fams": set(fams),
+                "topics_seen": {topic_label},
+                "tokens": set(toks),
+                "items": [item_copy],
+            })
 
     microniches: list[dict[str, Any]] = []
-    for (topic_key, fmt_key), items in groups.items():
+    for cl in clusters:
+        topic_key = cl["topic_key"]
+        fmt_key = cl["format_key"]
+        items = cl["items"]
         # Deduplicate strictly by independent channel_id (1 best video per channel)
         by_cid: dict[str, dict[str, Any]] = {}
         for it in items:
@@ -819,6 +890,7 @@ def build_niche_explorer(
             "micro_niche_id": f"{topic_key}__{fmt_key}",
             "topic_key": topic_key,
             "topic_label": unique_channels[0]["_topic_label"],
+            "topics_seen": sorted(cl.get("topics_seen") or {unique_channels[0]["_topic_label"]}),
             "format_key": fmt_key,
             "format_label": primary.get("format_label") or fmt_key,
             "format_source": fmt_src,
@@ -852,6 +924,7 @@ def build_niche_explorer(
         "strong_signal_count": strong_count,
         "early_candidate_count": early_count,
         "faceless_unverified_count": unverified_count,
+        "legacy_excluded_count": legacy_excluded_count,
         "merged_from_count": len(combined),
         "microniches": microniches,
     }
