@@ -784,18 +784,20 @@ def build_niche_explorer(
         ch_count = len(unique_channels)
         fmt_src = primary.get("format_source") or "title_inferred"
         is_unknown_fmt = fmt_key == "unclassified_longform"
-        # Count ONLY independent channels with real breakout momentum (never 1-view videos!)
+        # Count ONLY independent channels with real breakout momentum AND
+        # REAL visually verified format evidence on EACH channel!
+        # (1 verified_visual + 1 title_inferred => qualified_count=1 => EARLY, NEVER STRONG_SIGNAL!)
         qualified_breakout_channels = [
             x for x in unique_channels
-            if _int(x.get("view_count"), 0) >= STRONG_SIGNAL_MIN_VIEWS
+            if x.get("format_source") == "verified_visual"
+            and str(x.get("format_key") or "unclassified_longform") != "unclassified_longform"
+            and _int(x.get("view_count"), 0) >= STRONG_SIGNAL_MIN_VIEWS
             and (
                 float(x.get("views_7d_velocity") or 0.0) >= STRONG_SIGNAL_MIN_VPD
                 or float(x.get("views_per_sub") or 0.0) >= STRONG_SIGNAL_MIN_VPS
             )
         ]
         qualified_count = len(qualified_breakout_channels)
-        # STRONG_SIGNAL strictly requires >=2 qualified independent channels AND
-        # REAL visually verified format evidence (NEVER title_inferred or unknown format!).
         signal_tier = (
             "STRONG_SIGNAL"
             if (qualified_count >= 2 and fmt_src == "verified_visual" and not is_unknown_fmt)

@@ -285,6 +285,15 @@ class TestNicheExplorer(unittest.TestCase):
         self.assertEqual(ex_inf["strong_signal_count"], 0)
         self.assertEqual(ex_inf["microniches"][0]["signal_tier"], "EARLY")
 
+        # 1 verified_visual + 1 title_inferred MUST ALSO stay EARLY (NOT STRONG_SIGNAL!)
+        ex_mix = nd.build_niche_explorer(
+            [{**inferred_baby[0], "format_source": "verified_visual"}],
+            inferred_pivot,
+        )
+        self.assertEqual(ex_mix["strong_signal_count"], 0)
+        self.assertEqual(ex_mix["microniches"][0]["signal_tier"], "EARLY")
+        self.assertEqual(ex_mix["microniches"][0]["qualified_breakout_count"], 1)
+
         # When BOTH have real verified_visual format evidence -> STRONG_SIGNAL!
         ver_baby = [{**inferred_baby[0], "format_source": "verified_visual"}]
         ver_pivot = [{**inferred_pivot[0], "format_source": "verified_visual"}]
@@ -301,6 +310,7 @@ class TestNicheExplorer(unittest.TestCase):
         self.assertIn('"--fresh-min-vpd"', fast_block)
         disc = (WORKTREE / "discover.py").read_text(encoding="utf-8")
         self.assertIn("--fresh-min-vpd", disc)
+        self.assertIn("if views_val < min_views and not seed_vpd_ok:", disc)
         idx = (WORKTREE / "index.html").read_text(encoding="utf-8")
         self.assertIn("d.niche_explorer", idx)
         self.assertIn("p.comparison_basis", idx)

@@ -1041,19 +1041,30 @@ def main() -> int:
             min_views = MIN_VIEWS_BY_LANG.get(expected_lang, 50_000)
             if args.max_subs > 0 and args.max_subs <= 50_000:
                 min_views = min(min_views, args.fresh_min_views)
+            snippet = item.get("snippet", {})
             raw_views = item.get("statistics", {}).get("viewCount")
             if raw_views is None:
                 _prov_drop(cat, "videos_filter", "missing_views", source_queries=src_queries)
                 continue
             views_val = int(raw_views)
-            if views_val < min_views:
+            seed_vpd_ok = False
+            if args.fresh_min_vpd > 0 and snippet.get("publishedAt"):
+                try:
+                    pub_dt = datetime.fromisoformat(snippet["publishedAt"].replace("Z", "+00:00"))
+                    age_days_f = max(1.0, (now_utc - pub_dt).total_seconds() / 86400.0)
+                    seed_vpd_ok = (
+                        age_days_f <= max(7.0, float(args.fresh_days or 7))
+                        and (views_val / age_days_f) >= args.fresh_min_vpd
+                    )
+                except ValueError:
+                    seed_vpd_ok = False
+            if views_val < min_views and not seed_vpd_ok:
                 _prov_drop(cat, "videos_filter", "low_views", source_queries=src_queries)
                 continue
             if args.max_seed_views > 0 and views_val > args.max_seed_views:
                 _prov_drop(cat, "videos_filter", "above_max_seed_views", source_queries=src_queries)
                 continue
 
-            snippet = item.get("snippet", {})
             title = snippet.get("title") or ""
             ch_title = snippet.get("channelTitle") or ""
             detected_lang = detect_top7_lang(snippet, expected_lang)
