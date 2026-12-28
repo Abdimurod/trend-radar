@@ -11773,5 +11773,107 @@
     "faceless_reason": "3D animated countryballs storytelling channel",
     "faceless_source": "channel_thumbnail_audit",
     "enabled": true
+  },
+  {
+    "name": "Alpha Decoded",
+    "handle": "@alphadecoded-t5l",
+    "channel_id": "UCmjrfK1NUA8xrGvcdjzZ7Uw",
+    "url": "https://www.youtube.com/@alphadecoded-t5l/videos",
+    "category": "Psychology & Behavior",
+    "language": "English",
+    "country": "US",
+    "source_query": "psicologia comportamiento humano documental",
+    "source_queries": [
+      "psicologia comportamiento humano documental"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Animated documentary style psychology content",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Terres Enfouies",
+    "handle": "@terresenfouies",
+    "channel_id": "UCOm4W_dL1V3sKaPJnx0YHYQ",
+    "url": "https://www.youtube.com/@terresenfouies/videos",
+    "category": "Documentary / History",
+    "language": "French",
+    "country": "FR",
+    "source_query": "histoire de l'humanité préhistoire documentaire",
+    "source_queries": [
+      "histoire de l'humanité préhistoire documentaire"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Narrated historical documentary style channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Second Look Docs",
+    "handle": "@second_look_docs",
+    "channel_id": "UCp_phmpnxpHNuIic6hqc1nw",
+    "url": "https://www.youtube.com/@second_look_docs/videos",
+    "category": "Military & Geopolitics",
+    "language": "English",
+    "country": "UA",
+    "source_query": "היסטוריה דוקומנטרי",
+    "source_queries": [
+      "היסטוריה דוקומנטרי"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "narrated historical documentary channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "CRONICAS NOCTURNAS TV",
+    "handle": "@cronicasnocturnastv",
+    "channel_id": "UCG9z9nwZ8iq2dqDmifDC2Pg",
+    "url": "https://www.youtube.com/@cronicasnocturnastv/videos",
+    "category": "True Crime",
+    "language": "Spanish",
+    "country": "ES",
+    "source_query": "crimen sin resolver",
+    "source_queries": [
+      "crimen sin resolver"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "True crime narrated documentary style",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Manuel 404 | True Crime",
+    "handle": "@manuel404truecrime",
+    "channel_id": "UCHug0DRX_bQHOLlpjY8HkgQ",
+    "url": "https://www.youtube.com/@manuel404truecrime/videos",
+    "category": "True Crime",
+    "language": "Spanish",
+    "country": "ES",
+    "source_query": "crimen sin resolver",
+    "source_queries": [
+      "crimen sin resolver"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent narrated true crime channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Mörka Spår",
+    "handle": "@morkaspar",
+    "channel_id": "UC-wcNaEa4X975hTBo8AXdZw",
+    "url": "https://www.youtube.com/@morkaspar/videos",
+    "category": "True Crime",
+    "language": "Swedish",
+    "country": "SE",
+    "source_query": "dokumentär 2018 svenska",
+    "source_queries": [
+      "dokumentär 2018 svenska"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent true crime documentary content",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
   }
 ]
