@@ -12011,5 +12011,124 @@
     "faceless_reason": "AI narrated historical documentaries",
     "faceless_source": "channel_thumbnail_audit",
     "enabled": true
+  },
+  {
+    "name": "Abyssal Tether",
+    "handle": "@abyssaltether",
+    "channel_id": "UCJS5QgmoSfrqjWSJu0YX1Ag",
+    "url": "https://www.youtube.com/@abyssaltether/videos",
+    "category": "Nature & Wildlife",
+    "language": "English",
+    "country": "",
+    "source_query": "documentario animali natura selvaggia",
+    "source_queries": [
+      "documentario animali natura selvaggia"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent nature wildlife documentary channel.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Mente curiosa",
+    "handle": "@mentecuriosa-v4x",
+    "channel_id": "UCCmV_mkmb3lEet7kxIrxpcg",
+    "url": "https://www.youtube.com/@mentecuriosa-v4x/videos",
+    "category": "Nature & Wildlife",
+    "language": "Portuguese",
+    "country": "",
+    "source_query": "documentário animais natureza selvagem",
+    "source_queries": [
+      "documentário animais natureza selvagem"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent nature documentary channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "FranklyGaming",
+    "handle": "@franklygaming",
+    "channel_id": "UCab_g85VwjPvdXdBoc8ETkA",
+    "url": "https://www.youtube.com/@franklygaming/videos",
+    "category": "Gaming Lore & 3D Stories",
+    "language": "English",
+    "country": "US",
+    "source_query": "ai sci fi story",
+    "source_queries": [
+      "ai sci fi story"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent gaming lore narration channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Alexander Winterborne",
+    "handle": "@alexanderwinterborne",
+    "channel_id": "UCuvXN0AAA-me7NcGHPZ-9DQ",
+    "url": "https://www.youtube.com/@alexanderwinterborne/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "English",
+    "country": "DE",
+    "source_query": "ai sci fi story",
+    "source_queries": [
+      "ai sci fi story"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Original AI sci-fi dramatic short films",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Nova ai films",
+    "handle": "@nova_ai_films9090",
+    "channel_id": "UCoxrPSs31xUUJOYzrZhEi7g",
+    "url": "https://www.youtube.com/@nova_ai_films9090/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "English",
+    "country": "US",
+    "source_query": "ai sci fi story",
+    "source_queries": [
+      "ai sci fi story"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI sci fi cinematic storytelling",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "2160 Film Studio",
+    "handle": "@2160films",
+    "channel_id": "UCF00UzKel_BcUJSBhxAzvqA",
+    "url": "https://www.youtube.com/@2160films/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "English",
+    "country": "DE",
+    "source_query": "ai sci fi story",
+    "source_queries": [
+      "ai sci fi story"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI-generated sci-fi movie channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Michael Riccardi",
+    "handle": "@michaelvishnu",
+    "channel_id": "UC1XeBFGVaBkcB_11yfCB1ow",
+    "url": "https://www.youtube.com/@michaelvishnu/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "French",
+    "country": "FR",
+    "source_query": "ai sci fi story",
+    "source_queries": [
+      "ai sci fi story"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent AI generated thematic content.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
   }
 ]
