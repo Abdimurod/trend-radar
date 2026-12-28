@@ -12130,5 +12130,107 @@
     "faceless_reason": "Independent AI generated thematic content.",
     "faceless_source": "channel_thumbnail_audit",
     "enabled": true
+  },
+  {
+    "name": "Sapiens",
+    "handle": "@sapiensinsights",
+    "channel_id": "UC5VeG17QcDR1xDXCFFy6P5A",
+    "url": "https://www.youtube.com/@sapiensinsights/videos",
+    "category": "Tech & AI",
+    "language": "English",
+    "country": "US",
+    "source_query": "Game Hidden Lore Explained",
+    "source_queries": [
+      "Game Hidden Lore Explained"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent documentary video style.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Earth Unknown",
+    "handle": "@earthunknown66",
+    "channel_id": "UCXM2jD0346lD91TEzPhH54Q",
+    "url": "https://www.youtube.com/@earthunknown66/videos",
+    "category": "Documentary / History",
+    "language": "English",
+    "country": "US",
+    "source_query": "storia dimenticata documentario",
+    "source_queries": [
+      "storia dimenticata documentario"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "narrated travel and social documentaries",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "사극보다 재밌는 역사",
+    "handle": "@사극보다재밌는역사",
+    "channel_id": "UCCtzNhOTE_4QWRm3dH7I5vw",
+    "url": "https://www.youtube.com/@사극보다재밌는역사/videos",
+    "category": "Documentary / History",
+    "language": "Korean",
+    "country": "KR",
+    "source_query": "조선시대 왕자의 난",
+    "source_queries": [
+      "조선시대 왕자의 난"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI narrated history documentary channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "한국도감",
+    "handle": "@한국도감",
+    "channel_id": "UCoLmgrDSxRwQAvgkddqEVZg",
+    "url": "https://www.youtube.com/@한국도감/videos",
+    "category": "Documentary / History",
+    "language": "Korean",
+    "country": "",
+    "source_query": "조선시대 왕자의 난",
+    "source_queries": [
+      "조선시대 왕자의 난"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI historical face reconstruction documentary",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Documentando",
+    "handle": "@documentandoyt",
+    "channel_id": "UCA5VxDVu6MqvGAYExKP2OtQ",
+    "url": "https://www.youtube.com/@documentandoyt/videos",
+    "category": "Ancient & Medieval Life",
+    "language": "Portuguese",
+    "country": "",
+    "source_query": "היסטוריה דוקומנטרי",
+    "source_queries": [
+      "היסטוריה דוקומנטרי"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent historical documentary channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Rutas al Abismo",
+    "handle": "@rutasalabismo",
+    "channel_id": "UC-6ecD7QyrSWy4X_de_oxEA",
+    "url": "https://www.youtube.com/@rutasalabismo/videos",
+    "category": "Megaprojects & Engineering",
+    "language": "Spanish",
+    "country": "ES",
+    "source_query": "mega proyectos imposibles",
+    "source_queries": [
+      "mega proyectos imposibles"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent documentary style video",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
   }
 ]
