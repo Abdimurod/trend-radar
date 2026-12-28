@@ -9,7 +9,7 @@ import shutil
 import subprocess
 import sys
 import time
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -122,7 +122,21 @@ DEFAULT_SYNC_FILES = (
 )
 DEFAULT_SYNC_COMMIT_MESSAGE = "chore: local Trend Radar sync & monetization verify [skip ci]"
 CHANNEL_DICT_MERGE_FILES = {"monetization_cache.json", "rejected_cache.json"}
-WRITEBACK_MERGED_FILES = {"channels.json", "monetization_cache.json", "rejected_cache.json"}
+ROTATION_STATE_FILES = {"rotation_state.json", "fast_rotation_state.json"}
+TIMESTAMPED_SIGNAL_FILES = {
+    "baby_breakouts.json",
+    "predicted_niches.json",
+    "early_radar.json",
+    "evergreen_data.json",
+    "signal_provenance_summary.json",
+    "stage3_signals.json",
+}
+WRITEBACK_MERGED_FILES = (
+    {"channels.json", "data.json"}
+    | CHANNEL_DICT_MERGE_FILES
+    | ROTATION_STATE_FILES
+    | TIMESTAMPED_SIGNAL_FILES
+)
 
 
 def _extract_channel_id(item: object) -> str:
@@ -131,41 +145,214 @@ def _extract_channel_id(item: object) -> str:
     return str(item.get("channel_id") or item.get("id") or "").strip()
 
 
-def merge_channel_list_by_id(local_items: list, remote_items: list) -> tuple[list, int]:
-    """Union two channel lists by channel_id/id, preserving channels discovered by both sides."""
+def _extract_video_id(item: object) -> str:
+    if not isinstance(item, dict):
+        return ""
+    return str(item.get("id") or item.get("video_id") or "").strip()
+
+
+def _parse_iso_utc(raw: object) -> datetime | None:
+    if not isinstance(raw, str) or not raw.strip():
+        return None
+    text = raw.strip()
+    if text.endswith("Z"):
+        text = text[:-1] + "+00:00"
+    try:
+        dt = datetime.fromisoformat(text)
+    except ValueError:
+        return None
+    if dt.tzinfo is None:
+        return dt.replace(tzinfo=timezone.utc)
+    return dt.astimezone(timezone.utc)
+
+
+def _extract_snapshot_freshness(data: object) -> tuple[float, int] | None:
+    """Return comparable (utc_epoch_seconds, run_number) freshness key for a signal snapshot."""
+    if not isinstance(data, dict):
+        return None
+    for key in ("generated_at", "updated_at", "last_run"):
+        dt = _parse_iso_utc(data.get(key))
+        if dt is not None:
+            run_num = int(data.get("run_number") or 0) if isinstance(data.get("run_number"), int) else 0
+            return (dt.timestamp(), run_num)
+    raw_date = data.get("date")
+    if isinstance(raw_date, str) and raw_date.strip():
+        dt = _parse_iso_utc(raw_date.strip())
+        if dt is not None:
+            run_num = int(data.get("run_number") or 0) if isinstance(data.get("run_number"), int) else 0
+            return (dt.timestamp(), run_num)
+    return None
+
+
+def _merge_dict_list_by_key(
+    local_items: list,
+    remote_items: list,
+    key_fn,
+    *,
+    prefer_remote_on_overlap: bool = False,
+) -> tuple[list, int]:
+    """Union two lists of dicts by ID key, preserving unique items from both sides."""
     remote_by_id: dict[str, dict] = {}
     for item in remote_items:
-        cid = _extract_channel_id(item)
-        if cid and cid not in remote_by_id:
-            remote_by_id[cid] = item
+        key = key_fn(item)
+        if key and key not in remote_by_id:
+            remote_by_id[key] = item
 
     merged: list = []
     seen_ids: set[str] = set()
     for item in local_items:
-        cid = _extract_channel_id(item)
-        if cid:
-            if cid in seen_ids:
+        key = key_fn(item)
+        if key:
+            if key in seen_ids:
                 continue
-            remote_item = remote_by_id.get(cid)
-            merged.append({**remote_item, **item} if remote_item is not None else item)
-            seen_ids.add(cid)
+            remote_item = remote_by_id.get(key)
+            if remote_item is not None:
+                merged.append(
+                    {**item, **remote_item} if prefer_remote_on_overlap else {**remote_item, **item}
+                )
+            else:
+                merged.append(item)
+            seen_ids.add(key)
         else:
             merged.append(item)
 
     added_from_remote = 0
     for item in remote_items:
-        cid = _extract_channel_id(item)
-        if cid and cid not in seen_ids:
+        key = key_fn(item)
+        if key and key not in seen_ids:
             merged.append(item)
-            seen_ids.add(cid)
+            seen_ids.add(key)
             added_from_remote += 1
 
     return merged, added_from_remote
 
 
-def _write_json_atomic(path: Path, data: object) -> None:
+def merge_channel_list_by_id(
+    local_items: list,
+    remote_items: list,
+    *,
+    prefer_remote_on_overlap: bool = False,
+) -> tuple[list, int]:
+    """Union two channel lists by channel_id/id, preserving channels discovered by both sides."""
+    return _merge_dict_list_by_key(
+        local_items,
+        remote_items,
+        _extract_channel_id,
+        prefer_remote_on_overlap=prefer_remote_on_overlap,
+    )
+
+
+def merge_video_list_by_id(
+    local_items: list,
+    remote_items: list,
+    *,
+    prefer_remote_on_overlap: bool = False,
+) -> tuple[list, int]:
+    """Union two video lists by video id, preserving videos discovered by both sides."""
+    return _merge_dict_list_by_key(
+        local_items,
+        remote_items,
+        _extract_video_id,
+        prefer_remote_on_overlap=prefer_remote_on_overlap,
+    )
+
+
+def recompute_data_counters(payload: dict) -> dict:
+    """Recompute all top-level data.json summary counters from merged channels and videos."""
+    channels = payload.get("channels") if isinstance(payload.get("channels"), list) else []
+    videos = payload.get("videos") if isinstance(payload.get("videos"), list) else []
+
+    def _mult(v: object) -> float:
+        if not isinstance(v, dict):
+            return 0.0
+        try:
+            return float(v.get("multiplier") or 0.0)
+        except (TypeError, ValueError):
+            return 0.0
+
+    def _views(v: object) -> int:
+        if not isinstance(v, dict):
+            return 0
+        try:
+            return int(v.get("view_count") or 0)
+        except (TypeError, ValueError):
+            return 0
+
+    videos_sorted = sorted(videos, key=lambda v: (_mult(v), _views(v)), reverse=True)
+    viral_count = sum(1 for v in videos_sorted if _mult(v) >= 2.0)
+    mega_count = sum(1 for v in videos_sorted if _mult(v) >= 5.0)
+    x5_count = mega_count
+    x10_count = sum(1 for v in videos_sorted if _mult(v) >= 10.0)
+    x50_count = sum(1 for v in videos_sorted if _mult(v) >= 50.0)
+    x100_count = sum(1 for v in videos_sorted if _mult(v) >= 100.0)
+    max_multiplier = max((_mult(v) for v in videos_sorted), default=0.0)
+    ok_channels = sum(1 for c in channels if isinstance(c, dict) and c.get("status") == "ok")
+    monetized_channels = sum(1 for c in channels if isinstance(c, dict) and c.get("is_monetized"))
+
+    out = dict(payload)
+    out["channels"] = channels
+    out["videos"] = videos_sorted
+    out["channel_count"] = len(channels)
+    out["ok_channel_count"] = ok_channels
+    out["monetized_channel_count"] = monetized_channels
+    out["video_count"] = len(videos_sorted)
+    out["viral_count"] = viral_count
+    out["mega_count"] = mega_count
+    out["x5_count"] = x5_count
+    out["x10_count"] = x10_count
+    out["x50_count"] = x50_count
+    out["x100_count"] = x100_count
+    out["max_multiplier"] = max_multiplier
+    return out
+
+
+def merge_rotation_state(local_data: dict, remote_data: dict) -> tuple[dict, int]:
+    """Merge rotation_state / fast_rotation_state without losing retry_queue items or rewinding cursor."""
+    local_ts = _parse_iso_utc(local_data.get("last_run"))
+    remote_ts = _parse_iso_utc(remote_data.get("last_run"))
+    remote_is_newer = (
+        remote_ts is not None and (local_ts is None or remote_ts > local_ts)
+    )
+    primary, secondary = (remote_data, local_data) if remote_is_newer else (local_data, remote_data)
+    merged = dict(primary)
+
+    for int_key in ("runs", "offset", "total_queries"):
+        lv = local_data.get(int_key)
+        rv = remote_data.get(int_key)
+        if isinstance(lv, int) and isinstance(rv, int):
+            merged[int_key] = max(lv, rv)
+
+    if local_ts is not None and remote_ts is not None:
+        merged["last_run"] = remote_data["last_run"] if remote_ts > local_ts else local_data["last_run"]
+
+    primary_rq = primary.get("retry_queue") if isinstance(primary.get("retry_queue"), list) else []
+    secondary_rq = secondary.get("retry_queue") if isinstance(secondary.get("retry_queue"), list) else []
+    merged_rq: list = []
+    seen_rq: set[str] = set()
+    for item in primary_rq:
+        sig = json.dumps(item, sort_keys=True, ensure_ascii=False)
+        if sig not in seen_rq:
+            seen_rq.add(sig)
+            merged_rq.append(item)
+    added_rq = 0
+    for item in secondary_rq:
+        sig = json.dumps(item, sort_keys=True, ensure_ascii=False)
+        if sig not in seen_rq:
+            seen_rq.add(sig)
+            merged_rq.append(item)
+            added_rq += 1
+
+    merged["retry_queue"] = merged_rq
+    return merged, added_rq
+
+
+def _write_json_atomic(path: Path, data: object, *, compact: bool = False) -> None:
     tmp_path = path.with_name(f"{path.name}.tmp")
-    tmp_path.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
+    if compact:
+        text = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+    else:
+        text = json.dumps(data, indent=2, ensure_ascii=False)
+    tmp_path.write_text(text, encoding="utf-8")
     tmp_path.replace(path)
 
 
@@ -176,7 +363,7 @@ def merge_json_with_remote(
     dst_path: Path,
     log_fh,
 ) -> None:
-    """Merge local JSON with the latest remote JSON by channel ID before staging."""
+    """Merge local JSON with the latest remote JSON before staging."""
     dst_path.parent.mkdir(parents=True, exist_ok=True)
     if not remote_path.exists():
         shutil.copy2(local_path, dst_path)
@@ -215,71 +402,76 @@ def merge_json_with_remote(
     if name == "data.json":
         local_data = json.loads(local_path.read_text(encoding="utf-8"))
         remote_data = json.loads(remote_path.read_text(encoding="utf-8"))
-        if (
-            isinstance(local_data, dict)
-            and isinstance(remote_data, dict)
-            and isinstance(local_data.get("channels"), list)
-            and isinstance(remote_data.get("channels"), list)
-        ):
-            local_cids = {_extract_channel_id(c) for c in local_data["channels"]}
-            local_cids.discard("")
-            merged_channels, added = merge_channel_list_by_id(local_data["channels"], remote_data["channels"])
-            if added > 0:
-                merged_data = dict(local_data)
-                merged_data["channels"] = merged_channels
-                merged_data["channel_count"] = len(merged_channels)
-                if isinstance(local_data.get("videos"), list) and isinstance(remote_data.get("videos"), list):
-                    added_cids = {
-                        _extract_channel_id(c)
-                        for c in remote_data["channels"]
-                        if _extract_channel_id(c) and _extract_channel_id(c) not in local_cids
-                    }
-                    seen_vids = {
-                        str(v.get("id") or "")
-                        for v in local_data["videos"]
-                        if isinstance(v, dict) and v.get("id")
-                    }
-                    merged_videos = list(local_data["videos"])
-                    for v in remote_data["videos"]:
-                        if not isinstance(v, dict):
-                            continue
-                        vid = str(v.get("id") or "")
-                        vcid = str(v.get("channel_id") or "").strip()
-                        if vcid in added_cids and (not vid or vid not in seen_vids):
-                            merged_videos.append(v)
-                            if vid:
-                                seen_vids.add(vid)
-                    merged_data["videos"] = merged_videos
-                    merged_data["video_count"] = len(merged_videos)
-                _write_json_atomic(dst_path, merged_data)
+        if not isinstance(local_data, dict) or not isinstance(remote_data, dict):
+            raise ValueError("data.json must be a JSON object on both local and remote")
+        if isinstance(local_data.get("channels"), list) and isinstance(remote_data.get("channels"), list):
+            local_ts = _parse_iso_utc(local_data.get("generated_at"))
+            remote_ts = _parse_iso_utc(remote_data.get("generated_at"))
+            prefer_remote = remote_ts is not None and (local_ts is None or remote_ts > local_ts)
+
+            merged_channels, added_chs = merge_channel_list_by_id(
+                local_data["channels"],
+                remote_data["channels"],
+                prefer_remote_on_overlap=prefer_remote,
+            )
+            local_videos = local_data.get("videos") if isinstance(local_data.get("videos"), list) else []
+            remote_videos = remote_data.get("videos") if isinstance(remote_data.get("videos"), list) else []
+            merged_videos, added_vids = merge_video_list_by_id(
+                local_videos,
+                remote_videos,
+                prefer_remote_on_overlap=prefer_remote,
+            )
+
+            merged_data = dict(remote_data if prefer_remote else local_data)
+            merged_data["channels"] = merged_channels
+            merged_data["videos"] = merged_videos
+            if local_ts is not None and remote_ts is not None:
+                merged_data["generated_at"] = (
+                    remote_data["generated_at"] if remote_ts > local_ts else local_data["generated_at"]
+                )
+            merged_data = recompute_data_counters(merged_data)
+            _write_json_atomic(dst_path, merged_data, compact=True)
+            if added_chs > 0 or added_vids > 0:
                 log_fh.write(
-                    f"[sync] Merged {added} remote channel(s) into {rel} by channel_id (total={len(merged_channels)})\n"
+                    f"[sync] Merged {rel}: +{added_chs} remote channel(s), +{added_vids} remote video(s) "
+                    f"(channels={merged_data['channel_count']}, videos={merged_data['video_count']}, "
+                    f"viral={merged_data['viral_count']}, mega={merged_data['mega_count']})\n"
                 )
                 log_fh.flush()
-                return
+            return
         shutil.copy2(local_path, dst_path)
         return
 
-    if name == "baby_breakouts.json":
+    if name in ROTATION_STATE_FILES:
         local_data = json.loads(local_path.read_text(encoding="utf-8"))
         remote_data = json.loads(remote_path.read_text(encoding="utf-8"))
-        if (
-            isinstance(local_data, dict)
-            and isinstance(remote_data, dict)
-            and isinstance(local_data.get("channels"), list)
-            and isinstance(remote_data.get("channels"), list)
-        ):
-            merged_channels, added = merge_channel_list_by_id(local_data["channels"], remote_data["channels"])
-            if added > 0:
-                merged_data = dict(local_data)
-                merged_data["channels"] = merged_channels
-                merged_data["count"] = len(merged_channels)
-                _write_json_atomic(dst_path, merged_data)
-                log_fh.write(
-                    f"[sync] Merged {added} remote channel(s) into {rel} by channel_id (total={len(merged_channels)})\n"
-                )
-                log_fh.flush()
-                return
+        if not isinstance(local_data, dict) or not isinstance(remote_data, dict):
+            raise ValueError(f"{rel} must be a JSON object on both local and remote")
+        merged_rot, added_rq = merge_rotation_state(local_data, remote_data)
+        _write_json_atomic(dst_path, merged_rot)
+        if added_rq > 0:
+            log_fh.write(
+                f"[sync] Preserved {added_rq} retry_queue item(s) in {rel} (total_retry={len(merged_rot['retry_queue'])})\n"
+            )
+            log_fh.flush()
+        return
+
+    if name in TIMESTAMPED_SIGNAL_FILES:
+        local_data = json.loads(local_path.read_text(encoding="utf-8"))
+        remote_data = json.loads(remote_path.read_text(encoding="utf-8"))
+        local_fresh = _extract_snapshot_freshness(local_data)
+        remote_fresh = _extract_snapshot_freshness(remote_data)
+        if remote_fresh is not None and (local_fresh is None or remote_fresh > local_fresh):
+            # Remote cloud snapshot is strictly newer: keep cloud's newer signals instead of overwriting with older local snapshot.
+            if dst_path != remote_path:
+                shutil.copy2(remote_path, dst_path)
+            log_fh.write(
+                f"[sync] Kept newer remote signal snapshot for {rel} "
+                f"(remote={remote_fresh} > local={local_fresh})\n"
+            )
+            log_fh.flush()
+            return
+        # Local snapshot is newer or equal: write local snapshot cleanly without resurrecting stale remote signals.
         shutil.copy2(local_path, dst_path)
         return
 
