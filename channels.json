@@ -11228,5 +11228,345 @@
     "faceless_reason": "Engaging riddle and quiz content.",
     "faceless_source": "channel_thumbnail_audit",
     "enabled": true
+  },
+  {
+    "name": "pixel dood",
+    "handle": "@pixeldood",
+    "channel_id": "UCGMwZQcC4SvwxkD2cp_nRpQ",
+    "url": "https://www.youtube.com/@pixeldood/videos",
+    "category": "Gaming Lore & 3D Stories",
+    "language": "English",
+    "country": "",
+    "source_query": "zelda lore explained",
+    "source_queries": [
+      "zelda lore explained"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent narrated gaming lore videos.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "NotWalm",
+    "handle": "@notwalm",
+    "channel_id": "UCOXRCwTlkHHuyv4uVzKSQFQ",
+    "url": "https://www.youtube.com/@notwalm/videos",
+    "category": "Gaming Lore & 3D Stories",
+    "language": "English",
+    "country": "US",
+    "source_query": "game lore explained",
+    "source_queries": [
+      "game lore explained"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "independent faceless lore channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Your CEO",
+    "handle": "@yourceo_official",
+    "channel_id": "UC4iPMj3HqhpZ-IdU042w6nw",
+    "url": "https://www.youtube.com/@yourceo_official/videos",
+    "category": "Business Collapses",
+    "language": "English",
+    "country": "US",
+    "source_query": "why did company collapse",
+    "source_queries": [
+      "why did company collapse"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Consistent documentary style business collapses",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "두둥게임즈",
+    "handle": "@두둥게임즈",
+    "channel_id": "UCu6Nc3a2P4pv5hcQTaeXqhg",
+    "url": "https://www.youtube.com/@두둥게임즈/videos",
+    "category": "Gaming Lore & 3D Stories",
+    "language": "Korean",
+    "country": "",
+    "source_query": "게임 스토리 요약",
+    "source_queries": [
+      "게임 스토리 요약"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "gaming lore video essays",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "LastTaillights",
+    "handle": "@lasttaillights",
+    "channel_id": "UCu6Qg4o1xAsyTWhWQJIPgfg",
+    "url": "https://www.youtube.com/@lasttaillights/videos",
+    "category": "True Crime",
+    "language": "English",
+    "country": "",
+    "source_query": "mysterie documentaire",
+    "source_queries": [
+      "mysterie documentaire"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Standard true crime documentary channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "JAMES INVESTIGATES",
+    "handle": "@james_investigates",
+    "channel_id": "UCL1UkzEQ-wMKSx6TN02v0Ww",
+    "url": "https://www.youtube.com/@james_investigates/videos",
+    "category": "True Crime",
+    "language": "English",
+    "country": "",
+    "source_query": "mistere neelucidate documentar",
+    "source_queries": [
+      "mistere neelucidate documentar"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI narrated true crime documentary.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Keepin It Comic Full Story",
+    "handle": "@kicfullstory",
+    "channel_id": "UCaLpVR7O7kTEfVl4ZJjXgqg",
+    "url": "https://www.youtube.com/@kicfullstory/videos",
+    "category": "Gaming Lore & 3D Stories",
+    "language": "English",
+    "country": "US",
+    "source_query": "secret lore explained",
+    "source_queries": [
+      "secret lore explained"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Comic book story narration channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "サバイバル・シミュレーション室",
+    "handle": "@サバイバルシミュレーション室",
+    "channel_id": "UClCFQIqsQl3dp_wHCbhQoKw",
+    "url": "https://www.youtube.com/@サバイバルシミュレーション室/videos",
+    "category": "Disasters & Survival",
+    "language": "Japanese",
+    "country": "JP",
+    "source_query": "もしものシミュレーション",
+    "source_queries": [
+      "もしものシミュレーション"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Animated survival simulations channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "ふるさと社名の行方【ご当地企業のその後】",
+    "handle": "@furusatoshamei",
+    "channel_id": "UCvJrYhsl-JjQ7-NjqUfyp6w",
+    "url": "https://www.youtube.com/@furusatoshamei/videos",
+    "category": "Business Collapses",
+    "language": "Japanese",
+    "country": "JP",
+    "source_query": "有名企業 倒産 理由",
+    "source_queries": [
+      "有名企業 倒産 理由"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Standard Japanese business collapse documentary.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Águila Arpía - Naturaleza Salvaje",
+    "handle": "@harpyeagle_ns",
+    "channel_id": "UCuSK9w8bFBoNYOAgPMeuWvg",
+    "url": "https://www.youtube.com/@harpyeagle_ns/videos",
+    "category": "Nature & Wildlife",
+    "language": "Spanish",
+    "country": "MX",
+    "source_query": "perros salvajes contra leon",
+    "source_queries": [
+      "perros salvajes contra leon"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Nature and wildlife narrative content",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Zona Salvaje - Animales Salvajes",
+    "handle": "@zonasalvaje_es",
+    "channel_id": "UCAJHdxlXahfB48OVoLWc8uw",
+    "url": "https://www.youtube.com/@zonasalvaje_es/videos",
+    "category": "Nature & Wildlife",
+    "language": "Spanish",
+    "country": "MX",
+    "source_query": "perros salvajes contra leon",
+    "source_queries": [
+      "perros salvajes contra leon"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent wild animal survival documentary.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Vinyl Historian",
+    "handle": "@vinylhistorian",
+    "channel_id": "UCgvGuxg0pwGfx5NrVp-ps2Q",
+    "url": "https://www.youtube.com/@vinylhistorian/videos",
+    "category": "Documentary / History",
+    "language": "English",
+    "country": "",
+    "source_query": "why did collapse story",
+    "source_queries": [
+      "why did collapse story"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independently narrated historical music documentaries.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Zeitspringer",
+    "handle": "@zeitspringerde",
+    "channel_id": "UCKXKDeiTyVRBgzrh_HFUeqg",
+    "url": "https://www.youtube.com/@zeitspringerde/videos",
+    "category": "Documentary / History",
+    "language": "German",
+    "country": "DE",
+    "source_query": "leben im mittelalter",
+    "source_queries": [
+      "leben im mittelalter"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI historical documentary style content",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "にんげん もしも研究所",
+    "handle": "@ningen-moshimo",
+    "channel_id": "UCM7AjSfUYORcmEpAkQXRUTg",
+    "url": "https://www.youtube.com/@ningen-moshimo/videos",
+    "category": "Disasters & Survival",
+    "language": "Japanese",
+    "country": "JP",
+    "source_query": "南海トラフ シミュレーション",
+    "source_queries": [
+      "南海トラフ シミュレーション"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Simulation and disaster survival content",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "地表観測所",
+    "handle": "@chihyo-lab",
+    "channel_id": "UCXZ9fsBcLCPHMl7Cy1xIRSQ",
+    "url": "https://www.youtube.com/@chihyo-lab/videos",
+    "category": "Science & Space",
+    "language": "Japanese",
+    "country": "",
+    "source_query": "南海トラフ シミュレーション",
+    "source_queries": [
+      "南海トラフ シミュレーション"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Map explainer documentary channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "【都市伝説】ミステリーの解剖室",
+    "handle": "@mysteryautopsyroom",
+    "channel_id": "UCY2ynsV7W4VpTimpVIs1nRQ",
+    "url": "https://www.youtube.com/@mysteryautopsyroom/videos",
+    "category": "Disasters & Survival",
+    "language": "Japanese",
+    "country": "JP",
+    "source_query": "南海トラフ シミュレーション",
+    "source_queries": [
+      "南海トラフ シミュレーション"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "confirmed_faceless",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "ピクトノヴァ / PictoNova",
+    "handle": "@picto-nova",
+    "channel_id": "UCDJJSF97JURSm4ThNdadCjg",
+    "url": "https://www.youtube.com/@picto-nova/videos",
+    "category": "Disasters & Survival",
+    "language": "Japanese",
+    "country": "JP",
+    "source_query": "南海トラフ シミュレーション",
+    "source_queries": [
+      "南海トラフ シミュレーション"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent documentary disaster explainer channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "당신의 이야기",
+    "handle": "@dangsin_story",
+    "channel_id": "UClr4lmZV8IDiH_H4FsLBL-Q",
+    "url": "https://www.youtube.com/@dangsin_story/videos",
+    "category": "Stoicism & Wisdom",
+    "language": "Korean",
+    "country": "KR",
+    "source_query": "인생 명언 쇼펜하우어",
+    "source_queries": [
+      "인생 명언 쇼펜하우어"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "ai narrated philosophy wisdom shorts",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Stoic Unbreakable Wisdom",
+    "handle": "@stoicunbreakablewisdom",
+    "channel_id": "UCs92jnQIN5u8OtFPTZ0-8CQ",
+    "url": "https://www.youtube.com/@stoicunbreakablewisdom/videos",
+    "category": "Stoicism & Wisdom",
+    "language": "English",
+    "country": "US",
+    "source_query": "geheime weisheit stoizismus",
+    "source_queries": [
+      "geheime weisheit stoizismus"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI narrated stoicism video channel.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Shadowed Secrets",
+    "handle": "@shadowedsecrets696",
+    "channel_id": "UCWOJA5Xf18-y4kU_ueCvmdw",
+    "url": "https://www.youtube.com/@shadowedsecrets696/videos",
+    "category": "Documentary / History",
+    "language": "English",
+    "country": "AU",
+    "source_query": "storia dimenticata documentario",
+    "source_queries": [
+      "storia dimenticata documentario"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent historical documentary channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
   }
 ]

@@ -1,22 +1,141 @@
 {
-  "offset": 733,
-  "runs": 138,
-  "last_run": "2026-12-28T06:41:59.366859+00:00",
-  "total_queries": 731,
+  "offset": 825,
+  "runs": 139,
+  "last_run": "2026-12-28T07:30:57.587723+00:00",
+  "total_queries": 747,
   "retry_queue": [
     [
-      "es",
-      "Spanish",
-      "ES",
+      "bg",
+      "Bulgarian",
+      "BG",
+      "Micro-Niches",
+      "\u0438\u0441\u0442\u0438\u043d\u0441\u043a\u0430\u0442\u0430 \u0438\u0441\u0442\u043e\u0440\u0438\u044f \u043d\u0430"
+    ],
+    [
+      "de",
+      "German",
+      "DE",
       "Ancient & Medieval Life",
-      "Qu\u00e9 hac\u00eda la gente en la antigua"
+      "was roemer den ganzen tag"
+    ],
+    [
+      "en",
+      "English",
+      "US",
+      "Object & Brand Histories",
+      "how mega factories make giant machines"
     ],
     [
       "fr",
       "French",
       "FR",
       "Stoicism & Wisdom",
-      "secret histoire philosophie"
+      "secret sombre de"
+    ],
+    [
+      "hr",
+      "Croatian",
+      "HR",
+      "AI Drama",
+      "ai kratki film emotivna pri\u010da"
+    ],
+    [
+      "ko",
+      "Korean",
+      "KR",
+      "Stoicism & Wisdom",
+      "\uc870\uc6a9\ud788 \uc131\uacf5\ud558\ub294 \uc0ac\ub78c\ub4e4\uc758 \ud2b9\uc9d5"
+    ],
+    [
+      "no",
+      "Norwegian",
+      "NO",
+      "Nature & Wildlife",
+      "naturdokumentar ville dyr"
+    ],
+    [
+      "ro",
+      "Romanian",
+      "RO",
+      "Micro-Niches",
+      "adev\u0103rata poveste istorie"
+    ],
+    [
+      "ru",
+      "Russian",
+      "RU",
+      "Finance & Business",
+      "\u0438\u0441\u0442\u043e\u0440\u0438\u044f \u043a\u043e\u043c\u043f\u0430\u043d\u0438\u0439 \u0431\u0430\u043d\u043a\u0440\u043e\u0442\u0441\u0442\u0432\u043e \u0431\u0438\u0437\u043d\u0435\u0441"
+    ],
+    [
+      "sk",
+      "Slovak",
+      "SK",
+      "Micro-Niches",
+      "skuto\u010dn\u00fd pr\u00edbeh hist\u00f3ria"
+    ],
+    [
+      "sv",
+      "Swedish",
+      "SE",
+      "Nature & Wildlife",
+      "naturdokument\u00e4r vilda djur"
+    ],
+    [
+      "bg",
+      "Bulgarian",
+      "BG",
+      "Documentary / History",
+      "\u0437\u0430\u0431\u0440\u0430\u0432\u0435\u043d\u0430 \u0438\u0441\u0442\u043e\u0440\u0438\u044f \u0434\u043e\u043a\u0443\u043c\u0435\u043d\u0442\u0430\u043b\u0435\u043d \u0444\u0438\u043b\u043c"
+    ],
+    [
+      "cs",
+      "Czech",
+      "CZ",
+      "Mystery / UFO",
+      "nevy\u0159e\u0161en\u00e9 z\u00e1hady dokument"
+    ],
+    [
+      "da",
+      "Danish",
+      "DK",
+      "Documentary / History",
+      "historie dokumentar"
+    ],
+    [
+      "de",
+      "German",
+      "DE",
+      "Ancient & Medieval Life",
+      "Was machte man im alten Rom"
+    ],
+    [
+      "en",
+      "English",
+      "US",
+      "Science & Space",
+      "extremophile biology strange creatures documentary"
+    ],
+    [
+      "es",
+      "Spanish",
+      "ES",
+      "Ancient & Medieval Life",
+      "que hacia la gente en la antigua roma"
+    ],
+    [
+      "fi",
+      "Finnish",
+      "FI",
+      "Science & Space",
+      "avaruus tiede mysteeri dokumentti"
+    ],
+    [
+      "fr",
+      "French",
+      "FR",
+      "Nature & Wildlife",
+      "attaqu\u00e9 par un animal sauvage"
     ],
     [
       "he",
@@ -29,50 +148,57 @@
       "hr",
       "Croatian",
       "HR",
-      "Micro-Niches",
-      "istinita pri\u010da povijest"
+      "Documentary / History",
+      "zaboravljena povijest dokumentarac"
     ],
     [
       "hu",
       "Hungarian",
       "HU",
-      "Finance & Business",
-      "gazdas\u00e1g c\u00e9gek t\u00f6rt\u00e9nete"
+      "Documentary / History",
+      "elfeledett t\u00f6rt\u00e9nelem dokumentumfilm"
     ],
     [
       "it",
       "Italian",
       "IT",
-      "Documentary / History",
-      "storia dimenticata documentario"
+      "Mystery / UFO",
+      "misteri irrisolti documentario"
     ],
     [
       "ja",
       "Japanese",
       "JP",
       "Quizzes & Riddles",
-      "iq test r\u00e4tsel"
+      "99 prozent scheitern"
+    ],
+    [
+      "ko",
+      "Korean",
+      "KR",
+      "Psychology & Behavior",
+      "\uc18c\uc2dc\uc624\ud328\uc2a4 \ud2b9\uc9d5 \ud14c\uc2a4\ud2b8"
     ],
     [
       "nl",
       "Dutch",
       "NL",
-      "AI Drama",
-      "ai korte film dramatisch verhaal"
+      "Documentary / History",
+      "vergeten geschiedenis documentaire"
+    ],
+    [
+      "no",
+      "Norwegian",
+      "NO",
+      "Documentary / History",
+      "historie dokumentar"
     ],
     [
       "pl",
       "Polish",
       "PL",
-      "Documentary / History",
-      "zapomniana historia dokument"
-    ],
-    [
-      "pt",
-      "Portuguese",
-      "BR",
       "Mystery / UFO",
-      "mist\u00e9rios sem solu\u00e7\u00e3o document\u00e1rio"
+      "niewyja\u015bnione tajemnice dokument"
     ],
     [
       "ro",
@@ -85,8 +211,8 @@
       "ru",
       "Russian",
       "RU",
-      "AI & Code Explainers",
-      "\u0447\u0442\u043e \u0435\u0441\u043b\u0438 3\u0434 \u0430\u043d\u0438\u043c\u0430\u0446\u0438\u044f \u043e\u0431\u044a\u044f\u0441\u043d\u0435\u043d\u0438\u0435"
+      "Disasters",
+      "\u0442\u0440\u0443 \u043a\u0440\u0430\u0439\u043c \u043a\u0430\u0442\u0430\u0441\u0442\u0440\u043e\u0444\u0430 \u0434\u043e\u043a\u0443\u043c\u0435\u043d\u0442\u0430\u043b\u044c\u043d\u044b\u0439"
     ],
     [
       "sk",
@@ -99,8 +225,8 @@
       "sv",
       "Swedish",
       "SE",
-      "AI Drama",
-      "ai kortfilm drama ber\u00e4ttelse"
+      "Documentary / History",
+      "dokument\u00e4r historia"
     ],
     [
       "bg",
@@ -113,29 +239,50 @@
       "cs",
       "Czech",
       "CZ",
-      "Mystery / UFO",
-      "nevy\u0159e\u0161en\u00e9 z\u00e1hady dokument"
+      "Finance & Business",
+      "ekonomika historie firem dokument"
     ],
     [
-      "de",
-      "German",
-      "DE",
-      "Ancient & Medieval Life",
-      "leben im mittelalter"
+      "da",
+      "Danish",
+      "DK",
+      "Mystery / UFO",
+      "mysterier dokumentar"
     ],
     [
       "en",
       "English",
       "US",
-      "Disasters",
-      "nuclear radiation accident documentary"
+      "True Crime",
+      "white collar heist fraud documentary"
     ],
     [
       "es",
       "Spanish",
       "ES",
       "Ancient & Medieval Life",
-      "que hacia la gente"
+      "que hacia la gente en"
+    ],
+    [
+      "fi",
+      "Finnish",
+      "FI",
+      "Micro-Niches",
+      "todellinen tarina historia"
+    ],
+    [
+      "fr",
+      "French",
+      "FR",
+      "Disasters & Survival",
+      "naufrage survie histoire"
+    ],
+    [
+      "he",
+      "Hebrew",
+      "IL",
+      "Mystery / UFO",
+      "\u05ea\u05e2\u05dc\u05d5\u05de\u05d5\u05ea \u05dc\u05d0 \u05e4\u05ea\u05d5\u05e8\u05d5\u05ea"
     ],
     [
       "hr",
@@ -152,235 +299,53 @@
       "megoldatlan rejt\u00e9lyek dokumentumfilm"
     ],
     [
-      "ru",
-      "Russian",
-      "RU",
-      "Nature & Wildlife",
-      "\u0434\u0438\u043a\u0430\u044f \u043f\u0440\u0438\u0440\u043e\u0434\u0430 \u0436\u0438\u0432\u043e\u0442\u043d\u044b\u0435 \u0434\u043e\u043a\u0443\u043c\u0435\u043d\u0442\u0430\u043b\u044c\u043d\u044b\u0439 \u0444\u0438\u043b\u044c\u043c"
+      "en",
+      "English",
+      "US",
+      "AI Drama",
+      "billionaire tested his bride"
     ],
     [
-      "sk",
-      "Slovak",
-      "SK",
-      "Micro-Niches",
-      "skuto\u010dn\u00fd pr\u00edbeh hist\u00f3ria"
+      "ja",
+      "Japanese",
+      "JAPAN",
+      "Disasters & Survival",
+      "\u5357\u6d77\u30c8\u30e9\u30d5 \u30b7\u30df\u30e5\u30ec\u30fc\u30b7\u30e7\u30f3 \u30d1\u30cb\u30c3\u30af"
+    ],
+    [
+      "en",
+      "English",
+      "US",
+      "AI Drama",
+      "billionaire posed as beggar"
+    ],
+    [
+      "en",
+      "English",
+      "US",
+      "Nature & Wildlife",
+      "wild dogs chased ostrich"
+    ],
+    [
+      "en",
+      "English",
+      "UK",
+      "Finance & Business",
+      "company collapse documentary story"
     ],
     [
       "sv",
       "Swedish",
-      "SE",
-      "Mystery / UFO",
-      "ol\u00f6sta mysterier dokument\u00e4r"
-    ],
-    [
-      "da",
-      "Danish",
-      "DK",
-      "Documentary / History",
-      "historie dokumentar"
-    ],
-    [
-      "de",
-      "German",
-      "DE",
-      "AI Sci-Fi & Fantasy",
-      "geheime geschichte aufgedreht"
-    ],
-    [
-      "en",
-      "English",
-      "US",
-      "Human History",
-      "stone age survival prehistory documentary"
-    ],
-    [
-      "fi",
-      "Finnish",
-      "FI",
-      "Nature & Wildlife",
-      "luontodokumentti villiel\u00e4imet"
-    ],
-    [
-      "fr",
-      "French",
-      "FR",
-      "Business Collapses",
-      "faillite empire entreprise"
-    ],
-    [
-      "hr",
-      "Croatian",
-      "HR",
-      "AI Drama",
-      "ai kratki film emotivna pri\u010da"
-    ],
-    [
-      "hu",
-      "Hungarian",
-      "HU",
-      "AI Drama",
-      "ai r\u00f6vidfilm dr\u00e1mai t\u00f6rt\u00e9net"
-    ],
-    [
-      "ko",
-      "Korean",
-      "KR",
-      "Psychology & Behavior",
-      "\uc778\uac04 \uc2ec\ub9ac \ubc18\uc804"
-    ],
-    [
-      "no",
-      "Norwegian",
-      "NO",
-      "Mystery / UFO",
-      "mysterier dokumentar"
-    ],
-    [
-      "pt",
-      "Portuguese",
-      "BR",
-      "AI Drama",
-      "curta metragem ia hist\u00f3ria emocionante"
-    ],
-    [
-      "ro",
-      "Romanian",
-      "RO",
-      "Mystery / UFO",
-      "mistere neelucidate documentar"
-    ],
-    [
-      "sk",
-      "Slovak",
-      "SK",
-      "Mystery / UFO",
-      "nevyrie\u0161en\u00e9 z\u00e1hady dokument"
-    ],
-    [
-      "bg",
-      "Bulgarian",
-      "BG",
+      "SWEDEN",
       "Micro-Niches",
-      "\u0438\u0441\u0442\u0438\u043d\u0441\u043a\u0430\u0442\u0430 \u0438\u0441\u0442\u043e\u0440\u0438\u044f \u043d\u0430"
+      "story documentary sweden"
     ],
     [
       "en",
       "English",
       "US",
-      "Psychology & Behavior",
-      "stoicism philosophy human behavior video essay"
-    ],
-    [
-      "es",
-      "Spanish",
-      "ES",
-      "Ancient & Medieval Life",
-      "vida antigua roma"
-    ],
-    [
-      "fi",
-      "Finnish",
-      "FI",
-      "Documentary / History",
-      "historia dokumentti"
-    ],
-    [
-      "fr",
-      "French",
-      "FR",
-      "AI Sci-Fi & Fantasy",
-      "court mettrage thriller mystere"
-    ],
-    [
-      "he",
-      "Hebrew",
-      "IL",
-      "Finance & Business",
-      "\u05db\u05dc\u05db\u05dc\u05d4 \u05d4\u05d9\u05e1\u05d8\u05d5\u05e8\u05d9\u05d4 \u05e2\u05e1\u05e7\u05d9\u05dd"
-    ],
-    [
-      "it",
-      "Italian",
-      "IT",
-      "Finance & Business",
-      "storia aziende crisi economia documentario"
-    ],
-    [
-      "ko",
-      "Korean",
-      "KR",
-      "Psychology & Behavior",
-      "\uac00\uc9dc \ubd80\uc790 \ud14c\uc2a4\ud2b8"
-    ],
-    [
-      "nl",
-      "Dutch",
-      "NL",
-      "Documentary / History",
-      "vergeten geschiedenis documentaire"
-    ],
-    [
-      "pt",
-      "Portuguese",
-      "BR",
-      "Nature & Wildlife",
-      "document\u00e1rio animais natureza selvagem"
-    ],
-    [
-      "ru",
-      "Russian",
-      "RU",
-      "AI Sci-Fi & Fantasy",
-      "\u0418\u0418 \u0444\u0430\u043d\u0442\u0430\u0441\u0442\u0438\u043a\u0430 \u0444\u044d\u043d\u0442\u0435\u0437\u0438 \u043a\u043e\u0440\u043e\u0442\u043a\u043e\u043c\u0435\u0442\u0440\u0430\u0436\u043a\u0430"
-    ],
-    [
-      "sv",
-      "Swedish",
-      "SE",
-      "Documentary / History",
-      "dokument\u00e4r historia"
-    ],
-    [
-      "bg",
-      "Bulgarian",
-      "BG",
-      "Documentary / History",
-      "\u0437\u0430\u0431\u0440\u0430\u0432\u0435\u043d\u0430 \u0438\u0441\u0442\u043e\u0440\u0438\u044f \u0434\u043e\u043a\u0443\u043c\u0435\u043d\u0442\u0430\u043b\u0435\u043d \u0444\u0438\u043b\u043c"
-    ],
-    [
-      "cs",
-      "Czech",
-      "CZ",
-      "AI Drama",
-      "ai kr\u00e1tk\u00fd film dramatick\u00fd p\u0159\u00edb\u011bh"
-    ],
-    [
-      "de",
-      "German",
-      "DE",
-      "AI Drama",
-      "milliard\u00e4r testet braut"
-    ],
-    [
-      "en",
-      "English",
-      "US",
-      "Micro-Niches",
-      "forgotten story explained"
-    ],
-    [
-      "es",
-      "Spanish",
-      "ES",
-      "Ancient & Medieval Life",
-      "vida en la antigua"
-    ],
-    [
-      "fi",
-      "Finnish",
-      "FI",
-      "Mystery / UFO",
-      "ratkaisematon mysteeri dokumentti"
+      "Bodycam",
+      "cops uncover deadly love triangle"
     ]
   ]
 }
