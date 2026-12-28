@@ -11568,5 +11568,125 @@
     "faceless_reason": "Independent historical documentary channel",
     "faceless_source": "channel_thumbnail_audit",
     "enabled": true
+  },
+  {
+    "name": " 과학다큐 미스터리",
+    "handle": "@과학다큐미스터리",
+    "channel_id": "UCBBxGycdhXh2LJ4n5ejpYig",
+    "url": "https://www.youtube.com/@과학다큐미스터리/videos",
+    "category": "Health & Longevity",
+    "language": "Korean",
+    "country": "KR",
+    "source_query": "우주 미스터리 과학 다큐멘터리",
+    "source_queries": [
+      "우주 미스터리 과학 다큐멘터리"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI narrated science documentary content.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Whiteout Wildlife",
+    "handle": "@whiteoutwildlife",
+    "channel_id": "UCDPR44LfwCdTsm5rDGnzZQg",
+    "url": "https://www.youtube.com/@whiteoutwildlife/videos",
+    "category": "Nature & Wildlife",
+    "language": "English",
+    "country": "US",
+    "source_query": "Wildlife Documentary Channel",
+    "source_queries": [
+      "Wildlife Documentary Channel"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI wildlife documentary channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "AfterCore",
+    "handle": "@aristas-f2t",
+    "channel_id": "UCVmBcQ0POygskGE2UQUIHqQ",
+    "url": "https://www.youtube.com/@aristas-f2t/videos",
+    "category": "Disasters & Survival",
+    "language": "English",
+    "country": "CA",
+    "source_query": "The Full Story Documentary",
+    "source_queries": [
+      "The Full Story Documentary"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent documentary history content creator",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Wild Meridian",
+    "handle": "@wildmeridiandocs",
+    "channel_id": "UCISHgeBpwok-3XuNa-kvksw",
+    "url": "https://www.youtube.com/@wildmeridiandocs/videos",
+    "category": "Nature & Wildlife",
+    "language": "English",
+    "country": "US",
+    "source_query": "documentário animais natureza selvagem",
+    "source_queries": [
+      "documentário animais natureza selvagem",
+      "Wildlife Documentary Channel"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent nature documentary channel format",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "ピクトロジック / Pictologic",
+    "handle": "@picto-logic",
+    "channel_id": "UCpMkAT6rZO01x6hvxU2SiQQ",
+    "url": "https://www.youtube.com/@picto-logic/videos",
+    "category": "Disasters & Survival",
+    "language": "Japanese",
+    "country": "JP",
+    "source_query": "南海トラフ シミュレーション",
+    "source_queries": [
+      "南海トラフ シミュレーション"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent disaster documentary channel.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "바른 심리학",
+    "handle": "@바른심리학",
+    "channel_id": "UCLqMakpnKVZktYUgEWVMKAQ",
+    "url": "https://www.youtube.com/@바른심리학/videos",
+    "category": "Psychology & Behavior",
+    "language": "Korean",
+    "country": "KR",
+    "source_query": "조용히 성공하는 사람들의 특징",
+    "source_queries": [
+      "조용히 성공하는 사람들의 특징"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI thumbnail narrative psychology channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Dincolo de Curbă",
+    "handle": "@dincolodecurba",
+    "channel_id": "UCF4PnGnVDi1asDiNTewoSvw",
+    "url": "https://www.youtube.com/@dincolodecurba/videos",
+    "category": "Documentary / History",
+    "language": "Romanian",
+    "country": "",
+    "source_query": "adevărata poveste istorie",
+    "source_queries": [
+      "adevărata poveste istorie"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Narrated documentary about Romania locations",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
   }
 ]
