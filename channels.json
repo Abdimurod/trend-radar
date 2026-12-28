@@ -12334,5 +12334,90 @@
     "faceless_reason": "Narrated engineering and megaproject documentary.",
     "faceless_source": "channel_thumbnail_audit",
     "enabled": true
+  },
+  {
+    "name": "DISPATCH",
+    "handle": "@dispatchdocumentaries",
+    "channel_id": "UCSFQF5Eu6NDZyyHdQHXIm0Q",
+    "url": "https://www.youtube.com/@dispatchdocumentaries/videos",
+    "category": "Documentary / History",
+    "language": "English",
+    "country": "FR",
+    "source_query": "היסטוריה דוקומנטרי",
+    "source_queries": [
+      "היסטוריה דוקומנטרי"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent documentary channel with narration.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Davis Drama",
+    "handle": "@davisdrama-p6y",
+    "channel_id": "UCbVhp5f4GuQ2OvLHt19vbEg",
+    "url": "https://www.youtube.com/@davisdrama-p6y/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "source_query": "billionaire tested fake beggar",
+    "source_queries": [
+      "billionaire tested fake beggar"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI drama short videos.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "BEN Moment ",
+    "handle": "@ben-moment368",
+    "channel_id": "UCDibwgZExKfBGjmdMHDgqgA",
+    "url": "https://www.youtube.com/@ben-moment368/videos",
+    "category": "Mystery / UFO",
+    "language": "English",
+    "country": "US",
+    "source_query": "attaque animaux sauvage",
+    "source_queries": [
+      "attaque animaux sauvage"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI compiled mystery compilation channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "True Fatal Stories",
+    "handle": "@tumsfrom509",
+    "channel_id": "UCNQlyNmc68eu_0hEMDDlc1Q",
+    "url": "https://www.youtube.com/@tumsfrom509/videos",
+    "category": "True Crime",
+    "language": "English",
+    "country": "US",
+    "source_query": "misteri irrisolti documentario",
+    "source_queries": [
+      "misteri irrisolti documentario"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "True crime documentary channel.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Vivir lo Imposible",
+    "handle": "@vivirloimposible",
+    "channel_id": "UCWbMkN0tapzD0X-S1zx8w3Q",
+    "url": "https://www.youtube.com/@vivirloimposible/videos",
+    "category": "Disasters & Survival",
+    "language": "Spanish",
+    "country": "ES",
+    "source_query": "sobrevivio un dia en la selva",
+    "source_queries": [
+      "sobrevivio un dia en la selva"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "narrated survival documentary style channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
   }
 ]

@@ -1,8 +1,8 @@
 {
-  "offset": 1205,
-  "runs": 146,
-  "last_run": "2026-12-28T20:28:57.681810+00:00",
-  "total_queries": 764,
+  "offset": 1263,
+  "runs": 147,
+  "last_run": "2026-12-28T22:28:26.663797+00:00",
+  "total_queries": 766,
   "retry_queue": [
     [
       "sv",
@@ -17,6 +17,34 @@
       "JAPAN",
       "Disasters & Survival",
       "南海トラフ シミュレーション パニック"
+    ],
+    [
+      "fr",
+      "French",
+      "FR",
+      "Ancient & Medieval Life",
+      "la vie secุte au moyen age"
+    ],
+    [
+      "ja",
+      "Japanese",
+      "JP",
+      "Disasters & Survival",
+      "南海トラフ シミュレーション もし"
+    ],
+    [
+      "es",
+      "Spanish",
+      "ES",
+      "Megaprojects & Engineering",
+      "PROYECTOS IMPOSIBLES túnel más peligroso"
+    ],
+    [
+      "sv",
+      "Swedish",
+      "SE",
+      "Micro-Niches",
+      "Yazoo Story Documentary 2018"
     ]
   ]
 }
