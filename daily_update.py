@@ -743,6 +743,82 @@ def sync_data_to_github(
         )
 
 
+def sync_cloud_rotation_states_from_origin(
+    log_fh,
+    repo_dir: Path | None = None,
+) -> dict[str, dict | None]:
+    """Before discovery starts, load remote retry_queue from origin/main into local
+    rotation_state files while preserving any unsaved local retry_queue items.
+    Returns the origin/main rotation snapshots to use as the 3-way merge base."""
+    target_dir = repo_dir or BASE_DIR
+    base_rotation_states: dict[str, dict | None] = {}
+    for fname in ROTATION_STATE_FILES:
+        remote_rot = _load_git_json_at_ref(target_dir, "origin/main", fname)
+        base_rotation_states[fname] = remote_rot
+        if not isinstance(remote_rot, dict):
+            continue
+
+        local_path = target_dir / fname
+        local_rot: dict | None = None
+        if local_path.exists():
+            try:
+                parsed = json.loads(local_path.read_text(encoding="utf-8"))
+                if isinstance(parsed, dict):
+                    local_rot = parsed
+            except Exception:
+                local_rot = None
+
+        if local_rot is None:
+            _write_json_atomic(local_path, remote_rot)
+            rq_len = len(remote_rot.get("retry_queue")) if isinstance(remote_rot.get("retry_queue"), list) else 0
+            log_fh.write(f"[sync] Loaded remote {fname} from origin/main before scan (retry_queue={rq_len})\n")
+            log_fh.flush()
+            continue
+
+        local_ts = _parse_iso_utc(local_rot.get("last_run"))
+        remote_ts = _parse_iso_utc(remote_rot.get("last_run"))
+        remote_is_newer = remote_ts is not None and (local_ts is None or remote_ts > local_ts)
+        merged = dict(remote_rot if remote_is_newer else local_rot)
+
+        for int_key in ("runs", "offset", "total_queries"):
+            lv = local_rot.get(int_key)
+            rv = remote_rot.get(int_key)
+            if isinstance(lv, int) and isinstance(rv, int):
+                merged[int_key] = max(lv, rv)
+
+        if local_ts is not None and remote_ts is not None:
+            merged["last_run"] = remote_rot["last_run"] if remote_ts > local_ts else local_rot["last_run"]
+
+        local_rq = local_rot.get("retry_queue") if isinstance(local_rot.get("retry_queue"), list) else []
+        remote_rq = remote_rot.get("retry_queue") if isinstance(remote_rot.get("retry_queue"), list) else []
+        merged_rq: list = []
+        seen_rq: set[str] = set()
+        for item in local_rq:
+            sig = _retry_sig(item)
+            if sig not in seen_rq:
+                seen_rq.add(sig)
+                merged_rq.append(item)
+        added_from_remote = 0
+        for item in remote_rq:
+            sig = _retry_sig(item)
+            if sig not in seen_rq:
+                seen_rq.add(sig)
+                merged_rq.append(item)
+                added_from_remote += 1
+        merged["retry_queue"] = merged_rq
+
+        if merged != local_rot:
+            _write_json_atomic(local_path, merged)
+            if added_from_remote > 0:
+                log_fh.write(
+                    f"[sync] Loaded {added_from_remote} cloud retry_queue item(s) into local {fname} "
+                    f"before scan (total_retry={len(merged_rq)})\n"
+                )
+                log_fh.flush()
+
+    return base_rotation_states
+
+
 def main() -> int:
     LOGS_DIR.mkdir(exist_ok=True)
     py_exe = resolve_python()
@@ -750,10 +826,7 @@ def main() -> int:
         log_fh.write(f"\n=== Trend Radar Daily Update {datetime.now().isoformat(timespec='seconds')} ===\n")
         # Safely import any channels discovered by GitHub Actions while PC was off (read-only git show; never touches code files)
         merge_cloud_channels_from_origin(log_fh)
-        base_rotation_states = {
-            fname: _load_git_json_at_ref(BASE_DIR, "origin/main", fname)
-            for fname in ROTATION_STATE_FILES
-        }
+        base_rotation_states = sync_cloud_rotation_states_from_origin(log_fh)
 
         run_hour = datetime.now().hour
         # Fast lane (every ~4h on odd schedule hours: 1,5,9,13,17,21): same 16-query budget rotated round-robin across ALL 22 languages
