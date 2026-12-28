@@ -306,14 +306,58 @@ def recompute_data_counters(payload: dict) -> dict:
     return out
 
 
-def merge_rotation_state(local_data: dict, remote_data: dict) -> tuple[dict, int]:
-    """Merge rotation_state / fast_rotation_state without losing retry_queue items or rewinding cursor."""
+def _retry_sig(item: object) -> str:
+    return json.dumps(item, sort_keys=True, ensure_ascii=False)
+
+
+def _load_git_json_at_ref(repo_dir: Path, ref: str, rel: str) -> dict | None:
+    proc = subprocess.run(
+        ["git", "show", f"{ref}:{rel}"],
+        cwd=str(repo_dir),
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+    )
+    if proc.returncode != 0 or not proc.stdout.strip():
+        return None
+    try:
+        obj = json.loads(proc.stdout)
+        return obj if isinstance(obj, dict) else None
+    except Exception:
+        return None
+
+
+def _resolve_rotation_base_ref(repo_dir: Path) -> str | None:
+    proc = subprocess.run(
+        ["git", "merge-base", "HEAD", "origin/main"],
+        cwd=str(repo_dir),
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+    )
+    if proc.returncode == 0 and proc.stdout.strip():
+        return proc.stdout.strip()
+    return None
+
+
+def merge_rotation_state(
+    local_data: dict,
+    remote_data: dict,
+    base_data: dict | None = None,
+) -> tuple[dict, int]:
+    """Merge rotation_state / fast_rotation_state without rewinding cursor,
+    without resurrecting completed retry_queue queries, and without losing
+    newly failed queries added by a parallel scan."""
     local_ts = _parse_iso_utc(local_data.get("last_run"))
     remote_ts = _parse_iso_utc(remote_data.get("last_run"))
     remote_is_newer = (
         remote_ts is not None and (local_ts is None or remote_ts > local_ts)
     )
-    primary, secondary = (remote_data, local_data) if remote_is_newer else (local_data, remote_data)
+    primary = remote_data if remote_is_newer else local_data
     merged = dict(primary)
 
     for int_key in ("runs", "offset", "total_queries"):
@@ -325,18 +369,61 @@ def merge_rotation_state(local_data: dict, remote_data: dict) -> tuple[dict, int
     if local_ts is not None and remote_ts is not None:
         merged["last_run"] = remote_data["last_run"] if remote_ts > local_ts else local_data["last_run"]
 
-    primary_rq = primary.get("retry_queue") if isinstance(primary.get("retry_queue"), list) else []
-    secondary_rq = secondary.get("retry_queue") if isinstance(secondary.get("retry_queue"), list) else []
-    merged_rq: list = []
-    seen_rq: set[str] = set()
-    for item in primary_rq:
-        sig = json.dumps(item, sort_keys=True, ensure_ascii=False)
+    local_rq = local_data.get("retry_queue") if isinstance(local_data.get("retry_queue"), list) else []
+    remote_rq = remote_data.get("retry_queue") if isinstance(remote_data.get("retry_queue"), list) else []
+
+    if isinstance(base_data, dict):
+        base_rq = base_data.get("retry_queue") if isinstance(base_data.get("retry_queue"), list) else []
+        base_sigs = {_retry_sig(item) for item in base_rq}
+        local_sigs = {_retry_sig(item) for item in local_rq}
+        remote_sigs = {_retry_sig(item) for item in remote_rq}
+
+        removed_by_local = base_sigs - local_sigs
+        removed_by_remote = base_sigs - remote_sigs
+        added_by_local = local_sigs - base_sigs
+        added_by_remote = remote_sigs - base_sigs
+        keep_sigs = (base_sigs - removed_by_local - removed_by_remote) | added_by_local | added_by_remote
+
+        merged_rq: list = []
+        seen_rq: set[str] = set()
+        for item in local_rq:
+            sig = _retry_sig(item)
+            if sig in keep_sigs and sig not in seen_rq:
+                seen_rq.add(sig)
+                merged_rq.append(item)
+        added_rq = 0
+        for item in remote_rq:
+            sig = _retry_sig(item)
+            if sig in keep_sigs and sig not in seen_rq:
+                seen_rq.add(sig)
+                merged_rq.append(item)
+                added_rq += 1
+
+        merged["retry_queue"] = merged_rq
+        return merged, added_rq
+
+    if local_ts is not None and remote_ts is not None and local_ts != remote_ts:
+        chosen_rq = remote_rq if remote_ts > local_ts else local_rq
+        merged_rq = []
+        seen_rq = set()
+        for item in chosen_rq:
+            sig = _retry_sig(item)
+            if sig not in seen_rq:
+                seen_rq.add(sig)
+                merged_rq.append(item)
+        merged["retry_queue"] = merged_rq
+        return merged, 0
+
+    merged_rq = []
+    seen_rq = set()
+    for item in local_rq:
+        sig = _retry_sig(item)
         if sig not in seen_rq:
             seen_rq.add(sig)
             merged_rq.append(item)
     added_rq = 0
-    for item in secondary_rq:
-        sig = json.dumps(item, sort_keys=True, ensure_ascii=False)
+    for item in remote_rq:
+        sig = _retry_sig(item)
         if sig not in seen_rq:
             seen_rq.add(sig)
             merged_rq.append(item)
@@ -362,6 +449,8 @@ def merge_json_with_remote(
     remote_path: Path,
     dst_path: Path,
     log_fh,
+    *,
+    base_data: dict | None = None,
 ) -> None:
     """Merge local JSON with the latest remote JSON before staging."""
     dst_path.parent.mkdir(parents=True, exist_ok=True)
@@ -447,11 +536,11 @@ def merge_json_with_remote(
         remote_data = json.loads(remote_path.read_text(encoding="utf-8"))
         if not isinstance(local_data, dict) or not isinstance(remote_data, dict):
             raise ValueError(f"{rel} must be a JSON object on both local and remote")
-        merged_rot, added_rq = merge_rotation_state(local_data, remote_data)
+        merged_rot, added_rq = merge_rotation_state(local_data, remote_data, base_data=base_data)
         _write_json_atomic(dst_path, merged_rot)
         if added_rq > 0:
             log_fh.write(
-                f"[sync] Preserved {added_rq} retry_queue item(s) in {rel} (total_retry={len(merged_rot['retry_queue'])})\n"
+                f"[sync] Preserved {added_rq} parallel retry_queue item(s) in {rel} (total_retry={len(merged_rot['retry_queue'])})\n"
             )
             log_fh.flush()
         return
@@ -485,6 +574,7 @@ def sync_data_to_github(
     commit_message: str = DEFAULT_SYNC_COMMIT_MESSAGE,
     max_attempts: int = 4,
     base_dir: Path | None = None,
+    base_rotation_states: dict[str, dict | None] | None = None,
 ) -> int:
     """Push ONLY data JSON files via an isolated detached worktree off origin/main.
     Before every push and every retry, fetches the latest origin/main and merges remote JSON
@@ -556,12 +646,19 @@ def sync_data_to_github(
                     return clean_rc
 
             staged: list[str] = []
+            rotation_base_ref = None if base_rotation_states is not None else _resolve_rotation_base_ref(repo_dir)
             try:
                 for rel in sync_files:
                     src = repo_dir / rel
                     if src.exists():
                         dst = sync_wt_dir / rel
-                        merge_json_with_remote(rel, src, dst, dst, log_fh)
+                        rot_base = None
+                        if Path(rel).name in ROTATION_STATE_FILES:
+                            if base_rotation_states is not None:
+                                rot_base = base_rotation_states.get(Path(rel).name)
+                            elif rotation_base_ref:
+                                rot_base = _load_git_json_at_ref(repo_dir, rotation_base_ref, rel)
+                        merge_json_with_remote(rel, src, dst, dst, log_fh, base_data=rot_base)
                         staged.append(rel)
             except Exception as exc:
                 log_fh.write(f"[sync] ERROR merging remote JSON before push: {exc}\n")
@@ -653,6 +750,10 @@ def main() -> int:
         log_fh.write(f"\n=== Trend Radar Daily Update {datetime.now().isoformat(timespec='seconds')} ===\n")
         # Safely import any channels discovered by GitHub Actions while PC was off (read-only git show; never touches code files)
         merge_cloud_channels_from_origin(log_fh)
+        base_rotation_states = {
+            fname: _load_git_json_at_ref(BASE_DIR, "origin/main", fname)
+            for fname in ROTATION_STATE_FILES
+        }
 
         run_hour = datetime.now().hour
         # Fast lane (every ~4h on odd schedule hours: 1,5,9,13,17,21): same 16-query budget rotated round-robin across ALL 22 languages
@@ -723,7 +824,7 @@ def main() -> int:
         run_step("scan_report_gen.py", [py_exe, str(BASE_DIR / "scan_report_gen.py")], log_fh)
         if fetch_rc == 0:
             sync_files = [f for f in DEFAULT_SYNC_FILES if (BASE_DIR / f).exists()]
-            sync_rc = sync_data_to_github(sync_files, log_fh)
+            sync_rc = sync_data_to_github(sync_files, log_fh, base_rotation_states=base_rotation_states)
             if sync_rc != 0:
                 return sync_rc
     return fetch_rc
