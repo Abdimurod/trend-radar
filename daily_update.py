@@ -3,10 +3,12 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 import shutil
 import subprocess
 import sys
+import time
 from datetime import datetime
 from pathlib import Path
 
@@ -101,102 +103,352 @@ def merge_cloud_channels_from_origin(log_fh) -> int:
         return 0
 
 
-def sync_data_to_github(sync_files: list[str], log_fh) -> int:
+DEFAULT_SYNC_FILES = (
+    "channels.json",
+    "data.json",
+    "monetization_cache.json",
+    "rotation_state.json",
+    "fast_rotation_state.json",
+    "query_bank.json",
+    "fast_query_bank.json",
+    "rejected_cache.json",
+    "baby_breakouts.json",
+    "predicted_niches.json",
+    "early_radar.json",
+    "signal_provenance_summary.json",
+    "stage3_signals.json",
+    "evergreen_data.json",
+    "scan_report.json",
+)
+DEFAULT_SYNC_COMMIT_MESSAGE = "chore: local Trend Radar sync & monetization verify [skip ci]"
+CHANNEL_DICT_MERGE_FILES = {"monetization_cache.json", "rejected_cache.json"}
+WRITEBACK_MERGED_FILES = {"channels.json", "monetization_cache.json", "rejected_cache.json"}
+
+
+def _extract_channel_id(item: object) -> str:
+    if not isinstance(item, dict):
+        return ""
+    return str(item.get("channel_id") or item.get("id") or "").strip()
+
+
+def merge_channel_list_by_id(local_items: list, remote_items: list) -> tuple[list, int]:
+    """Union two channel lists by channel_id/id, preserving channels discovered by both sides."""
+    remote_by_id: dict[str, dict] = {}
+    for item in remote_items:
+        cid = _extract_channel_id(item)
+        if cid and cid not in remote_by_id:
+            remote_by_id[cid] = item
+
+    merged: list = []
+    seen_ids: set[str] = set()
+    for item in local_items:
+        cid = _extract_channel_id(item)
+        if cid:
+            if cid in seen_ids:
+                continue
+            remote_item = remote_by_id.get(cid)
+            merged.append({**remote_item, **item} if remote_item is not None else item)
+            seen_ids.add(cid)
+        else:
+            merged.append(item)
+
+    added_from_remote = 0
+    for item in remote_items:
+        cid = _extract_channel_id(item)
+        if cid and cid not in seen_ids:
+            merged.append(item)
+            seen_ids.add(cid)
+            added_from_remote += 1
+
+    return merged, added_from_remote
+
+
+def _write_json_atomic(path: Path, data: object) -> None:
+    tmp_path = path.with_name(f"{path.name}.tmp")
+    tmp_path.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
+    tmp_path.replace(path)
+
+
+def merge_json_with_remote(
+    rel: str,
+    local_path: Path,
+    remote_path: Path,
+    dst_path: Path,
+    log_fh,
+) -> None:
+    """Merge local JSON with the latest remote JSON by channel ID before staging."""
+    dst_path.parent.mkdir(parents=True, exist_ok=True)
+    if not remote_path.exists():
+        shutil.copy2(local_path, dst_path)
+        return
+
+    name = Path(rel).name
+    if name == "channels.json":
+        local_data = json.loads(local_path.read_text(encoding="utf-8"))
+        remote_data = json.loads(remote_path.read_text(encoding="utf-8"))
+        if not isinstance(local_data, list) or not isinstance(remote_data, list):
+            raise ValueError("channels.json must be a JSON list on both local and remote")
+        merged, added = merge_channel_list_by_id(local_data, remote_data)
+        _write_json_atomic(dst_path, merged)
+        if added > 0:
+            log_fh.write(
+                f"[sync] Merged {added} remote channel(s) into {rel} by channel_id (total={len(merged)})\n"
+            )
+            log_fh.flush()
+        return
+
+    if name in CHANNEL_DICT_MERGE_FILES:
+        local_data = json.loads(local_path.read_text(encoding="utf-8"))
+        remote_data = json.loads(remote_path.read_text(encoding="utf-8"))
+        if not isinstance(local_data, dict) or not isinstance(remote_data, dict):
+            raise ValueError(f"{rel} must be a JSON object on both local and remote")
+        merged_dict = {**remote_data, **local_data}
+        added = len(merged_dict) - len(local_data)
+        _write_json_atomic(dst_path, merged_dict)
+        if added > 0:
+            log_fh.write(
+                f"[sync] Merged {added} remote channel key(s) into {rel} (total={len(merged_dict)})\n"
+            )
+            log_fh.flush()
+        return
+
+    if name == "data.json":
+        local_data = json.loads(local_path.read_text(encoding="utf-8"))
+        remote_data = json.loads(remote_path.read_text(encoding="utf-8"))
+        if (
+            isinstance(local_data, dict)
+            and isinstance(remote_data, dict)
+            and isinstance(local_data.get("channels"), list)
+            and isinstance(remote_data.get("channels"), list)
+        ):
+            local_cids = {_extract_channel_id(c) for c in local_data["channels"]}
+            local_cids.discard("")
+            merged_channels, added = merge_channel_list_by_id(local_data["channels"], remote_data["channels"])
+            if added > 0:
+                merged_data = dict(local_data)
+                merged_data["channels"] = merged_channels
+                merged_data["channel_count"] = len(merged_channels)
+                if isinstance(local_data.get("videos"), list) and isinstance(remote_data.get("videos"), list):
+                    added_cids = {
+                        _extract_channel_id(c)
+                        for c in remote_data["channels"]
+                        if _extract_channel_id(c) and _extract_channel_id(c) not in local_cids
+                    }
+                    seen_vids = {
+                        str(v.get("id") or "")
+                        for v in local_data["videos"]
+                        if isinstance(v, dict) and v.get("id")
+                    }
+                    merged_videos = list(local_data["videos"])
+                    for v in remote_data["videos"]:
+                        if not isinstance(v, dict):
+                            continue
+                        vid = str(v.get("id") or "")
+                        vcid = str(v.get("channel_id") or "").strip()
+                        if vcid in added_cids and (not vid or vid not in seen_vids):
+                            merged_videos.append(v)
+                            if vid:
+                                seen_vids.add(vid)
+                    merged_data["videos"] = merged_videos
+                    merged_data["video_count"] = len(merged_videos)
+                _write_json_atomic(dst_path, merged_data)
+                log_fh.write(
+                    f"[sync] Merged {added} remote channel(s) into {rel} by channel_id (total={len(merged_channels)})\n"
+                )
+                log_fh.flush()
+                return
+        shutil.copy2(local_path, dst_path)
+        return
+
+    if name == "baby_breakouts.json":
+        local_data = json.loads(local_path.read_text(encoding="utf-8"))
+        remote_data = json.loads(remote_path.read_text(encoding="utf-8"))
+        if (
+            isinstance(local_data, dict)
+            and isinstance(remote_data, dict)
+            and isinstance(local_data.get("channels"), list)
+            and isinstance(remote_data.get("channels"), list)
+        ):
+            merged_channels, added = merge_channel_list_by_id(local_data["channels"], remote_data["channels"])
+            if added > 0:
+                merged_data = dict(local_data)
+                merged_data["channels"] = merged_channels
+                merged_data["count"] = len(merged_channels)
+                _write_json_atomic(dst_path, merged_data)
+                log_fh.write(
+                    f"[sync] Merged {added} remote channel(s) into {rel} by channel_id (total={len(merged_channels)})\n"
+                )
+                log_fh.flush()
+                return
+        shutil.copy2(local_path, dst_path)
+        return
+
+    shutil.copy2(local_path, dst_path)
+
+
+def sync_data_to_github(
+    sync_files: list[str],
+    log_fh,
+    *,
+    commit_message: str = DEFAULT_SYNC_COMMIT_MESSAGE,
+    max_attempts: int = 4,
+    base_dir: Path | None = None,
+) -> int:
     """Push ONLY data JSON files via an isolated detached worktree off origin/main.
-    Never touches, stashes, or conflicts with local code files or uncommitted edits."""
+    Before every push and every retry, fetches the latest origin/main and merges remote JSON
+    with local JSON by channel ID so channels discovered by both sides are preserved.
+    Always rebuilds the sync commit onto fresh origin/main and never masks sync errors with exit=0."""
     if not sync_files:
         return 0
-    (BASE_DIR / "locks").mkdir(exist_ok=True)
+    if max_attempts < 1:
+        max_attempts = 1
+
+    repo_dir = base_dir or BASE_DIR
+    sync_wt_dir = repo_dir / "locks" / "sync_wt"
+    (repo_dir / "locks").mkdir(exist_ok=True)
     # Clean up any leftover worktree from an interrupted previous run
     subprocess.run(
-        ["git", "worktree", "remove", "--force", str(SYNC_WORKTREE_DIR)],
-        cwd=str(BASE_DIR),
+        ["git", "worktree", "remove", "--force", str(sync_wt_dir)],
+        cwd=str(repo_dir),
         capture_output=True,
         creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
     )
-    if SYNC_WORKTREE_DIR.exists():
-        shutil.rmtree(SYNC_WORKTREE_DIR, ignore_errors=True)
+    if sync_wt_dir.exists():
+        shutil.rmtree(sync_wt_dir, ignore_errors=True)
     subprocess.run(
         ["git", "worktree", "prune"],
-        cwd=str(BASE_DIR),
+        cwd=str(repo_dir),
         capture_output=True,
         creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
     )
 
     try:
-        if run_step("git fetch origin main (sync)", ["git", "fetch", "origin", "main"], log_fh) != 0:
-            return 1
-        if run_step(
-            "git worktree add (sync)",
-            ["git", "worktree", "add", "--detach", str(SYNC_WORKTREE_DIR), "origin/main"],
-            log_fh,
-        ) != 0:
-            return 1
-
-        copied: list[str] = []
-        for rel in sync_files:
-            src = BASE_DIR / rel
-            if src.exists():
-                dst = SYNC_WORKTREE_DIR / rel
-                dst.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copy2(src, dst)
-                copied.append(rel)
-
-        if not copied:
-            return 0
-
-        if run_step("git add (sync)", ["git", "add", "--", *copied], log_fh, cwd=SYNC_WORKTREE_DIR) != 0:
-            return 1
-
-        diff_rc = subprocess.run(
-            ["git", "diff", "--cached", "--quiet"],
-            cwd=str(SYNC_WORKTREE_DIR),
-            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
-        ).returncode
-        if diff_rc == 0:
-            log_fh.write("[sync] No data changes to push to origin/main.\n")
-            log_fh.flush()
-            return 0
-
-        if run_step(
-            "git commit (sync)",
-            ["git", "commit", "-m", "chore: local Trend Radar sync & monetization verify [skip ci]"],
-            log_fh,
-            cwd=SYNC_WORKTREE_DIR,
-        ) != 0:
-            return 1
-
-        push_rc = run_step(
-            "git push (sync)",
-            ["git", "push", "origin", "HEAD:main"],
-            log_fh,
-            cwd=SYNC_WORKTREE_DIR,
-        )
-        if push_rc != 0:
-            # Rare race condition: cloud pushed during this few-second window -> rebase data commit onto new origin/main keeping local data (-X theirs in rebase)
-            run_step("git fetch retry (sync)", ["git", "fetch", "origin", "main"], log_fh, cwd=SYNC_WORKTREE_DIR)
-            run_step("git rebase retry (sync)", ["git", "rebase", "-X", "theirs", "origin/main"], log_fh, cwd=SYNC_WORKTREE_DIR)
-            push_rc = run_step("git push retry (sync)", ["git", "push", "origin", "HEAD:main"], log_fh, cwd=SYNC_WORKTREE_DIR)
-        if push_rc == 0:
-            subprocess.run(
+        worktree_created = False
+        last_rc = 1
+        for attempt in range(1, max_attempts + 1):
+            fetch_rc = run_step(
+                f"git fetch origin main (sync attempt {attempt}/{max_attempts})",
                 ["git", "fetch", "origin", "main"],
-                cwd=str(BASE_DIR),
-                capture_output=True,
-                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+                log_fh,
+                cwd=repo_dir,
             )
-        return push_rc
+            if fetch_rc != 0:
+                return fetch_rc
+
+            if not worktree_created:
+                wt_rc = run_step(
+                    "git worktree add (sync)",
+                    ["git", "worktree", "add", "--detach", str(sync_wt_dir), "origin/main"],
+                    log_fh,
+                    cwd=repo_dir,
+                )
+                if wt_rc != 0:
+                    return wt_rc
+                worktree_created = True
+            else:
+                reset_rc = run_step(
+                    f"git reset origin/main (sync attempt {attempt}/{max_attempts})",
+                    ["git", "reset", "--hard", "origin/main"],
+                    log_fh,
+                    cwd=sync_wt_dir,
+                )
+                if reset_rc != 0:
+                    return reset_rc
+                clean_rc = run_step(
+                    f"git clean (sync attempt {attempt}/{max_attempts})",
+                    ["git", "clean", "-fd"],
+                    log_fh,
+                    cwd=sync_wt_dir,
+                )
+                if clean_rc != 0:
+                    return clean_rc
+
+            staged: list[str] = []
+            try:
+                for rel in sync_files:
+                    src = repo_dir / rel
+                    if src.exists():
+                        dst = sync_wt_dir / rel
+                        merge_json_with_remote(rel, src, dst, dst, log_fh)
+                        staged.append(rel)
+            except Exception as exc:
+                log_fh.write(f"[sync] ERROR merging remote JSON before push: {exc}\n")
+                log_fh.flush()
+                return 1
+
+            if not staged:
+                return 0
+
+            add_rc = run_step("git add (sync)", ["git", "add", "--", *staged], log_fh, cwd=sync_wt_dir)
+            if add_rc != 0:
+                return add_rc
+
+            diff_rc = subprocess.run(
+                ["git", "diff", "--cached", "--quiet"],
+                cwd=str(sync_wt_dir),
+                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+            ).returncode
+            if diff_rc == 0:
+                log_fh.write("[sync] No data changes to push to origin/main.\n")
+                log_fh.flush()
+                for rel in staged:
+                    if Path(rel).name in WRITEBACK_MERGED_FILES and (sync_wt_dir / rel).exists():
+                        shutil.copy2(sync_wt_dir / rel, repo_dir / rel)
+                return 0
+
+            commit_rc = run_step(
+                f"git commit (sync attempt {attempt}/{max_attempts})",
+                ["git", "commit", "-m", commit_message],
+                log_fh,
+                cwd=sync_wt_dir,
+            )
+            if commit_rc != 0:
+                return commit_rc
+
+            push_rc = run_step(
+                f"git push (sync attempt {attempt}/{max_attempts})",
+                ["git", "push", "origin", "HEAD:main"],
+                log_fh,
+                cwd=sync_wt_dir,
+            )
+            if push_rc == 0:
+                for rel in staged:
+                    if Path(rel).name in WRITEBACK_MERGED_FILES and (sync_wt_dir / rel).exists():
+                        tmp_local = (repo_dir / rel).with_name(f"{Path(rel).name}.sync.tmp")
+                        shutil.copy2(sync_wt_dir / rel, tmp_local)
+                        tmp_local.replace(repo_dir / rel)
+                subprocess.run(
+                    ["git", "fetch", "origin", "main"],
+                    cwd=str(repo_dir),
+                    capture_output=True,
+                    creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+                )
+                return 0
+
+            last_rc = push_rc
+            if attempt < max_attempts:
+                log_fh.write(
+                    f"[sync] Push rejected on attempt {attempt}/{max_attempts} (exit={push_rc}); "
+                    "re-fetching latest origin/main and re-merging JSON by channel_id.\n"
+                )
+                log_fh.flush()
+                time.sleep(0.25 * attempt)
+
+        log_fh.write(f"[sync] ERROR: sync failed after {max_attempts} attempts (exit={last_rc}).\n")
+        log_fh.flush()
+        return last_rc if last_rc != 0 else 1
     finally:
         subprocess.run(
-            ["git", "worktree", "remove", "--force", str(SYNC_WORKTREE_DIR)],
-            cwd=str(BASE_DIR),
+            ["git", "worktree", "remove", "--force", str(sync_wt_dir)],
+            cwd=str(repo_dir),
             capture_output=True,
             creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
         )
-        if SYNC_WORKTREE_DIR.exists():
-            shutil.rmtree(SYNC_WORKTREE_DIR, ignore_errors=True)
+        if sync_wt_dir.exists():
+            shutil.rmtree(sync_wt_dir, ignore_errors=True)
         subprocess.run(
             ["git", "worktree", "prune"],
-            cwd=str(BASE_DIR),
+            cwd=str(repo_dir),
             capture_output=True,
             creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
         )
@@ -278,17 +530,51 @@ def main() -> int:
             run_step("evergreen.py", [py_exe, str(BASE_DIR / "evergreen.py")], log_fh)
         run_step("scan_report_gen.py", [py_exe, str(BASE_DIR / "scan_report_gen.py")], log_fh)
         if fetch_rc == 0:
-            sync_files = [
-                f for f in (
-                    "channels.json", "data.json", "monetization_cache.json",
-                    "rotation_state.json", "fast_rotation_state.json", "query_bank.json", "fast_query_bank.json", "rejected_cache.json",
-                    "baby_breakouts.json", "predicted_niches.json", "early_radar.json", "signal_provenance_summary.json", "stage3_signals.json", "evergreen_data.json", "scan_report.json",
-                )
-                if (BASE_DIR / f).exists()
-            ]
-            sync_data_to_github(sync_files, log_fh)
+            sync_files = [f for f in DEFAULT_SYNC_FILES if (BASE_DIR / f).exists()]
+            sync_rc = sync_data_to_github(sync_files, log_fh)
+            if sync_rc != 0:
+                return sync_rc
     return fetch_rc
 
 
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Trend Radar daily runner and remote-safe JSON sync.")
+    parser.add_argument(
+        "--sync-only",
+        action="store_true",
+        help="Only merge local data JSONs with origin/main by channel ID and push.",
+    )
+    parser.add_argument(
+        "--sync-files",
+        nargs="+",
+        default=None,
+        help="Relative paths to sync when --sync-only is set.",
+    )
+    parser.add_argument(
+        "--commit-message",
+        default=DEFAULT_SYNC_COMMIT_MESSAGE,
+        help="Commit message used for --sync-only.",
+    )
+    parser.add_argument(
+        "--max-attempts",
+        type=int,
+        default=4,
+        help="Maximum fetch+merge+push attempts on concurrent push races.",
+    )
+    return parser.parse_args(argv)
+
+
 if __name__ == "__main__":
+    args = parse_args()
+    if args.sync_only:
+        LOGS_DIR.mkdir(exist_ok=True)
+        files = args.sync_files or [f for f in DEFAULT_SYNC_FILES if (BASE_DIR / f).exists()]
+        with open(LOG_PATH, "a", encoding="utf-8") as log_fh:
+            rc = sync_data_to_github(
+                files,
+                log_fh,
+                commit_message=args.commit_message,
+                max_attempts=args.max_attempts,
+            )
+        raise SystemExit(rc)
     raise SystemExit(main())
