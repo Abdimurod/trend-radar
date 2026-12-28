@@ -11875,5 +11875,141 @@
     "faceless_reason": "Independent true crime documentary content",
     "faceless_source": "channel_thumbnail_audit",
     "enabled": true
+  },
+  {
+    "name": "Chase Cam Pursuits",
+    "handle": "@chasecampursuits",
+    "channel_id": "UCOr523DDp_EvMo7QP5DbYuA",
+    "url": "https://www.youtube.com/@chasecampursuits/videos",
+    "category": "Bodycam",
+    "language": "English",
+    "country": "US",
+    "source_query": "police bodycam high speed chase",
+    "source_queries": [
+      "police bodycam high speed chase"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Police chase compilation channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Dr Crime BodyCam",
+    "handle": "@drcrimebodycam",
+    "channel_id": "UCC3CpoUkIcXvvxW9AAYXd8g",
+    "url": "https://www.youtube.com/@drcrimebodycam/videos",
+    "category": "Bodycam",
+    "language": "English",
+    "country": "US",
+    "source_query": "police bodycam high speed chase",
+    "source_queries": [
+      "police bodycam high speed chase"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent police bodycam narration channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Bui Ngoc Quang",
+    "handle": "@buingocquang.official",
+    "channel_id": "UCQkhMlf1YaUTDBlgseZvYpQ",
+    "url": "https://www.youtube.com/@buingocquang.official/videos",
+    "category": "Bodycam",
+    "language": "English",
+    "country": "US",
+    "source_query": "police bodycam high speed chase",
+    "source_queries": [
+      "police bodycam high speed chase"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "compiled police chase footage channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "裏社会の真実",
+    "handle": "@裏社会の真実-s9s",
+    "channel_id": "UCzu-fXDrdrgXKCsh-0AuqyA",
+    "url": "https://www.youtube.com/@裏社会の真実-s9s/videos",
+    "category": "True Crime",
+    "language": "Japanese",
+    "country": "",
+    "source_query": "未解決事件の謎",
+    "source_queries": [
+      "未解決事件の謎"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent true crime documentary channel.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "知の事務所",
+    "handle": "@知の事務所",
+    "channel_id": "UCMhKyUxk91iTxGadu2T9ExQ",
+    "url": "https://www.youtube.com/@知の事務所/videos",
+    "category": "Mystery / UFO",
+    "language": "Japanese",
+    "country": "JP",
+    "source_query": "未解決事件の謎",
+    "source_queries": [
+      "未解決事件の謎"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent mystery documentary content creator.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "消失の記録",
+    "handle": "@消失の記録_4k",
+    "channel_id": "UCObnASSVn8N3IjtNGManncw",
+    "url": "https://www.youtube.com/@消失の記録_4k/videos",
+    "category": "True Crime",
+    "language": "Japanese",
+    "country": "JP",
+    "source_query": "未解決事件の謎",
+    "source_queries": [
+      "未解決事件の謎"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI narrated mystery history documentaries",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "パラノーマリア【都市伝説】",
+    "handle": "@paranormalia-uls",
+    "channel_id": "UCl0M-ve4Dy1XjoeZQYSBtqg",
+    "url": "https://www.youtube.com/@paranormalia-uls/videos",
+    "category": "Mystery / UFO",
+    "language": "Japanese",
+    "country": "JP",
+    "source_query": "未解決事件の謎",
+    "source_queries": [
+      "未解決事件の謎"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent narrated mystery documentary channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Crónicas Mecánicas",
+    "handle": "@cronicasmecanicas1",
+    "channel_id": "UCF2ovAG-wRqGyw_hSLPZGpg",
+    "url": "https://www.youtube.com/@cronicasmecanicas1/videos",
+    "category": "Documentary / History",
+    "language": "Spanish",
+    "country": "ES",
+    "source_query": "dokumentär historia",
+    "source_queries": [
+      "dokumentär historia"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI narrated historical documentaries",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
   }
 ]

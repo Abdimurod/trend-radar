@@ -1,36 +1,15 @@
 {
-  "offset": 976,
-  "runs": 142,
-  "last_run": "2026-12-28T12:28:47.369750+00:00",
-  "total_queries": 753,
+  "offset": 1031,
+  "runs": 143,
+  "last_run": "2026-12-28T14:28:26.181078+00:00",
+  "total_queries": 756,
   "retry_queue": [
-    [
-      "en",
-      "English",
-      "US",
-      "Nature & Wildlife",
-      "wild dogs chased ostrich"
-    ],
-    [
-      "en",
-      "English",
-      "UK",
-      "Finance & Business",
-      "company collapse documentary story"
-    ],
     [
       "sv",
       "Swedish",
       "SWEDEN",
       "Micro-Niches",
       "story documentary sweden"
-    ],
-    [
-      "en",
-      "English",
-      "US",
-      "Bodycam",
-      "cops uncover deadly love triangle"
     ],
     [
       "ja",
