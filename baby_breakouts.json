@@ -1,5 +1,52 @@
 {
-  "generated_at": "2026-12-28T07:36:51.489353+00:00",
-  "count": 0,
-  "channels": []
+  "generated_at": "2026-12-28T10:32:57.643542+00:00",
+  "count": 2,
+  "channels": [
+    {
+      "channel_id": "UCzvX6ju0bO_VGxykKIkegSQ",
+      "channel_name": "Mente de Respeto",
+      "channel_url": "https://www.youtube.com/channel/UCzvX6ju0bO_VGxykKIkegSQ",
+      "language": "es",
+      "age_days": 13,
+      "priority_tier": "0-14d",
+      "created_at": "2026-12-14",
+      "subs": 1140,
+      "video_count": 7,
+      "early_sparse_catalog": false,
+      "country": "CL",
+      "top_video_id": "tyQGSifhi8c",
+      "top_video_title": "10 Preguntas que Siempre Hace la Gente Falsamente Amable (No Las Respondas)",
+      "top_video_url": "https://www.youtube.com/watch?v=tyQGSifhi8c",
+      "top_video_views": 103690,
+      "top_video_min": 15.1,
+      "views_7d_velocity": 20738.0,
+      "views_per_sub": 90.96,
+      "published_at": "2026-12-22",
+      "format_signal": "Faceless Long-Form",
+      "faceless_status": "UNVERIFIED"
+    },
+    {
+      "channel_id": "UCItPlUawPrNX8t3lTl5xkaw",
+      "channel_name": "Krimi Quiz",
+      "channel_url": "https://www.youtube.com/channel/UCItPlUawPrNX8t3lTl5xkaw",
+      "language": "ja",
+      "age_days": 26,
+      "priority_tier": "15-30d",
+      "created_at": "2026-12-02",
+      "subs": 1350,
+      "video_count": 23,
+      "early_sparse_catalog": false,
+      "country": "BR",
+      "top_video_id": "3xxnsY6cBJU",
+      "top_video_title": "15 schwere Rätsel, die nur Leute mit hohem IQ lösen können 🧠",
+      "top_video_url": "https://www.youtube.com/watch?v=3xxnsY6cBJU",
+      "top_video_views": 63166,
+      "top_video_min": 14.0,
+      "views_7d_velocity": 31583.0,
+      "views_per_sub": 46.79,
+      "published_at": "2026-12-25",
+      "format_signal": "Iceberg / Ranked",
+      "faceless_status": "UNVERIFIED"
+    }
+  ]
 }
