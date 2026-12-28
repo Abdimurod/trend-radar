@@ -9,19 +9,49 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: trend-radar-daily
+  cancel-in-progress: false
+
 jobs:
   update:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 20
+
+      - name: Check if Windows PC synced recently
+        id: fresh
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+            echo "Manual workflow_dispatch: running cloud scan."
+            exit 0
+          fi
+          last_local=$(git log -1 --grep="local Trend Radar sync" --format=%ct || true)
+          now=$(date +%s)
+          if [ -n "$last_local" ]; then
+            age=$((now - last_local))
+            echo "Last local PC sync was ${age}s ago."
+            if [ "$age" -lt 12600 ]; then
+              echo "skip=true" >> "$GITHUB_OUTPUT"
+              echo "PC is active (synced < 3.5h ago) - skipping cloud scan to avoid push conflicts."
+              exit 0
+            fi
+          fi
+          echo "skip=false" >> "$GITHUB_OUTPUT"
+          echo "PC appears offline (>3.5h since last local sync) - running cloud fallback scan."
 
       - name: Set up Python
+        if: steps.fresh.outputs.skip != 'true'
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
       - name: Backfill missing languages (if any have 0 channels)
+        if: steps.fresh.outputs.skip != 'true'
         continue-on-error: true
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
@@ -31,6 +61,7 @@ jobs:
           python -c "import json, subprocess, sys; chs=json.load(open('channels.json', encoding='utf-8')); have={c.get('language') for c in chs}; want={'pt':'Portuguese','he':'Hebrew','bg':'Bulgarian','hu':'Hungarian','ro':'Romanian','sk':'Slovak'}; miss=[k for k,v in want.items() if v not in have]; print('Missing languages:', miss); sys.exit(0) if not miss else subprocess.run(['python','discover.py','--langs',','.join(miss),'--days','90','--max-subs','100000','--min-duration','480'], check=False)"
 
       - name: Backfill new categories (Long-form)
+        if: steps.fresh.outputs.skip != 'true'
         continue-on-error: true
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
@@ -40,6 +71,7 @@ jobs:
           python -c "import json, subprocess, collections; chs=json.load(open('channels.json', encoding='utf-8')); cnt=collections.Counter(c.get('category') for c in chs); need=[cat for cat in ['AI Drama','AI Sci-Fi & Fantasy','True Crime','Disasters','Nature & Wildlife','Finance & Business','Tech & AI'] if cnt[cat] < 8]; print('Backfill categories:', need); [subprocess.run(['python','discover.py','--category',cat,'--langs','en,de,fr,es,ru,ja,ko,pl,it,nl','--days','90','--max-subs','100000','--min-duration','480'], check=False) for cat in need[:3]]"
 
       - name: Discover new faceless breakouts
+        if: steps.fresh.outputs.skip != 'true'
         continue-on-error: true
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
@@ -49,6 +81,7 @@ jobs:
           python -c "import subprocess; from fetch import load_api_keys; n=max(1, len(load_api_keys())); rot=str(min(55, 6*n)); print(f'API keys: {n} -> rotating {rot} queries'); subprocess.run(['python','discover.py','--rotate',rot,'--days','30','--max-subs','250000','--min-views-per-sub','5.0','--max-seed-views','1000000','--min-duration','480'], check=False)"
 
       - name: Refresh data, baby channels & pivot predictor
+        if: steps.fresh.outputs.skip != 'true'
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
           YOUTUBE_API_KEYS: ${{ secrets.YOUTUBE_API_KEYS }}
@@ -59,11 +92,16 @@ jobs:
           python niche_predictor.py || true
 
       - name: Commit and push updates
+        if: steps.fresh.outputs.skip != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add channels.json data.json rotation_state.json monetization_cache.json baby_breakouts.json predicted_niches.json
           if ! git diff --cached --quiet; then
             git commit -m "chore: daily Trend Radar update [skip ci]"
-            git push
+            if ! git push origin HEAD:main; then
+              git fetch origin main
+              git rebase -X ours origin/main
+              git push origin HEAD:main
+            fi
           fi

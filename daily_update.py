@@ -3,6 +3,8 @@
 
 from __future__ import annotations
 
+import json
+import shutil
 import subprocess
 import sys
 from datetime import datetime
@@ -11,6 +13,7 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent
 LOGS_DIR = BASE_DIR / "logs"
 LOG_PATH = LOGS_DIR / "daily_update.log"
+SYNC_WORKTREE_DIR = BASE_DIR / "locks" / "sync_wt"
 
 HUNT_CATEGORIES = (
     "Micro-Niches,Finance & Business,True Crime,Disasters & Survival,AI Drama,AI Sci-Fi & Fantasy,"
@@ -24,13 +27,13 @@ def resolve_python() -> str:
     return str(py_exe) if py_exe.exists() else sys.executable
 
 
-def run_step(label: str, cmd: list[str], log_fh) -> int:
+def run_step(label: str, cmd: list[str], log_fh, cwd: Path | None = None) -> int:
     """Run one Trend Radar script without a popup console window and append output."""
     log_fh.write(f"\n[{datetime.now().isoformat(timespec='seconds')}] START {label}\n")
     log_fh.flush()
     proc = subprocess.run(
         cmd,
-        cwd=str(BASE_DIR),
+        cwd=str(cwd or BASE_DIR),
         capture_output=True,
         text=True,
         encoding="utf-8",
@@ -50,12 +53,155 @@ def run_step(label: str, cmd: list[str], log_fh) -> int:
     return proc.returncode
 
 
+def merge_cloud_channels_from_origin(log_fh) -> int:
+    """Safely import any new channels discovered by GitHub Actions while PC was off (read-only git show; never touches code files)."""
+    rc = run_step("git fetch origin main", ["git", "fetch", "origin", "main"], log_fh)
+    if rc != 0:
+        return 0
+    proc = subprocess.run(
+        ["git", "show", "origin/main:channels.json"],
+        cwd=str(BASE_DIR),
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+    )
+    if proc.returncode != 0 or not proc.stdout.strip():
+        return 0
+    local_path = BASE_DIR / "channels.json"
+    if not local_path.exists():
+        return 0
+    try:
+        cloud_chs = json.loads(proc.stdout)
+        local_chs = json.loads(local_path.read_text(encoding="utf-8"))
+        if not isinstance(cloud_chs, list) or not isinstance(local_chs, list):
+            return 0
+        seen_ids = {str(c.get("id") or c.get("channel_id") or "") for c in local_chs if isinstance(c, dict)}
+        seen_ids.discard("")
+        added = 0
+        for c in cloud_chs:
+            if not isinstance(c, dict):
+                continue
+            cid = str(c.get("id") or c.get("channel_id") or "")
+            if cid and cid not in seen_ids:
+                local_chs.append(c)
+                seen_ids.add(cid)
+                added += 1
+        if added > 0:
+            tmp_path = local_path.with_suffix(".json.tmp")
+            tmp_path.write_text(json.dumps(local_chs, indent=2, ensure_ascii=False), encoding="utf-8")
+            tmp_path.replace(local_path)
+            log_fh.write(f"[sync] Merged {added} cloud-discovered channels from origin/main into local channels.json\n")
+            log_fh.flush()
+        return added
+    except Exception as exc:
+        log_fh.write(f"[sync] Cloud channels merge skipped: {exc}\n")
+        log_fh.flush()
+        return 0
+
+
+def sync_data_to_github(sync_files: list[str], log_fh) -> int:
+    """Push ONLY data JSON files via an isolated detached worktree off origin/main.
+    Never touches, stashes, or conflicts with local code files or uncommitted edits."""
+    if not sync_files:
+        return 0
+    (BASE_DIR / "locks").mkdir(exist_ok=True)
+    # Clean up any leftover worktree from an interrupted previous run
+    subprocess.run(
+        ["git", "worktree", "remove", "--force", str(SYNC_WORKTREE_DIR)],
+        cwd=str(BASE_DIR),
+        capture_output=True,
+        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+    )
+    if SYNC_WORKTREE_DIR.exists():
+        shutil.rmtree(SYNC_WORKTREE_DIR, ignore_errors=True)
+    subprocess.run(
+        ["git", "worktree", "prune"],
+        cwd=str(BASE_DIR),
+        capture_output=True,
+        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+    )
+
+    try:
+        if run_step("git fetch origin main (sync)", ["git", "fetch", "origin", "main"], log_fh) != 0:
+            return 1
+        if run_step(
+            "git worktree add (sync)",
+            ["git", "worktree", "add", "--detach", str(SYNC_WORKTREE_DIR), "origin/main"],
+            log_fh,
+        ) != 0:
+            return 1
+
+        copied: list[str] = []
+        for rel in sync_files:
+            src = BASE_DIR / rel
+            if src.exists():
+                dst = SYNC_WORKTREE_DIR / rel
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(src, dst)
+                copied.append(rel)
+
+        if not copied:
+            return 0
+
+        if run_step("git add (sync)", ["git", "add", "--", *copied], log_fh, cwd=SYNC_WORKTREE_DIR) != 0:
+            return 1
+
+        diff_rc = subprocess.run(
+            ["git", "diff", "--cached", "--quiet"],
+            cwd=str(SYNC_WORKTREE_DIR),
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+        ).returncode
+        if diff_rc == 0:
+            log_fh.write("[sync] No data changes to push to origin/main.\n")
+            log_fh.flush()
+            return 0
+
+        if run_step(
+            "git commit (sync)",
+            ["git", "commit", "-m", "chore: local Trend Radar sync & monetization verify [skip ci]"],
+            log_fh,
+            cwd=SYNC_WORKTREE_DIR,
+        ) != 0:
+            return 1
+
+        push_rc = run_step(
+            "git push (sync)",
+            ["git", "push", "origin", "HEAD:main"],
+            log_fh,
+            cwd=SYNC_WORKTREE_DIR,
+        )
+        if push_rc != 0:
+            # Rare race condition: cloud pushed during this few-second window -> rebase data commit onto new origin/main and retry once
+            run_step("git fetch retry (sync)", ["git", "fetch", "origin", "main"], log_fh, cwd=SYNC_WORKTREE_DIR)
+            run_step("git rebase retry (sync)", ["git", "rebase", "-X", "ours", "origin/main"], log_fh, cwd=SYNC_WORKTREE_DIR)
+            push_rc = run_step("git push retry (sync)", ["git", "push", "origin", "HEAD:main"], log_fh, cwd=SYNC_WORKTREE_DIR)
+        return push_rc
+    finally:
+        subprocess.run(
+            ["git", "worktree", "remove", "--force", str(SYNC_WORKTREE_DIR)],
+            cwd=str(BASE_DIR),
+            capture_output=True,
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+        )
+        if SYNC_WORKTREE_DIR.exists():
+            shutil.rmtree(SYNC_WORKTREE_DIR, ignore_errors=True)
+        subprocess.run(
+            ["git", "worktree", "prune"],
+            cwd=str(BASE_DIR),
+            capture_output=True,
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+        )
+
+
 def main() -> int:
     LOGS_DIR.mkdir(exist_ok=True)
     py_exe = resolve_python()
     with open(LOG_PATH, "a", encoding="utf-8") as log_fh:
         log_fh.write(f"\n=== Trend Radar Daily Update {datetime.now().isoformat(timespec='seconds')} ===\n")
-        # Disabled destructive `git pull --rebase --autostash` because conflicts silently stashed local UI/code files.
+        # Safely import any channels discovered by GitHub Actions while PC was off (read-only git show; never touches code files)
+        merge_cloud_channels_from_origin(log_fh)
 
         run_hour = datetime.now().hour
         # Fast lane (every ~4h on odd schedule hours: 1,5,9,13,17,21): same 16-query budget rotated round-robin across ALL 22 languages
@@ -133,19 +279,7 @@ def main() -> int:
                 )
                 if (BASE_DIR / f).exists()
             ]
-            run_step("git add", ["git", "add", *sync_files], log_fh)
-            diff_rc = subprocess.run(
-                ["git", "diff", "--cached", "--quiet"],
-                cwd=str(BASE_DIR),
-                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
-            ).returncode
-            if diff_rc != 0:
-                run_step(
-                    "git commit",
-                    ["git", "commit", "-m", "chore: local Trend Radar sync & monetization verify [skip ci]"],
-                    log_fh,
-                )
-                run_step("git push", ["git", "push", "origin", "main"], log_fh)
+            sync_data_to_github(sync_files, log_fh)
     return fetch_rc
 
 
