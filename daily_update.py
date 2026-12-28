@@ -124,6 +124,7 @@ DEFAULT_SYNC_COMMIT_MESSAGE = "chore: local Trend Radar sync & monetization veri
 CHANNEL_DICT_MERGE_FILES = {"monetization_cache.json", "rejected_cache.json"}
 ROTATION_STATE_FILES = {"rotation_state.json", "fast_rotation_state.json"}
 LAST_SYNCED_ROTATION_REL = Path("locks") / "last_synced_rotation_state.json"
+LAST_LOADED_REMOTE_ROTATION_REL = Path("locks") / "last_loaded_remote_rotation_state.json"
 TIMESTAMPED_SIGNAL_FILES = {
     "baby_breakouts.json",
     "predicted_niches.json",
@@ -568,8 +569,8 @@ def merge_json_with_remote(
     shutil.copy2(local_path, dst_path)
 
 
-def _load_last_synced_rotation_states(repo_dir: Path) -> dict[str, dict]:
-    path = repo_dir / LAST_SYNCED_ROTATION_REL
+def _load_rotation_state_cache(repo_dir: Path, rel_path: Path) -> dict[str, dict]:
+    path = repo_dir / rel_path
     if not path.exists():
         return {}
     try:
@@ -581,12 +582,29 @@ def _load_last_synced_rotation_states(repo_dir: Path) -> dict[str, dict]:
     return {}
 
 
+def _save_rotation_state_cache_entries(repo_dir: Path, rel_path: Path, updates: dict[str, dict]) -> None:
+    if not updates:
+        return
+    state = _load_rotation_state_cache(repo_dir, rel_path)
+    state.update(updates)
+    out_path = repo_dir / rel_path
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    _write_json_atomic(out_path, state)
+
+
+def _load_last_synced_rotation_states(repo_dir: Path) -> dict[str, dict]:
+    return _load_rotation_state_cache(repo_dir, LAST_SYNCED_ROTATION_REL)
+
+
+def _load_last_loaded_remote_rotation_states(repo_dir: Path) -> dict[str, dict]:
+    return _load_rotation_state_cache(repo_dir, LAST_LOADED_REMOTE_ROTATION_REL)
+
+
 def _save_last_synced_rotation_states(repo_dir: Path, sync_wt_dir: Path, staged: list[str]) -> None:
     rot_files = [rel for rel in staged if Path(rel).name in ROTATION_STATE_FILES]
     if not rot_files:
         return
-    state = _load_last_synced_rotation_states(repo_dir)
-    updated = False
+    updates: dict[str, dict] = {}
     for rel in rot_files:
         synced_path = sync_wt_dir / rel
         if not synced_path.exists():
@@ -594,14 +612,12 @@ def _save_last_synced_rotation_states(repo_dir: Path, sync_wt_dir: Path, staged:
         try:
             parsed = json.loads(synced_path.read_text(encoding="utf-8"))
             if isinstance(parsed, dict):
-                state[Path(rel).name] = parsed
-                updated = True
+                updates[Path(rel).name] = parsed
         except Exception:
             continue
-    if updated:
-        out_path = repo_dir / LAST_SYNCED_ROTATION_REL
-        out_path.parent.mkdir(parents=True, exist_ok=True)
-        _write_json_atomic(out_path, state)
+    if updates:
+        _save_rotation_state_cache_entries(repo_dir, LAST_SYNCED_ROTATION_REL, updates)
+        _save_rotation_state_cache_entries(repo_dir, LAST_LOADED_REMOTE_ROTATION_REL, updates)
 
 
 def sync_data_to_github(
@@ -792,8 +808,10 @@ def sync_cloud_rotation_states_from_origin(
     retries already completed by cloud or completed locally before a failed push.
     Returns the origin/main rotation snapshots to use as the post-scan 3-way merge base."""
     target_dir = repo_dir or BASE_DIR
+    last_loaded_all = _load_last_loaded_remote_rotation_states(target_dir)
     last_synced_all = _load_last_synced_rotation_states(target_dir)
     base_rotation_states: dict[str, dict | None] = {}
+    loaded_remote_updates: dict[str, dict] = {}
     for fname in ROTATION_STATE_FILES:
         remote_rot = _load_git_json_at_ref(target_dir, "origin/main", fname)
         base_rotation_states[fname] = remote_rot
@@ -812,14 +830,17 @@ def sync_cloud_rotation_states_from_origin(
 
         if local_rot is None:
             _write_json_atomic(local_path, remote_rot)
+            loaded_remote_updates[fname] = remote_rot
             rq_len = len(remote_rot.get("retry_queue")) if isinstance(remote_rot.get("retry_queue"), list) else 0
             log_fh.write(f"[sync] Loaded remote {fname} from origin/main before scan (retry_queue={rq_len})\n")
             log_fh.flush()
             continue
 
-        last_synced = last_synced_all.get(fname)
-        if isinstance(last_synced, dict):
-            merged, added_from_remote = merge_rotation_state(local_rot, remote_rot, base_data=last_synced)
+        startup_base = last_loaded_all.get(fname)
+        if not isinstance(startup_base, dict):
+            startup_base = last_synced_all.get(fname)
+        if isinstance(startup_base, dict):
+            merged, added_from_remote = merge_rotation_state(local_rot, remote_rot, base_data=startup_base)
         else:
             # First bootstrap run before any persisted last_synced exists:
             # preserve both unsaved local retries and remote cloud retries.
@@ -859,6 +880,10 @@ def sync_cloud_rotation_states_from_origin(
                 f"total_retry={len(merged.get('retry_queue') or [])})\n"
             )
             log_fh.flush()
+        loaded_remote_updates[fname] = remote_rot
+
+    if loaded_remote_updates:
+        _save_rotation_state_cache_entries(target_dir, LAST_LOADED_REMOTE_ROTATION_REL, loaded_remote_updates)
 
     return base_rotation_states
 
