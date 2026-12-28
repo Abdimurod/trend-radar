@@ -11688,5 +11688,90 @@
     "faceless_reason": "Narrated documentary about Romania locations",
     "faceless_source": "channel_thumbnail_audit",
     "enabled": true
+  },
+  {
+    "name": "Cedar Hollow Stories",
+    "handle": "@cedarhollowstories132",
+    "channel_id": "UCrRFICfwAaXHDDMhg3juBaQ",
+    "url": "https://www.youtube.com/@cedarhollowstories132/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "source_query": "Billionaire Posed as Beggar",
+    "source_queries": [
+      "Billionaire Posed as Beggar"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI generated dramatic short story",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "ReelPulse",
+    "handle": "@reelpulse006",
+    "channel_id": "UC_toB0g8DWdna8EdzkQ8cuw",
+    "url": "https://www.youtube.com/@reelpulse006/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "source_query": "milliardär testet familie",
+    "source_queries": [
+      "milliardär testet familie"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Original AI-generated drama shorts channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Northern Crimes",
+    "handle": "@northerncrimes",
+    "channel_id": "UCFtWkGb25CyTJy3Q9fKxQsw",
+    "url": "https://www.youtube.com/@northerncrimes/videos",
+    "category": "True Crime",
+    "language": "English",
+    "country": "US",
+    "source_query": "mysterie documentaire",
+    "source_queries": [
+      "mysterie documentaire"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Standard true crime documentary channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Le veilleur de nuit",
+    "handle": "@leveilleur-de-nuit",
+    "channel_id": "UCM6BTWSsG2ZAmTA9fVP_xsw",
+    "url": "https://www.youtube.com/@leveilleur-de-nuit/videos",
+    "category": "True Crime",
+    "language": "French",
+    "country": "FR",
+    "source_query": "enquete criminelle mystere",
+    "source_queries": [
+      "enquete criminelle mystere"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent narrated true crime videos",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Terra Geo",
+    "handle": "@terrageoo",
+    "channel_id": "UCe5FIDWrkzb_r2ANU1bBF7Q",
+    "url": "https://www.youtube.com/@terrageoo/videos",
+    "category": "Gaming Lore & 3D Stories",
+    "language": "Spanish",
+    "country": "",
+    "source_query": "what if sea level",
+    "source_queries": [
+      "what if sea level"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "3D animated countryballs storytelling channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
   }
 ]
