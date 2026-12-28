@@ -123,6 +123,7 @@ DEFAULT_SYNC_FILES = (
 DEFAULT_SYNC_COMMIT_MESSAGE = "chore: local Trend Radar sync & monetization verify [skip ci]"
 CHANNEL_DICT_MERGE_FILES = {"monetization_cache.json", "rejected_cache.json"}
 ROTATION_STATE_FILES = {"rotation_state.json", "fast_rotation_state.json"}
+LAST_SYNCED_ROTATION_REL = Path("locks") / "last_synced_rotation_state.json"
 TIMESTAMPED_SIGNAL_FILES = {
     "baby_breakouts.json",
     "predicted_niches.json",
@@ -567,6 +568,42 @@ def merge_json_with_remote(
     shutil.copy2(local_path, dst_path)
 
 
+def _load_last_synced_rotation_states(repo_dir: Path) -> dict[str, dict]:
+    path = repo_dir / LAST_SYNCED_ROTATION_REL
+    if not path.exists():
+        return {}
+    try:
+        parsed = json.loads(path.read_text(encoding="utf-8"))
+        if isinstance(parsed, dict):
+            return {k: v for k, v in parsed.items() if isinstance(k, str) and isinstance(v, dict)}
+    except Exception:
+        pass
+    return {}
+
+
+def _save_last_synced_rotation_states(repo_dir: Path, sync_wt_dir: Path, staged: list[str]) -> None:
+    rot_files = [rel for rel in staged if Path(rel).name in ROTATION_STATE_FILES]
+    if not rot_files:
+        return
+    state = _load_last_synced_rotation_states(repo_dir)
+    updated = False
+    for rel in rot_files:
+        synced_path = sync_wt_dir / rel
+        if not synced_path.exists():
+            continue
+        try:
+            parsed = json.loads(synced_path.read_text(encoding="utf-8"))
+            if isinstance(parsed, dict):
+                state[Path(rel).name] = parsed
+                updated = True
+        except Exception:
+            continue
+    if updated:
+        out_path = repo_dir / LAST_SYNCED_ROTATION_REL
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        _write_json_atomic(out_path, state)
+
+
 def sync_data_to_github(
     sync_files: list[str],
     log_fh,
@@ -683,6 +720,7 @@ def sync_data_to_github(
                 for rel in staged:
                     if Path(rel).name in WRITEBACK_MERGED_FILES and (sync_wt_dir / rel).exists():
                         shutil.copy2(sync_wt_dir / rel, repo_dir / rel)
+                _save_last_synced_rotation_states(repo_dir, sync_wt_dir, staged)
                 return 0
 
             commit_rc = run_step(
@@ -706,6 +744,7 @@ def sync_data_to_github(
                         tmp_local = (repo_dir / rel).with_name(f"{Path(rel).name}.sync.tmp")
                         shutil.copy2(sync_wt_dir / rel, tmp_local)
                         tmp_local.replace(repo_dir / rel)
+                _save_last_synced_rotation_states(repo_dir, sync_wt_dir, staged)
                 subprocess.run(
                     ["git", "fetch", "origin", "main"],
                     cwd=str(repo_dir),
@@ -747,10 +786,13 @@ def sync_cloud_rotation_states_from_origin(
     log_fh,
     repo_dir: Path | None = None,
 ) -> dict[str, dict | None]:
-    """Before discovery starts, load remote retry_queue from origin/main into local
-    rotation_state files while preserving any unsaved local retry_queue items.
-    Returns the origin/main rotation snapshots to use as the 3-way merge base."""
+    """Before discovery starts, 3-way merge local rotation_state with origin/main using
+    the last successfully synced rotation state as the common base.
+    Preserves unsaved local retries and new cloud retries while never resurrecting
+    retries already completed by cloud or completed locally before a failed push.
+    Returns the origin/main rotation snapshots to use as the post-scan 3-way merge base."""
     target_dir = repo_dir or BASE_DIR
+    last_synced_all = _load_last_synced_rotation_states(target_dir)
     base_rotation_states: dict[str, dict | None] = {}
     for fname in ROTATION_STATE_FILES:
         remote_rot = _load_git_json_at_ref(target_dir, "origin/main", fname)
@@ -775,46 +817,48 @@ def sync_cloud_rotation_states_from_origin(
             log_fh.flush()
             continue
 
-        local_ts = _parse_iso_utc(local_rot.get("last_run"))
-        remote_ts = _parse_iso_utc(remote_rot.get("last_run"))
-        remote_is_newer = remote_ts is not None and (local_ts is None or remote_ts > local_ts)
-        merged = dict(remote_rot if remote_is_newer else local_rot)
-
-        for int_key in ("runs", "offset", "total_queries"):
-            lv = local_rot.get(int_key)
-            rv = remote_rot.get(int_key)
-            if isinstance(lv, int) and isinstance(rv, int):
-                merged[int_key] = max(lv, rv)
-
-        if local_ts is not None and remote_ts is not None:
-            merged["last_run"] = remote_rot["last_run"] if remote_ts > local_ts else local_rot["last_run"]
-
-        local_rq = local_rot.get("retry_queue") if isinstance(local_rot.get("retry_queue"), list) else []
-        remote_rq = remote_rot.get("retry_queue") if isinstance(remote_rot.get("retry_queue"), list) else []
-        merged_rq: list = []
-        seen_rq: set[str] = set()
-        for item in local_rq:
-            sig = _retry_sig(item)
-            if sig not in seen_rq:
-                seen_rq.add(sig)
-                merged_rq.append(item)
-        added_from_remote = 0
-        for item in remote_rq:
-            sig = _retry_sig(item)
-            if sig not in seen_rq:
-                seen_rq.add(sig)
-                merged_rq.append(item)
-                added_from_remote += 1
-        merged["retry_queue"] = merged_rq
+        last_synced = last_synced_all.get(fname)
+        if isinstance(last_synced, dict):
+            merged, added_from_remote = merge_rotation_state(local_rot, remote_rot, base_data=last_synced)
+        else:
+            # First bootstrap run before any persisted last_synced exists:
+            # preserve both unsaved local retries and remote cloud retries.
+            local_ts = _parse_iso_utc(local_rot.get("last_run"))
+            remote_ts = _parse_iso_utc(remote_rot.get("last_run"))
+            remote_is_newer = remote_ts is not None and (local_ts is None or remote_ts > local_ts)
+            merged = dict(remote_rot if remote_is_newer else local_rot)
+            for int_key in ("runs", "offset", "total_queries"):
+                lv = local_rot.get(int_key)
+                rv = remote_rot.get(int_key)
+                if isinstance(lv, int) and isinstance(rv, int):
+                    merged[int_key] = max(lv, rv)
+            if local_ts is not None and remote_ts is not None:
+                merged["last_run"] = remote_rot["last_run"] if remote_ts > local_ts else local_rot["last_run"]
+            local_rq = local_rot.get("retry_queue") if isinstance(local_rot.get("retry_queue"), list) else []
+            remote_rq = remote_rot.get("retry_queue") if isinstance(remote_rot.get("retry_queue"), list) else []
+            merged_rq: list = []
+            seen_rq: set[str] = set()
+            for item in local_rq:
+                sig = _retry_sig(item)
+                if sig not in seen_rq:
+                    seen_rq.add(sig)
+                    merged_rq.append(item)
+            added_from_remote = 0
+            for item in remote_rq:
+                sig = _retry_sig(item)
+                if sig not in seen_rq:
+                    seen_rq.add(sig)
+                    merged_rq.append(item)
+                    added_from_remote += 1
+            merged["retry_queue"] = merged_rq
 
         if merged != local_rot:
             _write_json_atomic(local_path, merged)
-            if added_from_remote > 0:
-                log_fh.write(
-                    f"[sync] Loaded {added_from_remote} cloud retry_queue item(s) into local {fname} "
-                    f"before scan (total_retry={len(merged_rq)})\n"
-                )
-                log_fh.flush()
+            log_fh.write(
+                f"[sync] Reconciled {fname} before scan (+{added_from_remote} remote retry_queue, "
+                f"total_retry={len(merged.get('retry_queue') or [])})\n"
+            )
+            log_fh.flush()
 
     return base_rotation_states
 
