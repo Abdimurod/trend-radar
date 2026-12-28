@@ -173,10 +173,17 @@ def sync_data_to_github(sync_files: list[str], log_fh) -> int:
             cwd=SYNC_WORKTREE_DIR,
         )
         if push_rc != 0:
-            # Rare race condition: cloud pushed during this few-second window -> rebase data commit onto new origin/main and retry once
+            # Rare race condition: cloud pushed during this few-second window -> rebase data commit onto new origin/main keeping local data (-X theirs in rebase)
             run_step("git fetch retry (sync)", ["git", "fetch", "origin", "main"], log_fh, cwd=SYNC_WORKTREE_DIR)
-            run_step("git rebase retry (sync)", ["git", "rebase", "-X", "ours", "origin/main"], log_fh, cwd=SYNC_WORKTREE_DIR)
+            run_step("git rebase retry (sync)", ["git", "rebase", "-X", "theirs", "origin/main"], log_fh, cwd=SYNC_WORKTREE_DIR)
             push_rc = run_step("git push retry (sync)", ["git", "push", "origin", "HEAD:main"], log_fh, cwd=SYNC_WORKTREE_DIR)
+        if push_rc == 0:
+            subprocess.run(
+                ["git", "fetch", "origin", "main"],
+                cwd=str(BASE_DIR),
+                capture_output=True,
+                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+            )
         return push_rc
     finally:
         subprocess.run(
