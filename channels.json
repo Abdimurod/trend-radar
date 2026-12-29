@@ -11568,5 +11568,1605 @@
     "faceless_reason": "Independent historical documentary channel",
     "faceless_source": "channel_thumbnail_audit",
     "enabled": true
+  },
+  {
+    "name": " 과학다큐 미스터리",
+    "handle": "@과학다큐미스터리",
+    "channel_id": "UCBBxGycdhXh2LJ4n5ejpYig",
+    "url": "https://www.youtube.com/@과학다큐미스터리/videos",
+    "category": "Health & Longevity",
+    "language": "Korean",
+    "country": "KR",
+    "source_query": "우주 미스터리 과학 다큐멘터리",
+    "source_queries": [
+      "우주 미스터리 과학 다큐멘터리"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI narrated science documentary content.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Whiteout Wildlife",
+    "handle": "@whiteoutwildlife",
+    "channel_id": "UCDPR44LfwCdTsm5rDGnzZQg",
+    "url": "https://www.youtube.com/@whiteoutwildlife/videos",
+    "category": "Nature & Wildlife",
+    "language": "English",
+    "country": "US",
+    "source_query": "Wildlife Documentary Channel",
+    "source_queries": [
+      "Wildlife Documentary Channel"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI wildlife documentary channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "AfterCore",
+    "handle": "@aristas-f2t",
+    "channel_id": "UCVmBcQ0POygskGE2UQUIHqQ",
+    "url": "https://www.youtube.com/@aristas-f2t/videos",
+    "category": "Disasters & Survival",
+    "language": "English",
+    "country": "CA",
+    "source_query": "The Full Story Documentary",
+    "source_queries": [
+      "The Full Story Documentary"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent documentary history content creator",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Wild Meridian",
+    "handle": "@wildmeridiandocs",
+    "channel_id": "UCISHgeBpwok-3XuNa-kvksw",
+    "url": "https://www.youtube.com/@wildmeridiandocs/videos",
+    "category": "Nature & Wildlife",
+    "language": "English",
+    "country": "US",
+    "source_query": "documentário animais natureza selvagem",
+    "source_queries": [
+      "documentário animais natureza selvagem",
+      "Wildlife Documentary Channel"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent nature documentary channel format",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "ピクトロジック / Pictologic",
+    "handle": "@picto-logic",
+    "channel_id": "UCpMkAT6rZO01x6hvxU2SiQQ",
+    "url": "https://www.youtube.com/@picto-logic/videos",
+    "category": "Disasters & Survival",
+    "language": "Japanese",
+    "country": "JP",
+    "source_query": "南海トラフ シミュレーション",
+    "source_queries": [
+      "南海トラフ シミュレーション"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent disaster documentary channel.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "바른 심리학",
+    "handle": "@바른심리학",
+    "channel_id": "UCLqMakpnKVZktYUgEWVMKAQ",
+    "url": "https://www.youtube.com/@바른심리학/videos",
+    "category": "Psychology & Behavior",
+    "language": "Korean",
+    "country": "KR",
+    "source_query": "조용히 성공하는 사람들의 특징",
+    "source_queries": [
+      "조용히 성공하는 사람들의 특징"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI thumbnail narrative psychology channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Dincolo de Curbă",
+    "handle": "@dincolodecurba",
+    "channel_id": "UCF4PnGnVDi1asDiNTewoSvw",
+    "url": "https://www.youtube.com/@dincolodecurba/videos",
+    "category": "Documentary / History",
+    "language": "Romanian",
+    "country": "",
+    "source_query": "adevărata poveste istorie",
+    "source_queries": [
+      "adevărata poveste istorie"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Narrated documentary about Romania locations",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Cedar Hollow Stories",
+    "handle": "@cedarhollowstories132",
+    "channel_id": "UCrRFICfwAaXHDDMhg3juBaQ",
+    "url": "https://www.youtube.com/@cedarhollowstories132/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "source_query": "Billionaire Posed as Beggar",
+    "source_queries": [
+      "Billionaire Posed as Beggar"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI generated dramatic short story",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "ReelPulse",
+    "handle": "@reelpulse006",
+    "channel_id": "UC_toB0g8DWdna8EdzkQ8cuw",
+    "url": "https://www.youtube.com/@reelpulse006/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "source_query": "milliardär testet familie",
+    "source_queries": [
+      "milliardär testet familie"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Original AI-generated drama shorts channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Northern Crimes",
+    "handle": "@northerncrimes",
+    "channel_id": "UCFtWkGb25CyTJy3Q9fKxQsw",
+    "url": "https://www.youtube.com/@northerncrimes/videos",
+    "category": "True Crime",
+    "language": "English",
+    "country": "US",
+    "source_query": "mysterie documentaire",
+    "source_queries": [
+      "mysterie documentaire"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Standard true crime documentary channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Le veilleur de nuit",
+    "handle": "@leveilleur-de-nuit",
+    "channel_id": "UCM6BTWSsG2ZAmTA9fVP_xsw",
+    "url": "https://www.youtube.com/@leveilleur-de-nuit/videos",
+    "category": "True Crime",
+    "language": "French",
+    "country": "FR",
+    "source_query": "enquete criminelle mystere",
+    "source_queries": [
+      "enquete criminelle mystere"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent narrated true crime videos",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Terra Geo",
+    "handle": "@terrageoo",
+    "channel_id": "UCe5FIDWrkzb_r2ANU1bBF7Q",
+    "url": "https://www.youtube.com/@terrageoo/videos",
+    "category": "Gaming Lore & 3D Stories",
+    "language": "Spanish",
+    "country": "",
+    "source_query": "what if sea level",
+    "source_queries": [
+      "what if sea level"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "3D animated countryballs storytelling channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Alpha Decoded",
+    "handle": "@alphadecoded-t5l",
+    "channel_id": "UCmjrfK1NUA8xrGvcdjzZ7Uw",
+    "url": "https://www.youtube.com/@alphadecoded-t5l/videos",
+    "category": "Psychology & Behavior",
+    "language": "English",
+    "country": "US",
+    "source_query": "psicologia comportamiento humano documental",
+    "source_queries": [
+      "psicologia comportamiento humano documental"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Animated documentary style psychology content",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Terres Enfouies",
+    "handle": "@terresenfouies",
+    "channel_id": "UCOm4W_dL1V3sKaPJnx0YHYQ",
+    "url": "https://www.youtube.com/@terresenfouies/videos",
+    "category": "Documentary / History",
+    "language": "French",
+    "country": "FR",
+    "source_query": "histoire de l'humanité préhistoire documentaire",
+    "source_queries": [
+      "histoire de l'humanité préhistoire documentaire"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Narrated historical documentary style channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Second Look Docs",
+    "handle": "@second_look_docs",
+    "channel_id": "UCp_phmpnxpHNuIic6hqc1nw",
+    "url": "https://www.youtube.com/@second_look_docs/videos",
+    "category": "Military & Geopolitics",
+    "language": "English",
+    "country": "UA",
+    "source_query": "היסטוריה דוקומנטרי",
+    "source_queries": [
+      "היסטוריה דוקומנטרי"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "narrated historical documentary channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "CRONICAS NOCTURNAS TV",
+    "handle": "@cronicasnocturnastv",
+    "channel_id": "UCG9z9nwZ8iq2dqDmifDC2Pg",
+    "url": "https://www.youtube.com/@cronicasnocturnastv/videos",
+    "category": "True Crime",
+    "language": "Spanish",
+    "country": "ES",
+    "source_query": "crimen sin resolver",
+    "source_queries": [
+      "crimen sin resolver"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "True crime narrated documentary style",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Manuel 404 | True Crime",
+    "handle": "@manuel404truecrime",
+    "channel_id": "UCHug0DRX_bQHOLlpjY8HkgQ",
+    "url": "https://www.youtube.com/@manuel404truecrime/videos",
+    "category": "True Crime",
+    "language": "Spanish",
+    "country": "ES",
+    "source_query": "crimen sin resolver",
+    "source_queries": [
+      "crimen sin resolver"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent narrated true crime channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Mörka Spår",
+    "handle": "@morkaspar",
+    "channel_id": "UC-wcNaEa4X975hTBo8AXdZw",
+    "url": "https://www.youtube.com/@morkaspar/videos",
+    "category": "True Crime",
+    "language": "Swedish",
+    "country": "SE",
+    "source_query": "dokumentär 2018 svenska",
+    "source_queries": [
+      "dokumentär 2018 svenska"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent true crime documentary content",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Chase Cam Pursuits",
+    "handle": "@chasecampursuits",
+    "channel_id": "UCOr523DDp_EvMo7QP5DbYuA",
+    "url": "https://www.youtube.com/@chasecampursuits/videos",
+    "category": "Bodycam",
+    "language": "English",
+    "country": "US",
+    "source_query": "police bodycam high speed chase",
+    "source_queries": [
+      "police bodycam high speed chase"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Police chase compilation channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Dr Crime BodyCam",
+    "handle": "@drcrimebodycam",
+    "channel_id": "UCC3CpoUkIcXvvxW9AAYXd8g",
+    "url": "https://www.youtube.com/@drcrimebodycam/videos",
+    "category": "Bodycam",
+    "language": "English",
+    "country": "US",
+    "source_query": "police bodycam high speed chase",
+    "source_queries": [
+      "police bodycam high speed chase"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent police bodycam narration channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Bui Ngoc Quang",
+    "handle": "@buingocquang.official",
+    "channel_id": "UCQkhMlf1YaUTDBlgseZvYpQ",
+    "url": "https://www.youtube.com/@buingocquang.official/videos",
+    "category": "Bodycam",
+    "language": "English",
+    "country": "US",
+    "source_query": "police bodycam high speed chase",
+    "source_queries": [
+      "police bodycam high speed chase"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "compiled police chase footage channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "裏社会の真実",
+    "handle": "@裏社会の真実-s9s",
+    "channel_id": "UCzu-fXDrdrgXKCsh-0AuqyA",
+    "url": "https://www.youtube.com/@裏社会の真実-s9s/videos",
+    "category": "True Crime",
+    "language": "Japanese",
+    "country": "",
+    "source_query": "未解決事件の謎",
+    "source_queries": [
+      "未解決事件の謎"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent true crime documentary channel.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "知の事務所",
+    "handle": "@知の事務所",
+    "channel_id": "UCMhKyUxk91iTxGadu2T9ExQ",
+    "url": "https://www.youtube.com/@知の事務所/videos",
+    "category": "Mystery / UFO",
+    "language": "Japanese",
+    "country": "JP",
+    "source_query": "未解決事件の謎",
+    "source_queries": [
+      "未解決事件の謎"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent mystery documentary content creator.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "消失の記録",
+    "handle": "@消失の記録_4k",
+    "channel_id": "UCObnASSVn8N3IjtNGManncw",
+    "url": "https://www.youtube.com/@消失の記録_4k/videos",
+    "category": "True Crime",
+    "language": "Japanese",
+    "country": "JP",
+    "source_query": "未解決事件の謎",
+    "source_queries": [
+      "未解決事件の謎"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI narrated mystery history documentaries",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "パラノーマリア【都市伝説】",
+    "handle": "@paranormalia-uls",
+    "channel_id": "UCl0M-ve4Dy1XjoeZQYSBtqg",
+    "url": "https://www.youtube.com/@paranormalia-uls/videos",
+    "category": "Mystery / UFO",
+    "language": "Japanese",
+    "country": "JP",
+    "source_query": "未解決事件の謎",
+    "source_queries": [
+      "未解決事件の謎"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent narrated mystery documentary channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Crónicas Mecánicas",
+    "handle": "@cronicasmecanicas1",
+    "channel_id": "UCF2ovAG-wRqGyw_hSLPZGpg",
+    "url": "https://www.youtube.com/@cronicasmecanicas1/videos",
+    "category": "Documentary / History",
+    "language": "Spanish",
+    "country": "ES",
+    "source_query": "dokumentär historia",
+    "source_queries": [
+      "dokumentär historia"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI narrated historical documentaries",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Abyssal Tether",
+    "handle": "@abyssaltether",
+    "channel_id": "UCJS5QgmoSfrqjWSJu0YX1Ag",
+    "url": "https://www.youtube.com/@abyssaltether/videos",
+    "category": "Nature & Wildlife",
+    "language": "English",
+    "country": "",
+    "source_query": "documentario animali natura selvaggia",
+    "source_queries": [
+      "documentario animali natura selvaggia"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent nature wildlife documentary channel.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Mente curiosa",
+    "handle": "@mentecuriosa-v4x",
+    "channel_id": "UCCmV_mkmb3lEet7kxIrxpcg",
+    "url": "https://www.youtube.com/@mentecuriosa-v4x/videos",
+    "category": "Nature & Wildlife",
+    "language": "Portuguese",
+    "country": "",
+    "source_query": "documentário animais natureza selvagem",
+    "source_queries": [
+      "documentário animais natureza selvagem"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent nature documentary channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "FranklyGaming",
+    "handle": "@franklygaming",
+    "channel_id": "UCab_g85VwjPvdXdBoc8ETkA",
+    "url": "https://www.youtube.com/@franklygaming/videos",
+    "category": "Gaming Lore & 3D Stories",
+    "language": "English",
+    "country": "US",
+    "source_query": "ai sci fi story",
+    "source_queries": [
+      "ai sci fi story"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent gaming lore narration channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Alexander Winterborne",
+    "handle": "@alexanderwinterborne",
+    "channel_id": "UCuvXN0AAA-me7NcGHPZ-9DQ",
+    "url": "https://www.youtube.com/@alexanderwinterborne/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "English",
+    "country": "DE",
+    "source_query": "ai sci fi story",
+    "source_queries": [
+      "ai sci fi story"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Original AI sci-fi dramatic short films",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Nova ai films",
+    "handle": "@nova_ai_films9090",
+    "channel_id": "UCoxrPSs31xUUJOYzrZhEi7g",
+    "url": "https://www.youtube.com/@nova_ai_films9090/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "English",
+    "country": "US",
+    "source_query": "ai sci fi story",
+    "source_queries": [
+      "ai sci fi story"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI sci fi cinematic storytelling",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "2160 Film Studio",
+    "handle": "@2160films",
+    "channel_id": "UCF00UzKel_BcUJSBhxAzvqA",
+    "url": "https://www.youtube.com/@2160films/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "English",
+    "country": "DE",
+    "source_query": "ai sci fi story",
+    "source_queries": [
+      "ai sci fi story"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI-generated sci-fi movie channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Michael Riccardi",
+    "handle": "@michaelvishnu",
+    "channel_id": "UC1XeBFGVaBkcB_11yfCB1ow",
+    "url": "https://www.youtube.com/@michaelvishnu/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "French",
+    "country": "FR",
+    "source_query": "ai sci fi story",
+    "source_queries": [
+      "ai sci fi story"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent AI generated thematic content.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Sapiens",
+    "handle": "@sapiensinsights",
+    "channel_id": "UC5VeG17QcDR1xDXCFFy6P5A",
+    "url": "https://www.youtube.com/@sapiensinsights/videos",
+    "category": "Tech & AI",
+    "language": "English",
+    "country": "US",
+    "source_query": "Game Hidden Lore Explained",
+    "source_queries": [
+      "Game Hidden Lore Explained"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent documentary video style.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Earth Unknown",
+    "handle": "@earthunknown66",
+    "channel_id": "UCXM2jD0346lD91TEzPhH54Q",
+    "url": "https://www.youtube.com/@earthunknown66/videos",
+    "category": "Documentary / History",
+    "language": "English",
+    "country": "US",
+    "source_query": "storia dimenticata documentario",
+    "source_queries": [
+      "storia dimenticata documentario"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "narrated travel and social documentaries",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "사극보다 재밌는 역사",
+    "handle": "@사극보다재밌는역사",
+    "channel_id": "UCCtzNhOTE_4QWRm3dH7I5vw",
+    "url": "https://www.youtube.com/@사극보다재밌는역사/videos",
+    "category": "Documentary / History",
+    "language": "Korean",
+    "country": "KR",
+    "source_query": "조선시대 왕자의 난",
+    "source_queries": [
+      "조선시대 왕자의 난"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI narrated history documentary channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "한국도감",
+    "handle": "@한국도감",
+    "channel_id": "UCoLmgrDSxRwQAvgkddqEVZg",
+    "url": "https://www.youtube.com/@한국도감/videos",
+    "category": "Documentary / History",
+    "language": "Korean",
+    "country": "",
+    "source_query": "조선시대 왕자의 난",
+    "source_queries": [
+      "조선시대 왕자의 난"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI historical face reconstruction documentary",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Documentando",
+    "handle": "@documentandoyt",
+    "channel_id": "UCA5VxDVu6MqvGAYExKP2OtQ",
+    "url": "https://www.youtube.com/@documentandoyt/videos",
+    "category": "Ancient & Medieval Life",
+    "language": "Portuguese",
+    "country": "",
+    "source_query": "היסטוריה דוקומנטרי",
+    "source_queries": [
+      "היסטוריה דוקומנטרי"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent historical documentary channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Rutas al Abismo",
+    "handle": "@rutasalabismo",
+    "channel_id": "UC-6ecD7QyrSWy4X_de_oxEA",
+    "url": "https://www.youtube.com/@rutasalabismo/videos",
+    "category": "Megaprojects & Engineering",
+    "language": "Spanish",
+    "country": "ES",
+    "source_query": "mega proyectos imposibles",
+    "source_queries": [
+      "mega proyectos imposibles"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent documentary style video",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Flo explores! lost place & adventures",
+    "handle": "@floexplores",
+    "channel_id": "UCPb9cB48FbtzDXRN6nCHK7g",
+    "url": "https://www.youtube.com/@floexplores/videos",
+    "category": "Documentary / History",
+    "language": "German",
+    "country": "AT",
+    "source_query": "vergessene geschichte dokumentation",
+    "source_queries": [
+      "vergessene geschichte dokumentation"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent exploration and history documentary channel.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "동물다큐여행",
+    "handle": "@동물다큐여행67",
+    "channel_id": "UCCNYFQ3EgbLo-taEE6JVCHg",
+    "url": "https://www.youtube.com/@동물다큐여행67/videos",
+    "category": "Nature & Wildlife",
+    "language": "Korean",
+    "country": "KR",
+    "source_query": "야생동물 자연 다큐멘터리",
+    "source_queries": [
+      "야생동물 자연 다큐멘터리"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent wildlife nature documentary",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Desmontorama",
+    "handle": "@desmontorama",
+    "channel_id": "UCvxDzoe54g02L6QeAPJPItQ",
+    "url": "https://www.youtube.com/@desmontorama/videos",
+    "category": "Megaprojects & Engineering",
+    "language": "Portuguese",
+    "country": "",
+    "source_query": "e se animação 3d explicado",
+    "source_queries": [
+      "e se animação 3d explicado"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Animated engineering and science explainers",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "WildTops",
+    "handle": "@animalwildlife-yt",
+    "channel_id": "UCZpgnpHlOkkvJtx0ckUyKRg",
+    "url": "https://www.youtube.com/@animalwildlife-yt/videos",
+    "category": "Nature & Wildlife",
+    "language": "English",
+    "country": "MX",
+    "source_query": "wild animals big mistake",
+    "source_queries": [
+      "wild animals big mistake"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "independent nature wildlife narrative content",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "benzetro",
+    "handle": "@benzetro",
+    "channel_id": "UCF3bhlpoz4y4n1nzbQRcvNA",
+    "url": "https://www.youtube.com/@benzetro/videos",
+    "category": "Bodycam",
+    "language": "English",
+    "country": "US",
+    "source_query": "police chase bodycam footage",
+    "source_queries": [
+      "police chase bodycam footage"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Police bodycam narration channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "경제클래스",
+    "handle": "@econclass365",
+    "channel_id": "UC8P3ZLih2VNpam467htODzw",
+    "url": "https://www.youtube.com/@econclass365/videos",
+    "category": "Megaprojects & Engineering",
+    "language": "Korean",
+    "country": "KR",
+    "source_query": "세계에서 가장 큰 배",
+    "source_queries": [
+      "세계에서 가장 큰 배"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Narrated engineering and megaproject documentary.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "DISPATCH",
+    "handle": "@dispatchdocumentaries",
+    "channel_id": "UCSFQF5Eu6NDZyyHdQHXIm0Q",
+    "url": "https://www.youtube.com/@dispatchdocumentaries/videos",
+    "category": "Documentary / History",
+    "language": "English",
+    "country": "FR",
+    "source_query": "היסטוריה דוקומנטרי",
+    "source_queries": [
+      "היסטוריה דוקומנטרי"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent documentary channel with narration.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Davis Drama",
+    "handle": "@davisdrama-p6y",
+    "channel_id": "UCbVhp5f4GuQ2OvLHt19vbEg",
+    "url": "https://www.youtube.com/@davisdrama-p6y/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "source_query": "billionaire tested fake beggar",
+    "source_queries": [
+      "billionaire tested fake beggar"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI drama short videos.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "BEN Moment ",
+    "handle": "@ben-moment368",
+    "channel_id": "UCDibwgZExKfBGjmdMHDgqgA",
+    "url": "https://www.youtube.com/@ben-moment368/videos",
+    "category": "Mystery / UFO",
+    "language": "English",
+    "country": "US",
+    "source_query": "attaque animaux sauvage",
+    "source_queries": [
+      "attaque animaux sauvage"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI compiled mystery compilation channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "True Fatal Stories",
+    "handle": "@tumsfrom509",
+    "channel_id": "UCNQlyNmc68eu_0hEMDDlc1Q",
+    "url": "https://www.youtube.com/@tumsfrom509/videos",
+    "category": "True Crime",
+    "language": "English",
+    "country": "US",
+    "source_query": "misteri irrisolti documentario",
+    "source_queries": [
+      "misteri irrisolti documentario"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "True crime documentary channel.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Vivir lo Imposible",
+    "handle": "@vivirloimposible",
+    "channel_id": "UCWbMkN0tapzD0X-S1zx8w3Q",
+    "url": "https://www.youtube.com/@vivirloimposible/videos",
+    "category": "Disasters & Survival",
+    "language": "Spanish",
+    "country": "ES",
+    "source_query": "sobrevivio un dia en la selva",
+    "source_queries": [
+      "sobrevivio un dia en la selva"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "narrated survival documentary style channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "NextGen Combat",
+    "handle": "@nextgencombats",
+    "channel_id": "UC56sS0m4y-HA5Joyn0mbKuA",
+    "url": "https://www.youtube.com/@nextgencombats/videos",
+    "category": "Military & Geopolitics",
+    "language": "English",
+    "country": "US",
+    "source_query": "e se animação 3d explicado",
+    "source_queries": [
+      "e se animação 3d explicado"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "independent military tech animations",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "LockerNotes",
+    "handle": "@notelocker5",
+    "channel_id": "UCSG6RsSynpum8AhHmACLB2A",
+    "url": "https://www.youtube.com/@notelocker5/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "source_query": "ai 億万長者 ドラマ",
+    "source_queries": [
+      "ai 億万長者 ドラマ"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI drama channel with stories",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Taboo Lust TV",
+    "handle": "@taboolust-shortdrama",
+    "channel_id": "UCEtmyXVUtqvCyxBBxDAtyqQ",
+    "url": "https://www.youtube.com/@taboolust-shortdrama/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "source_query": "ai 億万長者 ドラマ",
+    "source_queries": [
+      "ai 億万長者 ドラマ"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI drama storytelling channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "ELDRAVA FILMS",
+    "handle": "@eldravafilms",
+    "channel_id": "UCelvfX7FKyoJfJwE4V4D03g",
+    "url": "https://www.youtube.com/@eldravafilms/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "source_query": "ai 億万長者 ドラマ",
+    "source_queries": [
+      "ai 億万長者 ドラマ"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "ai generated dramatic storytelling channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "RomMiniDrama",
+    "handle": "@miniromance-u7y",
+    "channel_id": "UCGF6A4panMMWw4WSZqaOKkg",
+    "url": "https://www.youtube.com/@miniromance-u7y/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "source_query": "ai 億万長者 ドラマ",
+    "source_queries": [
+      "ai 億万長者 ドラマ"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI-generated dramatic short stories.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "NeoCast",
+    "handle": "@neocast86",
+    "channel_id": "UC28qoXxNY-zD6mRYDtYjaRA",
+    "url": "https://www.youtube.com/@neocast86/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "source_query": "ai 億万長者 ドラマ",
+    "source_queries": [
+      "ai 億万長者 ドラマ"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI-generated dramatic short story channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Secret Stories of Love",
+    "handle": "@secretstoriesoflove",
+    "channel_id": "UC1GuV2jjnrEezjWegdBrgvg",
+    "url": "https://www.youtube.com/@secretstoriesoflove/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "source_query": "ai 億万長者 ドラマ",
+    "source_queries": [
+      "ai 億万長者 ドラマ"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI drama channel creation",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "ReelDrama Max",
+    "handle": "@reeldrama-max",
+    "channel_id": "UCtUlJ7yb06_GvSzF3YE6VUA",
+    "url": "https://www.youtube.com/@reeldrama-max/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "source_query": "ai 億万長者 ドラマ",
+    "source_queries": [
+      "ai 億万長者 ドラマ"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI-generated romance short drama",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Between Us Reels",
+    "handle": "@betweenusreels",
+    "channel_id": "UCFfHtqZ5RClCmfl4ElU_NNg",
+    "url": "https://www.youtube.com/@betweenusreels/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "source_query": "ai 億万長者 ドラマ",
+    "source_queries": [
+      "ai 億万長者 ドラマ"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI generated dramatic fiction stories",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "雷神AIドラマ",
+    "handle": "@雷神aiドラマ",
+    "channel_id": "UC2dXbREf-m5jF-53kJMz0sQ",
+    "url": "https://www.youtube.com/@雷神aiドラマ/videos",
+    "category": "AI Drama",
+    "language": "Japanese",
+    "country": "JP",
+    "source_query": "ai 億万長者 ドラマ",
+    "source_queries": [
+      "ai 億万長者 ドラマ"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI drama channel with custom thumbnails.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "カクリヨ劇場",
+    "handle": "@カクリヨ劇場-0723",
+    "channel_id": "UCYw9a6W_Jwvdj56CrSYvMKw",
+    "url": "https://www.youtube.com/@カクリヨ劇場-0723/videos",
+    "category": "AI Drama",
+    "language": "Japanese",
+    "country": "JP",
+    "source_query": "ai 億万長者 ドラマ",
+    "source_queries": [
+      "ai 億万長者 ドラマ"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI drama storytelling content",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "逆転ドラマ無双",
+    "handle": "@逆転ドラマ無双",
+    "channel_id": "UCBwP_KxYYTt1Yz4v2zh5fSA",
+    "url": "https://www.youtube.com/@逆転ドラマ無双/videos",
+    "category": "AI Drama",
+    "language": "Japanese",
+    "country": "JP",
+    "source_query": "ai 億万長者 ドラマ",
+    "source_queries": [
+      "ai 億万長者 ドラマ"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI drama channel with custom thumbnails",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "夢見るシティラブ",
+    "handle": "@dreamycitylove",
+    "channel_id": "UCht_VTspE_I_aPUP8z7FiPw",
+    "url": "https://www.youtube.com/@dreamycitylove/videos",
+    "category": "AI Drama",
+    "language": "Japanese",
+    "country": "JP",
+    "source_query": "ai 億万長者 ドラマ",
+    "source_queries": [
+      "ai 億万長者 ドラマ"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI drama storytelling channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "恋する逆転劇",
+    "handle": "@恋する逆転劇",
+    "channel_id": "UCMFVnVKjnTf3nLVCQtbvnKA",
+    "url": "https://www.youtube.com/@恋する逆転劇/videos",
+    "category": "AI Drama",
+    "language": "Japanese",
+    "country": "JP",
+    "source_query": "ai 億万長者 ドラマ",
+    "source_queries": [
+      "ai 億万長者 ドラマ"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI drama channel with narrative content",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Dylan",
+    "handle": "@dylan-h8p8w",
+    "channel_id": "UCW99Of6Rlb-26x2RVkK4zoA",
+    "url": "https://www.youtube.com/@dylan-h8p8w/videos",
+    "category": "AI Drama",
+    "language": "Japanese",
+    "country": "US",
+    "source_query": "ai 億万長者 ドラマ",
+    "source_queries": [
+      "ai 億万長者 ドラマ"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI-generated emotional drama videos",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Honest Pro Audio",
+    "handle": "@thehonestproaudio",
+    "channel_id": "UCtrSSpi7WNDF-FTUF1y7KQQ",
+    "url": "https://www.youtube.com/@thehonestproaudio/videos",
+    "category": "Documentary / History",
+    "language": "English",
+    "country": "US",
+    "source_query": "histoire des marques business faillite",
+    "source_queries": [
+      "histoire des marques business faillite"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Engaging documentary style audio history",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Spurenarchiv",
+    "handle": "@spurenarchivs",
+    "channel_id": "UC-skIn5k6tsCtr-VbAjcfYg",
+    "url": "https://www.youtube.com/@spurenarchivs/videos",
+    "category": "True Crime",
+    "language": "German",
+    "country": "DE",
+    "source_query": "ungelöste rätsel doku",
+    "source_queries": [
+      "ungelöste rätsel doku"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent narrated true crime documentary",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Cold Trace - True Crime Stories",
+    "handle": "@_coldtrace",
+    "channel_id": "UCj3dz5z4zca7sTiYa7ZixwQ",
+    "url": "https://www.youtube.com/@_coldtrace/videos",
+    "category": "True Crime",
+    "language": "English",
+    "country": "GB",
+    "source_query": "היסטוריה דוקומנטרי",
+    "source_queries": [
+      "היסטוריה דוקומנטרי"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent true crime documentary channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "TheDuskScribe",
+    "handle": "@theduskscribe",
+    "channel_id": "UCzO8zGIWszwKUxm0vIT_BZA",
+    "url": "https://www.youtube.com/@theduskscribe/videos",
+    "category": "Military & Geopolitics",
+    "language": "English",
+    "country": "GB",
+    "source_query": "la vraie histoire de documentaire",
+    "source_queries": [
+      "la vraie histoire de documentaire"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Narrated historical documentary content.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Asbel",
+    "handle": "@asbel_",
+    "channel_id": "UC-2lExdF8pAv0MV57MtDL3g",
+    "url": "https://www.youtube.com/@asbel_/videos",
+    "category": "True Crime",
+    "language": "French",
+    "country": "",
+    "source_query": "la vraie histoire de documentaire",
+    "source_queries": [
+      "la vraie histoire de documentaire"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent documentary and mystery channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "ジオクティ",
+    "handle": "@ジオクティ",
+    "channel_id": "UCbu5PEnsdUdDULKv9-YYDRw",
+    "url": "https://www.youtube.com/@ジオクティ/videos",
+    "category": "Disasters & Survival",
+    "language": "Japanese",
+    "country": "",
+    "source_query": "南海トラフ 3D シミュレーション",
+    "source_queries": [
+      "南海トラフ 3D シミュレーション",
+      "南海トラフ シミュレーション"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "3D disaster simulation and explainer",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "CRIMENES E HISTORIAS REALES",
+    "handle": "@crimenesehistoriasreales-t6p",
+    "channel_id": "UCsXhwpaXDtAhgIfMbnR2x4A",
+    "url": "https://www.youtube.com/@crimenesehistoriasreales-t6p/videos",
+    "category": "True Crime",
+    "language": "Spanish",
+    "country": "ES",
+    "source_query": "policias descubren crimen",
+    "source_queries": [
+      "policias descubren crimen"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "True crime narration channel.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Flush TV",
+    "handle": "@flushtopvideos",
+    "channel_id": "UC5mfReCmpBBgR7bI0oPW95w",
+    "url": "https://www.youtube.com/@flushtopvideos/videos",
+    "category": "Gaming Lore & 3D Stories",
+    "language": "English",
+    "country": "US",
+    "source_query": "rpg dark secrets",
+    "source_queries": [
+      "rpg dark secrets"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Roblox gaming lore and stories",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "妄想が膨らむ話TV",
+    "handle": "@mousoutv",
+    "channel_id": "UCgx7D0sutWz34gVNlswewzg",
+    "url": "https://www.youtube.com/@mousoutv/videos",
+    "category": "Disasters & Survival",
+    "language": "Japanese",
+    "country": "JP",
+    "source_query": "南海トラフ巨大地震シミュレーション",
+    "source_queries": [
+      "南海トラフ巨大地震シミュレーション"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent documentary narrator style channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "TERRA WILD ",
+    "handle": "@terrawild08",
+    "channel_id": "UCsrKEIoO8SBn33D4NFEu3ig",
+    "url": "https://www.youtube.com/@terrawild08/videos",
+    "category": "Nature & Wildlife",
+    "language": "Polish",
+    "country": "UA",
+    "source_query": "dokument przyrodniczy dzikie zwierzęta",
+    "source_queries": [
+      "dokument przyrodniczy dzikie zwierzęta"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent nature documentary channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Biblical Chronicles",
+    "handle": "@biblicalchronicles-eng",
+    "channel_id": "UC0bh5IN1u-KgnTGlkLQ04XA",
+    "url": "https://www.youtube.com/@biblicalchronicles-eng/videos",
+    "category": "Documentary / History",
+    "language": "English",
+    "country": "BR",
+    "source_query": "what really happened to documentary",
+    "source_queries": [
+      "what really happened to documentary"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent narrated biblical history documentary",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Karma and Drama",
+    "handle": "@karma_and_drama",
+    "channel_id": "UCfZOBRxU7nrzfektI3EzoKQ",
+    "url": "https://www.youtube.com/@karma_and_drama/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "source_query": "cortometraggio ia storia drammatica",
+    "source_queries": [
+      "cortometraggio ia storia drammatica"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI drama channel with custom thumbnails",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "The Hidden Bill",
+    "handle": "@thehiddenbillmedia",
+    "channel_id": "UCg-X9t0knmpMh10qjIYAZKw",
+    "url": "https://www.youtube.com/@thehiddenbillmedia/videos",
+    "category": "Finance & Business",
+    "language": "English",
+    "country": "US",
+    "source_query": "what really happened to documentary",
+    "source_queries": [
+      "what really happened to documentary"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "indie narrated restaurant economic documentary",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "VilliVinko",
+    "handle": "@villivinko",
+    "channel_id": "UCtE4WHKQ2dfxNJ7EzKpAm-g",
+    "url": "https://www.youtube.com/@villivinko/videos",
+    "category": "Nature & Wildlife",
+    "language": "Russian",
+    "country": "PL",
+    "source_query": "дикая природа животные документальный фильм",
+    "source_queries": [
+      "дикая природа животные документальный фильм"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent nature documentary style content",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Rogue Enforcer",
+    "handle": "@rogueenforcer",
+    "channel_id": "UCgZ45YxjZMG-dkxHDbCo0Xw",
+    "url": "https://www.youtube.com/@rogueenforcer/videos",
+    "category": "Bodycam",
+    "language": "English",
+    "country": "US",
+    "source_query": "Crimenes Reales Cops Uncover",
+    "source_queries": [
+      "Crimenes Reales Cops Uncover"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent true crime bodycam format",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Crime 13",
+    "handle": "@crime13",
+    "channel_id": "UCE1BA-dNq7y04dvCB-C8p_w",
+    "url": "https://www.youtube.com/@crime13/videos",
+    "category": "True Crime",
+    "language": "English",
+    "country": "US",
+    "source_query": "Crimenes Reales Cops Uncover",
+    "source_queries": [
+      "Crimenes Reales Cops Uncover"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "True crime bodycam narrative content.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Crime Tells Revealed",
+    "handle": "@crimetellsrevealed",
+    "channel_id": "UClhRWnVZgjuZouFwh86t6iQ",
+    "url": "https://www.youtube.com/@crimetellsrevealed/videos",
+    "category": "True Crime",
+    "language": "English",
+    "country": "",
+    "source_query": "Crimenes Reales Cops Uncover",
+    "source_queries": [
+      "Crimenes Reales Cops Uncover"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "True crime bodycam narrated documentaries",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Ann Sine",
+    "handle": "@annsine-j2w",
+    "channel_id": "UC1-RbQDdSM79lLGOOlzv3dA",
+    "url": "https://www.youtube.com/@annsine-j2w/videos",
+    "category": "Megaprojects & Engineering",
+    "language": "English",
+    "country": "",
+    "source_query": "PROYECTOS IMPOSIBLES túnel",
+    "source_queries": [
+      "PROYECTOS IMPOSIBLES túnel"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "independent documentary style videos",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "The Rec Crime",
+    "handle": "@thereccrime",
+    "channel_id": "UCzvyby43zr34jd2Dwk-Jrsg",
+    "url": "https://www.youtube.com/@thereccrime/videos",
+    "category": "True Crime",
+    "language": "English",
+    "country": "",
+    "source_query": "Crimenes Reales Cops Uncover",
+    "source_queries": [
+      "Crimenes Reales Cops Uncover"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "True crime bodycam narrative content.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Secret stories",
+    "handle": "@secretstories-r9o",
+    "channel_id": "UCTmuB7hWKMLja0_IbE5grOw",
+    "url": "https://www.youtube.com/@secretstories-r9o/videos",
+    "category": "AI Drama",
+    "language": "French",
+    "country": "FR",
+    "source_query": "histoire IA secrete milliardaire",
+    "source_queries": [
+      "histoire IA secrete milliardaire"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI drama channel with stories",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "UTS DRAME",
+    "handle": "@utsdrame",
+    "channel_id": "UCaXT4GLK0ZbcveZpocMup9A",
+    "url": "https://www.youtube.com/@utsdrame/videos",
+    "category": "AI Drama",
+    "language": "French",
+    "country": "MX",
+    "source_query": "histoire IA secrete milliardaire",
+    "source_queries": [
+      "histoire IA secrete milliardaire"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI-generated dramatic storytelling channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Cœur Interdit",
+    "handle": "@retourenforce",
+    "channel_id": "UCiT5YKd9nSgnXFWeLmF3F3Q",
+    "url": "https://www.youtube.com/@retourenforce/videos",
+    "category": "AI Drama",
+    "language": "French",
+    "country": "FR",
+    "source_query": "histoire IA secrete milliardaire",
+    "source_queries": [
+      "histoire IA secrete milliardaire"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI drama storytelling channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Pouvoir Drama",
+    "handle": "@pouvoirdrama",
+    "channel_id": "UComajM9zX-Uad9y4H7WhiZw",
+    "url": "https://www.youtube.com/@pouvoirdrama/videos",
+    "category": "AI Drama",
+    "language": "French",
+    "country": "FR",
+    "source_query": "histoire IA secrete milliardaire",
+    "source_queries": [
+      "histoire IA secrete milliardaire"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI-generated dramatic shorts and stories",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "HISTOIRE",
+    "handle": "@humorhavenstories",
+    "channel_id": "UCMtIwMotXj1QTq5vOGlUnpw",
+    "url": "https://www.youtube.com/@humorhavenstories/videos",
+    "category": "AI Drama",
+    "language": "French",
+    "country": "US",
+    "source_query": "histoire IA secrete milliardaire",
+    "source_queries": [
+      "histoire IA secrete milliardaire"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI drama storytelling channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Misterios Mundo",
+    "handle": "@misteriosdelmundo9",
+    "channel_id": "UCehgqC-SkC6WpIizKZkQvyA",
+    "url": "https://www.youtube.com/@misteriosdelmundo9/videos",
+    "category": "Megaprojects & Engineering",
+    "language": "Spanish",
+    "country": "ES",
+    "source_query": "PROYECTOS IMPOSIBLES túnel",
+    "source_queries": [
+      "PROYECTOS IMPOSIBLES túnel"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent documentary style engineering content.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Current Reconstruction",
+    "handle": "@currentreconstruction",
+    "channel_id": "UC-PK8qhi4XfP5Aua11FQtxw",
+    "url": "https://www.youtube.com/@currentreconstruction/videos",
+    "category": "Disasters & Survival",
+    "language": "English",
+    "country": "",
+    "source_query": "Why Did Collapse",
+    "source_queries": [
+      "Why Did Collapse"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "3D reconstruction disaster documentary",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Tess Investiga",
+    "handle": "@tesinvestiga",
+    "channel_id": "UCJ1Z0eFeeBEd1i5Z0kFRutA",
+    "url": "https://www.youtube.com/@tesinvestiga/videos",
+    "category": "True Crime",
+    "language": "English",
+    "country": "CO",
+    "source_query": "crimen sin resolver misterio",
+    "source_queries": [
+      "crimen sin resolver misterio"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent narrated true crime channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "WinDoodle",
+    "handle": "@windoodleyt",
+    "channel_id": "UCFUDcP5dKf--NJOFAApmtTQ",
+    "url": "https://www.youtube.com/@windoodleyt/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "English",
+    "country": "DE",
+    "source_query": "futur de la terre",
+    "source_queries": [
+      "futur de la terre"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent animated sci-fi storytelling channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "DypsyYaps",
+    "handle": "@dypsyyaps",
+    "channel_id": "UCClnfDtdGq8T7Rtcziio53Q",
+    "url": "https://www.youtube.com/@dypsyyaps/videos",
+    "category": "Gaming Lore & 3D Stories",
+    "language": "English",
+    "country": "US",
+    "source_query": "secret lore explained",
+    "source_queries": [
+      "secret lore explained"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "independent narrative lore videos",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
   }
 ]
