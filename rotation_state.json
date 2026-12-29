@@ -1,8 +1,8 @@
 {
-  "offset": 1263,
-  "runs": 147,
-  "last_run": "2026-12-28T22:28:26.663797+00:00",
-  "total_queries": 766,
+  "offset": 1311,
+  "runs": 148,
+  "last_run": "2026-12-29T02:59:11.570190+00:00",
+  "total_queries": 770,
   "retry_queue": [
     [
       "sv",
@@ -19,32 +19,221 @@
       "南海トラフ シミュレーション パニック"
     ],
     [
-      "fr",
-      "French",
-      "FR",
-      "Ancient & Medieval Life",
-      "la vie secุte au moyen age"
-    ],
-    [
-      "ja",
-      "Japanese",
-      "JP",
-      "Disasters & Survival",
-      "南海トラフ シミュレーション もし"
-    ],
-    [
-      "es",
-      "Spanish",
-      "ES",
-      "Megaprojects & Engineering",
-      "PROYECTOS IMPOSIBLES túnel más peligroso"
-    ],
-    [
       "sv",
       "Swedish",
       "SE",
       "Micro-Niches",
       "Yazoo Story Documentary 2018"
+    ],
+    [
+      "it",
+      "Italian",
+      "IT",
+      "Finance & Business",
+      "storia aziende crisi economia documentario"
+    ],
+    [
+      "ko",
+      "Korean",
+      "KR",
+      "Ancient & Medieval Life",
+      "조선시대 미스터리 사건"
+    ],
+    [
+      "no",
+      "Norwegian",
+      "NO",
+      "Documentary / History",
+      "historie dokumentar"
+    ],
+    [
+      "pl",
+      "Polish",
+      "PL",
+      "Finance & Business",
+      "upadek wielkich firm biznes dokument"
+    ],
+    [
+      "ru",
+      "Russian",
+      "RU",
+      "Finance & Business",
+      "история компаний банкротство бизнес"
+    ],
+    [
+      "sk",
+      "Slovak",
+      "SK",
+      "Documentary / History",
+      "skrytá história dokument"
+    ],
+    [
+      "sv",
+      "Swedish",
+      "SE",
+      "Mystery / UFO",
+      "olösta mysterier dokumentär"
+    ],
+    [
+      "cs",
+      "Czech",
+      "CZ",
+      "AI Drama",
+      "ai krátký film dramatický příběh"
+    ],
+    [
+      "de",
+      "German",
+      "DE",
+      "True Crime",
+      "vermisste kinder ungeklaert"
+    ],
+    [
+      "fi",
+      "Finnish",
+      "FI",
+      "Finance & Business",
+      "talous historia yritys dokumentti"
+    ],
+    [
+      "he",
+      "Hebrew",
+      "IL",
+      "Mystery / UFO",
+      "תעלומות לא פתורות"
+    ],
+    [
+      "hr",
+      "Croatian",
+      "HR",
+      "Micro-Niches",
+      "istinita priča povijest"
+    ],
+    [
+      "it",
+      "Italian",
+      "IT",
+      "AI Drama",
+      "cortometraggio ia storia drammatica"
+    ],
+    [
+      "ja",
+      "Japanese",
+      "JP",
+      "AI Sci-Fi & Fantasy",
+      "未来都市の生存者たち"
+    ],
+    [
+      "nl",
+      "Dutch",
+      "NL",
+      "AI Drama",
+      "ai korte film dramatisch verhaal"
+    ],
+    [
+      "no",
+      "Norwegian",
+      "NO",
+      "Mystery / UFO",
+      "mysterier dokumentar"
+    ],
+    [
+      "pl",
+      "Polish",
+      "PL",
+      "AI Drama",
+      "film krótkometrażowy ai dramatyczna historia"
+    ],
+    [
+      "pt",
+      "Portuguese",
+      "BR",
+      "Mystery / UFO",
+      "mistérios sem solução documentário"
+    ],
+    [
+      "ru",
+      "Russian",
+      "RU",
+      "Disasters",
+      "тру крайм катастрофа документальный"
+    ],
+    [
+      "sk",
+      "Slovak",
+      "SK",
+      "Mystery / UFO",
+      "nevyriešené záhady dokument"
+    ],
+    [
+      "sv",
+      "Swedish",
+      "SE",
+      "AI Drama",
+      "ai kortfilm drama berättelse"
+    ],
+    [
+      "cs",
+      "Czech",
+      "CZ",
+      "Nature & Wildlife",
+      "přírodopisný dokument divoká zvířata"
+    ],
+    [
+      "de",
+      "German",
+      "DE",
+      "Business Collapses",
+      "marken pleite erklärung"
+    ],
+    [
+      "en",
+      "English",
+      "US",
+      "Psychology & Behavior",
+      "social experiment human behavior documentary"
+    ],
+    [
+      "es",
+      "Spanish",
+      "ES",
+      "Disasters & Survival",
+      "sobrevivio un mes solo"
+    ],
+    [
+      "fi",
+      "Finnish",
+      "FI",
+      "True Crime",
+      "rikos katastrofi dokumentti"
+    ],
+    [
+      "fr",
+      "French",
+      "FR",
+      "True Crime",
+      "enquete police choc"
+    ],
+    [
+      "hr",
+      "Croatian",
+      "HR",
+      "AI Drama",
+      "ai kratki film emotivna priča"
+    ],
+    [
+      "hu",
+      "Hungarian",
+      "HU",
+      "AI Drama",
+      "ai rövidfilm drámai történet"
+    ],
+    [
+      "it",
+      "Italian",
+      "IT",
+      "Nature & Wildlife",
+      "documentario animali natura selvaggia"
     ]
   ]
 }
