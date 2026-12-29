@@ -1374,7 +1374,13 @@ def analyze_niche(
             overall = round(demand_score * 0.35 + new_ch_pct * 0.25 + room_pct * 0.20 + find_views_score * 0.20)
             faceless_fit = "CONFIRMED"
             analysis_status = "CONFIRMED"
-            verdict = "Go for it" if overall >= 65 else ("Worth testing" if overall >= 45 else "Crowded / Hard")
+            has_strong_demand = (demand_score >= 50 and hits_50k >= 1)
+            if overall >= 65 and has_strong_demand:
+                verdict = "Go for it"
+            elif overall >= 45 and demand_score >= 25:
+                verdict = "Worth testing"
+            else:
+                verdict = "Crowded / Hard"
 
         top6 = (confirmed_visual_peers[:6] if analysis_status == "CONFIRMED" else top_candidates[:6])
 
@@ -1468,7 +1474,13 @@ def analyze_niche(
                 risks.insert(0, "Visual format was not confirmed via inside-frame inspection — cannot confirm faceless 'Go for it'.")
             decision = "UNVERIFIED — Insufficient Faceless / Market Evidence"
         else:
-            decision = "GO — Strong Entry" if overall >= 70 else ("CAUTION — Need Unique Angle" if overall >= 50 else "SKIP — Too Crowded / Low Demand")
+            has_strong_demand = (demand_score is not None and demand_score >= 50 and hits_50k >= 1)
+            if overall >= 70 and has_strong_demand:
+                decision = "GO — Strong Entry"
+            elif overall >= 50 and (demand_score is not None and demand_score >= 25):
+                decision = "CAUTION — Need Unique Angle"
+            else:
+                decision = "SKIP — Too Crowded / Low Demand"
         entry_reasons = {"decision": decision, "why_enter": why_enter, "risks": risks}
 
         google_trends = _fetch_google_trends_serpapi(q, trends_cached_only)
