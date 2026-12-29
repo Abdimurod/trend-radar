@@ -42,11 +42,19 @@ _SYNC_ERR_RE = re.compile(
 )
 
 
+_SYNC_OK_RE = re.compile(
+    r"\[sync\]\s*No data changes to push to origin/main\.|"
+    r"END\s+git\s+push\s+\(sync[^)]*\)\s+\(exit=0\)",
+    re.IGNORECASE,
+)
+
+
 def _finalize_run(cur: dict[str, Any]) -> dict[str, Any]:
     start_dt = cur.pop("_start_dt", None)
     last_dt = cur.pop("_last_dt", None)
     cur.pop("_disc_mode", None)
-    sync_recovered = cur.pop("_sync_recovered", False)
+    sync_completed = cur.pop("_sync_completed", False)
+    scan_completed = cur.pop("_scan_completed", False)
     sync_had_terminal_err = cur.pop("_sync_terminal_err", False)
 
     if start_dt and last_dt and last_dt >= start_dt:
@@ -55,15 +63,25 @@ def _finalize_run(cur: dict[str, Any]) -> dict[str, Any]:
     else:
         cur["duration_sec"] = cur["fetch_duration_sec"]
 
-    if sync_had_terminal_err or (cur["sync_errors"] > 0 and not sync_recovered):
+    if sync_had_terminal_err or (cur["sync_errors"] > 0 and not sync_completed):
         cur["sync_failed"] = True
     else:
         cur["sync_failed"] = False
 
+    cur["scan_completed"] = bool(scan_completed)
+    cur["sync_completed"] = bool(sync_completed)
+
+    # Status rules:
+    # - Hard error (sync failed or step non-zero exit) -> ERROR
+    # - Scan or GitHub sync not yet completed -> RUNNING
+    # - Completed with API/sync errors -> ERROR (only clean final success is OK)
+    # - Completed cleanly (scan_completed + sync_completed + 0 errors) -> OK
     if cur["sync_failed"] or cur["step_errors"]:
         cur["status"] = "ERROR"
+    elif not (scan_completed and sync_completed):
+        cur["status"] = "RUNNING"
     elif cur["api_errors"] > 0 or cur["sync_errors"] > 0:
-        cur["status"] = "WARN"
+        cur["status"] = "ERROR"
     else:
         cur["status"] = "OK"
     return cur
@@ -112,7 +130,8 @@ def parse_daily_update_log(log_text: str, *, now: datetime | None = None) -> dic
                 "_start_dt": start_dt,
                 "_last_dt": start_dt,
                 "_disc_mode": "wide",
-                "_sync_recovered": False,
+                "_scan_completed": False,
+                "_sync_completed": False,
                 "_sync_terminal_err": False,
             }
             continue
@@ -153,6 +172,7 @@ def parse_daily_update_log(log_text: str, *, now: datetime | None = None) -> dic
             cur["total_channels"] = max(cur["total_channels"], int(m_fetch.group(2)))
             cur["total_videos"] = int(m_fetch.group(3))
             cur["fetch_duration_sec"] = round(float(m_fetch.group(4)), 1)
+            cur["_scan_completed"] = True
             continue
 
         m_pred = _PRED_OLD_RE.search(line) or _PRED_NEW_RE.search(line)
@@ -175,6 +195,11 @@ def parse_daily_update_log(log_text: str, *, now: datetime | None = None) -> dic
                 cur["_sync_terminal_err"] = True
             continue
 
+        if _SYNC_OK_RE.search(line):
+            cur["_sync_completed"] = True
+            cur["_sync_terminal_err"] = False
+            continue
+
         m_exit = _EXIT_RE.search(line)
         if m_exit:
             step_label = m_exit.group(1).strip()
@@ -188,9 +213,8 @@ def parse_daily_update_log(log_text: str, *, now: datetime | None = None) -> dic
                 else:
                     if len(cur["step_errors"]) < 10:
                         cur["step_errors"].append(f"{step_label} (exit={rc})")
-            elif is_sync_step and "git push" in step_label.lower():
-                cur["_sync_recovered"] = True
-                cur["_sync_terminal_err"] = False
+            elif "fetch.py" in step_label.lower() or "scan_report_gen.py" in step_label.lower():
+                cur["_scan_completed"] = True
             continue
 
     if cur:

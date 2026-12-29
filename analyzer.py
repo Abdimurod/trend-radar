@@ -235,11 +235,32 @@ _MULTILINGUAL_STOPWORDS: set[str] = {
 }
 
 
+_LATIN_LANG_WORDS: dict[str, set[str]] = {
+    "en": {"the", "and", "with", "from", "that", "this", "what", "why", "how", "when", "into", "about", "behind", "history", "explained", "happened", "inside", "secret", "ancient", "empire", "battle", "survived"},
+    "de": {"der", "die", "das", "und", "mit", "von", "für", "auf", "warum", "wie", "geschichte", "geheimnis", "erklärt", "unterirdische", "kalten", "krieg", "wurde", "nicht"},
+    "fr": {"les", "des", "une", "pour", "dans", "avec", "sur", "pourquoi", "comment", "histoire", "documentaire", "mystère", "oublié", "profond", "secret", "guerre", "monde"},
+    "nl": {"het", "een", "van", "voor", "met", "waarom", "hoe", "geschiedenis", "uitgelegd", "vergeten", "noordzee", "wereld", "geheim", "oorlog", "onder"},
+    "es": {"los", "las", "una", "para", "con", "por", "como", "cómo", "qué", "historia", "documental", "ingeniería", "imposible", "secreto", "guerra", "mundo", "sobre"},
+    "sv": {"och", "att", "det", "som", "för", "med", "hur", "varför", "historia", "dokumentär", "hemliga", "glömda", "världen", "krig", "under"},
+    "no": {"og", "det", "som", "for", "med", "hvordan", "hvorfor", "historie", "dokumentar", "skjulte", "norge", "verden", "krig", "hemmelige"},
+    "da": {"og", "det", "som", "for", "med", "hvordan", "hvorfor", "historie", "forklaret", "glemte", "hemmelige", "verden", "krig", "danmark"},
+    "fi": {"että", "kun", "mutta", "miksi", "miten", "historia", "dokumentti", "salaiset", "unohdetut", "suomen", "maailman", "sota", "kanssa"},
+    "pl": {"jest", "nie", "jak", "dlaczego", "oraz", "przez", "historia", "historii", "tajemnice", "zapomniane", "podziemia", "wojna", "świat", "inżynierii"},
+    "it": {"gli", "delle", "della", "nella", "con", "per", "come", "perché", "storia", "documentario", "ingegneria", "impossibili", "segreti", "guerra", "mondo"},
+    "cs": {"jsou", "není", "jak", "proč", "podle", "historie", "tajemství", "zapomenuté", "podzemí", "válka", "svět", "stavitelství"},
+    "pt": {"com", "uma", "não", "mais", "como", "sobre", "quando", "porque", "história", "engenharia", "impossível", "gigantes", "guerra", "mundo", "segredo"},
+    "hr": {"koji", "koja", "zašto", "kako", "nije", "povijest", "skriveni", "drevnih", "tajne", "svijet", "rat", "jadrana"},
+    "hu": {"hogy", "miért", "hogyan", "egy", "nem", "története", "titkai", "elfeledett", "dokumentum", "háború", "világ", "mérnöki"},
+    "ro": {"care", "pentru", "cum", "este", "sunt", "din", "istorie", "secrete", "antice", "ingineria", "război", "lumea", "despre"},
+    "sk": {"prečo", "ktorý", "alebo", "tento", "histórie", "tajomstvá", "zabudnuté", "podzemie", "vojna", "svet", "staviteľov"},
+}
+
+
 def _detect_channel_language(
     ch_snip: dict[str, Any],
     videos: list[dict[str, Any]],
 ) -> tuple[str, str]:
-    """Detect channel/video language across all 22 supported Trend Radar languages."""
+    """Detect channel/video language across all 22 languages; returns ('unknown', 'Unknown') if undetectable."""
     # 1. Explicit YouTube language tags on videos or channel
     tag_counts: dict[str, int] = {}
     for v in videos[:10]:
@@ -273,31 +294,59 @@ def _detect_channel_language(
                 return "bg", "Bulgarian"
             return "ru", "Russian"
 
-    # 3. Country fallback across all 22 languages
+    # 3. Country fallback across all 22 languages (only when country metadata is present)
     if country in _COUNTRY_TO_LANG:
         code = _COUNTRY_TO_LANG[country]
         return code, _LANG_CODE_TO_LABEL[code]
 
-    # 4. Latin-script diacritic/keyword fallback
-    low = sample_text.lower()
-    if re.search(r"[äöüß]", low):
-        return ("sv", "Swedish") if re.search(r"[å]", low) else ("de", "German")
-    if re.search(r"[łźżćśńąę]", low):
-        return "pl", "Polish"
-    if re.search(r"[řůě]", low):
-        return "cs", "Czech"
-    if re.search(r"[őű]", low):
-        return "hu", "Hungarian"
-    if re.search(r"[ășț]", low):
-        return "ro", "Romanian"
-    if re.search(r"[ñ¿¡]", low):
-        return "es", "Spanish"
-    if re.search(r"[ãõç]", low):
-        return ("pt", "Portuguese") if re.search(r"[ãõ]", low) else ("fr", "French")
-    if re.search(r"[éèêëàùçœ]", low):
-        return "fr", "French"
+    # 4. Title-based Latin-script language detection (diacritics + lexical markers)
+    if sample_text:
+        low = sample_text.lower()
+        words = set(re.findall(r"[^\W\d_]+", low, flags=re.UNICODE))
+        scores: dict[str, int] = {}
+        for lcode, vocab in _LATIN_LANG_WORDS.items():
+            hits = len(words & vocab)
+            if hits:
+                scores[lcode] = hits * 2
 
-    return "en", "English"
+        # Distinct diacritic boosts
+        if re.search(r"ß", low):
+            scores["de"] = scores.get("de", 0) + 4
+        if re.search(r"[äöü]", low):
+            scores["de"] = scores.get("de", 0) + 2
+            if re.search(r"å", low):
+                scores["sv"] = scores.get("sv", 0) + 4
+        if re.search(r"[øæ]", low):
+            scores["da"] = scores.get("da", 0) + 2
+            scores["no"] = scores.get("no", 0) + 2
+        if re.search(r"[łźżćśńąę]", low):
+            scores["pl"] = scores.get("pl", 0) + 4
+        if re.search(r"[řůě]", low):
+            scores["cs"] = scores.get("cs", 0) + 4
+        if re.search(r"[ľŕôä]", low) and not re.search(r"[řůě]", low):
+            scores["sk"] = scores.get("sk", 0) + 2
+        if re.search(r"[đ]", low):
+            scores["hr"] = scores.get("hr", 0) + 4
+        if re.search(r"[őű]", low):
+            scores["hu"] = scores.get("hu", 0) + 4
+        if re.search(r"[ășț]", low):
+            scores["ro"] = scores.get("ro", 0) + 4
+        if re.search(r"[ñ¿¡]", low):
+            scores["es"] = scores.get("es", 0) + 4
+        if re.search(r"[ãõ]", low):
+            scores["pt"] = scores.get("pt", 0) + 4
+        if re.search(r"[œçêèéàù]", low):
+            scores["fr"] = scores.get("fr", 0) + 2
+
+        if scores:
+            ranked_langs = sorted(scores.items(), key=lambda x: (-x[1], x[0]))
+            best_code, best_score = ranked_langs[0]
+            # Require at least 2 points of evidence (1+ lexical hit or distinct diacritic) and no tie at 0
+            if best_score >= 2:
+                return best_code, _LANG_CODE_TO_LABEL[best_code]
+
+    # Never assume English when language & country metadata are absent and titles give no language signal
+    return "unknown", "Unknown"
 
 
 def _tokenize_unicode_title(text: str, lang_code: str = "en") -> list[str]:
@@ -584,7 +633,7 @@ def _demand_competition_audit(
         if not vids_ids:
             return {
                 "topic": topic_query,
-                "language": norm_lang or "all",
+                "language": norm_lang or ("unknown" if (lang_code or "").strip().lower() == "unknown" else "all"),
                 "format_tier": tier_label,
                 "min_duration_sec": min_dur,
                 "sample_videos": 0,
@@ -815,7 +864,7 @@ def _demand_competition_audit(
         verdict = raw_verdict if v_status == "VERIFIED" else f"{raw_verdict} (UNVERIFIED VISUAL)"
         return {
             "topic": topic_query,
-            "language": norm_lang or "all",
+            "language": norm_lang or ("unknown" if (lang_code or "").strip().lower() == "unknown" else "all"),
             "format_tier": tier_label,
             "min_duration_sec": min_dur,
             "detected_visual_format": target_visual_fmt,
@@ -1194,7 +1243,7 @@ def analyze_niche(
                 top6,
             )
 
-        # Evaluate faceless visual & metadata evidence BEFORE assigning verdict
+        # Evaluate faceless visual & topic-matched competitor evidence BEFORE assigning verdict
         visual_scored = [p for p in top6 if p.get("visual_match_pct") is not None]
         non_faceless_signals: list[str] = []
         non_faceless_visual_hits = 0
@@ -1224,17 +1273,48 @@ def analyze_niche(
                 f"{non_faceless_text_hits}/{n} sampled videos match podcast/interview/talking-head/non-faceless patterns"
             )
 
+        # Require confirmed visual match (>=60%) AND topic match across >=2 independent competitor channels
+        q_tokens = {t.lower() for t in _tokenize_unicode_title(q, lang_code if lang_code != "all" else "en")}
+        target_vid_id = top6[0].get("id", "") if top6 else ""
+        target_cid = top6[0].get("channel_id", "") if top6 else ""
+        confirmed_visual_peers: list[dict[str, Any]] = []
+        confirmed_other_channels: set[str] = set()
+        for p in visual_scored:
+            pct = p.get("visual_match_pct")
+            if pct is None or pct < 60:
+                continue
+            vstyle = str(p.get("visual_style") or "")
+            if vstyle and _NON_FACELESS_VISUAL_RE.search(vstyle):
+                continue
+            # Topic match check: if query has meaningful tokens, competitor title/channel must overlap topic
+            if q_tokens:
+                p_toks = {
+                    t.lower()
+                    for t in _tokenize_unicode_title(
+                        f"{p.get('title', '')} {p.get('channel', '')}",
+                        lang_code if lang_code != "all" else "en",
+                    )
+                }
+                min_overlap = 2 if len(q_tokens) >= 3 else 1
+                if len(q_tokens & p_toks) < min_overlap:
+                    continue
+            confirmed_visual_peers.append(p)
+            p_cid = p.get("channel_id", "")
+            if p.get("id") != target_vid_id and p_cid and p_cid != target_cid:
+                confirmed_other_channels.add(p_cid)
+
         non_faceless_detected = bool(non_faceless_signals)
         demand_comp_sufficient = (n >= 5 and len(unique_ch_ids) >= 3 and search_source == "youtube_api")
         visual_evidence_confirmed = (
             bool(vmeta.get("attempted"))
             and vmeta.get("status") == "OK"
             and bool(detected_fmt)
-            and len(visual_scored) >= 2
+            and len(confirmed_visual_peers) >= 2
+            and len(confirmed_other_channels) >= 2
         )
         visual_status = (
             "REJECTED_NON_FACELESS" if non_faceless_detected
-            else ("VERIFIED" if visual_evidence_confirmed else str(vmeta.get("status") or "UNVERIFIED"))
+            else ("VERIFIED" if visual_evidence_confirmed else "UNVERIFIED")
         )
 
         if non_faceless_detected:
@@ -1252,7 +1332,7 @@ def analyze_niche(
         elif not visual_evidence_confirmed:
             faceless_fit = "UNVERIFIED"
             analysis_status = "UNVERIFIED"
-            verdict = "UNVERIFIED (Visual Format Not Confirmed)"
+            verdict = "UNVERIFIED (No Confirmed Topic & Visual-Matched Competitors)"
         else:
             faceless_fit = "CONFIRMED"
             analysis_status = "CONFIRMED"
@@ -1371,6 +1451,7 @@ def analyze_niche(
             "visual_status": visual_status,
             "visual_check_performed": bool(vmeta.get("attempted")),
             "visual_matches_confirmed": visual_evidence_confirmed and not non_faceless_detected,
+            "confirmed_visual_competitors": len(confirmed_other_channels),
             "evidence_complete": bool(demand_comp_sufficient and visual_evidence_confirmed and not non_faceless_detected),
             "last_updated": now_iso,
             "algorithm_version": reliability.ALGORITHM_VERSION,
