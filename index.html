@@ -3635,11 +3635,14 @@
           box.innerHTML = `<div style="color:#f87171;font-size:0.88rem;">${escapeHtml(d.error || "Analysis failed.")}</div>`;
           return;
         }
-        const monBadge = d.monetized === true
-          ? `<span class="cat-tag" style="color:#34d399;border-color:rgba(16,185,129,0.5)" title="Estimated from yt_ad signal — YouTube may also show ads on non-YPP channels">$ Likely Monetized</span>`
-          : d.monetized === false
-            ? `<span class="cat-tag" style="color:#f59e0b;border-color:rgba(245,158,11,0.4)">Unverified (No Ads)</span>`
-            : `<span class="cat-tag">Monetization Unknown</span>`;
+        const monSt = d.monetization_status || (d.monetized === true ? "likely_monetized" : (d.monetized === false ? "no_ads_detected" : "unknown"));
+        const monBadge = monSt === "growing"
+          ? `<span class="cat-tag" style="color:#f59e0b;border-color:rgba(245,158,11,0.4)" title="${escapeHtml(d.monetization_note || "Under 1K subs — YPP ineligible")}">Growing (&lt;1K · Unconfirmed)</span>`
+          : monSt === "likely_monetized"
+            ? `<span class="cat-tag" style="color:#34d399;border-color:rgba(16,185,129,0.5)" title="${escapeHtml(d.monetization_note || "Estimated from yt_ad signal — not confirmed YPP monetization")}">$ Est. Likely Monetized (Unconfirmed)</span>`
+            : monSt === "no_ads_detected"
+              ? `<span class="cat-tag" style="color:#f59e0b;border-color:rgba(245,158,11,0.4)">Unverified (No Ads)</span>`
+              : `<span class="cat-tag">Monetization Unknown</span>`;
         const fStatus = d.faceless_status || (d.faceless_ok === true ? "CONFIRMED" : (d.faceless_ok === false ? "REJECTED" : "UNVERIFIED"));
         const faceBadge = fStatus === "CONFIRMED"
           ? `<span class="cat-tag" style="color:#34d399;border-color:rgba(16,185,129,0.5)">Faceless CONFIRMED</span>`
@@ -3820,7 +3823,7 @@
           box.innerHTML = `<div style="padding:12px 14px;border-radius:10px;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.35);color:#fbbf24;font-size:0.85rem;">⚠️ <strong>${escapeHtml(d.verdict || "INSUFFICIENT DATA")}</strong> for “${escapeHtml(d.topic)}” (Fetched ${d.raw_fetched_videos ?? 0} videos · Excluded ${d.short_videos_excluded ?? 0} shorter than ${Math.floor((d.min_duration_sec || minDurVal) / 60)}m · Short videos were NOT added back). Status: ${escapeHtml(d.analysis_status || "INSUFFICIENT_DATA")} · Source: ${escapeHtml(d.data_source || d.search_source || "youtube_api")} · Updated: ${escapeHtml(d.last_updated || "—")}</div>`;
           return;
         }
-        const vCol = (d.analysis_status === "INSUFFICIENT_DATA") ? "#f59e0b" : (d.overall_score >= 65 ? "#22c55e" : d.overall_score >= 45 ? "#f59e0b" : "#f43f5e");
+        const vCol = (d.analysis_status !== "CONFIRMED") ? (d.non_faceless_detected ? "#f43f5e" : "#f59e0b") : (d.overall_score >= 65 ? "#22c55e" : d.overall_score >= 45 ? "#f59e0b" : "#f43f5e");
         const barRow = (label, score, sub) => {
           const col = score >= 70 ? "#22c55e" : score >= 45 ? "#f59e0b" : "#f43f5e";
           const word = score >= 70 ? "Strong ✅" : score >= 45 ? "Good ⚠️" : "Weak ❌";
@@ -4680,10 +4683,21 @@
         if (meta) {
           const latestRun = (r.runs || [])[0];
           const isWarn = latestRun && latestRun.status !== "OK";
-          meta.innerHTML = `${isWarn ? "⚠️" : "✅"} Today (${escapeHtml(r.today_date)}): <strong>${r.today_runs} automated runs</strong> · <strong style="color:${r.today_added_channels > 0 ? '#16a34a' : '#d97706'};">+${r.today_added_channels} new channels added</strong> · Next auto-scan: <strong>${escapeHtml(r.next_scheduled_run || "in 2h")}</strong>`;
+          const errBits = [];
+          if (r.today_api_errors) errBits.push(`${r.today_api_errors} API err`);
+          if (r.today_sync_errors) errBits.push(`${r.today_sync_errors} sync err`);
+          const errSuffix = errBits.length ? ` · <strong style="color:#f59e0b;">${escapeHtml(errBits.join(", "))}</strong>` : "";
+          meta.innerHTML = `${isWarn ? "⚠️" : "✅"} Today (${escapeHtml(r.today_date)}): <strong>${r.today_runs} automated runs</strong> · <strong style="color:${r.today_added_channels > 0 ? '#16a34a' : '#d97706'};">+${r.today_added_channels} new channels added</strong>${errSuffix} · Next auto-scan: <strong>${escapeHtml(r.next_scheduled_run || "in 2h")}</strong>`;
         }
         const rulesHtml = (r.admission_rules || []).map(x => `<span class="cat-badge" style="padding:3px 9px;border-radius:999px;font-size:0.74rem;">✓ ${escapeHtml(x)}</span>`).join(" ");
-        const rowsHtml = (r.runs || []).map(x => `
+        const rowsHtml = (r.runs || []).map(x => {
+          const notes = [];
+          if (x.api_errors) notes.push(`${x.api_errors} API`);
+          if (x.sync_errors) notes.push(`${x.sync_errors} sync`);
+          if ((x.step_errors || []).length) notes.push(`${x.step_errors.length} step`);
+          const statusTxt = notes.length ? `${x.status} (${notes.join(", ")})` : x.status;
+          const statusTitle = [...(x.sync_error_samples || []), ...(x.api_error_samples || []), ...(x.step_errors || [])].join(" | ");
+          return `
           <tr style="border-bottom:1px solid rgba(255,255,255,0.06);">
             <td style="padding:9px 10px;font-weight:600;">${escapeHtml(x.date)} ${escapeHtml(x.time)}</td>
             <td style="padding:9px 10px;color:#4ade80;font-weight:700;">+${x.added}</td>
@@ -4691,8 +4705,9 @@
             <td style="padding:9px 10px;">${x.total_channels}</td>
             <td style="padding:9px 10px;">${fmtNum(x.total_videos)}</td>
             <td style="padding:9px 10px;">${x.duration_sec}s</td>
-            <td style="padding:9px 10px;"><span class="${x.status === 'OK' ? 'monetized-yes' : 'status-warn-pill'}" style="padding:2px 8px;border-radius:999px;font-size:0.72rem;">${escapeHtml(x.status)}</span></td>
-          </tr>`).join("");
+            <td style="padding:9px 10px;"><span class="${x.status === 'OK' ? 'monetized-yes' : 'status-warn-pill'}" title="${escapeHtml(statusTitle)}" style="padding:2px 8px;border-radius:999px;font-size:0.72rem;">${escapeHtml(statusTxt)}</span></td>
+          </tr>`;
+        }).join("");
         body.innerHTML = `
           <div style="background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:14px;">
             <div style="font-size:0.84rem;font-weight:700;margin-bottom:8px;">Why channels were added (Strict Admission Rules):</div>

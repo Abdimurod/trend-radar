@@ -109,6 +109,262 @@ CORPORATE_GIANTS = (
     "history", "kurzgesagt", "melodysheep", "arte", "cnn", "fox", "nbc", "cbs",
 )
 
+_NON_FACELESS_VISUAL_RE = re.compile(
+    r"\b("
+    r"talking[\s-]?head|on[\s-]?camera|face[\s-]?to[\s-]?camera|"
+    r"person\s+(?:speaking|talking|on\s+camera|explaining)|"
+    r"host\s+(?:speaking|talking|on\s+camera|in\s+studio)|"
+    r"presenter|podcast|interview|studio\s+(?:talk|host|chat|panel|conversation|interview)|"
+    r"vlog|webcam|reaction|stand[\s-]?up|keynote|lecture|panel\s+discussion|"
+    r"sit[\s-]?down|live[\s-]?action\s+host|facecam|two\s+people\s+talking"
+    r")\b",
+    re.IGNORECASE,
+)
+
+_NON_FACELESS_TOPIC_RE = re.compile(
+    r"(?:"
+    r"\b(?:podcast|podcasts|interview|interviews|talking[\s-]?head|talk[\s-]?show|"
+    r"vlog|vlogs|vlogging|livestream|live\s+stream|q&a|reacts\s+to|reaction|"
+    r"entrevista|intervista|gespr[aä]ch|wywiad|interjú|interviu|rozhovor|intervju|"
+    r"haastattelu|интервью|подкаст|блог|влог)\b|"
+    r"인터뷰|팟캐스트|브이로그|토크쇼|インタビュー|ポッドキャスト|トーク番組|ראיון|פודקאסט"
+    r")",
+    re.IGNORECASE,
+)
+
+_LANG_CODE_TO_LABEL: dict[str, str] = {
+    "en": "English",
+    "de": "German",
+    "fr": "French",
+    "nl": "Dutch",
+    "ja": "Japanese",
+    "ko": "Korean",
+    "es": "Spanish",
+    "sv": "Swedish",
+    "no": "Norwegian",
+    "da": "Danish",
+    "fi": "Finnish",
+    "pl": "Polish",
+    "it": "Italian",
+    "cs": "Czech",
+    "pt": "Portuguese",
+    "he": "Hebrew",
+    "hr": "Croatian",
+    "bg": "Bulgarian",
+    "hu": "Hungarian",
+    "ro": "Romanian",
+    "sk": "Slovak",
+    "ru": "Russian",
+}
+
+_LANG_ALIAS_TO_CODE: dict[str, str] = {
+    **{k: k for k in _LANG_CODE_TO_LABEL},
+    "nb": "no",
+    "nn": "no",
+    "iw": "he",
+}
+
+_COUNTRY_TO_LANG: dict[str, str] = {
+    "US": "en", "GB": "en", "CA": "en", "AU": "en", "NZ": "en", "IE": "en", "SG": "en",
+    "DE": "de", "AT": "de", "CH": "de", "LU": "de",
+    "FR": "fr", "BE": "fr",
+    "NL": "nl",
+    "JP": "ja",
+    "KR": "ko",
+    "ES": "es", "MX": "es", "AR": "es", "CO": "es", "CL": "es", "PE": "es",
+    "SE": "sv",
+    "NO": "no",
+    "DK": "da",
+    "FI": "fi",
+    "PL": "pl",
+    "IT": "it",
+    "CZ": "cs",
+    "PT": "pt", "BR": "pt",
+    "IL": "he",
+    "HR": "hr",
+    "BG": "bg",
+    "HU": "hu",
+    "RO": "ro",
+    "SK": "sk",
+    "RU": "ru", "KZ": "ru", "BY": "ru",
+}
+
+_HEBREW_RE = re.compile(r"[\u0590-\u05FF]")
+_KANA_RE = re.compile(r"[\u3040-\u30FF]")
+_CJK_ONLY_RE = re.compile(r"[\u4E00-\u9FFF]")
+_HANGUL_RE = re.compile(r"[\uAC00-\uD7AF\u1100-\u11FF\u3130-\u318F]")
+_CYRILLIC_RE = re.compile(r"[\u0400-\u04FF]")
+_BG_MARKERS_RE = re.compile(r"\b(?:българ|какво|защо|който|това|със|ще|когато|историята)\w*", re.IGNORECASE)
+
+_MULTILINGUAL_STOPWORDS: set[str] = {
+    # English
+    "what", "happens", "when", "where", "which", "who", "whom", "whose", "why", "how",
+    "the", "and", "for", "with", "from", "into", "onto", "that", "this", "these", "those",
+    "are", "was", "were", "have", "has", "had", "will", "would", "could", "should", "been",
+    "you", "your", "they", "their", "them", "our", "out", "all", "one", "two", "part",
+    "always", "never", "every", "about", "after", "before", "instead", "people", "things",
+    "truths", "traits", "full", "movie", "video", "spent", "back", "same", "lost", "went",
+    "official", "channel", "episode", "shorts", "new", "best", "top", "real", "story",
+    # German
+    "der", "die", "das", "und", "mit", "von", "für", "auf", "ist", "sind", "war", "wie", "was", "warum", "ein", "eine", "nicht", "über", "aus", "dem", "den", "des",
+    # French
+    "les", "des", "une", "pour", "dans", "avec", "sur", "est", "sont", "qui", "que", "quoi", "comment", "pourquoi", "plus", "tout", "tous", "cette", "mais", "par",
+    # Spanish / Portuguese / Italian
+    "los", "las", "una", "para", "con", "por", "como", "cómo", "qué", "que", "del", "pero", "más", "todo", "sobre", "entre", "desde", "cuando", "porque",
+    "com", "uma", "não", "mais", "como", "sobre", "entre", "quando", "porque", "dos", "das", "pelo", "pela",
+    "gli", "delle", "della", "dello", "nella", "con", "per", "che", "come", "perché", "tutto", "sono", "alla", "degli",
+    # Dutch
+    "het", "een", "van", "voor", "met", "dat", "dit", "zijn", "niet", "hoe", "waarom", "wat", "naar", "over", "maar", "ook",
+    # Nordic (sv, no, da, fi)
+    "och", "att", "det", "som", "för", "med", "inte", "hur", "varför", "vad", "från", "till", "den", "har",
+    "og", "det", "som", "for", "med", "ikke", "hvordan", "hvorfor", "hva", "fra", "til", "hvad",
+    "että", "kun", "mutta", "mikä", "miksi", "miten", "oli", "ovat", "tämä", "siitä", "kanssa",
+    # Slavic & Central/Eastern European (pl, cs, sk, hr, ru, bg, hu, ro)
+    "jest", "nie", "jak", "dlaczego", "oraz", "przez", "który", "która", "które", "tylko", "tego", "jako",
+    "jsou", "není", "jak", "proč", "který", "která", "které", "nebo", "jako", "před", "podle",
+    "prečo", "ktorý", "ktorá", "alebo", "tento", "táto", "nie",
+    "koji", "koja", "koje", "zašto", "kako", "nije", "nego", "ovaj", "ova", "ovo",
+    "что", "как", "почему", "это", "для", "или", "при", "про", "без", "под", "над", "все", "всё", "они", "его", "она", "был", "были", "если", "когда",
+    "какво", "защо", "това", "който", "която", "които", "или", "със", "без", "при", "един", "една",
+    "hogy", "miért", "hogyan", "egy", "nem", "vagy", "mert", "volt", "lesz", "csak", "ezt", "azt",
+    "care", "pentru", "cum", "este", "sunt", "sau", "din", "prin", "despre", "acest", "aceasta",
+    # Korean / Japanese / Hebrew common particles & clickbait fillers
+    "그리고", "하지만", "그런데", "왜", "어떻게", "진짜", "충격", "놀라운", "이유", "비밀", "영상", "이야기",
+    "の", "に", "は", "を", "た", "が", "で", "て", "と", "し", "れ", "さ", "ある", "いる", "する", "こと", "これ", "それ", "なぜ", "衝撃", "解説", "まとめ",
+    "של", "את", "על", "עם", "איך", "למה", "מה", "הוא", "היא", "זה", "זאת", "אבל", "גם", "כל",
+}
+
+
+def _detect_channel_language(
+    ch_snip: dict[str, Any],
+    videos: list[dict[str, Any]],
+) -> tuple[str, str]:
+    """Detect channel/video language across all 22 supported Trend Radar languages."""
+    # 1. Explicit YouTube language tags on videos or channel
+    tag_counts: dict[str, int] = {}
+    for v in videos[:10]:
+        for raw_tag in (v.get("default_audio_language"), v.get("default_language")):
+            if raw_tag:
+                prefix = str(raw_tag).strip().lower().split("-")[0]
+                norm = _LANG_ALIAS_TO_CODE.get(prefix)
+                if norm:
+                    tag_counts[norm] = tag_counts.get(norm, 0) + 1
+    if tag_counts:
+        best = max(tag_counts.items(), key=lambda x: x[1])[0]
+        return best, _LANG_CODE_TO_LABEL[best]
+
+    ch_lang_raw = str(ch_snip.get("defaultLanguage") or "").strip().lower().split("-")[0]
+    if ch_lang_raw in _LANG_ALIAS_TO_CODE:
+        code = _LANG_ALIAS_TO_CODE[ch_lang_raw]
+        return code, _LANG_CODE_TO_LABEL[code]
+
+    # 2. Script-based detection on actual video titles (covers ko, ja, he, ru, bg reliably)
+    sample_text = " ".join(str(v.get("title") or "") for v in videos[:10]).strip()
+    country = str(ch_snip.get("country") or "").strip().upper()
+    if sample_text:
+        if _HANGUL_RE.search(sample_text):
+            return "ko", "Korean"
+        if _KANA_RE.search(sample_text) or (_CJK_ONLY_RE.search(sample_text) and country == "JP"):
+            return "ja", "Japanese"
+        if _HEBREW_RE.search(sample_text):
+            return "he", "Hebrew"
+        if _CYRILLIC_RE.search(sample_text):
+            if country == "BG" or _BG_MARKERS_RE.search(sample_text):
+                return "bg", "Bulgarian"
+            return "ru", "Russian"
+
+    # 3. Country fallback across all 22 languages
+    if country in _COUNTRY_TO_LANG:
+        code = _COUNTRY_TO_LANG[country]
+        return code, _LANG_CODE_TO_LABEL[code]
+
+    # 4. Latin-script diacritic/keyword fallback
+    low = sample_text.lower()
+    if re.search(r"[äöüß]", low):
+        return ("sv", "Swedish") if re.search(r"[å]", low) else ("de", "German")
+    if re.search(r"[łźżćśńąę]", low):
+        return "pl", "Polish"
+    if re.search(r"[řůě]", low):
+        return "cs", "Czech"
+    if re.search(r"[őű]", low):
+        return "hu", "Hungarian"
+    if re.search(r"[ășț]", low):
+        return "ro", "Romanian"
+    if re.search(r"[ñ¿¡]", low):
+        return "es", "Spanish"
+    if re.search(r"[ãõç]", low):
+        return ("pt", "Portuguese") if re.search(r"[ãõ]", low) else ("fr", "French")
+    if re.search(r"[éèêëàùçœ]", low):
+        return "fr", "French"
+
+    return "en", "English"
+
+
+def _tokenize_unicode_title(text: str, lang_code: str = "en") -> list[str]:
+    """Extract meaningful Unicode topic tokens from a video title in any of the 22 languages."""
+    s = (text or "").strip()
+    if not s:
+        return []
+    if lang_code == "ja" or _KANA_RE.search(s):
+        # Japanese lacks spaces: extract Kanji compounds (2+), Katakana words (2+), or Latin/alphanumeric words (2+)
+        raw_tokens = re.findall(r"[\u4E00-\u9FFF]{2,}|[\u30A0-\u30FFー]{2,}|[A-Za-z0-9]{2,}", s)
+        tokens: list[str] = []
+        for t in raw_tokens:
+            tl = t.lower()
+            if tl not in _MULTILINGUAL_STOPWORDS and not tl.isdigit():
+                tokens.append(t)
+        return tokens
+
+    # Spaced Unicode scripts (Latin with diacritics, Cyrillic, Hangul, Hebrew)
+    raw_tokens = re.findall(r"[^\W_]+", s, flags=re.UNICODE)
+    tokens = []
+    for t in raw_tokens:
+        tl = t.lower()
+        if tl.isdigit() or tl in _MULTILINGUAL_STOPWORDS:
+            continue
+        has_compact_script = bool(_HANGUL_RE.search(t) or _HEBREW_RE.search(t) or _CJK_ONLY_RE.search(t))
+        min_len = 2 if has_compact_script else 3
+        if len(t) < min_len:
+            continue
+        tokens.append(t if has_compact_script else tl)
+    return tokens
+
+
+def _extract_channel_topic_query(
+    top_videos: list[dict[str, Any]],
+    channel_title: str = "",
+    lang_code: str = "en",
+) -> list[str]:
+    """Extract competitor search topic terms strictly from actual video titles, never from the channel name."""
+    ch_tokens = {t.lower() for t in _tokenize_unicode_title(channel_title, lang_code)}
+    word_counts: dict[str, int] = {}
+    canonical_form: dict[str, str] = {}
+    for idx, v in enumerate(top_videos[:8]):
+        toks = _tokenize_unicode_title(str(v.get("title") or ""), lang_code)
+        seen_in_vid: set[str] = set()
+        for tok in toks:
+            key = tok.lower()
+            if key in ch_tokens or key in seen_in_vid:
+                continue
+            seen_in_vid.add(key)
+            # Slightly prefer tokens that also appear in the top-performing videos
+            word_counts[key] = word_counts.get(key, 0) + (2 if idx < 3 else 1)
+            canonical_form.setdefault(key, tok)
+
+    if word_counts:
+        ranked = sorted(word_counts.items(), key=lambda x: (-x[1], -len(x[0]), x[0]))
+        return [canonical_form[k] for k, _ in ranked[:4]]
+
+    # Last-resort fallback from video title ONLY (still excluding channel name tokens, NEVER returning channel_title)
+    for v in top_videos[:3]:
+        fallback_toks = [
+            t for t in _tokenize_unicode_title(str(v.get("title") or ""), lang_code)
+            if t.lower() not in ch_tokens
+        ]
+        if fallback_toks:
+            return fallback_toks[:4]
+    return []
+
 def _match_visual_format_gemini_detailed(
     target_title: str,
     target_thumb_url: str,
@@ -289,6 +545,7 @@ def _demand_competition_audit(
     exclude_channel_id: str = "",
     exclude_channel_title: str = "",
     visual_threshold: int = 60,
+    lang_code: str = "",
 ) -> dict[str, Any]:
     """Measure live YouTube Demand vs Competition strictly matched to the SAME duration & visual format tier."""
     if not topic_query.strip():
@@ -310,22 +567,24 @@ def _demand_competition_audit(
             else ("8-20m Faceless Long-Form" if is_primary_long else "4-8m Mid-Form")
         )
         published_after = (datetime.now(timezone.utc) - timedelta(days=60)).strftime("%Y-%m-%dT%H:%M:%SZ")
-        sdata = fetch.api_get_json(
-            "search",
-            {
-                "part": "snippet",
-                "type": "video",
-                "videoDuration": dur_bucket,
-                "order": "relevance",
-                "maxResults": "30",
-                "publishedAfter": published_after,
-                "q": topic_query,
-            },
-        )
+        search_params: dict[str, str] = {
+            "part": "snippet",
+            "type": "video",
+            "videoDuration": dur_bucket,
+            "order": "relevance",
+            "maxResults": "30",
+            "publishedAfter": published_after,
+            "q": topic_query,
+        }
+        norm_lang = _LANG_ALIAS_TO_CODE.get((lang_code or "").strip().lower(), "")
+        if norm_lang:
+            search_params["relevanceLanguage"] = norm_lang
+        sdata = fetch.api_get_json("search", search_params)
         vids_ids = [i["id"]["videoId"] for i in (sdata.get("items") or []) if i.get("id", {}).get("videoId")]
         if not vids_ids:
             return {
                 "topic": topic_query,
+                "language": norm_lang or "all",
                 "format_tier": tier_label,
                 "min_duration_sec": min_dur,
                 "sample_videos": 0,
@@ -556,6 +815,7 @@ def _demand_competition_audit(
         verdict = raw_verdict if v_status == "VERIFIED" else f"{raw_verdict} (UNVERIFIED VISUAL)"
         return {
             "topic": topic_query,
+            "language": norm_lang or "all",
             "format_tier": tier_label,
             "min_duration_sec": min_dur,
             "detected_visual_format": target_visual_fmt,
@@ -923,11 +1183,79 @@ def analyze_niche(
         small_ch_score = min(100, round(min(100, small_median_daily / 5)))
         openness_score = min(100, round(room_pct * 0.4 + new_ch_pct * 0.4 + min(20, breakout_hits * 4)))
         overall = round(demand_score * 0.35 + new_ch_pct * 0.25 + room_pct * 0.20 + find_views_score * 0.20)
-        if n < 3 or len(unique_ch_ids) < 2:
+        top_vids.sort(key=lambda x: x["views"], reverse=True)
+        top6 = top_vids[:6]
+        detected_fmt = ""
+        vmeta: dict[str, Any] = {"attempted": False, "status": "UNVERIFIED", "reason": "no_videos", "model": "", "api_error": ""}
+        if top6:
+            detected_fmt, top6, vmeta = _match_visual_format_gemini_detailed(
+                top6[0].get("title", ""),
+                top6[0].get("thumbnail", ""),
+                top6,
+            )
+
+        # Evaluate faceless visual & metadata evidence BEFORE assigning verdict
+        visual_scored = [p for p in top6 if p.get("visual_match_pct") is not None]
+        non_faceless_signals: list[str] = []
+        non_faceless_visual_hits = 0
+        if detected_fmt and _NON_FACELESS_VISUAL_RE.search(detected_fmt):
+            non_faceless_signals.append(f"Primary visual format is non-faceless: '{detected_fmt}'")
+        for p in top6:
+            vstyle = str(p.get("visual_style") or "")
+            if vstyle and _NON_FACELESS_VISUAL_RE.search(vstyle):
+                non_faceless_visual_hits += 1
+        if non_faceless_visual_hits >= max(2, (len(visual_scored) + 1) // 2) and visual_scored:
+            non_faceless_signals.append(
+                f"{non_faceless_visual_hits}/{len(visual_scored)} visually inspected top videos are talking-head/podcast/interview"
+            )
+
+        query_is_non_faceless = bool(_NON_FACELESS_TOPIC_RE.search(q) or discover.NON_FACELESS_RE.search(q))
+        if query_is_non_faceless:
+            non_faceless_signals.append(f"Query '{q}' targets a non-faceless format (talking-head/podcast/interview/vlog)")
+
+        non_faceless_text_hits = 0
+        for v in vitems:
+            vs = v.get("snippet", {})
+            blob = f"{vs.get('title', '')} {vs.get('channelTitle', '')}"
+            if _NON_FACELESS_TOPIC_RE.search(blob) or discover.NON_FACELESS_RE.search(blob):
+                non_faceless_text_hits += 1
+        if n > 0 and (non_faceless_text_hits / n) >= 0.4:
+            non_faceless_signals.append(
+                f"{non_faceless_text_hits}/{n} sampled videos match podcast/interview/talking-head/non-faceless patterns"
+            )
+
+        non_faceless_detected = bool(non_faceless_signals)
+        demand_comp_sufficient = (n >= 5 and len(unique_ch_ids) >= 3 and search_source == "youtube_api")
+        visual_evidence_confirmed = (
+            bool(vmeta.get("attempted"))
+            and vmeta.get("status") == "OK"
+            and bool(detected_fmt)
+            and len(visual_scored) >= 2
+        )
+        visual_status = (
+            "REJECTED_NON_FACELESS" if non_faceless_detected
+            else ("VERIFIED" if visual_evidence_confirmed else str(vmeta.get("status") or "UNVERIFIED"))
+        )
+
+        if non_faceless_detected:
+            faceless_fit = "REJECTED_NON_FACELESS"
+            analysis_status = "NOT_FACELESS"
+            verdict = "NOT FACELESS (Talking-Head / Podcast / Interview)"
+        elif n < 3 or len(unique_ch_ids) < 2:
+            faceless_fit = "UNVERIFIED"
             analysis_status = "INSUFFICIENT_DATA"
-            verdict = f"INSUFFICIENT SAMPLE ({n} videos)"
+            verdict = f"UNVERIFIED (Insufficient Sample: {n} videos)"
+        elif not demand_comp_sufficient:
+            faceless_fit = "UNVERIFIED"
+            analysis_status = "UNVERIFIED"
+            verdict = "UNVERIFIED (Insufficient Demand/Competition Evidence)"
+        elif not visual_evidence_confirmed:
+            faceless_fit = "UNVERIFIED"
+            analysis_status = "UNVERIFIED"
+            verdict = "UNVERIFIED (Visual Format Not Confirmed)"
         else:
-            analysis_status = "CONFIRMED" if search_source == "youtube_api" else "PARTIAL"
+            faceless_fit = "CONFIRMED"
+            analysis_status = "CONFIRMED"
             verdict = "Go for it" if overall >= 65 else ("Worth testing" if overall >= 45 else "Crowded / Hard")
 
         tier_table = []
@@ -946,16 +1274,6 @@ def analyze_niche(
                 "sub_ratio": round(statistics.median([x["views_per_sub"] for x in items_t]), 1),
                 "best_video": best_v,
             })
-
-        top_vids.sort(key=lambda x: x["views"], reverse=True)
-        top6 = top_vids[:6]
-        detected_fmt = ""
-        if top6:
-            detected_fmt, top6 = _match_visual_format_gemini(
-                top6[0].get("title", ""),
-                top6[0].get("thumbnail", ""),
-                top6,
-            )
         # Build Niche Origin, Top Players & Entry Reasons (Go/Caution/Skip)
         pub_dates = sorted([v.get("snippet", {}).get("publishedAt", "")[:10] for v in vitems if v.get("snippet", {}).get("publishedAt")])
         ch_ages = sorted([m["age_days"] for m in ch_meta.values() if m.get("age_days", 9999) < 9000])
@@ -1020,7 +1338,17 @@ def analyze_niche(
         if len(cids) <= 10 and n >= 15:
             why_enter.append(f"Low supply: only {len(cids)} unique channels make all {n} top videos.")
 
-        decision = "GO — Strong Entry" if overall >= 70 else ("CAUTION — Need Unique Angle" if overall >= 50 else "SKIP — Too Crowded / Low Demand")
+        if non_faceless_detected:
+            risks.insert(0, "Non-faceless format detected (talking-head, podcast, or interview) — cannot be approved as a Faceless 'Go for it' niche.")
+            decision = "SKIP — Not a Faceless Niche (Talking-Head / Podcast / Interview)"
+        elif analysis_status != "CONFIRMED":
+            if not demand_comp_sufficient:
+                risks.insert(0, f"Insufficient demand/competition evidence ({n} videos across {len(unique_ch_ids)} unique channels; source={search_source}) — verdict remains unverified.")
+            if not visual_evidence_confirmed:
+                risks.insert(0, "Visual format was not confirmed via inside-frame inspection — cannot confirm faceless 'Go for it'.")
+            decision = "UNVERIFIED — Insufficient Faceless / Market Evidence"
+        else:
+            decision = "GO — Strong Entry" if overall >= 70 else ("CAUTION — Need Unique Angle" if overall >= 50 else "SKIP — Too Crowded / Low Demand")
         entry_reasons = {"decision": decision, "why_enter": why_enter, "risks": risks}
 
         google_trends = _fetch_google_trends_serpapi(q, trends_cached_only)
@@ -1037,6 +1365,13 @@ def analyze_niche(
             "search_source": search_source,
             "data_source": search_source,
             "analysis_status": analysis_status,
+            "faceless_fit": faceless_fit,
+            "non_faceless_detected": non_faceless_detected,
+            "non_faceless_signals": non_faceless_signals,
+            "visual_status": visual_status,
+            "visual_check_performed": bool(vmeta.get("attempted")),
+            "visual_matches_confirmed": visual_evidence_confirmed and not non_faceless_detected,
+            "evidence_complete": bool(demand_comp_sufficient and visual_evidence_confirmed and not non_faceless_detected),
             "last_updated": now_iso,
             "algorithm_version": reliability.ALGORITHM_VERSION,
             "detected_visual_format": detected_fmt,
@@ -1260,6 +1595,8 @@ def analyze_url(raw_url: str) -> dict[str, Any]:
                     "views": vc,
                     "published_at": vs.get("publishedAt", ""),
                     "views_per_sub": round(vc / max(1, subs), 2),
+                    "default_language": vs.get("defaultLanguage", ""),
+                    "default_audio_language": vs.get("defaultAudioLanguage", ""),
                 })
 
     non_shorts = [v for v in videos if v["duration"] >= reliability.STORED_NON_SHORT_MIN_SEC]
@@ -1275,18 +1612,37 @@ def analyze_url(raw_url: str) -> dict[str, Any]:
     top_videos = sorted(primary_pool or videos, key=lambda x: x["views"], reverse=True)[:6]
     max_mult = round(top_videos[0]["views"] / max(1, median_views), 2) if top_videos and median_views else 0.0
 
-    # Monetization probe on top video (yt_ad = likelihood signal, NOT confirmed YPP)
-    monetized = None
+    # Monetization probe on top video (yt_ad = heuristic likelihood signal, NEVER confirmed YPP)
+    monetized_signal = None
     if top_videos:
         try:
-            monetized = fetch.probe_video_yt_ad(top_videos[0]["id"])
+            monetized_signal = fetch.probe_video_yt_ad(top_videos[0]["id"])
         except Exception as exc:
             reliability.log_diagnostic("analyzer.yt_ad_probe", "WARN", f"yt_ad probe error: {exc}")
-            monetized = None
+            monetized_signal = None
+    is_under_1k = subs < 1000 and not bool(stats.get("hiddenSubscriberCount"))
     monetization_status = (
-        "growing" if (subs < 1000 and not bool(stats.get("hiddenSubscriberCount")))
-        else ("likely_monetized" if monetized is True else ("no_ads_detected" if monetized is False else "unknown"))
+        "growing" if is_under_1k
+        else ("likely_monetized" if monetized_signal is True else ("no_ads_detected" if monetized_signal is False else "unknown"))
     )
+    monetization_confirmed = False
+    monetization_likelihood = (
+        "unlikely_under_1k_subs" if is_under_1k
+        else ("likely_monetized" if monetized_signal is True else ("no_ads_detected" if monetized_signal is False else "unknown"))
+    )
+    monetization_label = (
+        "Growing (<1K subs · YPP Ineligible, Unconfirmed)" if is_under_1k
+        else ("Estimated: Likely Monetized (Unconfirmed)" if monetized_signal is True
+              else ("No Ads Detected (Unconfirmed)" if monetized_signal is False
+                    else "Monetization Unknown (Unconfirmed)"))
+    )
+    monetization_note = (
+        "Estimated from yt_ad heuristic signal only — not confirmed YouTube Partner Program (YPP) monetization."
+    )
+    # Never expose monetized=True on <1K sub channels that cannot be in YPP
+    monetized = False if is_under_1k else monetized_signal
+
+    detected_lang_code, detected_lang_label = _detect_channel_language(snip, top_videos or videos)
 
     # Faceless check (regex + Gemini Vision with explicit status)
     faceless_status = "UNVERIFIED"
@@ -1303,7 +1659,7 @@ def analyze_url(raw_url: str) -> dict[str, Any]:
                 "name": title,
                 "description": desc,
                 "category": "Micro-Niches",
-                "language": "English",
+                "language": detected_lang_label,
                 "sample_vids": [(v["id"], v["title"]) for v in top_videos[:3]],
             }
             f_audit = discover.ai_audit_faceless_channel(item_payload, gkey)
@@ -1329,53 +1685,54 @@ def analyze_url(raw_url: str) -> dict[str, Any]:
         except Exception:
             pass
 
-    # Demand & Competition audit using meaningful non-stopword niche terms across top titles
-    stop_w = {
-        "what", "happens", "when", "where", "which", "who", "whom", "whose", "why", "how",
-        "the", "and", "for", "with", "from", "into", "onto", "that", "this", "these", "those",
-        "are", "was", "were", "have", "has", "had", "will", "would", "could", "should", "been",
-        "you", "your", "they", "their", "them", "our", "out", "all", "one", "two", "part",
-        "always", "never", "every", "about", "after", "before", "instead", "people", "things",
-        "truths", "traits", "full", "movie", "video", "spent", "back", "same", "lost", "went",
-    }
-    word_counts: dict[str, int] = {}
-    for v in top_videos[:5]:
-        cleaned = re.sub(r"[^A-Za-z0-9\s]", " ", v.get("title", "")).lower()
-        for w in set(cleaned.split()):
-            if len(w) > 3 and w not in stop_w and not w.isdigit():
-                word_counts[w] = word_counts.get(w, 0) + 1
-    ranked_w = sorted(word_counts.items(), key=lambda x: (-x[1], x[0]))
-    topic_words = [w for w, _ in ranked_w[:4]]
-    if not topic_words and target["kind"] == "query":
-        topic_words = target["value"].split()[:4]
+    # Demand & Competition audit using Unicode video-topic terms (all 22 languages) — NEVER search by channel name
+    topic_words = _extract_channel_topic_query(top_videos, channel_title=title, lang_code=detected_lang_code)
     top0 = top_videos[0] if top_videos else {}
     seed_vid_id = target["value"] if target["kind"] == "video" else top0.get("id", "")
     audit_kwargs = {
         "exclude_video_id": seed_vid_id,
         "exclude_channel_id": cid,
         "exclude_channel_title": title,
+        "lang_code": detected_lang_code,
     }
-    market = (
-        _demand_competition_audit(
+    market: dict[str, Any] = {}
+    if topic_words:
+        market = _demand_competition_audit(
             " ".join(topic_words),
             avg_dur,
             top0.get("title", ""),
             top0.get("thumbnail", ""),
             **audit_kwargs,
         )
-        if topic_words
-        else {}
-    )
-    # Only retry broader topic query if YouTube search itself had 0 videos (NOT when visual check validly rejected mismatched competitors!)
-    if (not market or (market.get("sample_videos", 0) == 0 and market.get("analysis_status") == "INSUFFICIENT_DATA")):
-        fallback_q = " ".join(topic_words[:2]) if len(topic_words) >= 2 else title
-        market = _demand_competition_audit(
-            fallback_q or title,
-            avg_dur,
-            top0.get("title", ""),
-            top0.get("thumbnail", ""),
-            **audit_kwargs,
-        )
+        # Only retry broader video-topic query if YouTube search itself had 0 videos (NEVER fall back to channel name!)
+        if (
+            (not market or (market.get("sample_videos", 0) == 0 and market.get("analysis_status") == "INSUFFICIENT_DATA"))
+            and len(topic_words) >= 2
+        ):
+            broader_q = " ".join(topic_words[:2])
+            if broader_q != " ".join(topic_words):
+                market = _demand_competition_audit(
+                    broader_q,
+                    avg_dur,
+                    top0.get("title", ""),
+                    top0.get("thumbnail", ""),
+                    **audit_kwargs,
+                )
+    else:
+        market = {
+            "topic": "",
+            "language": detected_lang_code,
+            "sample_videos": 0,
+            "unique_channels": 0,
+            "analysis_status": "INSUFFICIENT_DATA",
+            "verdict": "INSUFFICIENT VIDEO TOPIC DATA",
+            "same_format_competitors": [],
+            "excluded_other_format": [],
+            "unverified_competitors": [],
+            "last_updated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "data_source": "youtube_api",
+            "algorithm_version": reliability.ALGORITHM_VERSION,
+        }
 
     comment_mining = _mine_top_comments(top0.get("id", "")) if top0 else {}
     now_iso = datetime.now(timezone.utc).isoformat(timespec="seconds")
@@ -1406,8 +1763,14 @@ def analyze_url(raw_url: str) -> dict[str, Any]:
         "max_multiplier": max_mult,
         "long_form_pct": long_form_pct,
         "avg_duration_sec": avg_dur,
+        "language": detected_lang_code,
+        "language_label": detected_lang_label,
         "monetized": monetized,
+        "monetization_confirmed": monetization_confirmed,
+        "monetization_likelihood": monetization_likelihood,
         "monetization_status": monetization_status,
+        "monetization_label": monetization_label,
+        "monetization_note": monetization_note,
         "faceless_ok": faceless_ok is True,
         "faceless_status": faceless_status,
         "faceless_reason": faceless_reason,
@@ -1424,7 +1787,7 @@ def analyze_url(raw_url: str) -> dict[str, Any]:
         "Faceless Confirmed" if faceless_status == "CONFIRMED"
         else ("Not Faceless" if faceless_status == "REJECTED" else f"Faceless {faceless_status}")
     )
-    mon_summary_label = "Likely Monetized" if monetized is True else ("No Ads Detected" if monetized is False else "Unknown")
+    mon_summary_label = monetization_label
     save_history_entry(
         kind="channel",
         query=raw_url,
