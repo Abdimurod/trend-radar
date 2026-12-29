@@ -1,135 +1,9 @@
 {
-  "offset": 1311,
-  "runs": 148,
-  "last_run": "2026-12-29T02:59:11.570190+00:00",
-  "total_queries": 770,
+  "offset": 1366,
+  "runs": 149,
+  "last_run": "2026-12-29T08:12:01.826488+00:00",
+  "total_queries": 775,
   "retry_queue": [
-    [
-      "sv",
-      "Swedish",
-      "SWEDEN",
-      "Micro-Niches",
-      "story documentary sweden"
-    ],
-    [
-      "ja",
-      "Japanese",
-      "JAPAN",
-      "Disasters & Survival",
-      "南海トラフ シミュレーション パニック"
-    ],
-    [
-      "sv",
-      "Swedish",
-      "SE",
-      "Micro-Niches",
-      "Yazoo Story Documentary 2018"
-    ],
-    [
-      "it",
-      "Italian",
-      "IT",
-      "Finance & Business",
-      "storia aziende crisi economia documentario"
-    ],
-    [
-      "ko",
-      "Korean",
-      "KR",
-      "Ancient & Medieval Life",
-      "조선시대 미스터리 사건"
-    ],
-    [
-      "no",
-      "Norwegian",
-      "NO",
-      "Documentary / History",
-      "historie dokumentar"
-    ],
-    [
-      "pl",
-      "Polish",
-      "PL",
-      "Finance & Business",
-      "upadek wielkich firm biznes dokument"
-    ],
-    [
-      "ru",
-      "Russian",
-      "RU",
-      "Finance & Business",
-      "история компаний банкротство бизнес"
-    ],
-    [
-      "sk",
-      "Slovak",
-      "SK",
-      "Documentary / History",
-      "skrytá história dokument"
-    ],
-    [
-      "sv",
-      "Swedish",
-      "SE",
-      "Mystery / UFO",
-      "olösta mysterier dokumentär"
-    ],
-    [
-      "cs",
-      "Czech",
-      "CZ",
-      "AI Drama",
-      "ai krátký film dramatický příběh"
-    ],
-    [
-      "de",
-      "German",
-      "DE",
-      "True Crime",
-      "vermisste kinder ungeklaert"
-    ],
-    [
-      "fi",
-      "Finnish",
-      "FI",
-      "Finance & Business",
-      "talous historia yritys dokumentti"
-    ],
-    [
-      "he",
-      "Hebrew",
-      "IL",
-      "Mystery / UFO",
-      "תעלומות לא פתורות"
-    ],
-    [
-      "hr",
-      "Croatian",
-      "HR",
-      "Micro-Niches",
-      "istinita priča povijest"
-    ],
-    [
-      "it",
-      "Italian",
-      "IT",
-      "AI Drama",
-      "cortometraggio ia storia drammatica"
-    ],
-    [
-      "ja",
-      "Japanese",
-      "JP",
-      "AI Sci-Fi & Fantasy",
-      "未来都市の生存者たち"
-    ],
-    [
-      "nl",
-      "Dutch",
-      "NL",
-      "AI Drama",
-      "ai korte film dramatisch verhaal"
-    ],
     [
       "no",
       "Norwegian",
@@ -234,6 +108,48 @@
       "IT",
       "Nature & Wildlife",
       "documentario animali natura selvaggia"
+    ],
+    [
+      "ja",
+      "Japanese",
+      "JAPAN",
+      "Disasters & Survival",
+      "南海トラフ シミュレーション もし"
+    ],
+    [
+      "en",
+      "English",
+      "UNITED STATES",
+      "AI Drama",
+      "Billionaire Posed as Beggar"
+    ],
+    [
+      "en",
+      "English",
+      "UNITED STATES",
+      "Nature & Wildlife",
+      "Wild Dogs Chased Ostrich"
+    ],
+    [
+      "es",
+      "Spanish",
+      "SPAIN",
+      "Megaprojects & Engineering",
+      "PROYECTOS IMPOSIBLES túnel peligroso"
+    ],
+    [
+      "en",
+      "English",
+      "UNITED KINGDOM",
+      "Finance & Business",
+      "Eddie Stobart Collapse Story"
+    ],
+    [
+      "sv",
+      "Swedish",
+      "SWEDEN",
+      "Micro-Niches",
+      "Yazoo Story Documentary"
     ]
   ]
 }

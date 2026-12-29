@@ -12419,5 +12419,260 @@
     "faceless_reason": "narrated survival documentary style channel",
     "faceless_source": "channel_thumbnail_audit",
     "enabled": true
+  },
+  {
+    "name": "NextGen Combat",
+    "handle": "@nextgencombats",
+    "channel_id": "UC56sS0m4y-HA5Joyn0mbKuA",
+    "url": "https://www.youtube.com/@nextgencombats/videos",
+    "category": "Military & Geopolitics",
+    "language": "English",
+    "country": "US",
+    "source_query": "e se animação 3d explicado",
+    "source_queries": [
+      "e se animação 3d explicado"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "independent military tech animations",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "LockerNotes",
+    "handle": "@notelocker5",
+    "channel_id": "UCSG6RsSynpum8AhHmACLB2A",
+    "url": "https://www.youtube.com/@notelocker5/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "source_query": "ai 億万長者 ドラマ",
+    "source_queries": [
+      "ai 億万長者 ドラマ"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI drama channel with stories",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Taboo Lust TV",
+    "handle": "@taboolust-shortdrama",
+    "channel_id": "UCEtmyXVUtqvCyxBBxDAtyqQ",
+    "url": "https://www.youtube.com/@taboolust-shortdrama/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "source_query": "ai 億万長者 ドラマ",
+    "source_queries": [
+      "ai 億万長者 ドラマ"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI drama storytelling channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "ELDRAVA FILMS",
+    "handle": "@eldravafilms",
+    "channel_id": "UCelvfX7FKyoJfJwE4V4D03g",
+    "url": "https://www.youtube.com/@eldravafilms/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "source_query": "ai 億万長者 ドラマ",
+    "source_queries": [
+      "ai 億万長者 ドラマ"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "ai generated dramatic storytelling channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "RomMiniDrama",
+    "handle": "@miniromance-u7y",
+    "channel_id": "UCGF6A4panMMWw4WSZqaOKkg",
+    "url": "https://www.youtube.com/@miniromance-u7y/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "source_query": "ai 億万長者 ドラマ",
+    "source_queries": [
+      "ai 億万長者 ドラマ"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI-generated dramatic short stories.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "NeoCast",
+    "handle": "@neocast86",
+    "channel_id": "UC28qoXxNY-zD6mRYDtYjaRA",
+    "url": "https://www.youtube.com/@neocast86/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "source_query": "ai 億万長者 ドラマ",
+    "source_queries": [
+      "ai 億万長者 ドラマ"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI-generated dramatic short story channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Secret Stories of Love",
+    "handle": "@secretstoriesoflove",
+    "channel_id": "UC1GuV2jjnrEezjWegdBrgvg",
+    "url": "https://www.youtube.com/@secretstoriesoflove/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "source_query": "ai 億万長者 ドラマ",
+    "source_queries": [
+      "ai 億万長者 ドラマ"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI drama channel creation",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "ReelDrama Max",
+    "handle": "@reeldrama-max",
+    "channel_id": "UCtUlJ7yb06_GvSzF3YE6VUA",
+    "url": "https://www.youtube.com/@reeldrama-max/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "source_query": "ai 億万長者 ドラマ",
+    "source_queries": [
+      "ai 億万長者 ドラマ"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI-generated romance short drama",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Between Us Reels",
+    "handle": "@betweenusreels",
+    "channel_id": "UCFfHtqZ5RClCmfl4ElU_NNg",
+    "url": "https://www.youtube.com/@betweenusreels/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "source_query": "ai 億万長者 ドラマ",
+    "source_queries": [
+      "ai 億万長者 ドラマ"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI generated dramatic fiction stories",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "雷神AIドラマ",
+    "handle": "@雷神aiドラマ",
+    "channel_id": "UC2dXbREf-m5jF-53kJMz0sQ",
+    "url": "https://www.youtube.com/@雷神aiドラマ/videos",
+    "category": "AI Drama",
+    "language": "Japanese",
+    "country": "JP",
+    "source_query": "ai 億万長者 ドラマ",
+    "source_queries": [
+      "ai 億万長者 ドラマ"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI drama channel with custom thumbnails.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "カクリヨ劇場",
+    "handle": "@カクリヨ劇場-0723",
+    "channel_id": "UCYw9a6W_Jwvdj56CrSYvMKw",
+    "url": "https://www.youtube.com/@カクリヨ劇場-0723/videos",
+    "category": "AI Drama",
+    "language": "Japanese",
+    "country": "JP",
+    "source_query": "ai 億万長者 ドラマ",
+    "source_queries": [
+      "ai 億万長者 ドラマ"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI drama storytelling content",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "逆転ドラマ無双",
+    "handle": "@逆転ドラマ無双",
+    "channel_id": "UCBwP_KxYYTt1Yz4v2zh5fSA",
+    "url": "https://www.youtube.com/@逆転ドラマ無双/videos",
+    "category": "AI Drama",
+    "language": "Japanese",
+    "country": "JP",
+    "source_query": "ai 億万長者 ドラマ",
+    "source_queries": [
+      "ai 億万長者 ドラマ"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI drama channel with custom thumbnails",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "夢見るシティラブ",
+    "handle": "@dreamycitylove",
+    "channel_id": "UCht_VTspE_I_aPUP8z7FiPw",
+    "url": "https://www.youtube.com/@dreamycitylove/videos",
+    "category": "AI Drama",
+    "language": "Japanese",
+    "country": "JP",
+    "source_query": "ai 億万長者 ドラマ",
+    "source_queries": [
+      "ai 億万長者 ドラマ"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI drama storytelling channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "恋する逆転劇",
+    "handle": "@恋する逆転劇",
+    "channel_id": "UCMFVnVKjnTf3nLVCQtbvnKA",
+    "url": "https://www.youtube.com/@恋する逆転劇/videos",
+    "category": "AI Drama",
+    "language": "Japanese",
+    "country": "JP",
+    "source_query": "ai 億万長者 ドラマ",
+    "source_queries": [
+      "ai 億万長者 ドラマ"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI drama channel with narrative content",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Dylan",
+    "handle": "@dylan-h8p8w",
+    "channel_id": "UCW99Of6Rlb-26x2RVkK4zoA",
+    "url": "https://www.youtube.com/@dylan-h8p8w/videos",
+    "category": "AI Drama",
+    "language": "Japanese",
+    "country": "US",
+    "source_query": "ai 億万長者 ドラマ",
+    "source_queries": [
+      "ai 億万長者 ドラマ"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI-generated emotional drama videos",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
   }
 ]
