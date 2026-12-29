@@ -12794,5 +12794,56 @@
     "faceless_reason": "True crime narration channel.",
     "faceless_source": "channel_thumbnail_audit",
     "enabled": true
+  },
+  {
+    "name": "Flush TV",
+    "handle": "@flushtopvideos",
+    "channel_id": "UC5mfReCmpBBgR7bI0oPW95w",
+    "url": "https://www.youtube.com/@flushtopvideos/videos",
+    "category": "Gaming Lore & 3D Stories",
+    "language": "English",
+    "country": "US",
+    "source_query": "rpg dark secrets",
+    "source_queries": [
+      "rpg dark secrets"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Roblox gaming lore and stories",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "妄想が膨らむ話TV",
+    "handle": "@mousoutv",
+    "channel_id": "UCgx7D0sutWz34gVNlswewzg",
+    "url": "https://www.youtube.com/@mousoutv/videos",
+    "category": "Disasters & Survival",
+    "language": "Japanese",
+    "country": "JP",
+    "source_query": "南海トラフ巨大地震シミュレーション",
+    "source_queries": [
+      "南海トラフ巨大地震シミュレーション"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent documentary narrator style channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "TERRA WILD ",
+    "handle": "@terrawild08",
+    "channel_id": "UCsrKEIoO8SBn33D4NFEu3ig",
+    "url": "https://www.youtube.com/@terrawild08/videos",
+    "category": "Nature & Wildlife",
+    "language": "Polish",
+    "country": "UA",
+    "source_query": "dokument przyrodniczy dzikie zwierzęta",
+    "source_queries": [
+      "dokument przyrodniczy dzikie zwierzęta"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent nature documentary channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
   }
 ]
