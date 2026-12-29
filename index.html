@@ -4326,6 +4326,8 @@
     }
 
     let pivotDataCache = null;
+    let pivotLoadState = "loading";
+    let pivotLoadError = "";
     let scanReportCache = null;
 
     function renderNewNicheOpportunities() {
@@ -4334,25 +4336,81 @@
       const bodyEl = document.getElementById("nnoBody");
       if (!bodyEl || !countsEl || !metaEl) return;
 
-      const d = pivotDataCache || {};
-      const ne = d.niche_explorer || {};
-      const allMicros = Array.isArray(ne.microniches) ? ne.microniches : [];
-      const inspirationList = Array.isArray(d.predicted_niches) ? d.predicted_niches : [];
-
       const latestRun = (scanReportCache && Array.isArray(scanReportCache.runs) && scanReportCache.runs[0]) ? scanReportCache.runs[0] : null;
       const scanLabel = latestRun
         ? `Scan ${latestRun.date || ""} ${latestRun.time || ""} (${latestRun.status || "—"})`
         : "Scan log unavailable";
+
+      if (pivotLoadState === "loading") {
+        metaEl.innerHTML = `Loading <strong>predicted_niches.json</strong> · Latest scan: <strong>${escapeHtml(scanLabel)}</strong>`;
+        countsEl.innerHTML = `<span class="cat-tag" style="color:#94a3b8;">LOADING...</span>`;
+        bodyEl.innerHTML = `<div style="font-size:0.8rem;color:var(--muted);padding:10px 12px;border-radius:10px;border:1px solid var(--border);">Loading opportunity signals from predicted_niches.json...</div>`;
+        return;
+      }
+
+      if (pivotLoadState === "error" || !pivotDataCache || typeof pivotDataCache.niche_explorer !== "object" || !pivotDataCache.niche_explorer) {
+        metaEl.innerHTML = `Source: <strong>predicted_niches.json</strong> · Status: <strong style="color:#f87171;">UNAVAILABLE</strong> · Latest scan: <strong>${escapeHtml(scanLabel)}</strong>`;
+        countsEl.innerHTML = `
+          <span class="cat-tag" id="nnoStatusUnavailable" style="color:#f87171;border-color:rgba(248,113,113,0.5);font-weight:800;">UNAVAILABLE</span>
+          <span class="cat-tag" id="nnoCountStrong" style="color:#94a3b8;font-weight:700;">STRONG_SIGNAL: —</span>
+          <span class="cat-tag" id="nnoCountEarly" style="color:#94a3b8;font-weight:700;">EARLY: —</span>
+          <span class="cat-tag" id="nnoCountUnverified" style="color:#94a3b8;font-weight:700;">UNVERIFIED: —</span>
+        `;
+        bodyEl.innerHTML = `
+          <div id="nnoUnavailableBox" style="padding:12px 14px;border-radius:10px;background:rgba(248,113,113,0.1);border:1px solid rgba(248,113,113,0.45);font-size:0.82rem;color:var(--text);line-height:1.5;">
+            <div><strong style="color:#f87171;">UNAVAILABLE — Data unavailable (Maʼlumot mavjud emas).</strong></div>
+            <div style="color:var(--muted);margin-top:3px;">Could not load <code>predicted_niches.json</code> (${escapeHtml(pivotLoadError || "file missing or invalid JSON")}). Refresh after the scan finishes.</div>
+            <div style="font-size:0.72rem;color:var(--muted);margin-top:6px;">Latest scan: <strong>${escapeHtml(scanLabel)}</strong></div>
+          </div>`;
+        return;
+      }
+
+      const d = pivotDataCache;
+      const ne = d.niche_explorer || {};
+      const allMicros = Array.isArray(ne.microniches) ? ne.microniches : [];
+      const inspirationList = Array.isArray(d.predicted_niches) ? d.predicted_niches : [];
+      const fmtScan = (d.emerging && d.emerging.formats) ? d.emerging.formats : {};
+      const geminiStoppedReason = String(fmtScan.stopped_reason || "").trim();
+      const geminiNote = (fmtScan.attempts_limit || geminiStoppedReason)
+        ? `Gemini visual scan: ${Number(fmtScan.attempts_used || 0)}/${Number(fmtScan.attempts_limit || 0)} attempts`
+          + (fmtScan.queue_remaining ? ` · ${Number(fmtScan.queue_remaining)} queued` : "")
+          + (geminiStoppedReason ? ` · stopped: ${geminiStoppedReason}` : "")
+        : "";
       const updatedLabel = d.updated_at || (scanReportCache && scanReportCache.updated_at) || "—";
 
-      const strongItems = [];
+      const OLD_OR_UNCONFIRMED_FORMATS = new Set([
+        "EXISTING_FORMAT",
+        "PREVIOUSLY_OBSERVED",
+        "LEGACY",
+        "LEGACY_EXCLUDED",
+        "FORMAT_UNVERIFIED",
+      ]);
+
+      const strongRawItems = [];
+      const confirmedStrongItems = [];
+      const unqualifiedStrongItems = [];
       const earlyItems = [];
       const unverifiedItems = [];
+
       for (const m of allMicros) {
         const tier = String(m.signal_tier || "").toUpperCase();
         const fStatus = String(m.faceless_status || "").toUpperCase();
+        const novelty = String(m.format_novelty_status || "").toUpperCase();
+        const facelessConfirmed = (m.faceless_unverified !== true && fStatus === "CONFIRMED");
+        const visualConfirmed = (m.format_source === "verified_visual" || m.format_confirmed === true);
+        const formatIsNew = (!OLD_OR_UNCONFIRMED_FORMATS.has(novelty) && m.is_new_format !== false);
+
         if (tier === "STRONG_SIGNAL") {
-          strongItems.push(m);
+          strongRawItems.push(m);
+          if (facelessConfirmed && visualConfirmed && formatIsNew) {
+            confirmedStrongItems.push(m);
+          } else {
+            const reasons = [];
+            if (!facelessConfirmed) reasons.push("faceless not confirmed");
+            if (!visualConfirmed) reasons.push("visual format not verified");
+            if (!formatIsNew) reasons.push(`old/unconfirmed format (${novelty || "not new"})`);
+            unqualifiedStrongItems.push({ item: m, reasons });
+          }
         } else if (tier === "UNVERIFIED" || m.faceless_unverified === true || fStatus === "UNVERIFIED") {
           unverifiedItems.push(m);
         } else {
@@ -4360,19 +4418,21 @@
         }
       }
 
-      const strongCount = strongItems.length;
+      const strongCount = strongRawItems.length;
+      const confirmedStrongCount = confirmedStrongItems.length;
       const earlyCount = earlyItems.length;
       const unverifiedCount = unverifiedItems.length;
       const visualVerifiedCount = allMicros.filter((m) => m.format_source === "verified_visual" || m.format_confirmed === true).length;
 
-      metaEl.innerHTML = `Source: <strong>predicted_niches.json</strong> · Latest scan: <strong>${escapeHtml(scanLabel)}</strong> · Updated: <strong>${escapeHtml(updatedLabel)}</strong>`;
+      metaEl.innerHTML = `Source: <strong>predicted_niches.json</strong> · Latest scan: <strong>${escapeHtml(scanLabel)}</strong> · Updated: <strong>${escapeHtml(updatedLabel)}</strong>`
+        + (geminiNote ? ` · <strong style="color:${geminiStoppedReason ? "#f59e0b" : "var(--text)"};">${escapeHtml(geminiNote)}</strong>` : "");
       countsEl.innerHTML = `
         <span class="cat-tag" id="nnoCountStrong" style="color:#4ade80;border-color:rgba(34,197,94,0.45);font-weight:700;" title="Multi-channel + visual format verified signal (not an income guarantee)">STRONG_SIGNAL: ${strongCount}</span>
         <span class="cat-tag" id="nnoCountEarly" style="color:#facc15;border-color:rgba(250,204,21,0.45);font-weight:700;" title="Early confirmed-faceless candidates awaiting multi-channel/visual confirmation">EARLY: ${earlyCount}</span>
         <span class="cat-tag" id="nnoCountUnverified" style="color:#94a3b8;border-color:rgba(148,163,184,0.45);font-weight:700;" title="Candidates missing faceless or visual verification">UNVERIFIED: ${unverifiedCount}</span>
       `;
 
-      const renderOppCard = (m, badgeColor, badgeText) => {
+      const renderOppCard = (m, badgeColor, badgeText, extraNote = "") => {
         const pv = m.primary_video || {};
         const vidUrl = pv.url || (pv.video_id ? `https://www.youtube.com/watch?v=${pv.video_id}` : "");
         const chUrl = pv.channel_url || (pv.channel_id ? `https://www.youtube.com/channel/${pv.channel_id}` : "");
@@ -4401,6 +4461,7 @@
               · Visual: <strong style="color:var(--text);">${escapeHtml(m.format_source || "unverified")}</strong> (${escapeHtml(m.format_novelty_status || "FORMAT_UNVERIFIED")})
               · Faceless: <strong style="color:var(--text);">${m.faceless_unverified ? "UNVERIFIED" : escapeHtml(m.faceless_status || "CONFIRMED")}</strong>
             </div>
+            ${extraNote ? `<div style="font-size:0.74rem;color:#f59e0b;font-weight:600;">⚠️ Not promoted: ${escapeHtml(extraNote)}</div>` : ""}
             ${pv.title ? `
               <div style="font-size:0.79rem;line-height:1.4;padding:7px 9px;border-radius:8px;background:rgba(148,163,184,0.06);border:1px solid var(--border);">
                 ${vidUrl ? `<a href="${escapeHtml(vidUrl)}" target="_blank" rel="noopener noreferrer" style="color:var(--text);font-weight:700;text-decoration:none;">▶ ${escapeHtml(pv.title)} ↗</a>` : `<strong>${escapeHtml(pv.title)}</strong>`}
@@ -4420,18 +4481,24 @@
 
       let html = "";
 
-      // 1. STRONG_SIGNAL block (top)
+      // 1. Confirmed STRONG_SIGNAL block (top) — ONLY fully confirmed faceless + new verified visual format
       html += `<div id="nnoStrongSection" style="margin-bottom:14px;">`;
-      html += `<div style="font-size:0.84rem;font-weight:800;color:#4ade80;margin-bottom:8px;">STRONG_SIGNAL — Confirmed Multi-Channel Signals (${strongCount})</div>`;
-      if (strongCount > 0) {
-        html += `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:10px;">${strongItems.map((m) => renderOppCard(m, "#4ade80", "STRONG_SIGNAL")).join("")}</div>`;
+      html += `<div style="font-size:0.84rem;font-weight:800;color:#4ade80;margin-bottom:8px;">STRONG_SIGNAL — Confirmed New Niche Opportunities (${confirmedStrongCount})</div>`;
+      if (confirmedStrongCount > 0) {
+        html += `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:10px;">${confirmedStrongItems.map((m) => renderOppCard(m, "#4ade80", "STRONG_SIGNAL")).join("")}</div>`;
       } else {
         const reasonParts = [];
         if (allMicros.length === 0) {
           reasonParts.push("No micro-niche records are currently loaded in predicted_niches.json.");
         } else {
-          reasonParts.push(`0 of ${allMicros.length} scanned micro-niches currently meet STRONG_SIGNAL requirements (2+ independent qualified breakout channels + verified matching visual format).`);
+          reasonParts.push(`0 of ${allMicros.length} scanned micro-niches currently meet full confirmed new-niche requirements (STRONG_SIGNAL + confirmed faceless + verified new visual format).`);
+          if (unqualifiedStrongItems.length > 0) {
+            reasonParts.push(`${unqualifiedStrongItems.length} STRONG_SIGNAL item(s) were NOT promoted because faceless or new-format verification is incomplete.`);
+          }
           reasonParts.push(`Current breakdown: ${earlyCount} EARLY (confirmed faceless), ${unverifiedCount} UNVERIFIED (awaiting faceless/visual check), ${visualVerifiedCount} visually verified.`);
+          if (geminiNote) {
+            reasonParts.push(`${geminiNote}.`);
+          }
         }
         html += `
           <div id="nnoZeroReason" style="padding:12px 14px;border-radius:10px;background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.35);font-size:0.82rem;color:var(--text);line-height:1.5;">
@@ -4441,6 +4508,16 @@
           </div>`;
       }
       html += `</div>`;
+
+      if (unqualifiedStrongItems.length > 0) {
+        html += `
+          <details id="nnoUnqualifiedStrongFold" style="margin-bottom:12px;border:1px solid rgba(245,158,11,0.35);border-radius:10px;padding:8px 12px;background:rgba(245,158,11,0.05);">
+            <summary style="cursor:pointer;font-size:0.8rem;font-weight:700;color:#fbbf24;">STRONG_SIGNAL Not Fully Confirmed as New Niche (${unqualifiedStrongItems.length} · faceless unverified or existing/old format)</summary>
+            <div style="margin-top:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;">
+              ${unqualifiedStrongItems.map((x) => renderOppCard(x.item, "#f59e0b", "STRONG_SIGNAL · UNCONFIRMED", x.reasons.join(", "))).join("")}
+            </div>
+          </details>`;
+      }
 
       // 2. EARLY candidates (separate block below strong signals)
       html += `<div id="nnoEarlySection" style="margin-bottom:12px;">`;
@@ -4846,11 +4923,24 @@
     async function loadPivotsAndNext() {
       try {
         const res = await fetch(`predicted_niches.json?t=${Date.now()}`, { cache: "no-store" });
-        if (!res.ok) return;
+        if (!res.ok) {
+          pivotLoadState = "error";
+          pivotLoadError = `HTTP ${res.status}`;
+          pivotDataCache = null;
+          renderNewNicheOpportunities();
+          return;
+        }
         pivotDataCache = await res.json();
+        pivotLoadState = "ok";
+        pivotLoadError = "";
         renderNewNicheOpportunities();
         renderPivotsAndNext();
-      } catch (e) {}
+      } catch (e) {
+        pivotLoadState = "error";
+        pivotLoadError = String(e && e.message ? e.message : "load failed");
+        pivotDataCache = null;
+        renderNewNicheOpportunities();
+      }
     }
 
     async function loadScanReport() {
