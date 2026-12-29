@@ -13304,5 +13304,107 @@
     "faceless_reason": "Independent narrated lore channel.",
     "faceless_source": "channel_thumbnail_audit",
     "enabled": true
+  },
+  {
+    "name": "Lumeris AI",
+    "handle": "@pm-ggh098",
+    "channel_id": "UCWCBgzdv305ZcUlJgzjmivg",
+    "url": "https://www.youtube.com/@pm-ggh098/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "source_query": "ai 億万長者 ドラマ",
+    "source_queries": [
+      "ai 億万長者 ドラマ"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI drama channel with stories",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "DramaStash",
+    "handle": "@dramastashstudio",
+    "channel_id": "UCa9YVzFTuC-QtSum4qkZ2AA",
+    "url": "https://www.youtube.com/@dramastashstudio/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "source_query": "ai 億万長者 ドラマ",
+    "source_queries": [
+      "ai 億万長者 ドラマ"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI-generated drama storytelling channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "EverDrama Stories",
+    "handle": "@everdramastories",
+    "channel_id": "UC7IXIo47g9zrErpBMSSedqA",
+    "url": "https://www.youtube.com/@everdramastories/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "source_query": "ai 億万長者 ドラマ",
+    "source_queries": [
+      "ai 億万長者 ドラマ"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI drama storytelling channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "True Story Movie",
+    "handle": "@truestorymovie-z7o",
+    "channel_id": "UCaeYe0h3EjzwS1ahKfvzHZw",
+    "url": "https://www.youtube.com/@truestorymovie-z7o/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "source_query": "ai 億万長者 ドラマ",
+    "source_queries": [
+      "ai 億万長者 ドラマ"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI-generated dramatic narrative film",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Story Grove",
+    "handle": "@nikogeorgette3976",
+    "channel_id": "UCeDy4TFScAjF5O7tK5mwlOQ",
+    "url": "https://www.youtube.com/@nikogeorgette3976/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "",
+    "source_query": "ai 億万長者 ドラマ",
+    "source_queries": [
+      "ai 億万長者 ドラマ"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI drama storytelling channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "キャベツ短編ドラマ",
+    "handle": "@キャベツ短編ドラマ",
+    "channel_id": "UCRBwa5KMRjHTvXbRGfGPKJg",
+    "url": "https://www.youtube.com/@キャベツ短編ドラマ/videos",
+    "category": "AI Drama",
+    "language": "Japanese",
+    "country": "JP",
+    "source_query": "ai 億万長者 ドラマ",
+    "source_queries": [
+      "ai 億万長者 ドラマ"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent AI drama channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
   }
 ]
