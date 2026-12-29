@@ -1645,6 +1645,21 @@
       </div>
 
     <div id="tab-dashboard" class="tab-panel active">
+      <section class="niche-intel" id="newNicheOpportunitiesPanel" style="padding:16px 18px;margin-bottom:14px;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+          <div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:1.02rem;font-weight:800;color:var(--text);">
+              <span class="filter-dot dot-live"></span> NEW NICHE OPPORTUNITIES
+            </div>
+            <div id="nnoProvenanceMeta" style="font-size:0.76rem;color:var(--muted);margin-top:3px;">Loading scan provenance from predicted_niches.json &amp; scan_report.json...</div>
+          </div>
+          <div id="nnoCountsStrip" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;"></div>
+        </div>
+        <div id="nnoDisclaimer" style="font-size:0.74rem;color:var(--muted);margin-bottom:12px;padding:7px 10px;border-radius:8px;background:rgba(148,163,184,0.06);border:1px solid var(--border);">
+          <strong style="color:var(--text);">Signal honesty:</strong> <code>STRONG_SIGNAL</code> means 2+ independent breakout channels with matching verified visual evidence in the scan — <strong>not</strong> an income guarantee or full business validation.
+        </div>
+        <div id="nnoBody"></div>
+      </section>
       <section class="niche-intel" id="nicheIntelPanel" style="padding:16px 18px;">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
           <div style="display:flex;align-items:center;gap:8px;font-size:0.98rem;font-weight:800;color:var(--text);">
@@ -4311,6 +4326,171 @@
     }
 
     let pivotDataCache = null;
+    let scanReportCache = null;
+
+    function renderNewNicheOpportunities() {
+      const countsEl = document.getElementById("nnoCountsStrip");
+      const metaEl = document.getElementById("nnoProvenanceMeta");
+      const bodyEl = document.getElementById("nnoBody");
+      if (!bodyEl || !countsEl || !metaEl) return;
+
+      const d = pivotDataCache || {};
+      const ne = d.niche_explorer || {};
+      const allMicros = Array.isArray(ne.microniches) ? ne.microniches : [];
+      const inspirationList = Array.isArray(d.predicted_niches) ? d.predicted_niches : [];
+
+      const latestRun = (scanReportCache && Array.isArray(scanReportCache.runs) && scanReportCache.runs[0]) ? scanReportCache.runs[0] : null;
+      const scanLabel = latestRun
+        ? `Scan ${latestRun.date || ""} ${latestRun.time || ""} (${latestRun.status || "—"})`
+        : "Scan log unavailable";
+      const updatedLabel = d.updated_at || (scanReportCache && scanReportCache.updated_at) || "—";
+
+      const strongItems = [];
+      const earlyItems = [];
+      const unverifiedItems = [];
+      for (const m of allMicros) {
+        const tier = String(m.signal_tier || "").toUpperCase();
+        const fStatus = String(m.faceless_status || "").toUpperCase();
+        if (tier === "STRONG_SIGNAL") {
+          strongItems.push(m);
+        } else if (tier === "UNVERIFIED" || m.faceless_unverified === true || fStatus === "UNVERIFIED") {
+          unverifiedItems.push(m);
+        } else {
+          earlyItems.push(m);
+        }
+      }
+
+      const strongCount = strongItems.length;
+      const earlyCount = earlyItems.length;
+      const unverifiedCount = unverifiedItems.length;
+      const visualVerifiedCount = allMicros.filter((m) => m.format_source === "verified_visual" || m.format_confirmed === true).length;
+
+      metaEl.innerHTML = `Source: <strong>predicted_niches.json</strong> · Latest scan: <strong>${escapeHtml(scanLabel)}</strong> · Updated: <strong>${escapeHtml(updatedLabel)}</strong>`;
+      countsEl.innerHTML = `
+        <span class="cat-tag" id="nnoCountStrong" style="color:#4ade80;border-color:rgba(34,197,94,0.45);font-weight:700;" title="Multi-channel + visual format verified signal (not an income guarantee)">STRONG_SIGNAL: ${strongCount}</span>
+        <span class="cat-tag" id="nnoCountEarly" style="color:#facc15;border-color:rgba(250,204,21,0.45);font-weight:700;" title="Early confirmed-faceless candidates awaiting multi-channel/visual confirmation">EARLY: ${earlyCount}</span>
+        <span class="cat-tag" id="nnoCountUnverified" style="color:#94a3b8;border-color:rgba(148,163,184,0.45);font-weight:700;" title="Candidates missing faceless or visual verification">UNVERIFIED: ${unverifiedCount}</span>
+      `;
+
+      const renderOppCard = (m, badgeColor, badgeText) => {
+        const pv = m.primary_video || {};
+        const vidUrl = pv.url || (pv.video_id ? `https://www.youtube.com/watch?v=${pv.video_id}` : "");
+        const chUrl = pv.channel_url || (pv.channel_id ? `https://www.youtube.com/channel/${pv.channel_id}` : "");
+        const langs = Array.isArray(m.languages_seen) && m.languages_seen.length ? m.languages_seen.join(", ") : (pv.language || "—");
+        const sources = Array.isArray(m.sources_seen) && m.sources_seen.length ? m.sources_seen.join(", ") : (pv.source || "niche_explorer");
+        const viewsVal = pv.view_count ?? pv.views ?? 0;
+        const multVal = pv.multiplier ?? pv.views_per_sub ?? null;
+        const supporting = Array.isArray(m.supporting_channels) ? m.supporting_channels : [];
+        const supLinks = supporting.slice(0, 3).map((s) => {
+          const sUrl = s.url || (s.video_id ? `https://www.youtube.com/watch?v=${s.video_id}` : (s.channel_url || ""));
+          const sName = s.channel_name || s.channel || s.title || "Supporting channel";
+          return sUrl
+            ? `<a href="${escapeHtml(sUrl)}" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;text-decoration:none;font-weight:600;">${escapeHtml(sName)} ↗</a>`
+            : `<span>${escapeHtml(sName)}</span>`;
+        }).join(" · ");
+
+        return `
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:7px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span style="font-size:0.74rem;color:var(--muted);font-weight:600;">${escapeHtml(m.topic_label || m.topic_key || "Topic")} · ${escapeHtml(langs)}</span>
+              <span class="cat-tag" style="color:${badgeColor};border-color:${badgeColor}66;font-weight:800;font-size:0.71rem;">${escapeHtml(badgeText)}</span>
+            </div>
+            <div style="font-size:0.94rem;font-weight:800;color:var(--text);">${escapeHtml(m.format_label || m.format_key || "Micro-Niche")}</div>
+            <div style="font-size:0.77rem;color:var(--muted);line-height:1.45;">
+              Evidence: <strong style="color:var(--text);">${Number(m.qualified_breakout_count || 0)}/${Number(m.independent_channel_count || 1)} qualified channels</strong>
+              · Visual: <strong style="color:var(--text);">${escapeHtml(m.format_source || "unverified")}</strong> (${escapeHtml(m.format_novelty_status || "FORMAT_UNVERIFIED")})
+              · Faceless: <strong style="color:var(--text);">${m.faceless_unverified ? "UNVERIFIED" : escapeHtml(m.faceless_status || "CONFIRMED")}</strong>
+            </div>
+            ${pv.title ? `
+              <div style="font-size:0.79rem;line-height:1.4;padding:7px 9px;border-radius:8px;background:rgba(148,163,184,0.06);border:1px solid var(--border);">
+                ${vidUrl ? `<a href="${escapeHtml(vidUrl)}" target="_blank" rel="noopener noreferrer" style="color:var(--text);font-weight:700;text-decoration:none;">▶ ${escapeHtml(pv.title)} ↗</a>` : `<strong>${escapeHtml(pv.title)}</strong>`}
+                <div style="font-size:0.73rem;color:var(--muted);margin-top:3px;">
+                  ${chUrl ? `<a href="${escapeHtml(chUrl)}" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;text-decoration:none;font-weight:600;">${escapeHtml(pv.channel_name || "Channel")}</a>` : escapeHtml(pv.channel_name || "")}
+                  ${viewsVal ? ` · <strong>${fmtNum(viewsVal)}</strong> views` : ""}
+                  ${multVal ? ` · <strong>${multVal}x</strong>` : ""}
+                  ${pv.published_at ? ` · ${escapeHtml(pv.published_at)}` : ""}
+                </div>
+                ${supLinks ? `<div style="font-size:0.72rem;color:var(--muted);margin-top:4px;">Peers: ${supLinks}</div>` : ""}
+              </div>` : ""}
+            <div style="font-size:0.7rem;color:var(--muted);border-top:1px solid rgba(148,163,184,0.12);padding-top:5px;">
+              From: <strong>${escapeHtml(sources)}</strong> · ${escapeHtml(scanLabel)} · Updated: <strong>${escapeHtml(m.updated_at || updatedLabel)}</strong>
+            </div>
+          </div>`;
+      };
+
+      let html = "";
+
+      // 1. STRONG_SIGNAL block (top)
+      html += `<div id="nnoStrongSection" style="margin-bottom:14px;">`;
+      html += `<div style="font-size:0.84rem;font-weight:800;color:#4ade80;margin-bottom:8px;">STRONG_SIGNAL — Confirmed Multi-Channel Signals (${strongCount})</div>`;
+      if (strongCount > 0) {
+        html += `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:10px;">${strongItems.map((m) => renderOppCard(m, "#4ade80", "STRONG_SIGNAL")).join("")}</div>`;
+      } else {
+        const reasonParts = [];
+        if (allMicros.length === 0) {
+          reasonParts.push("No micro-niche records are currently loaded in predicted_niches.json.");
+        } else {
+          reasonParts.push(`0 of ${allMicros.length} scanned micro-niches currently meet STRONG_SIGNAL requirements (2+ independent qualified breakout channels + verified matching visual format).`);
+          reasonParts.push(`Current breakdown: ${earlyCount} EARLY (confirmed faceless), ${unverifiedCount} UNVERIFIED (awaiting faceless/visual check), ${visualVerifiedCount} visually verified.`);
+        }
+        html += `
+          <div id="nnoZeroReason" style="padding:12px 14px;border-radius:10px;background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.35);font-size:0.82rem;color:var(--text);line-height:1.5;">
+            <div><strong style="color:#fbbf24;">0 confirmed new niches right now.</strong></div>
+            <div style="color:var(--muted);margin-top:3px;">Reason: ${escapeHtml(reasonParts.join(" "))}</div>
+            <div style="font-size:0.72rem;color:var(--muted);margin-top:6px;">From: <strong>predicted_niches.json (niche_explorer)</strong> · ${escapeHtml(scanLabel)} · Updated: <strong>${escapeHtml(updatedLabel)}</strong></div>
+          </div>`;
+      }
+      html += `</div>`;
+
+      // 2. EARLY candidates (separate block below strong signals)
+      html += `<div id="nnoEarlySection" style="margin-bottom:12px;">`;
+      html += `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+        <div style="font-size:0.84rem;font-weight:800;color:#facc15;">EARLY — Early Candidates (${earlyCount})</div>
+        <button class="pill-btn" type="button" onclick="switchTab('pivots')" style="font-size:0.74rem;padding:4px 10px;">Open Full Niche Explorer →</button>
+      </div>`;
+      if (earlyCount > 0) {
+        html += `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:10px;">${earlyItems.slice(0, 6).map((m) => renderOppCard(m, "#facc15", "EARLY")).join("")}</div>`;
+        if (earlyCount > 6) {
+          html += `<div style="font-size:0.74rem;color:var(--muted);margin-top:6px;">Showing 6 of ${earlyCount} EARLY candidates. Open Niche Explorer for the complete list.</div>`;
+        }
+      } else {
+        html += `<div style="font-size:0.79rem;color:var(--muted);padding:8px 10px;border-radius:8px;border:1px solid var(--border);">0 confirmed-faceless EARLY candidates in the latest scan (${escapeHtml(scanLabel)} · Updated: ${escapeHtml(updatedLabel)}).</div>`;
+      }
+      html += `</div>`;
+
+      // 3. Unverified candidates (collapsed)
+      if (unverifiedCount > 0) {
+        html += `
+          <details id="nnoUnverifiedFold" style="margin-bottom:10px;border:1px solid var(--border);border-radius:10px;padding:8px 12px;background:rgba(148,163,184,0.04);">
+            <summary style="cursor:pointer;font-size:0.8rem;font-weight:700;color:var(--muted);">UNVERIFIED Candidates (${unverifiedCount} · awaiting faceless/visual confirmation)</summary>
+            <div style="margin-top:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;">
+              ${unverifiedItems.slice(0, 6).map((m) => renderOppCard(m, "#94a3b8", "UNVERIFIED")).join("")}
+            </div>
+            ${unverifiedCount > 6 ? `<div style="font-size:0.73rem;color:var(--muted);margin-top:6px;">Showing 6 of ${unverifiedCount} unverified candidates.</div>` : ""}
+          </details>`;
+      }
+
+      // 4. Inspiration (collapsed by default)
+      html += `
+        <details id="nnoInspirationFold" style="border:1px solid var(--border);border-radius:10px;padding:8px 12px;background:rgba(148,163,184,0.04);">
+          <summary style="cursor:pointer;font-size:0.8rem;font-weight:700;color:var(--muted);">💡 Inspiration — Unverified Reference Ideas (${inspirationList.length} · collapsed)</summary>
+          <div style="margin-top:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;">
+            ${inspirationList.length ? inspirationList.map((x) => `
+              <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:5px;">
+                <div style="display:flex;justify-content:space-between;gap:6px;align-items:center;">
+                  <span style="font-size:0.72rem;color:var(--muted);">${escapeHtml(x.parent_format || "Reference")}</span>
+                  <span class="cat-badge" style="font-size:0.69rem;padding:2px 7px;">Inspiration · Unverified</span>
+                </div>
+                <div style="font-size:0.86rem;font-weight:700;color:var(--text);">${escapeHtml(x.niche || "")}</div>
+                <div style="font-size:0.75rem;color:var(--muted);line-height:1.35;">${escapeHtml(x.why_now || x.format_dna || "")}</div>
+                <div style="font-size:0.69rem;color:var(--muted);border-top:1px solid rgba(148,163,184,0.12);padding-top:4px;">From: <strong>predicted_niches.json (inspiration)</strong> · ${escapeHtml(scanLabel)} · Updated: <strong>${escapeHtml(updatedLabel)}</strong></div>
+              </div>
+            `).join("") : `<div style="font-size:0.78rem;color:var(--muted);">No inspiration ideas in predicted_niches.json.</div>`}
+          </div>
+        </details>`;
+
+      bodyEl.innerHTML = html;
+    }
     let pivotSubView="verified";
     function setPivotSubView(mode){
       pivotSubView=mode;
@@ -4668,6 +4848,7 @@
         const res = await fetch(`predicted_niches.json?t=${Date.now()}`, { cache: "no-store" });
         if (!res.ok) return;
         pivotDataCache = await res.json();
+        renderNewNicheOpportunities();
         renderPivotsAndNext();
       } catch (e) {}
     }
@@ -4680,6 +4861,8 @@
         const res = await fetch(`scan_report.json?t=${Date.now()}`, { cache: "no-store" });
         if (!res.ok) return;
         const r = await res.json();
+        scanReportCache = r;
+        renderNewNicheOpportunities();
         if (meta) {
           const latestRun = (r.runs || [])[0];
           const isWarn = latestRun && latestRun.status !== "OK";
