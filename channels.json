@@ -13100,5 +13100,73 @@
     "faceless_reason": "Independent documentary style engineering content.",
     "faceless_source": "channel_thumbnail_audit",
     "enabled": true
+  },
+  {
+    "name": "Current Reconstruction",
+    "handle": "@currentreconstruction",
+    "channel_id": "UC-PK8qhi4XfP5Aua11FQtxw",
+    "url": "https://www.youtube.com/@currentreconstruction/videos",
+    "category": "Disasters & Survival",
+    "language": "English",
+    "country": "",
+    "source_query": "Why Did Collapse",
+    "source_queries": [
+      "Why Did Collapse"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "3D reconstruction disaster documentary",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Tess Investiga",
+    "handle": "@tesinvestiga",
+    "channel_id": "UCJ1Z0eFeeBEd1i5Z0kFRutA",
+    "url": "https://www.youtube.com/@tesinvestiga/videos",
+    "category": "True Crime",
+    "language": "English",
+    "country": "CO",
+    "source_query": "crimen sin resolver misterio",
+    "source_queries": [
+      "crimen sin resolver misterio"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent narrated true crime channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "WinDoodle",
+    "handle": "@windoodleyt",
+    "channel_id": "UCFUDcP5dKf--NJOFAApmtTQ",
+    "url": "https://www.youtube.com/@windoodleyt/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "English",
+    "country": "DE",
+    "source_query": "futur de la terre",
+    "source_queries": [
+      "futur de la terre"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent animated sci-fi storytelling channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "DypsyYaps",
+    "handle": "@dypsyyaps",
+    "channel_id": "UCClnfDtdGq8T7Rtcziio53Q",
+    "url": "https://www.youtube.com/@dypsyyaps/videos",
+    "category": "Gaming Lore & 3D Stories",
+    "language": "English",
+    "country": "US",
+    "source_query": "secret lore explained",
+    "source_queries": [
+      "secret lore explained"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "independent narrative lore videos",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
   }
 ]
