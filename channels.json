@@ -13168,5 +13168,141 @@
     "faceless_reason": "independent narrative lore videos",
     "faceless_source": "channel_thumbnail_audit",
     "enabled": true
+  },
+  {
+    "name": "Legado Bíblico",
+    "handle": "@legadobiblico-yt",
+    "channel_id": "UCIouxYNtU7kRKAz-gvqmyvA",
+    "url": "https://www.youtube.com/@legadobiblico-yt/videos",
+    "category": "Documentary / History",
+    "language": "Spanish",
+    "country": "BR",
+    "source_query": "historia oculta documental",
+    "source_queries": [
+      "historia oculta documental"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI narrated historical biblical documentaries",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "BodyCamExposed",
+    "handle": "@bodycamexposed-r7u",
+    "channel_id": "UCC_2jQqKSu-fIgnxfhZxryA",
+    "url": "https://www.youtube.com/@bodycamexposed-r7u/videos",
+    "category": "True Crime",
+    "language": "English",
+    "country": "",
+    "source_query": "Predator Arrested Police Uncover",
+    "source_queries": [
+      "Predator Arrested Police Uncover"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "True crime bodycam footage channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Endless Origins",
+    "handle": "@endlessorigins",
+    "channel_id": "UCCZd3FY8dUnYgZUF9Jt3fWg",
+    "url": "https://www.youtube.com/@endlessorigins/videos",
+    "category": "Human History",
+    "language": "English",
+    "country": "",
+    "source_query": "human evolution neanderthal documentary",
+    "source_queries": [
+      "human evolution neanderthal documentary"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI narrated historical documentaries",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Detective Leg",
+    "handle": "@detectiveleg",
+    "channel_id": "UC8_CJD8j6Lqo3cM8nJzSDow",
+    "url": "https://www.youtube.com/@detectiveleg/videos",
+    "category": "True Crime",
+    "language": "English",
+    "country": "",
+    "source_query": "Predator Arrested Police Uncover",
+    "source_queries": [
+      "Predator Arrested Police Uncover"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent true crime video content.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "The Tell Interrogation ",
+    "handle": "@thetellinterrogation",
+    "channel_id": "UCaSJj7UmPu0Wnmd4M6dDENg",
+    "url": "https://www.youtube.com/@thetellinterrogation/videos",
+    "category": "True Crime",
+    "language": "English",
+    "country": "",
+    "source_query": "Predator Arrested Police Uncover",
+    "source_queries": [
+      "Predator Arrested Police Uncover"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "True crime narrative documentary content",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Bodycam Sins",
+    "handle": "@bodycamsins",
+    "channel_id": "UCIyx7mwTpUgfmBcCB1dDWWw",
+    "url": "https://www.youtube.com/@bodycamsins/videos",
+    "category": "True Crime",
+    "language": "English",
+    "country": "US",
+    "source_query": "Predator Arrested Police Uncover",
+    "source_queries": [
+      "Predator Arrested Police Uncover"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent faceless true crime channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Сталь и Чертежи",
+    "handle": "@stalichertezhi",
+    "channel_id": "UCw_W5TDRQ6WgwRNf-Dx-XGg",
+    "url": "https://www.youtube.com/@stalichertezhi/videos",
+    "category": "Military & Geopolitics",
+    "language": "Russian",
+    "country": "CH",
+    "source_query": "настоящая история как было на самом деле",
+    "source_queries": [
+      "настоящая история как было на самом деле"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent documentary military storytelling channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Последний Джедай",
+    "handle": "@thelastjediyt",
+    "channel_id": "UCk92GGbXw5CoKD74wSGHZ_Q",
+    "url": "https://www.youtube.com/@thelastjediyt/videos",
+    "category": "Gaming Lore & 3D Stories",
+    "language": "Russian",
+    "country": "DE",
+    "source_query": "настоящая история как было на самом деле",
+    "source_queries": [
+      "настоящая история как было на самом деле"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent narrated lore channel.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
   }
 ]
