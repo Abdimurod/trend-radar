@@ -4348,7 +4348,13 @@
         return;
       }
 
-      if (pivotLoadState === "error" || !pivotDataCache || typeof pivotDataCache.niche_explorer !== "object" || !pivotDataCache.niche_explorer) {
+      if (
+        pivotLoadState === "error" ||
+        !pivotDataCache ||
+        typeof pivotDataCache.niche_explorer !== "object" ||
+        !pivotDataCache.niche_explorer ||
+        !Array.isArray(pivotDataCache.niche_explorer.microniches)
+      ) {
         metaEl.innerHTML = `Source: <strong>predicted_niches.json</strong> · Status: <strong style="color:#f87171;">UNAVAILABLE</strong> · Latest scan: <strong>${escapeHtml(scanLabel)}</strong>`;
         countsEl.innerHTML = `
           <span class="cat-tag" id="nnoStatusUnavailable" style="color:#f87171;border-color:rgba(248,113,113,0.5);font-weight:800;">UNAVAILABLE</span>
@@ -4378,14 +4384,6 @@
         : "";
       const updatedLabel = d.updated_at || (scanReportCache && scanReportCache.updated_at) || "—";
 
-      const OLD_OR_UNCONFIRMED_FORMATS = new Set([
-        "EXISTING_FORMAT",
-        "PREVIOUSLY_OBSERVED",
-        "LEGACY",
-        "LEGACY_EXCLUDED",
-        "FORMAT_UNVERIFIED",
-      ]);
-
       const strongRawItems = [];
       const confirmedStrongItems = [];
       const unqualifiedStrongItems = [];
@@ -4398,7 +4396,7 @@
         const novelty = String(m.format_novelty_status || "").toUpperCase();
         const facelessConfirmed = (m.faceless_unverified !== true && fStatus === "CONFIRMED");
         const visualConfirmed = (m.format_source === "verified_visual" || m.format_confirmed === true);
-        const formatIsNew = (!OLD_OR_UNCONFIRMED_FORMATS.has(novelty) && m.is_new_format !== false);
+        const formatIsNew = (m.is_new_format === true && novelty === "UNSEEN_FORMAT_CANDIDATE");
 
         if (tier === "STRONG_SIGNAL") {
           strongRawItems.push(m);
@@ -4408,7 +4406,7 @@
             const reasons = [];
             if (!facelessConfirmed) reasons.push("faceless not confirmed");
             if (!visualConfirmed) reasons.push("visual format not verified");
-            if (!formatIsNew) reasons.push(`old/unconfirmed format (${novelty || "not new"})`);
+            if (!formatIsNew) reasons.push(`requires is_new_format=true & UNSEEN_FORMAT_CANDIDATE (got ${novelty || "missing"})`);
             unqualifiedStrongItems.push({ item: m, reasons });
           }
         } else if (tier === "UNVERIFIED" || m.faceless_unverified === true || fStatus === "UNVERIFIED") {
@@ -4481,19 +4479,19 @@
 
       let html = "";
 
-      // 1. Confirmed STRONG_SIGNAL block (top) — ONLY fully confirmed faceless + new verified visual format
+      // 1. Strong New-Format Candidates block (top) — ONLY STRONG_SIGNAL + confirmed faceless + is_new_format===true & UNSEEN_FORMAT_CANDIDATE
       html += `<div id="nnoStrongSection" style="margin-bottom:14px;">`;
-      html += `<div style="font-size:0.84rem;font-weight:800;color:#4ade80;margin-bottom:8px;">STRONG_SIGNAL — Confirmed New Niche Opportunities (${confirmedStrongCount})</div>`;
+      html += `<div style="font-size:0.84rem;font-weight:800;color:#4ade80;margin-bottom:8px;">STRONG_SIGNAL — Strong New-Format Candidates (${confirmedStrongCount})</div>`;
       if (confirmedStrongCount > 0) {
-        html += `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:10px;">${confirmedStrongItems.map((m) => renderOppCard(m, "#4ade80", "STRONG_SIGNAL")).join("")}</div>`;
+        html += `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:10px;">${confirmedStrongItems.map((m) => renderOppCard(m, "#4ade80", "STRONG NEW-FORMAT CANDIDATE")).join("")}</div>`;
       } else {
         const reasonParts = [];
         if (allMicros.length === 0) {
           reasonParts.push("No micro-niche records are currently loaded in predicted_niches.json.");
         } else {
-          reasonParts.push(`0 of ${allMicros.length} scanned micro-niches currently meet full confirmed new-niche requirements (STRONG_SIGNAL + confirmed faceless + verified new visual format).`);
+          reasonParts.push(`0 of ${allMicros.length} scanned micro-niches currently qualify as a Strong New-Format Candidate (STRONG_SIGNAL + confirmed faceless + verified visual + is_new_format=true & UNSEEN_FORMAT_CANDIDATE).`);
           if (unqualifiedStrongItems.length > 0) {
-            reasonParts.push(`${unqualifiedStrongItems.length} STRONG_SIGNAL item(s) were NOT promoted because faceless or new-format verification is incomplete.`);
+            reasonParts.push(`${unqualifiedStrongItems.length} STRONG_SIGNAL item(s) were NOT promoted because faceless or UNSEEN_FORMAT_CANDIDATE verification is incomplete.`);
           }
           reasonParts.push(`Current breakdown: ${earlyCount} EARLY (confirmed faceless), ${unverifiedCount} UNVERIFIED (awaiting faceless/visual check), ${visualVerifiedCount} visually verified.`);
           if (geminiNote) {
@@ -4502,7 +4500,7 @@
         }
         html += `
           <div id="nnoZeroReason" style="padding:12px 14px;border-radius:10px;background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.35);font-size:0.82rem;color:var(--text);line-height:1.5;">
-            <div><strong style="color:#fbbf24;">0 confirmed new niches right now.</strong></div>
+            <div><strong style="color:#fbbf24;">0 strong new-format candidates right now.</strong></div>
             <div style="color:var(--muted);margin-top:3px;">Reason: ${escapeHtml(reasonParts.join(" "))}</div>
             <div style="font-size:0.72rem;color:var(--muted);margin-top:6px;">From: <strong>predicted_niches.json (niche_explorer)</strong> · ${escapeHtml(scanLabel)} · Updated: <strong>${escapeHtml(updatedLabel)}</strong></div>
           </div>`;
@@ -4512,7 +4510,7 @@
       if (unqualifiedStrongItems.length > 0) {
         html += `
           <details id="nnoUnqualifiedStrongFold" style="margin-bottom:12px;border:1px solid rgba(245,158,11,0.35);border-radius:10px;padding:8px 12px;background:rgba(245,158,11,0.05);">
-            <summary style="cursor:pointer;font-size:0.8rem;font-weight:700;color:#fbbf24;">STRONG_SIGNAL Not Fully Confirmed as New Niche (${unqualifiedStrongItems.length} · faceless unverified or existing/old format)</summary>
+            <summary style="cursor:pointer;font-size:0.8rem;font-weight:700;color:#fbbf24;">STRONG_SIGNAL Not Promoted to Strong New-Format Candidate (${unqualifiedStrongItems.length} · faceless or UNSEEN_FORMAT_CANDIDATE missing)</summary>
             <div style="margin-top:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;">
               ${unqualifiedStrongItems.map((x) => renderOppCard(x.item, "#f59e0b", "STRONG_SIGNAL · UNCONFIRMED", x.reasons.join(", "))).join("")}
             </div>
