@@ -3854,7 +3854,7 @@
         box.innerHTML = `
           <div class="url-analysis-head" style="margin-bottom:12px;">
             <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
-              <div style="width:54px;height:54px;border-radius:50%;border:4px solid ${vCol};display:flex;align-items:center;justify-content:center;font-size:1.15rem;font-weight:800;color:${vCol};flex-shrink:0;">${d.overall_score}</div>
+              <div style="width:54px;height:54px;border-radius:50%;border:4px solid ${vCol};display:flex;align-items:center;justify-content:center;font-size:1.15rem;font-weight:800;color:${vCol};flex-shrink:0;">${d.overall_score ?? "—"}</div>
               <div>
                 <div style="font-size:1.1rem;font-weight:800;">“${escapeHtml(d.topic)}” <span style="color:${vCol};font-size:0.9rem;margin-left:6px;">${escapeHtml(d.verdict)}</span></div>
                 <div style="font-size:0.78rem;color:var(--muted);margin-top:2px;">

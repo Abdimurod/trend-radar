@@ -964,12 +964,16 @@ def main() -> int:
         if datetime.now().hour in (13, 14):
             run_step("evergreen.py", [py_exe, str(BASE_DIR / "evergreen.py")], log_fh)
         run_step("scan_report_gen.py", [py_exe, str(BASE_DIR / "scan_report_gen.py")], log_fh)
+        final_rc = fetch_rc
         if fetch_rc == 0:
             sync_files = [f for f in DEFAULT_SYNC_FILES if (BASE_DIR / f).exists()]
             sync_rc = sync_data_to_github(sync_files, log_fh, base_rotation_states=base_rotation_states)
             if sync_rc != 0:
-                return sync_rc
-    return fetch_rc
+                final_rc = sync_rc
+        log_fh.flush()
+    # Persist final post-scan/post-sync status (OK/ERROR) into local scan_report.json without altering sync mechanism
+    subprocess.run([py_exe, str(BASE_DIR / "scan_report_gen.py")], cwd=str(BASE_DIR), check=False)
+    return final_rc
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:

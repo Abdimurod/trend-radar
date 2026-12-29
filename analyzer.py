@@ -1143,13 +1143,9 @@ def analyze_niche(
         ]
         tier_buckets: dict[str, list[dict[str, Any]]] = {name: [] for name, _, _ in tiers}
 
-        views_list, daily_list, small_daily_list, dur_list = [], [], [], []
-        new_ch_hits = under_1m_hits = under_50d_hits = small_hits = breakout_hits = 0
-        unique_ch_ids: set[str] = set()
-        unique_new_ch_ids: set[str] = set()
-        unique_under_1m_ch_ids: set[str] = set()
-        unique_small_ch_ids: set[str] = set()
-        top_vids = []
+        all_vids: list[dict[str, Any]] = []
+        vitem_by_id: dict[str, dict[str, Any]] = {}
+        raw_unique_ch_ids: set[str] = set()
         for v in vitems:
             vs = v.get("snippet", {})
             vc = int(v.get("statistics", {}).get("viewCount") or 0)
@@ -1167,30 +1163,8 @@ def analyze_niche(
             subs = cm["subs"]
             is_hidden_subs = bool(cm.get("hidden_subs"))
             vps = round(vc / max(1, subs), 1) if (subs and not is_hidden_subs) else 0
-            views_list.append(vc)
-            daily_list.append(daily)
-            if dur > 0:
-                dur_list.append(dur)
             if cid:
-                unique_ch_ids.add(cid)
-            if cm["age_days"] <= 180:
-                new_ch_hits += 1
-                if cid:
-                    unique_new_ch_ids.add(cid)
-            if not is_hidden_subs and subs < 1_000_000:
-                under_1m_hits += 1
-                if cid:
-                    unique_under_1m_ch_ids.add(cid)
-            if daily < 50:
-                under_50d_hits += 1
-            if not is_hidden_subs and subs < 10_000:
-                small_daily_list.append(daily)
-            if not is_hidden_subs and subs <= 50_000:
-                small_hits += 1
-                if cid:
-                    unique_small_ch_ids.add(cid)
-                if subs > 0 and (vc / subs) >= 5.0:
-                    breakout_hits += 1
+                raw_unique_ch_ids.add(cid)
             rec = {
                 "id": v["id"],
                 "title": vs.get("title", ""),
@@ -1203,53 +1177,49 @@ def analyze_niche(
                 "daily": daily,
                 "age_days": v_age_d,
                 "subs": subs,
+                "hidden_subs": is_hidden_subs,
+                "channel_age_days": cm.get("age_days", 9999),
                 "views_per_sub": vps,
+                "published_at": pub[:10] if pub else "",
             }
-            top_vids.append(rec)
-            for tname, lo, hi in tiers:
-                if lo <= subs < hi:
-                    tier_buckets[tname].append(rec)
-                    break
+            all_vids.append(rec)
+            vitem_by_id[v["id"]] = v
 
-        n = len(vitems)
-        u_ch = max(1, len(unique_ch_ids))
-        median_views = int(statistics.median(views_list)) if views_list else 0
-        median_daily = int(statistics.median(daily_list)) if daily_list else 0
-        small_median_daily = int(statistics.median(small_daily_list)) if small_daily_list else 0
-        typical_min = round((statistics.median(dur_list) if dur_list else 0) / 60)
-        hits_50k = sum(1 for x in views_list if x >= 50_000)
+        n_raw = len(all_vids)
+        q_tokens = {t.lower() for t in _tokenize_unicode_title(q, lang_code if lang_code != "all" else "en")}
 
-        new_ch_pct = round(100 * len(unique_new_ch_ids) / u_ch)
-        new_video_pct = round(100 * new_ch_hits / max(1, n))
-        room_pct = round(100 * len(unique_under_1m_ch_ids) / u_ch)
-        under_50d_pct = round(100 * under_50d_hits / max(1, n))
-        find_views_score = max(0, 100 - under_50d_pct)
-        small_pct = round(100 * len(unique_small_ch_ids) / u_ch)
+        def _is_topic_matched(rec: dict[str, Any]) -> bool:
+            if not q_tokens:
+                return True
+            p_toks = {
+                t.lower()
+                for t in _tokenize_unicode_title(
+                    f"{rec.get('title', '')} {rec.get('channel', '')}",
+                    lang_code if lang_code != "all" else "en",
+                )
+            }
+            min_overlap = 2 if len(q_tokens) >= 3 else 1
+            return len(q_tokens & p_toks) >= min_overlap
 
-        top5_daily = sorted(daily_list, reverse=True)[:5]
-        top5_median_daily = int(statistics.median(top5_daily)) if top5_daily else 0
-        demand_score = min(100, round(min(70, (hits_50k / max(1, min(15, n))) * 70) + min(30, top5_median_daily / 250)))
-        small_ch_score = min(100, round(min(100, small_median_daily / 5)))
-        openness_score = min(100, round(room_pct * 0.4 + new_ch_pct * 0.4 + min(20, breakout_hits * 4)))
-        overall = round(demand_score * 0.35 + new_ch_pct * 0.25 + room_pct * 0.20 + find_views_score * 0.20)
-        top_vids.sort(key=lambda x: x["views"], reverse=True)
-        top6 = top_vids[:6]
+        # Sort by topic-match first, then views desc, so off-topic viral noise cannot crowd out on-topic visual checks
+        all_vids.sort(key=lambda x: (0 if _is_topic_matched(x) else 1, -x["views"]))
+        top_candidates = all_vids[:8]
         detected_fmt = ""
         vmeta: dict[str, Any] = {"attempted": False, "status": "UNVERIFIED", "reason": "no_videos", "model": "", "api_error": ""}
-        if top6:
-            detected_fmt, top6, vmeta = _match_visual_format_gemini_detailed(
-                top6[0].get("title", ""),
-                top6[0].get("thumbnail", ""),
-                top6,
+        if top_candidates:
+            detected_fmt, top_candidates, vmeta = _match_visual_format_gemini_detailed(
+                top_candidates[0].get("title", ""),
+                top_candidates[0].get("thumbnail", ""),
+                top_candidates,
             )
 
-        # Evaluate faceless visual & topic-matched competitor evidence BEFORE assigning verdict
-        visual_scored = [p for p in top6 if p.get("visual_match_pct") is not None]
+        # Evaluate faceless visual & topic-matched competitor evidence BEFORE scoring
+        visual_scored = [p for p in top_candidates if p.get("visual_match_pct") is not None]
         non_faceless_signals: list[str] = []
         non_faceless_visual_hits = 0
         if detected_fmt and _NON_FACELESS_VISUAL_RE.search(detected_fmt):
             non_faceless_signals.append(f"Primary visual format is non-faceless: '{detected_fmt}'")
-        for p in top6:
+        for p in top_candidates:
             vstyle = str(p.get("visual_style") or "")
             if vstyle and _NON_FACELESS_VISUAL_RE.search(vstyle):
                 non_faceless_visual_hits += 1
@@ -1268,15 +1238,14 @@ def analyze_niche(
             blob = f"{vs.get('title', '')} {vs.get('channelTitle', '')}"
             if _NON_FACELESS_TOPIC_RE.search(blob) or discover.NON_FACELESS_RE.search(blob):
                 non_faceless_text_hits += 1
-        if n > 0 and (non_faceless_text_hits / n) >= 0.4:
+        if n_raw > 0 and (non_faceless_text_hits / n_raw) >= 0.4:
             non_faceless_signals.append(
-                f"{non_faceless_text_hits}/{n} sampled videos match podcast/interview/talking-head/non-faceless patterns"
+                f"{non_faceless_text_hits}/{n_raw} sampled videos match podcast/interview/talking-head/non-faceless patterns"
             )
 
-        # Require confirmed visual match (>=60%) AND topic match across >=2 independent competitor channels
-        q_tokens = {t.lower() for t in _tokenize_unicode_title(q, lang_code if lang_code != "all" else "en")}
-        target_vid_id = top6[0].get("id", "") if top6 else ""
-        target_cid = top6[0].get("channel_id", "") if top6 else ""
+        # Filter strictly to topic-matched AND visually confirmed (>=60%, faceless) videos
+        target_vid_id = top_candidates[0].get("id", "") if top_candidates else ""
+        target_cid = top_candidates[0].get("channel_id", "") if top_candidates else ""
         confirmed_visual_peers: list[dict[str, Any]] = []
         confirmed_other_channels: set[str] = set()
         for p in visual_scored:
@@ -1286,57 +1255,128 @@ def analyze_niche(
             vstyle = str(p.get("visual_style") or "")
             if vstyle and _NON_FACELESS_VISUAL_RE.search(vstyle):
                 continue
-            # Topic match check: if query has meaningful tokens, competitor title/channel must overlap topic
-            if q_tokens:
-                p_toks = {
-                    t.lower()
-                    for t in _tokenize_unicode_title(
-                        f"{p.get('title', '')} {p.get('channel', '')}",
-                        lang_code if lang_code != "all" else "en",
-                    )
-                }
-                min_overlap = 2 if len(q_tokens) >= 3 else 1
-                if len(q_tokens & p_toks) < min_overlap:
-                    continue
+            if not _is_topic_matched(p):
+                continue
             confirmed_visual_peers.append(p)
             p_cid = p.get("channel_id", "")
             if p.get("id") != target_vid_id and p_cid and p_cid != target_cid:
                 confirmed_other_channels.add(p_cid)
 
+        confirmed_unique_ch_ids = {p["channel_id"] for p in confirmed_visual_peers if p.get("channel_id")}
         non_faceless_detected = bool(non_faceless_signals)
-        demand_comp_sufficient = (n >= 5 and len(unique_ch_ids) >= 3 and search_source == "youtube_api")
         visual_evidence_confirmed = (
             bool(vmeta.get("attempted"))
             and vmeta.get("status") == "OK"
             and bool(detected_fmt)
-            and len(confirmed_visual_peers) >= 2
+            and len(confirmed_visual_peers) >= 3
+            and len(confirmed_unique_ch_ids) >= 3
             and len(confirmed_other_channels) >= 2
+        )
+        demand_comp_sufficient = (
+            search_source == "youtube_api"
+            and len(confirmed_visual_peers) >= 3
+            and len(confirmed_unique_ch_ids) >= 3
         )
         visual_status = (
             "REJECTED_NON_FACELESS" if non_faceless_detected
             else ("VERIFIED" if visual_evidence_confirmed else "UNVERIFIED")
         )
 
+        # Compute demand, competition, and overall score STRICTLY from confirmed topic+visual-matched videos
+        eval_recs = confirmed_visual_peers if (visual_evidence_confirmed and not non_faceless_detected) else []
+        views_list, daily_list, small_daily_list, dur_list = [], [], [], []
+        new_ch_hits = under_1m_hits = under_50d_hits = small_hits = breakout_hits = 0
+        unique_ch_ids: set[str] = set()
+        unique_new_ch_ids: set[str] = set()
+        unique_under_1m_ch_ids: set[str] = set()
+        unique_small_ch_ids: set[str] = set()
+        for rec in eval_recs:
+            vc = rec["views"]
+            daily = rec["daily"]
+            dur = rec["duration"]
+            cid = rec["channel_id"]
+            subs = rec["subs"]
+            is_hidden_subs = bool(rec.get("hidden_subs"))
+            views_list.append(vc)
+            daily_list.append(daily)
+            if dur > 0:
+                dur_list.append(dur)
+            if cid:
+                unique_ch_ids.add(cid)
+            if rec.get("channel_age_days", 9999) <= 180:
+                new_ch_hits += 1
+                if cid:
+                    unique_new_ch_ids.add(cid)
+            if not is_hidden_subs and subs < 1_000_000:
+                under_1m_hits += 1
+                if cid:
+                    unique_under_1m_ch_ids.add(cid)
+            if daily < 50:
+                under_50d_hits += 1
+            if not is_hidden_subs and subs < 10_000:
+                small_daily_list.append(daily)
+            if not is_hidden_subs and subs <= 50_000:
+                small_hits += 1
+                if cid:
+                    unique_small_ch_ids.add(cid)
+                if subs > 0 and (vc / subs) >= 5.0:
+                    breakout_hits += 1
+            for tname, lo, hi in tiers:
+                if lo <= subs < hi:
+                    tier_buckets[tname].append(rec)
+                    break
+
+        n = len(eval_recs)
+        u_ch = max(1, len(unique_ch_ids))
+        median_views = int(statistics.median(views_list)) if views_list else 0
+        median_daily = int(statistics.median(daily_list)) if daily_list else 0
+        small_median_daily = int(statistics.median(small_daily_list)) if small_daily_list else 0
+        typical_min = round((statistics.median(dur_list) if dur_list else 0) / 60)
+        hits_50k = sum(1 for x in views_list if x >= 50_000)
+
+        new_ch_pct = round(100 * len(unique_new_ch_ids) / u_ch) if eval_recs else 0
+        new_video_pct = round(100 * new_ch_hits / max(1, n)) if eval_recs else 0
+        room_pct = round(100 * len(unique_under_1m_ch_ids) / u_ch) if eval_recs else 0
+        under_50d_pct = round(100 * under_50d_hits / max(1, n)) if eval_recs else 0
+        find_views_score = max(0, 100 - under_50d_pct) if eval_recs else 0
+        small_pct = round(100 * len(unique_small_ch_ids) / u_ch) if eval_recs else 0
+
         if non_faceless_detected:
             faceless_fit = "REJECTED_NON_FACELESS"
             analysis_status = "NOT_FACELESS"
             verdict = "NOT FACELESS (Talking-Head / Podcast / Interview)"
-        elif n < 3 or len(unique_ch_ids) < 2:
+            demand_score = None
+            small_ch_score = None
+            openness_score = None
+            overall = None
+        elif n_raw < 3 or len(raw_unique_ch_ids) < 2:
             faceless_fit = "UNVERIFIED"
             analysis_status = "INSUFFICIENT_DATA"
-            verdict = f"UNVERIFIED (Insufficient Sample: {n} videos)"
-        elif not demand_comp_sufficient:
-            faceless_fit = "UNVERIFIED"
-            analysis_status = "UNVERIFIED"
-            verdict = "UNVERIFIED (Insufficient Demand/Competition Evidence)"
-        elif not visual_evidence_confirmed:
+            verdict = f"UNVERIFIED (Insufficient Sample: {n_raw} videos)"
+            demand_score = None
+            small_ch_score = None
+            openness_score = None
+            overall = None
+        elif not visual_evidence_confirmed or not demand_comp_sufficient:
             faceless_fit = "UNVERIFIED"
             analysis_status = "UNVERIFIED"
             verdict = "UNVERIFIED (No Confirmed Topic & Visual-Matched Competitors)"
+            demand_score = None
+            small_ch_score = None
+            openness_score = None
+            overall = None
         else:
+            top5_daily = sorted(daily_list, reverse=True)[:5]
+            top5_median_daily = int(statistics.median(top5_daily)) if top5_daily else 0
+            demand_score = min(100, round(min(70, (hits_50k / max(1, min(15, n))) * 70) + min(30, top5_median_daily / 250)))
+            small_ch_score = min(100, round(min(100, small_median_daily / 5)))
+            openness_score = min(100, round(room_pct * 0.4 + new_ch_pct * 0.4 + min(20, breakout_hits * 4)))
+            overall = round(demand_score * 0.35 + new_ch_pct * 0.25 + room_pct * 0.20 + find_views_score * 0.20)
             faceless_fit = "CONFIRMED"
             analysis_status = "CONFIRMED"
             verdict = "Go for it" if overall >= 65 else ("Worth testing" if overall >= 45 else "Crowded / Hard")
+
+        top6 = (confirmed_visual_peers[:6] if analysis_status == "CONFIRMED" else top_candidates[:6])
 
         tier_table = []
         for tname, _, _ in tiers:
@@ -1354,9 +1394,10 @@ def analyze_niche(
                 "sub_ratio": round(statistics.median([x["views_per_sub"] for x in items_t]), 1),
                 "best_video": best_v,
             })
-        # Build Niche Origin, Top Players & Entry Reasons (Go/Caution/Skip)
-        pub_dates = sorted([v.get("snippet", {}).get("publishedAt", "")[:10] for v in vitems if v.get("snippet", {}).get("publishedAt")])
-        ch_ages = sorted([m["age_days"] for m in ch_meta.values() if m.get("age_days", 9999) < 9000])
+        # Build Niche Origin, Top Players & Entry Reasons strictly from confirmed pool when confirmed
+        origin_pool = eval_recs if eval_recs else all_vids
+        pub_dates = sorted([r["published_at"] for r in origin_pool if r.get("published_at")])
+        ch_ages = sorted([ch_meta[r["channel_id"]]["age_days"] for r in origin_pool if r.get("channel_id") in ch_meta and ch_meta[r["channel_id"]].get("age_days", 9999) < 9000])
         med_ch_age = int(statistics.median(ch_ages)) if ch_ages else 0
         newest_ch_age = ch_ages[0] if ch_ages else 0
         maturity = (
@@ -1373,17 +1414,16 @@ def analyze_niche(
         }
 
         player_map: dict[str, dict[str, Any]] = {}
-        for v in vitems:
-            vs = v.get("snippet", {})
-            cid = vs.get("channelId", "")
+        for r in origin_pool:
+            cid = r.get("channel_id", "")
             if not cid:
                 continue
-            vc = int(v.get("statistics", {}).get("viewCount") or 0)
+            vc = r["views"]
             cm = ch_meta.get(cid, {})
             if cid not in player_map:
                 player_map[cid] = {
                     "channel_id": cid,
-                    "title": cm.get("title") or vs.get("channelTitle", ""),
+                    "title": cm.get("title") or r.get("channel", ""),
                     "url": f"https://www.youtube.com/channel/{cid}",
                     "subs": cm.get("subs", 0),
                     "age_days": cm.get("age_days", 9999),
@@ -1458,7 +1498,9 @@ def analyze_niche(
             "detected_visual_format": detected_fmt,
             "sample_videos": n,
             "actual_sample_size": n,
+            "raw_sample_videos": n_raw,
             "unique_channels": len(unique_ch_ids),
+            "raw_unique_channels": len(raw_unique_ch_ids),
             "unique_new_channels": len(unique_new_ch_ids),
             "unique_small_channels": len(unique_small_ch_ids),
             "search_order": "relevance" if search_source == "youtube_api" else "web_0_quota",
