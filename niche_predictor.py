@@ -605,10 +605,11 @@ def main() -> int:
 
         for ct in cand_topics[:12]:
             aud = analyzer.analyze_niche(ct["query"], "en")
-            # STRICT ENTERABILITY GATES: real demand (4+ 50K hits), new channels winning (>=30%), no 1M+ giants (>=70% room)
+            # STRICT ENTERABILITY GATES: confirmed visual+topic sample (>=6 of 8), real demand (4+ 50K hits), new channels (>=30%), no 1M+ giants (>=70% room)
             if (
                 aud.get("ok")
-                and (aud.get("sample_videos") or 0) >= 10
+                and aud.get("analysis_status") == "CONFIRMED"
+                and (aud.get("sample_videos") or 0) >= 6
                 and (aud.get("hits_50k") or 0) >= 4
                 and (aud.get("new_ch_pct") or 0) >= 30
                 and (aud.get("room_pct") or 0) >= 70
