@@ -12845,5 +12845,260 @@
     "faceless_reason": "Independent nature documentary channel",
     "faceless_source": "channel_thumbnail_audit",
     "enabled": true
+  },
+  {
+    "name": "Biblical Chronicles",
+    "handle": "@biblicalchronicles-eng",
+    "channel_id": "UC0bh5IN1u-KgnTGlkLQ04XA",
+    "url": "https://www.youtube.com/@biblicalchronicles-eng/videos",
+    "category": "Documentary / History",
+    "language": "English",
+    "country": "BR",
+    "source_query": "what really happened to documentary",
+    "source_queries": [
+      "what really happened to documentary"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent narrated biblical history documentary",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Karma and Drama",
+    "handle": "@karma_and_drama",
+    "channel_id": "UCfZOBRxU7nrzfektI3EzoKQ",
+    "url": "https://www.youtube.com/@karma_and_drama/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "source_query": "cortometraggio ia storia drammatica",
+    "source_queries": [
+      "cortometraggio ia storia drammatica"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI drama channel with custom thumbnails",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "The Hidden Bill",
+    "handle": "@thehiddenbillmedia",
+    "channel_id": "UCg-X9t0knmpMh10qjIYAZKw",
+    "url": "https://www.youtube.com/@thehiddenbillmedia/videos",
+    "category": "Finance & Business",
+    "language": "English",
+    "country": "US",
+    "source_query": "what really happened to documentary",
+    "source_queries": [
+      "what really happened to documentary"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "indie narrated restaurant economic documentary",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "VilliVinko",
+    "handle": "@villivinko",
+    "channel_id": "UCtE4WHKQ2dfxNJ7EzKpAm-g",
+    "url": "https://www.youtube.com/@villivinko/videos",
+    "category": "Nature & Wildlife",
+    "language": "Russian",
+    "country": "PL",
+    "source_query": "дикая природа животные документальный фильм",
+    "source_queries": [
+      "дикая природа животные документальный фильм"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent nature documentary style content",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Rogue Enforcer",
+    "handle": "@rogueenforcer",
+    "channel_id": "UCgZ45YxjZMG-dkxHDbCo0Xw",
+    "url": "https://www.youtube.com/@rogueenforcer/videos",
+    "category": "Bodycam",
+    "language": "English",
+    "country": "US",
+    "source_query": "Crimenes Reales Cops Uncover",
+    "source_queries": [
+      "Crimenes Reales Cops Uncover"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent true crime bodycam format",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Crime 13",
+    "handle": "@crime13",
+    "channel_id": "UCE1BA-dNq7y04dvCB-C8p_w",
+    "url": "https://www.youtube.com/@crime13/videos",
+    "category": "True Crime",
+    "language": "English",
+    "country": "US",
+    "source_query": "Crimenes Reales Cops Uncover",
+    "source_queries": [
+      "Crimenes Reales Cops Uncover"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "True crime bodycam narrative content.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Crime Tells Revealed",
+    "handle": "@crimetellsrevealed",
+    "channel_id": "UClhRWnVZgjuZouFwh86t6iQ",
+    "url": "https://www.youtube.com/@crimetellsrevealed/videos",
+    "category": "True Crime",
+    "language": "English",
+    "country": "",
+    "source_query": "Crimenes Reales Cops Uncover",
+    "source_queries": [
+      "Crimenes Reales Cops Uncover"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "True crime bodycam narrated documentaries",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Ann Sine",
+    "handle": "@annsine-j2w",
+    "channel_id": "UC1-RbQDdSM79lLGOOlzv3dA",
+    "url": "https://www.youtube.com/@annsine-j2w/videos",
+    "category": "Megaprojects & Engineering",
+    "language": "English",
+    "country": "",
+    "source_query": "PROYECTOS IMPOSIBLES túnel",
+    "source_queries": [
+      "PROYECTOS IMPOSIBLES túnel"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "independent documentary style videos",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "The Rec Crime",
+    "handle": "@thereccrime",
+    "channel_id": "UCzvyby43zr34jd2Dwk-Jrsg",
+    "url": "https://www.youtube.com/@thereccrime/videos",
+    "category": "True Crime",
+    "language": "English",
+    "country": "",
+    "source_query": "Crimenes Reales Cops Uncover",
+    "source_queries": [
+      "Crimenes Reales Cops Uncover"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "True crime bodycam narrative content.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Secret stories",
+    "handle": "@secretstories-r9o",
+    "channel_id": "UCTmuB7hWKMLja0_IbE5grOw",
+    "url": "https://www.youtube.com/@secretstories-r9o/videos",
+    "category": "AI Drama",
+    "language": "French",
+    "country": "FR",
+    "source_query": "histoire IA secrete milliardaire",
+    "source_queries": [
+      "histoire IA secrete milliardaire"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI drama channel with stories",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "UTS DRAME",
+    "handle": "@utsdrame",
+    "channel_id": "UCaXT4GLK0ZbcveZpocMup9A",
+    "url": "https://www.youtube.com/@utsdrame/videos",
+    "category": "AI Drama",
+    "language": "French",
+    "country": "MX",
+    "source_query": "histoire IA secrete milliardaire",
+    "source_queries": [
+      "histoire IA secrete milliardaire"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI-generated dramatic storytelling channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Cœur Interdit",
+    "handle": "@retourenforce",
+    "channel_id": "UCiT5YKd9nSgnXFWeLmF3F3Q",
+    "url": "https://www.youtube.com/@retourenforce/videos",
+    "category": "AI Drama",
+    "language": "French",
+    "country": "FR",
+    "source_query": "histoire IA secrete milliardaire",
+    "source_queries": [
+      "histoire IA secrete milliardaire"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI drama storytelling channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Pouvoir Drama",
+    "handle": "@pouvoirdrama",
+    "channel_id": "UComajM9zX-Uad9y4H7WhiZw",
+    "url": "https://www.youtube.com/@pouvoirdrama/videos",
+    "category": "AI Drama",
+    "language": "French",
+    "country": "FR",
+    "source_query": "histoire IA secrete milliardaire",
+    "source_queries": [
+      "histoire IA secrete milliardaire"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI-generated dramatic shorts and stories",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "HISTOIRE",
+    "handle": "@humorhavenstories",
+    "channel_id": "UCMtIwMotXj1QTq5vOGlUnpw",
+    "url": "https://www.youtube.com/@humorhavenstories/videos",
+    "category": "AI Drama",
+    "language": "French",
+    "country": "US",
+    "source_query": "histoire IA secrete milliardaire",
+    "source_queries": [
+      "histoire IA secrete milliardaire"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI drama storytelling channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Misterios Mundo",
+    "handle": "@misteriosdelmundo9",
+    "channel_id": "UCehgqC-SkC6WpIizKZkQvyA",
+    "url": "https://www.youtube.com/@misteriosdelmundo9/videos",
+    "category": "Megaprojects & Engineering",
+    "language": "Spanish",
+    "country": "ES",
+    "source_query": "PROYECTOS IMPOSIBLES túnel",
+    "source_queries": [
+      "PROYECTOS IMPOSIBLES túnel"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent documentary style engineering content.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
   }
 ]
