@@ -12674,5 +12674,125 @@
     "faceless_reason": "AI-generated emotional drama videos",
     "faceless_source": "channel_thumbnail_audit",
     "enabled": true
+  },
+  {
+    "name": "Honest Pro Audio",
+    "handle": "@thehonestproaudio",
+    "channel_id": "UCtrSSpi7WNDF-FTUF1y7KQQ",
+    "url": "https://www.youtube.com/@thehonestproaudio/videos",
+    "category": "Documentary / History",
+    "language": "English",
+    "country": "US",
+    "source_query": "histoire des marques business faillite",
+    "source_queries": [
+      "histoire des marques business faillite"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Engaging documentary style audio history",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Spurenarchiv",
+    "handle": "@spurenarchivs",
+    "channel_id": "UC-skIn5k6tsCtr-VbAjcfYg",
+    "url": "https://www.youtube.com/@spurenarchivs/videos",
+    "category": "True Crime",
+    "language": "German",
+    "country": "DE",
+    "source_query": "ungelöste rätsel doku",
+    "source_queries": [
+      "ungelöste rätsel doku"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent narrated true crime documentary",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Cold Trace - True Crime Stories",
+    "handle": "@_coldtrace",
+    "channel_id": "UCj3dz5z4zca7sTiYa7ZixwQ",
+    "url": "https://www.youtube.com/@_coldtrace/videos",
+    "category": "True Crime",
+    "language": "English",
+    "country": "GB",
+    "source_query": "היסטוריה דוקומנטרי",
+    "source_queries": [
+      "היסטוריה דוקומנטרי"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent true crime documentary channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "TheDuskScribe",
+    "handle": "@theduskscribe",
+    "channel_id": "UCzO8zGIWszwKUxm0vIT_BZA",
+    "url": "https://www.youtube.com/@theduskscribe/videos",
+    "category": "Military & Geopolitics",
+    "language": "English",
+    "country": "GB",
+    "source_query": "la vraie histoire de documentaire",
+    "source_queries": [
+      "la vraie histoire de documentaire"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Narrated historical documentary content.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Asbel",
+    "handle": "@asbel_",
+    "channel_id": "UC-2lExdF8pAv0MV57MtDL3g",
+    "url": "https://www.youtube.com/@asbel_/videos",
+    "category": "True Crime",
+    "language": "French",
+    "country": "",
+    "source_query": "la vraie histoire de documentaire",
+    "source_queries": [
+      "la vraie histoire de documentaire"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent documentary and mystery channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "ジオクティ",
+    "handle": "@ジオクティ",
+    "channel_id": "UCbu5PEnsdUdDULKv9-YYDRw",
+    "url": "https://www.youtube.com/@ジオクティ/videos",
+    "category": "Disasters & Survival",
+    "language": "Japanese",
+    "country": "",
+    "source_query": "南海トラフ 3D シミュレーション",
+    "source_queries": [
+      "南海トラフ 3D シミュレーション",
+      "南海トラフ シミュレーション"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "3D disaster simulation and explainer",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "CRIMENES E HISTORIAS REALES",
+    "handle": "@crimenesehistoriasreales-t6p",
+    "channel_id": "UCsXhwpaXDtAhgIfMbnR2x4A",
+    "url": "https://www.youtube.com/@crimenesehistoriasreales-t6p/videos",
+    "category": "True Crime",
+    "language": "Spanish",
+    "country": "ES",
+    "source_query": "policias descubren crimen",
+    "source_queries": [
+      "policias descubren crimen"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "True crime narration channel.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
   }
 ]
