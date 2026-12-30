@@ -1,7 +1,7 @@
 {
-  "offset": 1734,
-  "runs": 156,
-  "last_run": "2026-12-30T02:43:28.172239+00:00",
+  "offset": 1782,
+  "runs": 157,
+  "last_run": "2026-12-30T06:00:07.663622+00:00",
   "total_queries": 800,
   "retry_queue": [
     [
@@ -47,53 +47,249 @@
       "Yazoo Story Documentary"
     ],
     [
+      "es",
+      "Spanish",
+      "ES",
+      "Disasters",
+      "catastrofes naturales animadas"
+    ],
+    [
+      "he",
+      "Hebrew",
+      "IL",
+      "Mystery / UFO",
+      "תעלומות לא פתורות"
+    ],
+    [
+      "it",
+      "Italian",
+      "IT",
+      "Nature & Wildlife",
+      "documentario animali natura selvaggia"
+    ],
+    [
+      "ko",
+      "Korean",
+      "KR",
+      "Documentary / History",
+      "역사 미스터리"
+    ],
+    [
+      "nl",
+      "Dutch",
+      "NL",
+      "Nature & Wildlife",
+      "natuurdocumentaire wilde dieren"
+    ],
+    [
       "no",
       "Norwegian",
       "NO",
-      "Nature & Wildlife",
-      "naturdokumentar ville dyr"
+      "Mystery / UFO",
+      "mysterier dokumentar"
     ],
     [
       "pl",
       "Polish",
       "PL",
-      "Finance & Business",
-      "upadek wielkich firm biznes dokument"
+      "Nature & Wildlife",
+      "dokument przyrodniczy dzikie zwierzęta"
+    ],
+    [
+      "pt",
+      "Portuguese",
+      "BR",
+      "Mystery / UFO",
+      "mistérios sem solução documentário"
+    ],
+    [
+      "ro",
+      "Romanian",
+      "RO",
+      "Mystery / UFO",
+      "mistere neelucidate documentar"
     ],
     [
       "ru",
       "Russian",
       "RU",
+      "Finance & Business",
+      "история компаний банкротство бизнес"
+    ],
+    [
+      "sv",
+      "Swedish",
+      "SE",
+      "Nature & Wildlife",
+      "naturdokumentär vilda djur"
+    ],
+    [
+      "bg",
+      "Bulgarian",
+      "BG",
+      "Micro-Niches",
+      "истинската история на"
+    ],
+    [
+      "cs",
+      "Czech",
+      "CZ",
       "Documentary / History",
-      "забытая история документальный фильм"
+      "zapomenutá historie dokument"
+    ],
+    [
+      "da",
+      "Danish",
+      "DK",
+      "Nature & Wildlife",
+      "naturdokumentar vilde dyr"
     ],
     [
       "de",
       "German",
       "DE",
-      "AI Sci-Fi & Fantasy",
-      "paralleluniversum entdeckung"
+      "Ancient & Medieval Life",
+      "leben im mittelalter dokumentation"
+    ],
+    [
+      "en",
+      "English",
+      "US",
+      "Nature & Wildlife",
+      "wildlife documentary animals survival"
+    ],
+    [
+      "es",
+      "Spanish",
+      "ES",
+      "True Crime",
+      "crimen misterio resuelto"
     ],
     [
       "fr",
       "French",
       "FR",
-      "Micro-Niches",
-      "les secrets cachés de l'histoire"
+      "Nature & Wildlife",
+      "documentaire animalier nature sauvage"
+    ],
+    [
+      "hr",
+      "Croatian",
+      "HR",
+      "Documentary / History",
+      "zaboravljena povijest dokumentarac"
+    ],
+    [
+      "it",
+      "Italian",
+      "IT",
+      "Documentary / History",
+      "storia dimenticata documentario"
     ],
     [
       "ja",
       "Japanese",
       "JP",
-      "3D What If & Simulations",
-      "南海トラフ 確率 シミュレーション"
+      "Documentary / History",
+      "歴史 ミステリー 解説"
+    ],
+    [
+      "ko",
+      "Korean",
+      "KR",
+      "Finance & Business",
+      "기업 몰락 경제 다큐멘터리"
+    ],
+    [
+      "nl",
+      "Dutch",
+      "NL",
+      "Documentary / History",
+      "vergeten geschiedenis documentaire"
     ],
     [
       "pl",
       "Polish",
       "PL",
+      "Documentary / History",
+      "zapomniana historia dokument"
+    ],
+    [
+      "pt",
+      "Portuguese",
+      "BR",
       "AI Drama",
-      "film krótkometrażowy ai dramatyczna historia"
+      "curta metragem ia história emocionante"
+    ],
+    [
+      "ro",
+      "Romanian",
+      "RO",
+      "Micro-Niches",
+      "adevărata poveste istorie"
+    ],
+    [
+      "ru",
+      "Russian",
+      "RU",
+      "Disasters",
+      "тру крайм катастрофа документальный"
+    ],
+    [
+      "sk",
+      "Slovak",
+      "SK",
+      "Micro-Niches",
+      "skutočný príbeh história"
+    ],
+    [
+      "ja",
+      "Japanese",
+      "JP",
+      "Animal Survival",
+      "野生動物 決定的瞬間 奇跡の生還"
+    ],
+    [
+      "en",
+      "English",
+      "US",
+      "True Crime",
+      "undercover police sting bodycam"
+    ],
+    [
+      "ja",
+      "Japanese",
+      "JP",
+      "Disasters & Survival",
+      "南海トラフ シミュレーション パニック"
+    ],
+    [
+      "es",
+      "Spanish",
+      "ES",
+      "Megaprojects & Engineering",
+      "proyectos imposibles tunel peligroso"
+    ],
+    [
+      "en",
+      "English",
+      "GB",
+      "Finance & Business",
+      "why did company collapse"
+    ],
+    [
+      "sv",
+      "Swedish",
+      "SE",
+      "Micro-Niches",
+      "dokumentär svenska musikhistoria"
+    ],
+    [
+      "en",
+      "English",
+      "US",
+      "True Crime",
+      "police uncover disturbing images"
     ]
   ]
 }

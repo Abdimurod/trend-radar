@@ -13406,5 +13406,22 @@
     "faceless_reason": "Independent AI drama channel",
     "faceless_source": "channel_thumbnail_audit",
     "enabled": true
+  },
+  {
+    "name": "Hannah Dicovery",
+    "handle": "@discoverywithhannah",
+    "channel_id": "UCHde46CGQVduE8XuRo9tA4Q",
+    "url": "https://www.youtube.com/@discoverywithhannah/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "source_query": "court métrage ia histoire dramatique",
+    "source_queries": [
+      "court métrage ia histoire dramatique"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI drama channel with stories",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
   }
 ]
