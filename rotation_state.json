@@ -1,36 +1,7 @@
 {
-  "offset": 2127,
-  "runs": 164,
-  "last_run": "2026-12-30T18:28:26.050367+00:00",
-  "total_queries": 827,
-  "retry_queue": [
-    [
-      "en",
-      "English",
-      "US",
-      "Nature & Wildlife",
-      "Wild Dogs Chased Ostrich"
-    ],
-    [
-      "es",
-      "Spanish",
-      "ES",
-      "Megaprojects & Engineering",
-      "PROYECTOS IMPOSIBLES túnel peligroso"
-    ],
-    [
-      "en",
-      "English",
-      "GB",
-      "Finance & Business",
-      "Eddie Stobart Collapse Story"
-    ],
-    [
-      "sv",
-      "Swedish",
-      "SE",
-      "Micro-Niches",
-      "Yazoo Story Documentary"
-    ]
-  ]
+  "offset": 2183,
+  "runs": 165,
+  "last_run": "2026-12-30T20:28:45.338735+00:00",
+  "total_queries": 830,
+  "retry_queue": []
 }
