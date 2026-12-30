@@ -3527,11 +3527,17 @@
       const preserveFilters = Boolean(opts && opts.preserveFilters);
       const preserveOnError = Boolean(opts && opts.preserveOnError);
       try {
-        if (forceReload || !state.rawData) {
+        if (opts && opts.preloadedData) {
+          if (!isValidDataSnapshot(opts.preloadedData)) throw new Error("Invalid data.json structure");
+          state.rawData = opts.preloadedData;
+        } else if (forceReload || !state.rawData) {
           const res = await fetch(`./data.json?t=${Date.now()}`, { cache: "no-store" });
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          state.rawData = await res.json();
+          const parsed = await res.json();
+          if (!isValidDataSnapshot(parsed)) throw new Error("Invalid data.json structure");
+          state.rawData = parsed;
         }
+        snapshotHealth.data = true;
         const data = dashboardData(state.rawData);
         state.data = data; if (pivotDataCache) renderPivotsAndNext();
 
@@ -3570,6 +3576,7 @@
         }
         return true;
       } catch (err) {
+        snapshotHealth.data = false;
         if (!preserveOnError || !state.rawData) {
           document.getElementById("updatedAt").textContent = `Failed to load data.json: ${err.message}`;
           document.getElementById("videoGrid").innerHTML = `<div class="empty">Run <code>python fetch.py</code> first to generate <code>data.json</code>.</div>`;
@@ -4139,14 +4146,19 @@
 
     async function loadEvergreen(forceReload = false, opts = {}) {
       const preserveOnError = Boolean(opts && opts.preserveOnError);
-      if (egState.data && !forceReload) {
+      if (egState.data && !forceReload && !(opts && opts.preloadedData)) {
         renderEvergreen();
         return true;
       }
       try {
-        const res = await fetch(`evergreen_data.json?t=${Date.now()}`, { cache: "no-store" });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        egState.data = await res.json();
+        let parsed = opts && opts.preloadedData ? opts.preloadedData : null;
+        if (!parsed) {
+          const res = await fetch(`evergreen_data.json?t=${Date.now()}`, { cache: "no-store" });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          parsed = await res.json();
+        }
+        if (!isValidEvergreenData(parsed)) throw new Error("Invalid evergreen_data.json structure");
+        egState.data = parsed;
         const cats = ["All", ...Array.from(new Set((egState.data.videos || []).map((v) => v.category))).sort()];
         const box = document.getElementById("egCatPills");
         if (box) {
@@ -4234,16 +4246,21 @@
     async function loadStage3Signals(opts = {}) {
       const preserveOnError = Boolean(opts && opts.preserveOnError);
       try {
-        const res = await fetch(`./stage3_signals.json?t=${Date.now()}`, { cache: "no-store" });
-        if (!res.ok) throw new Error("stage3_signals.json unavailable");
-        const parsed = await res.json();
-        if (!parsed || typeof parsed !== "object" || !parsed.tracks) {
+        let parsed = opts && opts.preloadedData ? opts.preloadedData : null;
+        if (!parsed) {
+          const res = await fetch(`./stage3_signals.json?t=${Date.now()}`, { cache: "no-store" });
+          if (!res.ok) throw new Error("stage3_signals.json unavailable");
+          parsed = await res.json();
+        }
+        if (!isValidStage3Signals(parsed)) {
           throw new Error("stage3_signals.json invalid");
         }
         window.__stage3Data = parsed;
         window.__stage3LastLoadOk = true;
+        snapshotHealth.stage3 = true;
       } catch (_err) {
         window.__stage3LastLoadOk = false;
+        snapshotHealth.stage3 = false;
         if (!preserveOnError || !window.__stage3Data) {
           window.__stage3Data = null;
         }
@@ -4259,7 +4276,7 @@
       const openUnv = Boolean(grid.querySelector('details[data-baby-group="unverified"]')?.open);
       const openArch = Boolean(grid.querySelector('details[data-baby-group="archived"]')?.open);
       const hadRendered = Boolean(grid.innerHTML && grid.innerHTML.trim());
-      const s3 = await loadStage3Signals({ preserveOnError });
+      const s3 = await loadStage3Signals({ preserveOnError, preloadedData: opts && opts.preloadedData ? opts.preloadedData : null });
       if (!window.__stage3LastLoadOk) {
         if (preserveOnError && hadRendered) {
           return false;
@@ -4644,10 +4661,9 @@
       if(pBadge&&!pBadge.dataset.loaded){
         pBadge.dataset.loaded='1';
         fetch('./signal_provenance_summary.json?_='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(p=>{
-          if(!p||!p.counts)return;
-          const c=p.counts;
-          pBadge.textContent='· Ledger: '+c.new+' new · '+c.updated+' updated · '+c.previously_shown+' seen · '+c.first_hit_channels+' first-hit';
-        }).catch(()=>{});
+          if(!isValidProvenanceSummary(p)){snapshotHealth.provenance=false;return;}
+          applyProvenanceSummary(p);
+        }).catch(()=>{snapshotHealth.provenance=false;});
       }
       if(!window.__stage3RefreshRunning&&!window.__stage3SkipAutoFetch){
         window.__stage3RefreshRunning=true;
@@ -4964,26 +4980,123 @@
       box.innerHTML = html;
     }
 
+    let provenanceSummaryCache = null;
+    const snapshotHealth = {
+      data: false,
+      scanReport: false,
+      pivots: false,
+      stage3: false,
+      provenance: false,
+    };
+
+    function isSnapshotComplete() {
+      return Object.values(snapshotHealth).every(Boolean);
+    }
+
+    function isPlainObject(v) {
+      return Boolean(v && typeof v === "object" && !Array.isArray(v));
+    }
+
+    function isValidDataSnapshot(d) {
+      return isPlainObject(d) && Array.isArray(d.videos) && Array.isArray(d.channels);
+    }
+
+    function isValidCompletedScanReport(r) {
+      if (!isPlainObject(r)) return false;
+      if (r.running === true) return false;
+      const topStatus = String(r.status || "").trim().toUpperCase();
+      if (topStatus === "RUNNING" || topStatus === "IN_PROGRESS" || topStatus === "PENDING") return false;
+      if (!Array.isArray(r.runs) || r.runs.length === 0) return false;
+      const latest = r.runs[0];
+      if (!isPlainObject(latest)) return false;
+      if (latest.scan_completed === false) return false;
+      const runStatus = String(latest.status || "").trim().toUpperCase();
+      if (runStatus === "RUNNING" || runStatus === "IN_PROGRESS" || runStatus === "PENDING") return false;
+      const stamp = String(r.updated_at || latest.timestamp || "").trim();
+      return Boolean(stamp);
+    }
+
+    function isValidPredictedNiches(d) {
+      if (!isPlainObject(d)) return false;
+      return (
+        Array.isArray(d.niche_explorer?.microniches) ||
+        Array.isArray(d.predicted_niches) ||
+        isPlainObject(d.emerging)
+      );
+    }
+
+    function isValidStage3Signals(d) {
+      return isPlainObject(d) && isPlainObject(d.tracks);
+    }
+
+    function isValidProvenanceSummary(d) {
+      return isPlainObject(d) && isPlainObject(d.counts);
+    }
+
+    function isValidEvergreenData(d) {
+      return isPlainObject(d) && Array.isArray(d.videos);
+    }
+
+    function applyProvenanceSummary(p) {
+      if (!isValidProvenanceSummary(p)) return false;
+      provenanceSummaryCache = p;
+      snapshotHealth.provenance = true;
+      const pBadge = document.getElementById("provenanceBadge");
+      if (pBadge) {
+        const c = p.counts;
+        pBadge.dataset.loaded = "1";
+        pBadge.textContent = "· Ledger: " + c.new + " new · " + c.updated + " updated · " + c.previously_shown + " seen · " + c.first_hit_channels + " first-hit";
+      }
+      return true;
+    }
+
+    async function fetchValidatedJson(url, validator) {
+      try {
+        const res = await fetch(url, { cache: "no-store" });
+        if (!res.ok) return { ok: false, error: `HTTP ${res.status}` };
+        const parsed = await res.json();
+        if (!validator(parsed)) return { ok: false, error: "invalid schema" };
+        return { ok: true, data: parsed };
+      } catch (err) {
+        return { ok: false, error: String(err && err.message ? err.message : "fetch failed") };
+      }
+    }
+
     async function loadPivotsAndNext(opts = {}) {
       const preserveOnError = Boolean(opts && opts.preserveOnError);
       try {
-        const res = await fetch(`predicted_niches.json?t=${Date.now()}`, { cache: "no-store" });
-        if (!res.ok) {
+        let parsed = opts && opts.preloadedData ? opts.preloadedData : null;
+        if (!parsed) {
+          const res = await fetch(`predicted_niches.json?t=${Date.now()}`, { cache: "no-store" });
+          if (!res.ok) {
+            snapshotHealth.pivots = false;
+            if (preserveOnError && pivotDataCache) return false;
+            pivotLoadState = "error";
+            pivotLoadError = `HTTP ${res.status}`;
+            pivotDataCache = null;
+            renderNewNicheOpportunities();
+            return false;
+          }
+          parsed = await res.json();
+        }
+        if (!isValidPredictedNiches(parsed)) {
+          snapshotHealth.pivots = false;
           if (preserveOnError && pivotDataCache) return false;
           pivotLoadState = "error";
-          pivotLoadError = `HTTP ${res.status}`;
+          pivotLoadError = "invalid schema";
           pivotDataCache = null;
           renderNewNicheOpportunities();
           return false;
         }
-        const parsed = await res.json();
         pivotDataCache = parsed;
         pivotLoadState = "ok";
         pivotLoadError = "";
+        snapshotHealth.pivots = true;
         renderNewNicheOpportunities();
         renderPivotsAndNext();
         return true;
       } catch (e) {
+        snapshotHealth.pivots = false;
         if (preserveOnError && pivotDataCache) return false;
         pivotLoadState = "error";
         pivotLoadError = String(e && e.message ? e.message : "load failed");
@@ -4999,8 +5112,8 @@
     const AUTO_REFRESH_POLL_MS = 60000;
 
     function getScanReportSignature(r) {
-      if (!r || typeof r !== "object") return "";
-      const firstRun = Array.isArray(r.runs) && r.runs.length ? r.runs[0] : null;
+      if (!isValidCompletedScanReport(r)) return "";
+      const firstRun = r.runs[0];
       return [
         r.updated_at || "",
         firstRun?.timestamp || "",
@@ -5021,12 +5134,17 @@
         if (!r) {
           const res = await fetch(`scan_report.json?t=${Date.now()}`, { cache: "no-store" });
           if (!res.ok) {
+            snapshotHealth.scanReport = false;
             return false;
           }
           r = await res.json();
         }
-        if (!r || typeof r !== "object") return false;
+        if (!isValidCompletedScanReport(r)) {
+          snapshotHealth.scanReport = false;
+          return false;
+        }
         scanReportCache = r;
+        snapshotHealth.scanReport = true;
         const sig = getScanReportSignature(r);
         if (!deferSignatureCommit && sig) {
           lastKnownScanSig = sig;
@@ -5103,41 +5221,74 @@
         statusEl.textContent = "Reloading local data...";
       }
       try {
-        const pBadge = document.getElementById("provenanceBadge");
-        if (pBadge) delete pBadge.dataset.loaded;
-        const loadOpts = { preserveFilters, preserveOnError: true, deferSignatureCommit: true };
-        const jobs = [
-          init(true, loadOpts),
-          loadScanReport(opts.preloadedScanReport || null, loadOpts),
-          loadPivotsAndNext(loadOpts),
-          loadBabyBreakouts(loadOpts),
-        ];
-        const egActive = document.getElementById("tab-evergreen")?.classList.contains("active");
-        if (egState.data || egActive) {
-          jobs.push(loadEvergreen(true, loadOpts));
-        }
-        const results = await Promise.all(jobs);
-        const allOk = results.every(Boolean);
-        if (allOk) {
-          const nextSig = getScanReportSignature(opts.preloadedScanReport || scanReportCache);
-          if (nextSig) {
-            lastKnownScanSig = nextSig;
-            initialScanReportLoaded = true;
-          }
+        const now = Date.now();
+        const egActive = Boolean(document.getElementById("tab-evergreen")?.classList.contains("active"));
+        const needEvergreen = Boolean(egState.data || egActive);
+
+        // Stage 1: fetch & validate ALL required local JSON files BEFORE mutating any state or DOM
+        const scanPromise = opts.preloadedScanReport
+          ? Promise.resolve(
+              isValidCompletedScanReport(opts.preloadedScanReport)
+                ? { ok: true, data: opts.preloadedScanReport }
+                : { ok: false, error: "scan report invalid or still running" }
+            )
+          : fetchValidatedJson(`scan_report.json?t=${now}`, isValidCompletedScanReport);
+
+        const [dataRes, scanRes, pivotsRes, stage3Res, provRes, egRes] = await Promise.all([
+          fetchValidatedJson(`./data.json?t=${now}`, isValidDataSnapshot),
+          scanPromise,
+          fetchValidatedJson(`predicted_niches.json?t=${now}`, isValidPredictedNiches),
+          fetchValidatedJson(`./stage3_signals.json?t=${now}`, isValidStage3Signals),
+          fetchValidatedJson(`./signal_provenance_summary.json?_=${now}`, isValidProvenanceSummary),
+          needEvergreen
+            ? fetchValidatedJson(`evergreen_data.json?t=${now}`, isValidEvergreenData)
+            : Promise.resolve({ ok: true, data: null }),
+        ]);
+
+        const allValid = dataRes.ok && scanRes.ok && pivotsRes.ok && stage3Res.ok && provRes.ok && egRes.ok;
+        if (!allValid) {
           if (statusEl && !activeServerJobRunning) {
-            const ts = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
             statusEl.textContent = source === "auto"
-              ? `Auto-updated from latest scan · ${ts}`
-              : `Reloaded local snapshot · ${ts}`;
+              ? "Auto-refresh incomplete — keeping previous data, will retry"
+              : "Local refresh incomplete — keeping previous data";
           }
-          return true;
+          return false;
         }
+
+        // Stage 2: commit ALL validated payloads together to state & DOM
+        const applyOpts = { preserveFilters, preserveOnError: true, deferSignatureCommit: true };
+        applyProvenanceSummary(provRes.data);
+        window.__stage3Data = stage3Res.data;
+        window.__stage3LastLoadOk = true;
+        window.__stage3LastSig = JSON.stringify(stage3Res.data);
+        snapshotHealth.stage3 = true;
+
+        await init(true, { ...applyOpts, preloadedData: dataRes.data });
+        await loadScanReport(scanRes.data, applyOpts);
+        await loadPivotsAndNext({ ...applyOpts, preloadedData: pivotsRes.data });
+        await loadBabyBreakouts({ ...applyOpts, preloadedData: stage3Res.data });
+        if (needEvergreen && egRes.data) {
+          await loadEvergreen(true, { ...applyOpts, preloadedData: egRes.data });
+        }
+
+        const nextSig = getScanReportSignature(scanRes.data);
+        if (nextSig) {
+          lastKnownScanSig = nextSig;
+          initialScanReportLoaded = true;
+        }
+        snapshotHealth.data = true;
+        snapshotHealth.scanReport = true;
+        snapshotHealth.pivots = true;
+        snapshotHealth.stage3 = true;
+        snapshotHealth.provenance = true;
+
         if (statusEl && !activeServerJobRunning) {
+          const ts = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
           statusEl.textContent = source === "auto"
-            ? "Auto-refresh incomplete — keeping previous data, will retry"
-            : "Local refresh incomplete — keeping previous data";
+            ? `Auto-updated from latest scan · ${ts}`
+            : `Reloaded local snapshot · ${ts}`;
         }
-        return false;
+        return true;
       } catch (err) {
         if (statusEl && !activeServerJobRunning) {
           statusEl.textContent = `Local refresh failed: ${err.message}`;
@@ -5152,12 +5303,12 @@
     async function checkForScanUpdate() {
       if (isLocalReloadRunning) return false;
       try {
-        const res = await fetch(`scan_report.json?t=${Date.now()}`, { cache: "no-store" });
-        if (!res.ok) return false;
-        const r = await res.json();
+        const scanRes = await fetchValidatedJson(`scan_report.json?t=${Date.now()}`, isValidCompletedScanReport);
+        if (!scanRes.ok) return false;
+        const r = scanRes.data;
         const sig = getScanReportSignature(r);
         if (!sig) return false;
-        if (!initialScanReportLoaded || sig !== lastKnownScanSig) {
+        if (!initialScanReportLoaded || !isSnapshotComplete() || sig !== lastKnownScanSig) {
           return await reloadAllLocalSnapshots({ preserveFilters: true, preloadedScanReport: r, source: "auto" });
         }
       } catch (_) {}
@@ -5166,6 +5317,7 @@
 
     window.__npReloadLocalSnapshots = reloadAllLocalSnapshots;
     window.__npCheckForScanUpdate = checkForScanUpdate;
+    window.__npGetSnapshotHealth = () => ({ ...snapshotHealth, complete: isSnapshotComplete(), lastKnownScanSig, initialScanReportLoaded });
 
     let lastVideoLabData = null;
 
