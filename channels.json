@@ -13525,5 +13525,124 @@
     "faceless_reason": "Independent nature wildlife documentary channel.",
     "faceless_source": "channel_thumbnail_audit",
     "enabled": true
+  },
+  {
+    "name": "Primeval Echoes",
+    "handle": "@primeval_echoes",
+    "channel_id": "UCrSKjYISdyp3oFVBt_C4LVg",
+    "url": "https://www.youtube.com/@primeval_echoes/videos",
+    "category": "Nature & Wildlife",
+    "language": "English",
+    "country": "",
+    "source_query": "WILD wildlife documentary why a lion",
+    "source_queries": [
+      "WILD wildlife documentary why a lion"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI nature wildlife documentary content",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Grandma's Nightmares",
+    "handle": "@grandmasnightmares",
+    "channel_id": "UC_ag8hv3t45_l27RKAVoTgQ",
+    "url": "https://www.youtube.com/@grandmasnightmares/videos",
+    "category": "Mystery / UFO",
+    "language": "English",
+    "country": "US",
+    "source_query": "bodycam footage captured",
+    "source_queries": [
+      "bodycam footage captured"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Paranormal documentary content fits mystery.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "El Otro Lado",
+    "handle": "@elotroladodoc",
+    "channel_id": "UC4l2A0KVh8aCH5IEUPZrGLA",
+    "url": "https://www.youtube.com/@elotroladodoc/videos",
+    "category": "Disasters & Survival",
+    "language": "Spanish",
+    "country": "ES",
+    "source_query": "sobrevivio selva amazonica documental",
+    "source_queries": [
+      "sobrevivio selva amazonica documental"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent documentary storytelling format.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "INSTINTO SALVAJE ",
+    "handle": "@instintosalvaje_yt",
+    "channel_id": "UCyHaeGw8lcweVXjgr-rMywQ",
+    "url": "https://www.youtube.com/@instintosalvaje_yt/videos",
+    "category": "Nature & Wildlife",
+    "language": "Spanish",
+    "country": "ES",
+    "source_query": "sobrevivio selva amazonica documental",
+    "source_queries": [
+      "sobrevivio selva amazonica documental"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Nature and wildlife documentary channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Expediente Insondable",
+    "handle": "@expedienteinsondable",
+    "channel_id": "UC_-EYm_kv4aBnuwNxzeIuQw",
+    "url": "https://www.youtube.com/@expedienteinsondable/videos",
+    "category": "Mystery / UFO",
+    "language": "Spanish",
+    "country": "",
+    "source_query": "sobrevivio selva amazonica documental",
+    "source_queries": [
+      "sobrevivio selva amazonica documental"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "independent narrated mystery documentary channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Zombiruta",
+    "handle": "@zombiruta",
+    "channel_id": "UCvMmQCNEzA4Hnp588Vhgb9w",
+    "url": "https://www.youtube.com/@zombiruta/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "Spanish",
+    "country": "ES",
+    "source_query": "sobrevivir a un tsunami",
+    "source_queries": [
+      "sobrevivir a un tsunami"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI-generated animated fiction storytelling channel.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Pasos De Viaje",
+    "handle": "@pasosdeviaje999",
+    "channel_id": "UCy3C6IuBzdet-XkH8fBdTww",
+    "url": "https://www.youtube.com/@pasosdeviaje999/videos",
+    "category": "Documentary / History",
+    "language": "Spanish",
+    "country": "MX",
+    "source_query": "sobrevivio selva amazonica documental",
+    "source_queries": [
+      "sobrevivio selva amazonica documental"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI documentary style travel content",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
   }
 ]

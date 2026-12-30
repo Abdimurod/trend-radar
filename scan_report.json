@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-30T13:40:09",
+  "updated_at": "2026-12-30T15:38:34",
   "algorithm_version": "2.1-phase1",
-  "next_scheduled_run": "2026-12-30 15:28",
+  "next_scheduled_run": "2026-12-30 17:28",
   "today_date": "2026-12-30",
-  "today_runs": 3,
-  "today_added_channels": 7,
-  "today_api_errors": 106,
+  "today_runs": 4,
+  "today_added_channels": 14,
+  "today_api_errors": 110,
   "today_sync_errors": 0,
   "today_step_errors": 0,
   "configured_rotate_queries": 16,
@@ -19,6 +19,37 @@
   ],
   "runs": [
     {
+      "timestamp": "2026-12-30T15:28:23",
+      "date": "2026-12-30",
+      "time": "15:28",
+      "evaluated": 12,
+      "added": 7,
+      "fast_evaluated": 0,
+      "fast_added": 0,
+      "wide_evaluated": 12,
+      "wide_added": 7,
+      "total_channels": 1198,
+      "total_videos": 20451,
+      "duration_sec": 610.0,
+      "fetch_duration_sec": 180.9,
+      "baby_count": 35,
+      "pivot_count": 226,
+      "api_errors": 4,
+      "api_error_samples": [
+        "[WARN] search '南海トラフ シミュレーション もし' (ja) failed: HTTP 400 (invalidRegionCode: The <code>regionCode</code> parameter specifies an invalid region code.)",
+        "[WARN] search 'Billionaire Posed as Beggar' (en) failed: HTTP 400 (invalidRegionCode: The <code>regionCode</code> parameter specifies an invalid region code.)",
+        "[WARN] search 'Wild Dogs Chased Ostrich' (en) failed: HTTP 400 (invalidRegionCode: The <code>regionCode</code> parameter specifies an invalid region code.)",
+        "[WARN] search 'PROYECTOS IMPOSIBLES túnel peligroso' (es) failed: HTTP 400 (invalidRegionCode: The <code>regionCode</code> parameter specifies an invalid region code.)"
+      ],
+      "sync_errors": 0,
+      "sync_error_samples": [],
+      "sync_failed": false,
+      "step_errors": [],
+      "status": "RUNNING",
+      "scan_completed": true,
+      "sync_completed": false
+    },
+    {
       "timestamp": "2026-12-30T13:28:22",
       "date": "2026-12-30",
       "time": "13:28",
@@ -30,7 +61,7 @@
       "wide_added": 4,
       "total_channels": 1191,
       "total_videos": 20316,
-      "duration_sec": 706.0,
+      "duration_sec": 726.0,
       "fetch_duration_sec": 178.5,
       "baby_count": 27,
       "pivot_count": 222,
@@ -40,9 +71,9 @@
       "sync_error_samples": [],
       "sync_failed": false,
       "step_errors": [],
-      "status": "RUNNING",
+      "status": "OK",
       "scan_completed": true,
-      "sync_completed": false
+      "sync_completed": true
     },
     {
       "timestamp": "2026-12-30T11:28:23",
@@ -884,40 +915,6 @@
         "[WARN] search 'history of the ancient world ASMR' (en) failed: HTTP 429 (rateLimitExceeded: Quota exceeded for quota metric 'Search Queries' and limit 'Search Queries per day' of s",
         "[WARN] search 'lutte des predateurs' (fr) failed: HTTP 429 (rateLimitExceeded: Quota exceeded for quota metric 'Search Queries' and limit 'Search Queries per day' of service 'youtu",
         "[WARN] search 'rpg lore no nazo' (ja) failed: HTTP 429 (rateLimitExceeded: Quota exceeded for quota metric 'Search Queries' and limit 'Search Queries per day' of service 'youtube.g"
-      ],
-      "sync_errors": 1,
-      "sync_error_samples": [
-        "git push (exit=1)"
-      ],
-      "sync_failed": true,
-      "step_errors": [],
-      "status": "ERROR",
-      "scan_completed": true,
-      "sync_completed": false
-    },
-    {
-      "timestamp": "2026-12-27T03:28:22",
-      "date": "2026-12-27",
-      "time": "03:28",
-      "evaluated": 5,
-      "added": 5,
-      "fast_evaluated": 0,
-      "fast_added": 0,
-      "wide_evaluated": 5,
-      "wide_added": 5,
-      "total_channels": 1023,
-      "total_videos": 17485,
-      "duration_sec": 557.0,
-      "fetch_duration_sec": 153.7,
-      "baby_count": null,
-      "pivot_count": null,
-      "api_errors": 64,
-      "api_error_samples": [
-        "[WARN] search 'investing wealth psychology explained' (en) failed: HTTP 429 (rateLimitExceeded: Quota exceeded for quota metric 'Search Queries' and limit 'Search Queries per day' ",
-        "[WARN] search '고대 건축물 불가사의' (ko) failed: HTTP 429 (rateLimitExceeded: Quota exceeded for quota metric 'Search Queries' and limit 'Search Queries per day' of service 'youtube.google",
-        "[WARN] search 'Cité perdue Amazonie' (fr) failed: HTTP 429 (rateLimitExceeded: Quota exceeded for quota metric 'Search Queries' and limit 'Search Queries per day' of service 'youtu",
-        "[WARN] search 'brutal reality of medieval' (en) failed: HTTP 429 (rateLimitExceeded: Quota exceeded for quota metric 'Search Queries' and limit 'Search Queries per day' of service ",
-        "[WARN] search 'rise and fall of jazz' (en) failed: HTTP 429 (rateLimitExceeded: Quota exceeded for quota metric 'Search Queries' and limit 'Search Queries per day' of service 'yout"
       ],
       "sync_errors": 1,
       "sync_error_samples": [

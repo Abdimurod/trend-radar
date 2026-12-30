@@ -1,114 +1,9 @@
 {
-  "offset": 1879,
-  "runs": 159,
-  "last_run": "2026-12-30T08:29:17.545006+00:00",
-  "total_queries": 807,
+  "offset": 1926,
+  "runs": 160,
+  "last_run": "2026-12-30T10:28:28.513144+00:00",
+  "total_queries": 810,
   "retry_queue": [
-    [
-      "pt",
-      "Portuguese",
-      "BR",
-      "AI Drama",
-      "curta metragem ia história emocionante"
-    ],
-    [
-      "ro",
-      "Romanian",
-      "RO",
-      "Micro-Niches",
-      "adevărata poveste istorie"
-    ],
-    [
-      "ru",
-      "Russian",
-      "RU",
-      "Disasters",
-      "тру крайм катастрофа документальный"
-    ],
-    [
-      "sk",
-      "Slovak",
-      "SK",
-      "Micro-Niches",
-      "skutočný príbeh história"
-    ],
-    [
-      "ja",
-      "Japanese",
-      "JP",
-      "Animal Survival",
-      "野生動物 決定的瞬間 奇跡の生還"
-    ],
-    [
-      "en",
-      "English",
-      "US",
-      "True Crime",
-      "undercover police sting bodycam"
-    ],
-    [
-      "ja",
-      "Japanese",
-      "JP",
-      "Disasters & Survival",
-      "南海トラフ シミュレーション パニック"
-    ],
-    [
-      "es",
-      "Spanish",
-      "ES",
-      "Megaprojects & Engineering",
-      "proyectos imposibles tunel peligroso"
-    ],
-    [
-      "en",
-      "English",
-      "GB",
-      "Finance & Business",
-      "why did company collapse"
-    ],
-    [
-      "sv",
-      "Swedish",
-      "SE",
-      "Micro-Niches",
-      "dokumentär svenska musikhistoria"
-    ],
-    [
-      "en",
-      "English",
-      "US",
-      "True Crime",
-      "police uncover disturbing images"
-    ],
-    [
-      "ja",
-      "Japanese",
-      "JAPAN",
-      "Disasters & Survival",
-      "南海トラフ シミュレーション もし"
-    ],
-    [
-      "en",
-      "English",
-      "UNITED STATES",
-      "AI Drama",
-      "Billionaire Posed as Beggar"
-    ],
-    [
-      "en",
-      "English",
-      "UNITED STATES",
-      "Nature & Wildlife",
-      "Wild Dogs Chased Ostrich"
-    ],
-    [
-      "es",
-      "Spanish",
-      "SPAIN",
-      "Megaprojects & Engineering",
-      "PROYECTOS IMPOSIBLES túnel peligroso"
-    ],
     [
       "en",
       "English",
@@ -514,6 +409,34 @@
       "GB",
       "Finance & Business",
       "company collapse documentary story"
+    ],
+    [
+      "ja",
+      "Japanese",
+      "JAPAN",
+      "Disasters & Survival",
+      "南海トラフ シミュレーション もし"
+    ],
+    [
+      "en",
+      "English",
+      "UNITED STATES",
+      "AI Drama",
+      "Billionaire Posed as Beggar"
+    ],
+    [
+      "en",
+      "English",
+      "UNITED STATES",
+      "Nature & Wildlife",
+      "Wild Dogs Chased Ostrich"
+    ],
+    [
+      "es",
+      "Spanish",
+      "SPAIN",
+      "Megaprojects & Engineering",
+      "PROYECTOS IMPOSIBLES túnel peligroso"
     ]
   ]
 }
