@@ -4243,22 +4243,29 @@
       });
     });
 
+    let stage3SnapshotEpoch = 0;
+
     async function loadStage3Signals(opts = {}) {
       const preserveOnError = Boolean(opts && opts.preserveOnError);
+      const myEpoch = ++stage3SnapshotEpoch;
       try {
         let parsed = opts && opts.preloadedData ? opts.preloadedData : null;
         if (!parsed) {
           const res = await fetch(`./stage3_signals.json?t=${Date.now()}`, { cache: "no-store" });
+          if (myEpoch !== stage3SnapshotEpoch) return window.__stage3Data;
           if (!res.ok) throw new Error("stage3_signals.json unavailable");
           parsed = await res.json();
+          if (myEpoch !== stage3SnapshotEpoch) return window.__stage3Data;
         }
         if (!isValidStage3Signals(parsed)) {
           throw new Error("stage3_signals.json invalid");
         }
         window.__stage3Data = parsed;
+        window.__stage3LastSig = JSON.stringify(parsed);
         window.__stage3LastLoadOk = true;
         snapshotHealth.stage3 = true;
       } catch (_err) {
+        if (myEpoch !== stage3SnapshotEpoch) return window.__stage3Data;
         window.__stage3LastLoadOk = false;
         snapshotHealth.stage3 = false;
         if (!preserveOnError || !window.__stage3Data) {
@@ -4665,10 +4672,12 @@
           applyProvenanceSummary(p);
         }).catch(()=>{snapshotHealth.provenance=false;});
       }
-      if(!window.__stage3RefreshRunning&&!window.__stage3SkipAutoFetch){
+      if(!window.__stage3Data&&!window.__stage3RefreshRunning&&!window.__stage3SkipAutoFetch&&!isLocalReloadRunning){
         window.__stage3RefreshRunning=true;
+        const reqEpoch=stage3SnapshotEpoch;
         loadStage3Signals().then(s3=>{
           window.__stage3RefreshRunning=false;
+          if(stage3SnapshotEpoch!==reqEpoch+1)return;
           if(s3&&JSON.stringify(s3)!==window.__stage3LastSig){
             window.__stage3LastSig=JSON.stringify(s3);
             renderPivotsAndNext();
@@ -5006,9 +5015,15 @@
       if (r.running === true) return false;
       const topStatus = String(r.status || "").trim().toUpperCase();
       if (topStatus === "RUNNING" || topStatus === "IN_PROGRESS" || topStatus === "PENDING") return false;
+      if (r.admission_rules !== undefined && r.admission_rules !== null && !Array.isArray(r.admission_rules)) return false;
       if (!Array.isArray(r.runs) || r.runs.length === 0) return false;
+      for (const run of r.runs) {
+        if (!isPlainObject(run)) return false;
+        if (run.step_errors !== undefined && run.step_errors !== null && !Array.isArray(run.step_errors)) return false;
+        if (run.api_error_samples !== undefined && run.api_error_samples !== null && !Array.isArray(run.api_error_samples)) return false;
+        if (run.sync_error_samples !== undefined && run.sync_error_samples !== null && !Array.isArray(run.sync_error_samples)) return false;
+      }
       const latest = r.runs[0];
-      if (!isPlainObject(latest)) return false;
       if (latest.scan_completed === false) return false;
       const runStatus = String(latest.status || "").trim().toUpperCase();
       if (runStatus === "RUNNING" || runStatus === "IN_PROGRESS" || runStatus === "PENDING") return false;
@@ -5255,20 +5270,77 @@
           return false;
         }
 
-        // Stage 2: commit ALL validated payloads together to state & DOM
+        // Stage 2: commit ALL validated payloads together, checking every apply result with rollback on failure
+        const prevSnap = {
+          rawData: state.rawData,
+          scanReport: scanReportCache,
+          pivots: pivotDataCache,
+          pivotLoadState,
+          pivotLoadError,
+          stage3: window.__stage3Data,
+          stage3Sig: window.__stage3LastSig,
+          stage3Ok: window.__stage3LastLoadOk,
+          provenance: provenanceSummaryCache,
+          evergreen: egState.data,
+          health: { ...snapshotHealth },
+        };
         const applyOpts = { preserveFilters, preserveOnError: true, deferSignatureCommit: true };
-        applyProvenanceSummary(provRes.data);
-        window.__stage3Data = stage3Res.data;
-        window.__stage3LastLoadOk = true;
-        window.__stage3LastSig = JSON.stringify(stage3Res.data);
-        snapshotHealth.stage3 = true;
+        const prevSkipAutoFetch = Boolean(window.__stage3SkipAutoFetch);
+        window.__stage3SkipAutoFetch = true;
+        let allApplied = false;
+        try {
+          const okProv = applyProvenanceSummary(provRes.data);
+          stage3SnapshotEpoch += 1;
+          window.__stage3Data = stage3Res.data;
+          window.__stage3LastLoadOk = true;
+          window.__stage3LastSig = JSON.stringify(stage3Res.data);
+          snapshotHealth.stage3 = true;
 
-        await init(true, { ...applyOpts, preloadedData: dataRes.data });
-        await loadScanReport(scanRes.data, applyOpts);
-        await loadPivotsAndNext({ ...applyOpts, preloadedData: pivotsRes.data });
-        await loadBabyBreakouts({ ...applyOpts, preloadedData: stage3Res.data });
-        if (needEvergreen && egRes.data) {
-          await loadEvergreen(true, { ...applyOpts, preloadedData: egRes.data });
+          const okData = Boolean(await init(true, { ...applyOpts, preloadedData: dataRes.data }));
+          const okScan = Boolean(await loadScanReport(scanRes.data, applyOpts));
+          const okPivots = Boolean(await loadPivotsAndNext({ ...applyOpts, preloadedData: pivotsRes.data }));
+          const okBaby = Boolean(await loadBabyBreakouts({ ...applyOpts, preloadedData: stage3Res.data }));
+          const okEg = (needEvergreen && egRes.data)
+            ? Boolean(await loadEvergreen(true, { ...applyOpts, preloadedData: egRes.data }))
+            : true;
+          allApplied = Boolean(okProv && okData && okScan && okPivots && okBaby && okEg);
+        } catch (_applyErr) {
+          allApplied = false;
+        } finally {
+          window.__stage3SkipAutoFetch = prevSkipAutoFetch;
+        }
+
+        if (!allApplied) {
+          // Roll back to previous snapshot so partial apply never leaks or advances scan signature
+          Object.assign(snapshotHealth, prevSnap.health);
+          state.rawData = prevSnap.rawData;
+          scanReportCache = prevSnap.scanReport;
+          pivotDataCache = prevSnap.pivots;
+          pivotLoadState = prevSnap.pivotLoadState;
+          pivotLoadError = prevSnap.pivotLoadError;
+          stage3SnapshotEpoch += 1;
+          window.__stage3Data = prevSnap.stage3;
+          window.__stage3LastSig = prevSnap.stage3Sig;
+          window.__stage3LastLoadOk = prevSnap.stage3Ok;
+          if (prevSnap.provenance) applyProvenanceSummary(prevSnap.provenance);
+          egState.data = prevSnap.evergreen;
+          try {
+            window.__stage3SkipAutoFetch = true;
+            if (prevSnap.rawData) await init(true, { ...applyOpts, preloadedData: prevSnap.rawData });
+            if (prevSnap.scanReport) await loadScanReport(prevSnap.scanReport, applyOpts);
+            if (prevSnap.pivots) await loadPivotsAndNext({ ...applyOpts, preloadedData: prevSnap.pivots });
+            if (prevSnap.stage3) await loadBabyBreakouts({ ...applyOpts, preloadedData: prevSnap.stage3 });
+            if (needEvergreen && prevSnap.evergreen) await loadEvergreen(true, { ...applyOpts, preloadedData: prevSnap.evergreen });
+          } catch (_) {
+          } finally {
+            window.__stage3SkipAutoFetch = prevSkipAutoFetch;
+          }
+          if (statusEl && !activeServerJobRunning) {
+            statusEl.textContent = source === "auto"
+              ? "Auto-refresh incomplete — keeping previous data, will retry"
+              : "Local refresh incomplete — keeping previous data";
+          }
+          return false;
         }
 
         const nextSig = getScanReportSignature(scanRes.data);
