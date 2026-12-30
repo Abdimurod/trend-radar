@@ -13831,5 +13831,56 @@
     "faceless_reason": "Independent documentary history channel",
     "faceless_source": "channel_thumbnail_audit",
     "enabled": true
+  },
+  {
+    "name": "Untold Hearts",
+    "handle": "@untoldheartsyt-r8p",
+    "channel_id": "UCZSw5QUpg8WovrLIVnLmDLQ",
+    "url": "https://www.youtube.com/@untoldheartsyt-r8p/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "source_query": "billionaire tests his greedy family",
+    "source_queries": [
+      "billionaire tests his greedy family"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI drama channel with stories",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "신비한 인체과학",
+    "handle": "@신비한인체과학",
+    "channel_id": "UCK60uE0NsO1O_JdpoUDe72g",
+    "url": "https://www.youtube.com/@신비한인체과학/videos",
+    "category": "Science & Space",
+    "language": "Korean",
+    "country": "KR",
+    "source_query": "우주 미스터리 과학 다큐멘터리",
+    "source_queries": [
+      "우주 미스터리 과학 다큐멘터리"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI narrated science documentary channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Atlas Hostil by Alex M.",
+    "handle": "@atlashostil",
+    "channel_id": "UCZBGjvV6aRGbmsN4maTyCsg",
+    "url": "https://www.youtube.com/@atlashostil/videos",
+    "category": "Nature & Wildlife",
+    "language": "Spanish",
+    "country": "ES",
+    "source_query": "sobrevivio selva amazonica documental",
+    "source_queries": [
+      "sobrevivio selva amazonica documental"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Professional wildlife documentary style content",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
   }
 ]
