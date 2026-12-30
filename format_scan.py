@@ -1274,12 +1274,98 @@ def scan(
         return finish(state, path, today=now)
 
 
+def build_canonical_format_index(
+    history: list[dict] | None,
+    rows: list[dict] | None = None,
+) -> tuple[dict[str, str], dict[str, str], set[str]]:
+    """Build canonical format IDs across history + rows using same_concrete_format().
+
+    Returns (format_map, format_labels, existing_format_keys):
+      - format_map: {video_id: canonical_format_key} (never free-text visual_style)
+      - format_labels: {video_id: human-readable format_name/label}
+      - existing_format_keys: set of canonical_format_keys observed in 90+d archive items
+    """
+    pool_by_id: dict[str, dict] = {}
+    for item in list(history or []) + list(rows or []):
+        if not isinstance(item, dict):
+            continue
+        vid = str(item.get("id") or "").strip()
+        if not vid or not item.get("model"):
+            continue
+        if is_legacy_excluded(item) or not has_concrete_evidence(item):
+            continue
+        pool_by_id[vid] = item
+
+    eligible = list(pool_by_id.values())
+    if not eligible:
+        return {}, {}, set()
+
+    parent: dict[str, str] = {str(y["id"]): str(y["id"]) for y in eligible}
+
+    def find(i: str) -> str:
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    def union(i: str, j: str) -> None:
+        ri, rj = find(i), find(j)
+        if ri != rj:
+            if ri < rj:
+                parent[rj] = ri
+            else:
+                parent[ri] = rj
+
+    for i in range(len(eligible)):
+        a = eligible[i]
+        for j in range(i + 1, len(eligible)):
+            b = eligible[j]
+            if same_concrete_format(a, b):
+                union(str(a["id"]), str(b["id"]))
+
+    comp_members: dict[str, list[dict]] = {}
+    for y in eligible:
+        comp_members.setdefault(find(str(y["id"])), []).append(y)
+
+    format_map: dict[str, str] = {}
+    format_labels: dict[str, str] = {}
+    existing_format_keys: set[str] = set()
+    for members in comp_members.values():
+        anchor = min(str(m["id"]) for m in members)
+        canon_key = f"fmt-{anchor}"
+        has_archive = any(
+            bool(m.get("old")) or int(m.get("age_days") or 0) >= ARCHIVE_MIN_AGE_DAYS
+            for m in members
+        )
+        if has_archive:
+            existing_format_keys.add(canon_key.lower())
+        best_label = next(
+            (str(m.get("format_name") or "").strip() for m in members if str(m.get("format_name") or "").strip()),
+            canon_key,
+        )
+        for m in members:
+            vid = str(m["id"])
+            format_map[vid] = canon_key
+            format_labels[vid] = str(m.get("format_name") or "").strip() or best_label
+
+    return format_map, format_labels, existing_format_keys
+
+
 def finish(state: dict, path: Path, today: date | None = None) -> dict:
     state["pending"] = bool(state.get("queue")) and state.get("stopped_reason") is None
     if state.get("stopped_reason"):
         state["pending"] = False
     history = state.get("history") or []
     rows, refs = classify_rows(state.get("rows") or [], history, today=today)
+    canon_map, _, _ = build_canonical_format_index(history, rows)
+    for item in history:
+        vid = str(item.get("id") or "")
+        if vid in canon_map:
+            item["format_key"] = canon_map[vid]
+    for item in rows:
+        vid = str(item.get("id") or "")
+        if vid in canon_map and not item.get("format_key"):
+            item["format_key"] = canon_map[vid]
     state["rows"] = rows
     state["references"] = refs
     state["history"] = list({h["id"]: h for h in history if h.get("id")}.values())[-MAX_HISTORY_ITEMS:]

@@ -182,14 +182,22 @@ def _extract_visual_format(
     """
     vid = str(video.get("id") or video.get("video_id") or "")
     if format_map and vid and format_map.get(vid):
-        raw = str(format_map[vid]).strip()
-        fk = _normalize_format_key(raw)
-        if fk:
-            return fk, raw, "verified_visual"
-    for k in ("format_key", "verified_format_id", "visual_style"):
+        entry = format_map[vid]
+        if isinstance(entry, dict):
+            raw_key = str(entry.get("key") or entry.get("format_key") or "").strip()
+            raw_label = str(entry.get("label") or entry.get("format_label") or raw_key).strip()
+            fk = _normalize_format_key(raw_key)
+            if fk:
+                return fk, raw_label or fk, "verified_visual"
+        else:
+            raw = str(entry).strip()
+            fk = _normalize_format_key(raw)
+            if fk:
+                return fk, raw, "verified_visual"
+    for k in ("format_key", "verified_format_id"):
         val = str(video.get(k) or "").strip()
         if val:
-            return _normalize_format_key(val), val, "verified_visual"
+            return _normalize_format_key(val), str(video.get("format_label") or val).strip(), "verified_visual"
 
     title = str(video.get("title") or video.get("top_video_title") or "")
     for fk, label, rx in _FORMAT_PATTERNS:
@@ -756,7 +764,9 @@ def build_niche_explorer(
       momentum AND verified_visual format evidence; otherwise EARLY.
     - Zero extra Gemini API calls.
     """
-    old_fmts = {str(k).strip().lower() for k in (existing_format_keys or set()) if k}
+    old_fmts = {_normalize_format_key(str(k)) for k in (existing_format_keys or set()) if k} | {
+        str(k).strip().lower() for k in (existing_format_keys or set()) if k
+    }
     combined = list(baby_early or []) + list(pivots or [])
 
     # Cluster within each format_key using canonical topic key OR Jaccard overlap >= 0.45
@@ -856,12 +866,15 @@ def build_niche_explorer(
         ch_count = len(unique_channels)
         fmt_src = primary.get("format_source") or "title_inferred"
         is_unknown_fmt = fmt_key == "unclassified_longform"
-        # Count ONLY independent channels with real breakout momentum AND
-        # REAL visually verified format evidence on EACH channel!
-        # (1 verified_visual + 1 title_inferred => qualified_count=1 => EARLY, NEVER STRONG_SIGNAL!)
+        # Count ONLY independent channels that EACH have:
+        #   1) faceless_status == CONFIRMED (never UNVERIFIED/REJECTED)
+        #   2) real verified_visual format evidence (never title_inferred/unclassified)
+        #   3) real breakout momentum
         qualified_breakout_channels = [
             x for x in unique_channels
-            if x.get("format_source") == "verified_visual"
+            if str(x.get("faceless_status") or "").upper() == faceless_filter.STATUS_CONFIRMED
+            and x.get("faceless_unverified") is not True
+            and x.get("format_source") == "verified_visual"
             and str(x.get("format_key") or "unclassified_longform") != "unclassified_longform"
             and _int(x.get("view_count"), 0) >= STRONG_SIGNAL_MIN_VIEWS
             and (
@@ -870,16 +883,25 @@ def build_niche_explorer(
             )
         ]
         qualified_count = len(qualified_breakout_channels)
+        # If >=2 qualified CONFIRMED channels exist, ensure primary is a CONFIRMED qualified channel
+        if qualified_count >= 2 and str(primary.get("faceless_status") or "").upper() != faceless_filter.STATUS_CONFIRMED:
+            primary = {k: v for k, v in qualified_breakout_channels[0].items() if k not in ("_rank", "_topic_label")}
+            fmt_src = primary.get("format_source") or "title_inferred"
+
+        primary_confirmed = (
+            str(primary.get("faceless_status") or "").upper() == faceless_filter.STATUS_CONFIRMED
+            and primary.get("faceless_unverified") is not True
+        )
         signal_tier = (
             "STRONG_SIGNAL"
-            if (qualified_count >= 2 and fmt_src == "verified_visual" and not is_unknown_fmt)
+            if (qualified_count >= 2 and fmt_src == "verified_visual" and not is_unknown_fmt and primary_confirmed)
             else "EARLY"
         )
         # NEVER call an existing, unknown, or title-inferred format "new"!
         if is_unknown_fmt:
             fmt_novelty = "FORMAT_UNVERIFIED"
             is_existing_fmt = True
-        elif fmt_src != "verified_visual" or fmt_key.lower() in old_fmts:
+        elif fmt_src != "verified_visual" or fmt_key.lower() in old_fmts or _normalize_format_key(fmt_key) in old_fmts:
             fmt_novelty = "EXISTING_FORMAT"
             is_existing_fmt = True
         else:

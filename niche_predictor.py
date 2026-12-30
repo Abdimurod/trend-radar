@@ -227,58 +227,45 @@ def main() -> int:
     pivot_breakouts = []
     pattern_stats = defaultdict(lambda: {"count": 0, "total_views": 0, "max_outlier": 0.0, "examples": []})
 
+    import format_scan
     import niche_discovery
 
-    # Load verified visual formats & prior visual audit evidence from format_history_local.json (0 API calls)
-    format_map: dict[str, str] = {}
+    # Load prior visual audit evidence from format_history_local.json (0 API calls)
+    visual_history_rows: list[dict] = []
     visual_audit_by_id: dict[str, dict] = {}
-    existing_format_keys: set[str] = set()
     fmt_hist_path = BASE / "format_history_local.json"
     if fmt_hist_path.exists():
         try:
             fh = json.loads(fmt_hist_path.read_text(encoding="utf-8"))
-            for row in (fh.get("history") or []) + (fh.get("rows") or []):
-                if not isinstance(row, dict):
-                    continue
+            visual_history_rows = [
+                r for r in (fh.get("history") or []) + (fh.get("rows") or [])
+                if isinstance(r, dict)
+            ]
+            for row in visual_history_rows:
                 if row.get("id") and row.get("model"):
                     visual_audit_by_id[str(row["id"])] = row
-                fk = str(row.get("format_key") or row.get("visual_style") or "").strip()
-                if fk:
-                    norm_fk = niche_discovery._normalize_format_key(fk)
-                    if row.get("id"):
-                        format_map[str(row["id"])] = fk
-                    if row.get("old") is True or (row.get("age_days") or 0) > 90:
-                        existing_format_keys.add(norm_fk)
         except Exception:
             pass
 
-    def _apply_visual_evidence_to_babies(babies: list[dict], vis_map: dict[str, dict]) -> None:
-        if not babies or not vis_map:
+    def _apply_visual_evidence_to_items(items: list[dict], vis_map: dict[str, dict]) -> None:
+        if not items or not vis_map:
             return
         import faceless_filter as _ff
-        for b in babies:
-            vid = str(b.get("video_id") or "")
+        for item in items:
+            vid = str(item.get("video_id") or item.get("id") or "")
             vis = vis_map.get(vid)
             if not vis or not vis.get("model"):
                 continue
             f_res = _ff.classify_faceless(vis)
             st = f_res["status"]
             if st in (_ff.STATUS_CONFIRMED, _ff.STATUS_REJECTED):
-                b["faceless_status"] = st
-                b["faceless_verified"] = (st == _ff.STATUS_CONFIRMED)
-                b["faceless_source"] = "vision_audit"
-                b["faceless_reason"] = f_res["reason"]
-                b["model"] = vis.get("model")
-                b["host"] = vis.get("host")
-
-    # 1. Unified 22-language Baby/Early (0-30d, 0-14d prioritized, 8+m, 1-4v kept)
-    baby_early_22lang = niche_discovery.detect_baby_early(
-        videos,
-        baby_breakouts=baby_channels,
-        format_map=format_map,
-        channels=data.get("channels") or [],
-    )
-    _apply_visual_evidence_to_babies(baby_early_22lang, visual_audit_by_id)
+                item["faceless_status"] = st
+                item["faceless_verified"] = (st == _ff.STATUS_CONFIRMED)
+                item["faceless_unverified"] = (st != _ff.STATUS_CONFIRMED)
+                item["faceless_source"] = "vision_audit"
+                item["faceless_reason"] = f_res["reason"]
+                item["model"] = vis.get("model")
+                item["host"] = vis.get("host")
 
     # Load view-history snapshots (0 API calls) for real same-age Pivot comparisons
     view_history = None
@@ -289,65 +276,92 @@ def main() -> int:
         except Exception:
             view_history = None
 
-    # 2. Strict 14-day Channel Pivots across all 22 languages (same-age snapshot or honest velocity proxy)
-    raw_pivots = niche_discovery.detect_channel_pivots(
-        videos,
-        format_map=format_map,
-        view_history=view_history,
-    )
-    pivot_breakouts = []
-    for p in raw_pivots:
-        if is_blocked(p.get("title") or ""):
-            continue
-        out_val = round(float(p.get("pivot_multiplier") or 0), 1)
-        subs_val = int(p.get("subs") or 0)
-        nov_pct = int(p.get("topic_novelty_pct") or 0)
-        sniper_score = min(
-            100,
-            40
-            + (15 if subs_val < 50000 else (8 if subs_val < 150000 else 0))
-            + (15 if nov_pct >= 80 else 8)
-            + (15 if p.get("format_shifted") else 0)
-            + (10 if out_val >= 10 else 5),
-        )
-        pivot_breakouts.append({
-            "video_id": p["video_id"],
-            "url": p["url"],
-            "title": p["title"],
-            "views": p["view_count"],
-            "outlier": out_val,
-            "sniper_score": sniper_score,
-            "format_tag": p["format_label"],
-            "format_key": p["format_key"],
-            "format_source": p["format_source"],
-            "duration_min": p["duration_min"],
-            "age_days": p["age_days"],
-            "velocity": int(p["views_7d_velocity"]),
-            "views_per_sub": p["views_per_sub"],
-            "language": p["language"],
-            "channel_id": p["channel_id"],
-            "channel_name": p["channel_name"],
-            "channel_age_days": p["channel_age_days"],
-            "subscribers": subs_val,
-            "category": p["category"],
-            "previous_topic_example": p["previous_topic_example"],
-            "previous_views": p["previous_views"],
-            "older_median_views": p["older_median_views"],
-            "older_vpd_median": p["older_vpd_median"],
-            "comparison_basis": p["comparison_basis"],
-            "same_age_verified": p["same_age_verified"],
-            "topic_novelty_pct": nov_pct,
-            "pivot_type": p["pivot_type"],
-            "faceless_status": p["faceless_status"],
-            "faceless_note": p["faceless_note"],
-        })
-    pivot_breakouts.sort(key=lambda x: (x["sniper_score"], x["outlier"], x["views"]), reverse=True)
+    def _compute_discovery_blocks(
+        hist_rows: list[dict],
+        vis_map: dict[str, dict],
+    ) -> tuple[list[dict], list[dict], dict[str, Any]]:
+        """Compute canonical format_map (via same_concrete_format), Baby, Pivots, and Niche Explorer (0 API)."""
+        canon_map, canon_labels, existing_format_keys = format_scan.build_canonical_format_index(hist_rows)
+        format_map: dict[str, Any] = {
+            vid: {"key": fk, "label": canon_labels.get(vid, fk)}
+            for vid, fk in canon_map.items()
+        }
 
-    # 3. Unified Niche Explorer (merges ONLY #1 Baby/Early + #2 Channel Pivots)
-    niche_explorer = niche_discovery.build_niche_explorer(
-        baby_early_22lang,
-        raw_pivots,
-        existing_format_keys=existing_format_keys,
+        # 1. Unified 22-language Baby/Early (0-30d, 0-14d prioritized, 8+m, 1-4v kept)
+        babies_22 = niche_discovery.detect_baby_early(
+            videos,
+            baby_breakouts=baby_channels,
+            format_map=format_map,
+            channels=data.get("channels") or [],
+        )
+        _apply_visual_evidence_to_items(babies_22, vis_map)
+
+        # 2. Strict 14-day Channel Pivots across all 22 languages
+        raw_piv = niche_discovery.detect_channel_pivots(
+            videos,
+            format_map=format_map,
+            view_history=view_history,
+        )
+        _apply_visual_evidence_to_items(raw_piv, vis_map)
+        piv_out = []
+        for p in raw_piv:
+            if is_blocked(p.get("title") or ""):
+                continue
+            out_val = round(float(p.get("pivot_multiplier") or 0), 1)
+            subs_val = int(p.get("subs") or 0)
+            nov_pct = int(p.get("topic_novelty_pct") or 0)
+            sniper_score = min(
+                100,
+                40
+                + (15 if subs_val < 50000 else (8 if subs_val < 150000 else 0))
+                + (15 if nov_pct >= 80 else 8)
+                + (15 if p.get("format_shifted") else 0)
+                + (10 if out_val >= 10 else 5),
+            )
+            piv_out.append({
+                "video_id": p["video_id"],
+                "url": p["url"],
+                "title": p["title"],
+                "views": p["view_count"],
+                "outlier": out_val,
+                "sniper_score": sniper_score,
+                "format_tag": p["format_label"],
+                "format_key": p["format_key"],
+                "format_source": p["format_source"],
+                "duration_min": p["duration_min"],
+                "age_days": p["age_days"],
+                "velocity": int(p["views_7d_velocity"]),
+                "views_per_sub": p["views_per_sub"],
+                "language": p["language"],
+                "channel_id": p["channel_id"],
+                "channel_name": p["channel_name"],
+                "channel_age_days": p["channel_age_days"],
+                "subscribers": subs_val,
+                "category": p["category"],
+                "previous_topic_example": p["previous_topic_example"],
+                "previous_views": p["previous_views"],
+                "older_median_views": p["older_median_views"],
+                "older_vpd_median": p["older_vpd_median"],
+                "comparison_basis": p["comparison_basis"],
+                "same_age_verified": p["same_age_verified"],
+                "topic_novelty_pct": nov_pct,
+                "pivot_type": p["pivot_type"],
+                "faceless_status": p["faceless_status"],
+                "faceless_note": p["faceless_note"],
+            })
+        piv_out.sort(key=lambda x: (x["sniper_score"], x["outlier"], x["views"]), reverse=True)
+
+        # 3. Unified Niche Explorer (merges ONLY #1 Baby/Early + #2 Channel Pivots)
+        ne_out = niche_discovery.build_niche_explorer(
+            babies_22,
+            raw_piv,
+            existing_format_keys=existing_format_keys,
+        )
+        return babies_22, piv_out, ne_out
+
+    baby_early_22lang, pivot_breakouts, niche_explorer = _compute_discovery_blocks(
+        visual_history_rows,
+        visual_audit_by_id,
     )
 
     STOP = {
@@ -732,13 +746,28 @@ def main() -> int:
             except Exception as err:
                 print("Trend scan unavailable", type(err).__name__)
             try:
-                import format_scan
                 scan = format_scan.scan(data, BASE, baby_candidates=baby_early_22lang)
                 if scan:
-                    for row in (scan.get("history") or []) + (scan.get("rows") or []):
-                        if isinstance(row, dict) and row.get("id") and row.get("model"):
+                    fresh_visual_rows = [
+                        r for r in (scan.get("history") or []) + (scan.get("rows") or [])
+                        if isinstance(r, dict)
+                    ]
+                    for row in fresh_visual_rows:
+                        if row.get("id") and row.get("model"):
                             visual_audit_by_id[str(row["id"])] = row
-                    _apply_visual_evidence_to_babies(baby_early_22lang, visual_audit_by_id)
+                    # Recompute format_map, Baby, Pivots, Niche Explorer & summary counts IN THIS SAME SCAN (0 extra API)
+                    baby_early_22lang, pivot_breakouts, niche_explorer = _compute_discovery_blocks(
+                        visual_history_rows + fresh_visual_rows,
+                        visual_audit_by_id,
+                    )
+                    out["baby_early_22lang"] = baby_early_22lang
+                    out["pivot_breakouts"] = pivot_breakouts
+                    out["niche_explorer"] = niche_explorer
+                    out["summary"]["pivot_breakouts"] = len(pivot_breakouts)
+                    out["summary"]["baby_early_22lang_30d"] = len(baby_early_22lang)
+                    out["summary"]["niche_explorer_total"] = niche_explorer["total_microniches"]
+                    out["summary"]["niche_explorer_strong"] = niche_explorer["strong_signal_count"]
+                    out["summary"]["niche_explorer_early"] = niche_explorer["early_candidate_count"]
                     wave["formats"] = dict(
                         date=scan["date"],
                         rows=scan["rows"],
