@@ -13882,5 +13882,73 @@
     "faceless_reason": "Professional wildlife documentary style content",
     "faceless_source": "channel_thumbnail_audit",
     "enabled": true
+  },
+  {
+    "name": "Unravelling Official",
+    "handle": "@unravellingofficial",
+    "channel_id": "UCh6SQ8IROB1dQ_hz6Na5ZXw",
+    "url": "https://www.youtube.com/@unravellingofficial/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "source_query": "test secret du millionnaire",
+    "source_queries": [
+      "test secret du millionnaire"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Standard AI drama faceless channel.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "History's Bad Day",
+    "handle": "@historysbadday",
+    "channel_id": "UCM79QD_k7wN_m_Q7rkOfAsw",
+    "url": "https://www.youtube.com/@historysbadday/videos",
+    "category": "Documentary / History",
+    "language": "English",
+    "country": "US",
+    "source_query": "fall asleep ancient history narration",
+    "source_queries": [
+      "fall asleep ancient history narration"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Animated historical documentary series",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Amber Door Films",
+    "handle": "@amberdoorfilms",
+    "channel_id": "UC3LQ7kgVJ4mO24z2NLne-bg",
+    "url": "https://www.youtube.com/@amberdoorfilms/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "source_query": "billionaire tests his family secret",
+    "source_queries": [
+      "billionaire tests his family secret"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Popular automated AI drama channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Blue You",
+    "handle": "@itsblueyou",
+    "channel_id": "UChGJG0gL7bvt94wWVtmCo6Q",
+    "url": "https://www.youtube.com/@itsblueyou/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "NL",
+    "source_query": "billionaire tests his family secret",
+    "source_queries": [
+      "billionaire tests his family secret"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI-generated animated fiction story.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
   }
 ]
