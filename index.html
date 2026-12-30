@@ -3525,6 +3525,7 @@
     });
     async function init(forceReload = true, opts = {}) {
       const preserveFilters = Boolean(opts && opts.preserveFilters);
+      const preserveOnError = Boolean(opts && opts.preserveOnError);
       try {
         if (forceReload || !state.rawData) {
           const res = await fetch(`./data.json?t=${Date.now()}`, { cache: "no-store" });
@@ -3567,9 +3568,13 @@
         if (dashActive || nichesActive) {
           renderNicheIntel();
         }
+        return true;
       } catch (err) {
-        document.getElementById("updatedAt").textContent = `Failed to load data.json: ${err.message}`;
-        document.getElementById("videoGrid").innerHTML = `<div class="empty">Run <code>python fetch.py</code> first to generate <code>data.json</code>.</div>`;
+        if (!preserveOnError || !state.rawData) {
+          document.getElementById("updatedAt").textContent = `Failed to load data.json: ${err.message}`;
+          document.getElementById("videoGrid").innerHTML = `<div class="empty">Run <code>python fetch.py</code> first to generate <code>data.json</code>.</div>`;
+        }
+        return false;
       }
     }
 
@@ -4132,10 +4137,11 @@
 
     const egState = { data: null, cat: "All", alive7d: true };
 
-    async function loadEvergreen(forceReload = false) {
+    async function loadEvergreen(forceReload = false, opts = {}) {
+      const preserveOnError = Boolean(opts && opts.preserveOnError);
       if (egState.data && !forceReload) {
         renderEvergreen();
-        return;
+        return true;
       }
       try {
         const res = await fetch(`evergreen_data.json?t=${Date.now()}`, { cache: "no-store" });
@@ -4154,9 +4160,13 @@
           });
         }
         renderEvergreen();
+        return true;
       } catch (err) {
-        const meta = document.getElementById("egMeta");
-        if (meta) meta.textContent = "Run evergreen.py to populate 3–15y 1M+ alive hits.";
+        if (!preserveOnError || !egState.data) {
+          const meta = document.getElementById("egMeta");
+          if (meta) meta.textContent = "Run evergreen.py to populate 3–15y 1M+ alive hits.";
+        }
+        return false;
       }
     }
 
@@ -4221,28 +4231,48 @@
       });
     });
 
-    async function loadStage3Signals() {
+    async function loadStage3Signals(opts = {}) {
+      const preserveOnError = Boolean(opts && opts.preserveOnError);
       try {
         const res = await fetch(`./stage3_signals.json?t=${Date.now()}`, { cache: "no-store" });
         if (!res.ok) throw new Error("stage3_signals.json unavailable");
         const parsed = await res.json();
-        window.__stage3Data = parsed && typeof parsed === "object" && parsed.tracks ? parsed : null;
+        if (!parsed || typeof parsed !== "object" || !parsed.tracks) {
+          throw new Error("stage3_signals.json invalid");
+        }
+        window.__stage3Data = parsed;
+        window.__stage3LastLoadOk = true;
       } catch (_err) {
-        window.__stage3Data = null;
+        window.__stage3LastLoadOk = false;
+        if (!preserveOnError || !window.__stage3Data) {
+          window.__stage3Data = null;
+        }
       }
       return window.__stage3Data;
     }
 
-    async function loadBabyBreakouts() {
+    async function loadBabyBreakouts(opts = {}) {
+      const preserveOnError = Boolean(opts && opts.preserveOnError);
       const meta = document.getElementById("babyMeta");
       const grid = document.getElementById("babyGrid");
-      if (!grid) return;
-      const s3 = await loadStage3Signals();
+      if (!grid) return true;
+      const openUnv = Boolean(grid.querySelector('details[data-baby-group="unverified"]')?.open);
+      const openArch = Boolean(grid.querySelector('details[data-baby-group="archived"]')?.open);
+      const hadRendered = Boolean(grid.innerHTML && grid.innerHTML.trim());
+      const s3 = await loadStage3Signals({ preserveOnError });
+      if (!window.__stage3LastLoadOk) {
+        if (preserveOnError && hadRendered) {
+          return false;
+        }
+      }
       const ebTrack = s3?.tracks?.early_baby || null;
       if (!ebTrack || ebTrack.status === "unavailable") {
+        if (preserveOnError && hadRendered && !window.__stage3LastLoadOk) {
+          return false;
+        }
         if (meta) meta.textContent = "Scan unavailable — stage3_signals.json missing or failed.";
         grid.innerHTML = `<div class="empty">Scan unavailable</div>`;
-        return;
+        return Boolean(window.__stage3LastLoadOk);
       }
       const list = (ebTrack.active || []).filter((x) => x.kind === "baby_channel" && x.faceless_status === "CONFIRMED");
       const earlyVids = (ebTrack.active || []).filter((x) => x.kind === "early_video" && x.faceless_status === "CONFIRMED");
@@ -4317,16 +4347,17 @@
       }
       const unvTotal = unvBaby.length + unvEarly.length;
       const unvHtml = unvTotal
-        ? `<details style="grid-column:1/-1;margin-top:12px;"><summary>Unverified faceless (${unvTotal})</summary><div class="grid" style="margin-top:10px;">${unvBaby.map(renderBabyCard).join("")}${unvEarly.map(renderEarlyCard).join("")}</div></details>`
+        ? `<details data-baby-group="unverified" ${openUnv ? "open" : ""} style="grid-column:1/-1;margin-top:12px;"><summary>Unverified faceless (${unvTotal})</summary><div class="grid" style="margin-top:10px;">${unvBaby.map(renderBabyCard).join("")}${unvEarly.map(renderEarlyCard).join("")}</div></details>`
         : "";
       const archivedTotal = archived.length + archivedEarly.length;
       const archivedHtml = archivedTotal
-        ? `<details style="grid-column:1/-1;margin-top:12px;"><summary>Previous / archived signals (${archivedTotal})</summary><div class="grid" style="margin-top:10px;">${archived.map(renderBabyCard).join("")}${archivedEarly.map(renderEarlyCard).join("")}</div></details>`
+        ? `<details data-baby-group="archived" ${openArch ? "open" : ""} style="grid-column:1/-1;margin-top:12px;"><summary>Previous / archived signals (${archivedTotal})</summary><div class="grid" style="margin-top:10px;">${archived.map(renderBabyCard).join("")}${archivedEarly.map(renderEarlyCard).join("")}</div></details>`
         : "";
       const activeHtml = totalActive
         ? list.map(renderBabyCard).join("") + earlyVids.map(renderEarlyCard).join("")
         : `<div class="empty">${escapeHtml(ebTrack.status === "baseline_seeded" ? (ebTrack.message || "Baseline initialized") : "No new signals")}</div>`;
       grid.innerHTML = activeHtml + unvHtml + archivedHtml;
+      return Boolean(window.__stage3LastLoadOk);
     }
 
     let pivotDataCache = null;
@@ -4511,9 +4542,12 @@
       }
       html += `</div>`;
 
+      const prevOpenUnq = Boolean(document.getElementById("nnoUnqualifiedStrongFold")?.open);
+      const prevOpenUnv = Boolean(document.getElementById("nnoUnverifiedFold")?.open);
+      const prevOpenInsp = Boolean(document.getElementById("nnoInspirationFold")?.open);
       if (unqualifiedStrongItems.length > 0) {
         html += `
-          <details id="nnoUnqualifiedStrongFold" style="margin-bottom:12px;border:1px solid rgba(245,158,11,0.35);border-radius:10px;padding:8px 12px;background:rgba(245,158,11,0.05);">
+          <details id="nnoUnqualifiedStrongFold" ${prevOpenUnq ? "open" : ""} style="margin-bottom:12px;border:1px solid rgba(245,158,11,0.35);border-radius:10px;padding:8px 12px;background:rgba(245,158,11,0.05);">
             <summary style="cursor:pointer;font-size:0.8rem;font-weight:700;color:#fbbf24;">STRONG_SIGNAL Not Promoted to Strong New-Format Candidate (${unqualifiedStrongItems.length} · faceless or UNSEEN_FORMAT_CANDIDATE missing)</summary>
             <div style="margin-top:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;">
               ${unqualifiedStrongItems.map((x) => renderOppCard(x.item, "#f59e0b", "STRONG_SIGNAL · UNCONFIRMED", x.reasons.join(", "))).join("")}
@@ -4540,7 +4574,7 @@
       // 3. Unverified candidates (collapsed)
       if (unverifiedCount > 0) {
         html += `
-          <details id="nnoUnverifiedFold" style="margin-bottom:10px;border:1px solid var(--border);border-radius:10px;padding:8px 12px;background:rgba(148,163,184,0.04);">
+          <details id="nnoUnverifiedFold" ${prevOpenUnv ? "open" : ""} style="margin-bottom:10px;border:1px solid var(--border);border-radius:10px;padding:8px 12px;background:rgba(148,163,184,0.04);">
             <summary style="cursor:pointer;font-size:0.8rem;font-weight:700;color:var(--muted);">UNVERIFIED Candidates (${unverifiedCount} · awaiting faceless/visual confirmation)</summary>
             <div style="margin-top:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;">
               ${unverifiedItems.slice(0, 6).map((m) => renderOppCard(m, "#94a3b8", "UNVERIFIED")).join("")}
@@ -4551,7 +4585,7 @@
 
       // 4. Inspiration (collapsed by default)
       html += `
-        <details id="nnoInspirationFold" style="border:1px solid var(--border);border-radius:10px;padding:8px 12px;background:rgba(148,163,184,0.04);">
+        <details id="nnoInspirationFold" ${prevOpenInsp ? "open" : ""} style="border:1px solid var(--border);border-radius:10px;padding:8px 12px;background:rgba(148,163,184,0.04);">
           <summary style="cursor:pointer;font-size:0.8rem;font-weight:700;color:var(--muted);">💡 Inspiration — Unverified Reference Ideas (${inspirationList.length} · collapsed)</summary>
           <div style="margin-top:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;">
             ${inspirationList.length ? inspirationList.map((x) => `
@@ -4578,6 +4612,8 @@
     function renderPivotsAndNext(){
       const d=pivotDataCache, grid=document.getElementById('pivotsGrid');
       if(!d||!grid)return;
+      const _normFoldKey=s=>String(s||'').replace(/\(\d+\)/g,'').replace(/\s+/g,' ').trim().toLowerCase();
+      const _prevOpenPivots=new Set(Array.from(grid.querySelectorAll('details[open]')).map(el=>_normFoldKey(el.querySelector('summary')?.textContent)));
       const w=d.emerging||{},lab=w.concepts||{},gt=w.trends||{}, mode=pivotSubView;
       const keyOf=s=>String(s||'').toLowerCase().trim().replace(/[^a-z0-9]+/g,' ').trim();
       const uniqueBy=(items,key)=>{const seen=new Set();return items.filter(x=>{const k=key(x);if(!k)return true;if(seen.has(k))return false;seen.add(k);return true;});};
@@ -4866,6 +4902,12 @@
         (gt.checks||[]).map(x=>'<div class="nr">'+e(x.name)+' · '+e(x.signal)+' '+(x.before!=null?e(x.before+' → '+x.recent):'')+'</div>').join('')+
         ['RELATED_QUERIES','RELATED_TOPICS'].map(k=>fold((k==='RELATED_QUERIES'?'Related searches':'Related topics')+' · '+(gt.status?.[k]||'unavailable'),(gt.related||[]).filter(x=>x.kind===k).map(x=>'<p>'+e(x.group+' · '+x.name+' · '+x.value)+'</p>').join(''))).join('');
       }
+      if (_prevOpenPivots.size) {
+        grid.querySelectorAll('details').forEach(el => {
+          const k = _normFoldKey(el.querySelector('summary')?.textContent);
+          if (k && _prevOpenPivots.has(k)) el.open = true;
+        });
+      }
       grid.querySelectorAll('[data-recheck]').forEach(b=>b.onclick=()=>{switchTab('niches');document.getElementById('nicheAnalyzerInput').value=b.dataset.recheck;document.getElementById('btnAnalyzeNiche').click()});
     }
 
@@ -4922,30 +4964,37 @@
       box.innerHTML = html;
     }
 
-    async function loadPivotsAndNext() {
+    async function loadPivotsAndNext(opts = {}) {
+      const preserveOnError = Boolean(opts && opts.preserveOnError);
       try {
         const res = await fetch(`predicted_niches.json?t=${Date.now()}`, { cache: "no-store" });
         if (!res.ok) {
+          if (preserveOnError && pivotDataCache) return false;
           pivotLoadState = "error";
           pivotLoadError = `HTTP ${res.status}`;
           pivotDataCache = null;
           renderNewNicheOpportunities();
-          return;
+          return false;
         }
-        pivotDataCache = await res.json();
+        const parsed = await res.json();
+        pivotDataCache = parsed;
         pivotLoadState = "ok";
         pivotLoadError = "";
         renderNewNicheOpportunities();
         renderPivotsAndNext();
+        return true;
       } catch (e) {
+        if (preserveOnError && pivotDataCache) return false;
         pivotLoadState = "error";
         pivotLoadError = String(e && e.message ? e.message : "load failed");
         pivotDataCache = null;
         renderNewNicheOpportunities();
+        return false;
       }
     }
 
     let lastKnownScanSig = "";
+    let initialScanReportLoaded = false;
     let isLocalReloadRunning = false;
     const AUTO_REFRESH_POLL_MS = 60000;
 
@@ -4961,20 +5010,28 @@
       ].join("|");
     }
 
-    async function loadScanReport(preloadedReport = null) {
+    async function loadScanReport(preloadedReport = null, opts = {}) {
+      const preserveOnError = Boolean(opts && opts.preserveOnError);
+      const deferSignatureCommit = Boolean(opts && opts.deferSignatureCommit);
       const meta = document.getElementById("scanLogMeta");
       const body = document.getElementById("scanLogBody");
-      if (!body) return null;
+      if (!body) return false;
       try {
         let r = preloadedReport;
         if (!r) {
           const res = await fetch(`scan_report.json?t=${Date.now()}`, { cache: "no-store" });
-          if (!res.ok) return null;
+          if (!res.ok) {
+            return false;
+          }
           r = await res.json();
         }
+        if (!r || typeof r !== "object") return false;
         scanReportCache = r;
         const sig = getScanReportSignature(r);
-        if (sig) lastKnownScanSig = sig;
+        if (!deferSignatureCommit && sig) {
+          lastKnownScanSig = sig;
+          initialScanReportLoaded = true;
+        }
         renderNewNicheOpportunities();
         if (meta) {
           const latestRun = (r.runs || [])[0];
@@ -5025,8 +5082,13 @@
               <tbody>${rowsHtml}</tbody>
             </table>
           </div>`;
-      } catch (e) {}
-      return scanReportCache;
+        return true;
+      } catch (e) {
+        if (!preserveOnError && !scanReportCache) {
+          initialScanReportLoaded = false;
+        }
+        return false;
+      }
     }
 
     async function reloadAllLocalSnapshots(opts = {}) {
@@ -5043,24 +5105,39 @@
       try {
         const pBadge = document.getElementById("provenanceBadge");
         if (pBadge) delete pBadge.dataset.loaded;
+        const loadOpts = { preserveFilters, preserveOnError: true, deferSignatureCommit: true };
         const jobs = [
-          init(true, { preserveFilters }),
-          loadScanReport(opts.preloadedScanReport || null),
-          loadPivotsAndNext(),
-          loadBabyBreakouts(),
+          init(true, loadOpts),
+          loadScanReport(opts.preloadedScanReport || null, loadOpts),
+          loadPivotsAndNext(loadOpts),
+          loadBabyBreakouts(loadOpts),
         ];
         const egActive = document.getElementById("tab-evergreen")?.classList.contains("active");
         if (egState.data || egActive) {
-          jobs.push(loadEvergreen(true));
+          jobs.push(loadEvergreen(true, loadOpts));
         }
-        await Promise.all(jobs);
+        const results = await Promise.all(jobs);
+        const allOk = results.every(Boolean);
+        if (allOk) {
+          const nextSig = getScanReportSignature(opts.preloadedScanReport || scanReportCache);
+          if (nextSig) {
+            lastKnownScanSig = nextSig;
+            initialScanReportLoaded = true;
+          }
+          if (statusEl && !activeServerJobRunning) {
+            const ts = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+            statusEl.textContent = source === "auto"
+              ? `Auto-updated from latest scan · ${ts}`
+              : `Reloaded local snapshot · ${ts}`;
+          }
+          return true;
+        }
         if (statusEl && !activeServerJobRunning) {
-          const ts = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
           statusEl.textContent = source === "auto"
-            ? `Auto-updated from latest scan · ${ts}`
-            : `Reloaded local snapshot · ${ts}`;
+            ? "Auto-refresh incomplete — keeping previous data, will retry"
+            : "Local refresh incomplete — keeping previous data";
         }
-        return true;
+        return false;
       } catch (err) {
         if (statusEl && !activeServerJobRunning) {
           statusEl.textContent = `Local refresh failed: ${err.message}`;
@@ -5080,14 +5157,8 @@
         const r = await res.json();
         const sig = getScanReportSignature(r);
         if (!sig) return false;
-        if (!lastKnownScanSig) {
-          lastKnownScanSig = sig;
-          return false;
-        }
-        if (sig !== lastKnownScanSig) {
-          lastKnownScanSig = sig;
-          await reloadAllLocalSnapshots({ preserveFilters: true, preloadedScanReport: r, source: "auto" });
-          return true;
+        if (!initialScanReportLoaded || sig !== lastKnownScanSig) {
+          return await reloadAllLocalSnapshots({ preserveFilters: true, preloadedScanReport: r, source: "auto" });
         }
       } catch (_) {}
       return false;

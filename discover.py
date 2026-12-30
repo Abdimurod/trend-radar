@@ -166,61 +166,56 @@ REGION_NAME_TO_ISO: dict[str, str] = {
     "ARGENTINA": "AR",
     "KAZAKHSTAN": "KZ",
     "UKRAINE": "UA",
-    "GLOBAL": "US",
-    "WORLDWIDE": "US",
-    "ALL": "US",
 }
 
-LANG_DEFAULT_REGION: dict[str, str] = {
-    "en": "US",
-    "de": "DE",
-    "fr": "FR",
-    "nl": "NL",
-    "ja": "JP",
-    "ko": "KR",
-    "es": "ES",
-    "sv": "SE",
-    "no": "NO",
-    "nb": "NO",
-    "nn": "NO",
-    "da": "DK",
-    "fi": "FI",
-    "pl": "PL",
-    "it": "IT",
-    "cs": "CZ",
-    "pt": "BR",
-    "he": "IL",
-    "iw": "IL",
-    "hr": "HR",
-    "bg": "BG",
-    "hu": "HU",
-    "ro": "RO",
-    "sk": "SK",
-    "ru": "RU",
-}
+# Official ISO 3166-1 alpha-2 country codes (excludes reserved/non-country codes like ZZ, XX, EU, UK)
+VALID_ISO_COUNTRY_CODES: frozenset[str] = frozenset(
+    "AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ "
+    "BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ "
+    "CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ "
+    "DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR "
+    "GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY "
+    "HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP "
+    "KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY "
+    "MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ "
+    "NA NC NE NF NG NI NL NO NP NR NU NZ OM "
+    "PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW "
+    "SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ "
+    "TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ "
+    "VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW".split()
+)
 
-_ISO2_RE = re.compile(r"^[A-Z]{2}$")
 _HTTP_STATUS_RE = re.compile(r"\bHTTP\s+(\d{3})\b", re.IGNORECASE)
 
 
-def normalize_region_code(region_code: str | None, lang_code: str | None = None) -> str:
-    """Normalize country names/aliases to valid 2-letter ISO-3166-1 alpha-2 YouTube regionCode."""
+def normalize_region_code(region_code: str | None, lang_code: str | None = None) -> str | None:
+    """Validate and normalize regionCode against official ISO 3166-1 alpha-2 codes.
+
+    Returns None for invalid/unknown codes (e.g. ZZ, XX, EU, unknown names) instead of
+    silently rewriting them to US.
+    """
     raw = re.sub(r"\s+", " ", (region_code or "").strip()).upper()
+    if not raw:
+        return None
     if raw in REGION_NAME_TO_ISO:
-        return REGION_NAME_TO_ISO[raw]
-    if _ISO2_RE.match(raw) and raw != "UK":
+        mapped = REGION_NAME_TO_ISO[raw]
+        return mapped if mapped in VALID_ISO_COUNTRY_CODES else None
+    if raw in VALID_ISO_COUNTRY_CODES:
         return raw
-    lc = (lang_code or "").strip().lower()
-    return LANG_DEFAULT_REGION.get(lc, "US")
+    return None
 
 
-def normalize_query_row(row: list[Any] | tuple[Any, ...]) -> tuple[str, str, str, str, str]:
-    """Return a 5-tuple query row with normalized lowercase lang_code and 2-letter ISO regionCode."""
+def normalize_query_row(row: list[Any] | tuple[Any, ...]) -> tuple[str, str, str, str, str] | None:
+    """Return a 5-tuple query row with a verified ISO 3166-1 alpha-2 regionCode, or None if invalid."""
     lc = str(row[0]).strip().lower()
     ln = str(row[1]).strip()
     reg = normalize_region_code(str(row[2]), lc)
+    if reg is None:
+        return None
     cat = str(row[3]).strip()
     q = str(row[4]).strip()
+    if not (lc and ln and cat and q):
+        return None
     return (lc, ln, reg, cat, q)
 
 
@@ -619,6 +614,8 @@ def ai_invent_new_queries(
             if not (lc and ln and reg and cat and q):
                 continue
             reg_norm = normalize_region_code(reg, lc)
+            if reg_norm is None:
+                continue
             if (lc.lower(), q.lower()) in existing_set:
                 continue
             existing_set.add((lc.lower(), q.lower()))
@@ -695,7 +692,10 @@ def ai_chain_queries_from_winners(
             lc, ln, reg, cat, q = [str(x).strip() for x in r]
             if not (lc and ln and cat and q):
                 continue
-            out.append((lc.lower(), ln, normalize_region_code(reg, lc), cat, q))
+            reg_norm = normalize_region_code(reg, lc)
+            if reg_norm is None:
+                continue
+            out.append((lc.lower(), ln, reg_norm, cat, q))
             if len(out) >= count:
                 break
         return out
@@ -965,10 +965,12 @@ def main() -> int:
                 rot_state = {}
         rot_path_for_retry = rot_path
         start_offset = int(rot_state.get("offset", 0))
-        prev_retry = [
-            list(normalize_query_row(r)) for r in (rot_state.get("retry_queue") or [])
-            if isinstance(r, list) and len(r) == 5 and str(r[0]).strip().lower() in target_codes
-        ]
+        prev_retry = []
+        for r in (rot_state.get("retry_queue") or []):
+            if isinstance(r, list) and len(r) == 5 and str(r[0]).strip().lower() in target_codes:
+                nr = normalize_query_row(r)
+                if nr is not None:
+                    prev_retry.append(list(nr))
         try:
             import niche_discovery as _nd
             selected, remaining_retry, next_offset = _nd.select_fair_rotation_batch(
@@ -1093,6 +1095,11 @@ def main() -> int:
     for lang_code, lang_label, region_code, category, query in active_queries:
         norm_region = normalize_region_code(region_code, lang_code)
         prov_cat_cov[category]["queries"] += 1
+        if norm_region is None:
+            prov_cat_cov[category]["failed_queries"] += 1
+            prov_queries.append({"query": query, "lang": lang_code, "category": category, "raw_hits": 0, "unique_hits": 0, "hits": 0, "status": f"skipped_invalid_region:{region_code}"[:60]})
+            print(f"  [WARN] search '{query}' ({lang_code}) skipped invalid regionCode={region_code!r} (not sent to API, not re-queued)")
+            continue
         try:
             search_params = {
                 "part": "snippet",
@@ -1140,7 +1147,10 @@ def main() -> int:
             dedup_retry: list[list[str]] = []
             seen_rq: set[str] = set()
             for r in remaining_retry + failed_queries:
-                nr = list(normalize_query_row(r))
+                nr_t = normalize_query_row(r)
+                if nr_t is None:
+                    continue
+                nr = list(nr_t)
                 rk = f"{nr[0]}:{nr[4].lower().strip()}"
                 if rk not in seen_rq:
                     seen_rq.add(rk)

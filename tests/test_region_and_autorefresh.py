@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline unit tests for discover.py region normalization / retry policy and index.html local auto-refresh."""
+"""Offline unit & adverse tests for discover.py strict ISO regionCode validation and retry policy."""
 
 from __future__ import annotations
 
@@ -28,7 +28,7 @@ REAL_SIX_QUERIES = [
 
 
 class TestDiscoverRegionAndRetry(unittest.TestCase):
-    def test_normalize_region_code_mappings(self) -> None:
+    def test_normalize_region_code_valid_mappings(self) -> None:
         self.assertEqual(discover.normalize_region_code("JAPAN", "ja"), "JP")
         self.assertEqual(discover.normalize_region_code("UNITED STATES", "en"), "US")
         self.assertEqual(discover.normalize_region_code("SPAIN", "es"), "ES")
@@ -37,36 +37,46 @@ class TestDiscoverRegionAndRetry(unittest.TestCase):
         self.assertEqual(discover.normalize_region_code("UK", "en"), "GB")
         self.assertEqual(discover.normalize_region_code("  united states  ", "en"), "US")
         self.assertEqual(discover.normalize_region_code("DE", "de"), "DE")
-        # Unknown region falls back to language default
-        self.assertEqual(discover.normalize_region_code("UNKNOWN_COUNTRY", "ja"), "JP")
-        self.assertEqual(discover.normalize_region_code("", "sv"), "SE")
+
+    def test_normalize_region_code_rejects_invalid_and_never_defaults_to_us(self) -> None:
+        for bad in ("ZZ", "XX", "EU", "AA", "QM", "XA", "GLOBAL", "WORLDWIDE", "ALL", "UNKNOWN_COUNTRY", "NARNIA", "", "   "):
+            self.assertIsNone(
+                discover.normalize_region_code(bad, "en"),
+                f"Expected None for invalid regionCode={bad!r}, must NOT silently map to US",
+            )
+            self.assertIsNone(
+                discover.normalize_region_code(bad, "ja"),
+                f"Expected None for invalid regionCode={bad!r}",
+            )
 
     def test_is_retryable_search_error(self) -> None:
-        # Permanent HTTP 400 must NOT be re-queued
         self.assertFalse(
             discover.is_retryable_search_error(
                 RuntimeError("HTTP 400 (invalidRegionCode: The regionCode parameter specifies an invalid region code.)")
             )
         )
         self.assertFalse(discover.is_retryable_search_error(RuntimeError("HTTP 400 (badRequest: invalid)")))
-        # Temporary 429 / 503 / 500 / network errors MUST be kept in retry queue
         self.assertTrue(discover.is_retryable_search_error(RuntimeError("HTTP 429 (rateLimitExceeded: Quota exceeded)")))
         self.assertTrue(discover.is_retryable_search_error(RuntimeError("HTTP 503 (backendError: Service unavailable)")))
         self.assertTrue(discover.is_retryable_search_error(RuntimeError("HTTP 500 (internalError)")))
         self.assertTrue(discover.is_retryable_search_error(RuntimeError("urlopen error timed out")))
 
-    def test_gemini_generated_queries_are_normalized(self) -> None:
+    def test_gemini_generated_queries_normalize_valid_and_drop_invalid(self) -> None:
         fake_rows = [
             ["ja", "Japanese", "JAPAN", "History", "ancient japan secret"],
             ["en", "English", "UNITED KINGDOM", "Business", "uk retail collapse"],
             ["sv", "Swedish", "SWEDEN", "Mystery", "svensk mystik doku"],
+            ["en", "English", "ZZ", "Bad", "bad zz query"],
+            ["en", "English", "XX", "Bad", "bad xx query"],
+            ["de", "German", "EU", "Bad", "bad eu query"],
+            ["en", "English", "NARNIA", "Bad", "bad unknown country"],
         ]
         with tempfile.TemporaryDirectory() as td:
             qb_path = Path(td) / "query_bank.json"
             qb_path.write_text("[]", encoding="utf-8")
             with mock.patch.object(discover, "_generate_query_rows", return_value=fake_rows), \
                  mock.patch.object(discover, "QUERY_BANK_PATH", qb_path):
-                invented = discover.ai_invent_new_queries("fake-key", [], count=5)
+                invented = discover.ai_invent_new_queries("fake-key", [], count=10)
                 self.assertEqual([r[2] for r in invented], ["JP", "GB", "SE"])
                 saved = json.loads(qb_path.read_text(encoding="utf-8"))
                 self.assertEqual([r[2] for r in saved], ["JP", "GB", "SE"])
@@ -88,11 +98,12 @@ class TestDiscoverRegionAndRetry(unittest.TestCase):
             )
             with mock.patch.object(discover, "_generate_query_rows", return_value=fake_rows), \
                  mock.patch.object(discover, "QUERY_BANK_PATH", qb_path):
-                chained = discover.ai_chain_queries_from_winners("fake-key", count=5)
+                chained = discover.ai_chain_queries_from_winners("fake-key", count=10)
                 self.assertEqual([r[2] for r in chained], ["JP", "GB", "SE"])
 
-    def test_six_existing_retry_queries_preserved_and_http_error_policy(self) -> None:
-        """All 6 existing retry_queue queries are normalized before API call and not lost;
+    def test_six_existing_retry_queries_preserved_invalid_iso_blocked_and_http_error_policy(self) -> None:
+        """All 6 existing retry_queue queries are normalized and preserved;
+        ZZ/XX/EU/UNKNOWN are never sent to YouTube API or re-queued;
         HTTP 400 is not re-queued while HTTP 429 and HTTP 503 stay in retry_queue."""
         with tempfile.TemporaryDirectory() as td:
             td_path = Path(td)
@@ -101,12 +112,15 @@ class TestDiscoverRegionAndRetry(unittest.TestCase):
             ch_path = td_path / "channels.json"
             rc_path = td_path / "rejected_cache.json"
 
-            # 3 extra pool queries to test 400 / 429 / 503 behavior
             pool = [
+                ["en", "English", "ZZ", "Invalid", "invalid_zz_query"],
+                ["en", "English", "XX", "Invalid", "invalid_xx_query"],
+                ["de", "German", "EU", "Invalid", "invalid_eu_query"],
+                ["en", "English", "MARS", "Invalid", "invalid_mars_query"],
                 ["en", "English", "US", "Test", "perm_400_query"],
                 ["en", "English", "US", "Test", "temp_429_query"],
                 ["en", "English", "US", "Test", "temp_503_query"],
-            ] + [[f"en", "English", "US", "Test", f"filler_query_{i}"] for i in range(25)]
+            ] + [["en", "English", "US", "Test", f"filler_query_{i}"] for i in range(25)]
 
             qb_path.write_text(json.dumps(pool), encoding="utf-8")
             ch_path.write_text("[]", encoding="utf-8")
@@ -137,7 +151,7 @@ class TestDiscoverRegionAndRetry(unittest.TestCase):
                 "--rotate", "16",
                 "--query-file", str(qb_path),
                 "--rotation-file", str(rot_path),
-                "--langs", "en,ja,es,sv",
+                "--langs", "en,ja,es,sv,de",
             ]
             with mock.patch.object(sys, "argv", argv), \
                  mock.patch.object(discover, "api_get_json", side_effect=fake_api_get_json), \
@@ -148,14 +162,18 @@ class TestDiscoverRegionAndRetry(unittest.TestCase):
                 rc = discover.main()
             self.assertEqual(rc, 0)
 
-            # Check every search call used a valid 2-letter ISO code
+            called_q_map = dict(seen_calls)
+            # ZZ / XX / EU / MARS must NEVER reach YouTube API
+            for bad_q in ("invalid_zz_query", "invalid_xx_query", "invalid_eu_query", "invalid_mars_query"):
+                self.assertNotIn(bad_q, called_q_map, f"{bad_q} was mistakenly sent to API!")
+
+            # Every call that reached API must use a real ISO country code
             for q, reg in seen_calls:
-                self.assertRegex(reg, r"^[A-Z]{2}$", f"Query {q!r} sent invalid regionCode={reg!r}")
+                self.assertIn(reg, discover.VALID_ISO_COUNTRY_CODES, f"Query {q!r} sent invalid regionCode={reg!r}")
 
             saved_rot = json.loads(rot_path.read_text(encoding="utf-8"))
             remaining_rq = saved_rot.get("retry_queue", [])
             remaining_q_map = {r[4]: r[2] for r in remaining_rq}
-            called_q_map = dict(seen_calls)
 
             # All 6 original queries must either have been executed with normalized ISO code OR remain in retry_queue with normalized ISO code
             expected_iso = {
@@ -175,8 +193,9 @@ class TestDiscoverRegionAndRetry(unittest.TestCase):
                 if in_remaining:
                     self.assertEqual(remaining_q_map[q_text], iso)
 
-            # HTTP 400 must NOT be in retry_queue
-            self.assertNotIn("perm_400_query", remaining_q_map)
+            # Invalid region queries and HTTP 400 must NOT be in retry_queue
+            for no_retry in ("invalid_zz_query", "invalid_xx_query", "invalid_eu_query", "invalid_mars_query", "perm_400_query"):
+                self.assertNotIn(no_retry, remaining_q_map)
             # HTTP 429 and HTTP 503 MUST be in retry_queue
             self.assertIn("temp_429_query", remaining_q_map)
             self.assertIn("temp_503_query", remaining_q_map)
