@@ -194,10 +194,21 @@ def _extract_visual_format(
             fk = _normalize_format_key(raw)
             if fk:
                 return fk, raw, "verified_visual"
-    for k in ("format_key", "verified_format_id"):
-        val = str(video.get(k) or "").strip()
-        if val:
-            return _normalize_format_key(val), str(video.get("format_label") or val).strip(), "verified_visual"
+    v_verified_id = str(video.get("verified_format_id") or "").strip()
+    if v_verified_id:
+        fk = _normalize_format_key(v_verified_id)
+        if fk:
+            return fk, str(video.get("format_label") or v_verified_id).strip(), "verified_visual"
+
+    v_fk = str(video.get("format_key") or "").strip()
+    v_src = str(video.get("format_source") or "").strip().lower()
+    if v_fk:
+        fk = _normalize_format_key(v_fk)
+        if fk:
+            # NEVER promote title_inferred (or unverified format_key) to verified_visual!
+            if v_src == "verified_visual":
+                return fk, str(video.get("format_label") or v_fk).strip(), "verified_visual"
+            return fk, str(video.get("format_label") or v_fk).strip(), "title_inferred"
 
     title = str(video.get("title") or video.get("top_video_title") or "")
     for fk, label, rx in _FORMAT_PATTERNS:

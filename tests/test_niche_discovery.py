@@ -72,11 +72,13 @@ class TestBabyEarly(unittest.TestCase):
         self.assertEqual(res[0]["views_per_sub"], 300.0)
 
     def test_text_llm_guess_not_treated_as_verified_faceless(self):
+        from datetime import datetime, timedelta, timezone
+        recent_pub = (datetime.now(timezone.utc) - timedelta(days=3)).strftime("%Y-%m-%d")
         babies = [{
             "channel_id": "c_b1", "channel_name": "Guess Ch", "age_days": 10,
             "subs": 500, "video_count": 3, "top_video_views": 80000, "top_video_min": 12.0,
             "top_video_title": "Inside the Deep Trench", "top_video_url": "https://www.youtube.com/watch?v=abc123",
-            "published_at": "2026-12-20", "faceless_verified": True,
+            "published_at": recent_pub, "faceless_verified": True,
         }]
         res = nd.detect_baby_early([], baby_breakouts=babies)
         self.assertEqual(len(res), 1)
@@ -148,8 +150,16 @@ class TestNicheExplorer(unittest.TestCase):
                 "faceless_status": "UNVERIFIED",
             },
         ]
-        ex = nd.build_niche_explorer(baby, pivots, existing_format_keys={"3d_cutaway_sim"})
-        # 2 distinct micro-niches; ch1 & ch2 merged into 1 primary video
+        ex_unv = nd.build_niche_explorer(baby, pivots, existing_format_keys={"3d_cutaway_sim"})
+        # 2 UNVERIFIED channels must NEVER produce STRONG_SIGNAL!
+        self.assertEqual(ex_unv["total_microniches"], 2)
+        self.assertEqual(ex_unv["strong_signal_count"], 0)
+        self.assertEqual(ex_unv["early_candidate_count"], 2)
+
+        # When both independent channels are CONFIRMED + verified_visual, they produce 1 STRONG_SIGNAL
+        baby_conf = [{**baby[0], "faceless_status": "CONFIRMED"}, baby[1]]
+        pivots_conf = [{**pivots[0], "faceless_status": "CONFIRMED"}]
+        ex = nd.build_niche_explorer(baby_conf, pivots_conf, existing_format_keys={"3d_cutaway_sim"})
         self.assertEqual(ex["total_microniches"], 2)
         self.assertEqual(ex["strong_signal_count"], 1)
         self.assertEqual(ex["early_candidate_count"], 1)
@@ -158,7 +168,7 @@ class TestNicheExplorer(unittest.TestCase):
         self.assertEqual(strong["primary_video"]["channel_id"], "ch2")  # higher velocity wins
         self.assertEqual(strong["format_novelty_status"], "EXISTING_FORMAT")
         self.assertFalse(strong["is_new_format"])
-        self.assertTrue(strong["faceless_unverified"])
+        self.assertFalse(strong["faceless_unverified"])
 
 
     def test_video_older_than_7d_not_early(self):

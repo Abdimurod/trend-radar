@@ -1296,46 +1296,45 @@ def build_canonical_format_index(
             continue
         pool_by_id[vid] = item
 
-    eligible = list(pool_by_id.values())
+    # Complete-linkage (clique) clustering: NEVER merge A and C transitively via B
+    # when same_concrete_format(A, C) is False! Every pair inside a cluster must match directly.
+    eligible = sorted(
+        pool_by_id.values(),
+        key=lambda y: (
+            0 if (bool(y.get("old")) or int(y.get("age_days") or 0) >= ARCHIVE_MIN_AGE_DAYS) else 1,
+            str(y["id"]),
+        ),
+    )
     if not eligible:
         return {}, {}, set()
 
-    parent: dict[str, str] = {str(y["id"]): str(y["id"]) for y in eligible}
-
-    def find(i: str) -> str:
-        while parent[i] != i:
-            parent[i] = parent[parent[i]]
-            i = parent[i]
-        return i
-
-    def union(i: str, j: str) -> None:
-        ri, rj = find(i), find(j)
-        if ri != rj:
-            if ri < rj:
-                parent[rj] = ri
-            else:
-                parent[ri] = rj
-
-    for i in range(len(eligible)):
-        a = eligible[i]
-        for j in range(i + 1, len(eligible)):
-            b = eligible[j]
-            if same_concrete_format(a, b):
-                union(str(a["id"]), str(b["id"]))
-
-    comp_members: dict[str, list[dict]] = {}
-    for y in eligible:
-        comp_members.setdefault(find(str(y["id"])), []).append(y)
+    archive_items = [
+        y for y in eligible
+        if bool(y.get("old")) or int(y.get("age_days") or 0) >= ARCHIVE_MIN_AGE_DAYS
+    ]
+    clusters: list[list[dict]] = []
+    for item in eligible:
+        placed = False
+        for cl in clusters:
+            if all(same_concrete_format(item, m) for m in cl):
+                cl.append(item)
+                placed = True
+                break
+        if not placed:
+            clusters.append([item])
 
     format_map: dict[str, str] = {}
     format_labels: dict[str, str] = {}
     existing_format_keys: set[str] = set()
-    for members in comp_members.values():
+    for members in clusters:
         anchor = min(str(m["id"]) for m in members)
         canon_key = f"fmt-{anchor}"
         has_archive = any(
             bool(m.get("old")) or int(m.get("age_days") or 0) >= ARCHIVE_MIN_AGE_DAYS
             for m in members
+        ) or any(
+            all(same_concrete_format(arch, m) for m in members)
+            for arch in archive_items
         )
         if has_archive:
             existing_format_keys.add(canon_key.lower())
