@@ -339,7 +339,8 @@ def _normalize_baby_candidate(b: dict, today: date | None = None) -> dict | None
         return None
     dur = int(b.get("duration") or round(float(b.get("duration_min") or 0) * 60))
     views = int(b.get("view_count") or b.get("views") or b.get("top_video_views") or 0)
-    age_val, ch_age_val = _compute_real_age_days(b, today=today)
+    ref_today = today or date.today()
+    age_val, ch_age_val = _compute_real_age_days(b, today=ref_today)
     if b.get("views_7d_velocity") is not None:
         vel = float(b["views_7d_velocity"])
     elif b.get("views_per_day") is not None:
@@ -357,7 +358,7 @@ def _normalize_baby_candidate(b: dict, today: date | None = None) -> dict | None
         "language": _canonical_language(b.get("language")),
         "published_at": b.get("published_at") or b.get("published") or "",
         "channel_created_at": b.get("channel_created_at") or b.get("created_at") or "",
-        "queued_date": b.get("queued_date") or "",
+        "queued_date": str(ref_today) if b.get("queued_date") else "",
         "view_count": views,
         "views_per_day": round(vel, 1),
         "views_7d_velocity": round(vel, 1),

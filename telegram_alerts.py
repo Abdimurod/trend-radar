@@ -343,7 +343,8 @@ def main() -> int:
     if isinstance(baby_22, list):
         for b in baby_22:
             ch_id = str(b.get("channel_id") or "")
-            if ch_id not in stage3_allowed_baby or faceless_filter.is_legacy_police_or_bodycam(b):
+            b_vid = str(b.get("video_id") or _vid_id_from_url(b.get("url") or ""))
+            if (ch_id, b_vid) not in stage3_active_baby_by_pair or faceless_filter.is_legacy_police_or_bodycam(b):
                 continue
             ch_age = b.get("channel_age_days")
             v_age = b.get("age_days")
@@ -373,7 +374,8 @@ def main() -> int:
             bdata = json.loads(baby_p.read_text(encoding="utf-8"))
             for b in bdata.get("channels", []):
                 ch_id = str(b.get("channel_id") or "")
-                if ch_id not in stage3_allowed_baby:
+                b_vid = str(b.get("top_video_id") or b.get("video_id") or _vid_id_from_url(b.get("top_video_url") or ""))
+                if (ch_id, b_vid) not in stage3_active_baby_by_pair:
                     continue
                 key = f"baby:{ch_id}"
                 if key in sent:
@@ -399,9 +401,8 @@ def main() -> int:
             continue
         if qk.startswith("baby:"):
             q_cid = qk.split(":", 1)[1]
-            q_vid = str(qitem.get("video_id") or _extract_vid_from_msg(qmsg))
-            allowed_vids = stage3_active_baby_vids.get(q_cid) or set()
-            if q_cid not in stage3_allowed_baby or not q_vid or q_vid not in allowed_vids:
+            q_vid = _extract_vid_from_msg(qmsg)
+            if not q_vid or (q_cid, q_vid) not in stage3_active_baby_by_pair:
                 continue
             vis_q = visual_by_id.get(q_vid)
             if vis_q and faceless_filter.classify_faceless(vis_q)["status"] == faceless_filter.STATUS_REJECTED:
@@ -454,8 +455,12 @@ def main() -> int:
         cache_id = meta.get("cache_id") or alert_key
         vid_id = str(meta.get("video_id") or "")
 
-        # 0. Real multi-frame video visual audit evidence for this EXACT video_id (0 extra API calls!)
-        if alert_key.startswith("baby:") and vid_id:
+        # 0. Baby alerts require exact (channel_id, video_id) match in live CONFIRMED Stage3 + real video visual audit.
+        #    NEVER confirm Baby via thumbnail audit or face_cache!
+        if alert_key.startswith("baby:"):
+            b_cid = alert_key.split(":", 1)[1]
+            if not vid_id or (b_cid, vid_id) not in stage3_active_baby_by_pair:
+                return False, "REJECTED"
             vis = visual_by_id.get(vid_id)
             if vis and vis.get("model"):
                 v_st = faceless_filter.classify_faceless(vis)["status"]
@@ -463,7 +468,6 @@ def main() -> int:
                     return True, "CONFIRMED"
                 if v_st == faceless_filter.STATUS_REJECTED:
                     return False, "REJECTED"
-            b_cid = alert_key.split(":", 1)[1]
             s3_item = stage3_active_baby_by_pair.get((b_cid, vid_id))
             if s3_item and s3_item.get("model"):
                 s_st = faceless_filter.classify_faceless(s3_item)["status"]
@@ -471,6 +475,7 @@ def main() -> int:
                     return True, "CONFIRMED"
                 if s_st == faceless_filter.STATUS_REJECTED:
                     return False, "REJECTED"
+            return False, "UNVERIFIED"
 
         cached = face_cache.get(cache_id)
         if isinstance(cached, dict) and cached.get("status") in ("CONFIRMED", "REJECTED"):
