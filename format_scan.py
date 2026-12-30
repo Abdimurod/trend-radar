@@ -23,6 +23,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 import discover
+import faceless_filter
 import reliability
 
 MAX_NEW_PER_DAY = 8
@@ -269,15 +270,134 @@ def _format_cluster_key(x: dict, members: list[dict] | None = None) -> str:
     return f"{field}|fmt-{x.get('id', '')}"
 
 
+_LANG_CANONICAL = {
+    "en": "English", "english": "English",
+    "de": "German", "german": "German",
+    "fr": "French", "french": "French",
+    "es": "Spanish", "spanish": "Spanish",
+    "ja": "Japanese", "japanese": "Japanese",
+    "ko": "Korean", "korean": "Korean",
+    "pt": "Portuguese", "portuguese": "Portuguese",
+    "it": "Italian", "italian": "Italian",
+    "nl": "Dutch", "dutch": "Dutch",
+    "sv": "Swedish", "swedish": "Swedish",
+    "no": "Norwegian", "norwegian": "Norwegian",
+    "da": "Danish", "danish": "Danish",
+    "fi": "Finnish", "finnish": "Finnish",
+    "pl": "Polish", "polish": "Polish",
+    "cs": "Czech", "czech": "Czech",
+    "he": "Hebrew", "iw": "Hebrew", "hebrew": "Hebrew",
+    "hr": "Croatian", "croatian": "Croatian",
+    "bg": "Bulgarian", "bulgarian": "Bulgarian",
+    "hu": "Hungarian", "hungarian": "Hungarian",
+    "ro": "Romanian", "romanian": "Romanian",
+    "sk": "Slovak", "slovak": "Slovak",
+    "ru": "Russian", "russian": "Russian",
+}
+
+
+def _canonical_language(raw: Any) -> str:
+    s = str(raw or "English").strip()
+    return _LANG_CANONICAL.get(s.lower(), s or "English")
+
+
+def _normalize_baby_candidate(b: dict) -> dict | None:
+    """Convert a baby_early_22lang candidate into a format_scan video dict."""
+    if not isinstance(b, dict):
+        return None
+    vid = str(b.get("video_id") or b.get("id") or "").strip()
+    cid = str(b.get("channel_id") or b.get("cid") or "").strip()
+    if not vid or not cid:
+        return None
+    dur = int(b.get("duration") or round(float(b.get("duration_min") or 0) * 60))
+    views = int(b.get("view_count") or b.get("views") or b.get("top_video_views") or 0)
+    age = b.get("age_days")
+    age_val = int(age) if age is not None else 1
+    vel = float(b.get("views_7d_velocity") or b.get("views_per_day") or (views / max(age_val, 1)))
+    ch_age = b.get("channel_age_days")
+    return {
+        "id": vid,
+        "channel_id": cid,
+        "channel_name": b.get("channel_name") or b.get("channel") or "",
+        "title": b.get("title") or b.get("top_video_title") or "",
+        "category": b.get("category") or "Other",
+        "language": _canonical_language(b.get("language")),
+        "published_at": b.get("published_at") or b.get("published") or "",
+        "view_count": views,
+        "views_per_day": round(vel, 1),
+        "views_7d_velocity": round(vel, 1),
+        "views_per_sub": float(b.get("views_per_sub") or 0.0),
+        "channel_subs": b.get("subs") if b.get("subs") is not None else b.get("channel_subs"),
+        "channel_age_days": int(ch_age) if ch_age is not None else None,
+        "video_count": int(b.get("video_count") or 0),
+        "duration": dur,
+        "age_days": age_val,
+        "faceless_status": b.get("faceless_status"),
+        "faceless_verified": b.get("faceless_verified"),
+        "faceless": b.get("faceless"),
+        "is_faceless": b.get("is_faceless"),
+        "faceless_ok": b.get("faceless_ok"),
+        "_is_baby_candidate": True,
+    }
+
+
+def _is_eligible_baby(v: dict) -> bool:
+    """Eligible unverified Baby candidate (0-30d channel, <=7d video, 8+m, real breakout velocity)."""
+    if not v.get("id") or not v.get("channel_id"):
+        return False
+    if int(v.get("duration") or 0) < MIN_DURATION_SEC:
+        return False
+    ch_age = v.get("channel_age_days")
+    if ch_age is None or not (0 <= int(ch_age) <= 30):
+        return False
+    age = v.get("age_days")
+    if age is None or not (0 <= int(age) <= 7):
+        return False
+    views = int(v.get("view_count") or 0)
+    vel = float(v.get("views_7d_velocity") or v.get("views_per_day") or 0.0)
+    if views < 25000 and vel < 5000.0:
+        return False
+    if is_legacy_excluded(v):
+        return False
+    f_status = faceless_filter.classify_faceless(v)["status"]
+    if f_status in (faceless_filter.STATUS_REJECTED, faceless_filter.STATUS_CONFIRMED):
+        return False
+    return True
+
+
+def _baby_priority_tier(v: dict) -> int:
+    """0 = 0-14d & 1-4 vids (highest), 1 = 0-14d (5+v) or 15-30d (1-4v), 2 = 15-30d (5+v), 3 = non-baby."""
+    ch_age = v.get("channel_age_days")
+    if ch_age is None or not (0 <= int(ch_age) <= 30):
+        return 3
+    if not (v.get("_is_baby_candidate") or _is_eligible_baby(v)):
+        return 3
+    ch_age_i = int(ch_age)
+    vc = int(v.get("video_count") or 0)
+    sparse = 1 <= vc <= 4
+    if ch_age_i <= 14 and sparse:
+        return 0
+    if ch_age_i <= 14 or sparse:
+        return 1
+    return 2
+
+
 def _video_priority_key(v: dict) -> tuple:
+    baby_tier = _baby_priority_tier(v)
+    vel = float(v.get("views_7d_velocity") or v.get("views_per_day") or 0.0)
+    vps = float(v.get("views_per_sub") or 0.0)
+    views = int(v.get("view_count") or 0)
+    if baby_tier < 3:
+        ch_age_i = int(v.get("channel_age_days") or 30)
+        return (baby_tier, -vel, -vps, -views, ch_age_i)
     subs = v.get("channel_subs")
     subs_val = int(subs) if subs is not None else 10**9
     ch_age = v.get("channel_age_days")
     ch_age_val = int(ch_age) if ch_age is not None else 10**9
-    is_small_or_new = 0 if (subs_val <= 25000 or ch_age_val <= 180) else 1
+    is_small_or_new = 3 if (subs_val <= 25000 or ch_age_val <= 180) else 4
     mult = float(v.get("multiplier_8m") or v.get("multiplier") or 0)
     vpd = float(v.get("views_per_day") or 0)
-    return (is_small_or_new, subs_val if is_small_or_new == 0 else 0, ch_age_val if is_small_or_new == 0 else 0, -mult, -vpd)
+    return (is_small_or_new, subs_val if is_small_or_new == 3 else 0, ch_age_val if is_small_or_new == 3 else 0, -mult, -vpd)
 
 
 def _is_eligible_recent(v: dict) -> bool:
@@ -322,17 +442,32 @@ def choose(
     max_archive: int = MAX_ARCHIVE_PER_DAY,
     max_en: int = MAX_NEW_EN_PER_DAY,
     max_non_en: int = MAX_NEW_NON_EN_PER_DAY,
+    baby_candidates: list[dict] | None = None,
 ) -> list[dict]:
     """Select up to 8 new breakout candidates (6 English + 2 non-English rotating
     across other languages, backfilling either side if short) plus up to 4 genuinely
     topic/format-matched 90+ day archive videos.
+    Prioritizes unverified Baby candidates (0-14d, 1-4 vids, fastest views growth)
+    within each language's existing daily quota without changing the 12-attempt,
+    4-archive, or 22-language rotation limits.
     Never selects already-inspected video IDs.
     """
     seen_ids = set(checked_ids or set()) | {x["id"] for x in history if x.get("id")}
     videos = data.get("videos") or []
-    by_id = {v["id"]: v for v in videos if v.get("id")}
+    by_id: dict[str, dict] = {v["id"]: v for v in videos if v.get("id")}
 
-    # Drain valid queued items first (drop stale or already inspected)
+    # Index eligible Baby candidates (including those not yet in data.json)
+    baby_by_id: dict[str, dict] = {}
+    for raw_b in baby_candidates or []:
+        nb = _normalize_baby_candidate(raw_b)
+        if nb and nb["id"] not in seen_ids and _is_eligible_baby(nb):
+            prev_b = baby_by_id.get(nb["id"])
+            if prev_b is None or _video_priority_key(nb) < _video_priority_key(prev_b):
+                baby_by_id[nb["id"]] = nb
+            if nb["id"] not in by_id:
+                by_id[nb["id"]] = nb
+
+    # Drain valid queued items first (drop stale or already inspected; preserve Baby metadata on 429/503 retries)
     selected_new: list[dict] = []
     selected_arch: list[dict] = []
     used_ids: set[str] = set()
@@ -342,17 +477,31 @@ def choose(
         qid = q.get("id")
         if not qid or qid in seen_ids or qid in used_ids:
             continue
-        live = by_id.get(qid, q)
+        live = baby_by_id.get(qid) or by_id.get(qid, q)
         if q.get("old") or (live.get("age_days") or 0) >= ARCHIVE_MIN_AGE_DAYS:
             if len(selected_arch) < max_archive and _is_eligible_archive(live):
                 selected_arch.append(live)
                 used_ids.add(qid)
         else:
-            if len(selected_new) < max_new and _is_eligible_recent(live):
+            if len(selected_new) < max_new and (_is_eligible_baby(live) or _is_eligible_recent(live)):
                 selected_new.append(live)
                 used_ids.add(qid)
                 if live.get("channel_id"):
                     used_new_cids.add(live["channel_id"])
+
+    en_baby_pool: list[dict] = []
+    non_en_baby_by_lang: dict[str, list[dict]] = {}
+    for nb in baby_by_id.values():
+        if nb["id"] in used_ids or nb["channel_id"] in used_new_cids:
+            continue
+        if _is_english(nb):
+            en_baby_pool.append(nb)
+        else:
+            lang_key = _canonical_language(nb.get("language"))
+            non_en_baby_by_lang.setdefault(lang_key, []).append(nb)
+    en_baby_pool.sort(key=_video_priority_key)
+    for l_list in non_en_baby_by_lang.values():
+        l_list.sort(key=_video_priority_key)
 
     en_groups: dict[str, list[dict]] = {}
     non_en_by_lang: dict[str, list[dict]] = {}
@@ -365,7 +514,7 @@ def choose(
             if _is_english(v):
                 en_groups.setdefault(v.get("category") or "Other", []).append(v)
             else:
-                lang_key = str(v.get("language") or "Unknown").strip()
+                lang_key = _canonical_language(v.get("language"))
                 non_en_by_lang.setdefault(lang_key, []).append(v)
         elif _is_eligible_archive(v):
             archive_pool.append(v)
@@ -378,7 +527,7 @@ def choose(
         d = h.get("date") or ""
         if f and d > last_field_date.get(f, ""):
             last_field_date[f] = d
-        hl = str(h.get("language") or "").strip()
+        hl = _canonical_language(h.get("language")) if h.get("language") else ""
         if hl and not _is_english(h) and d > last_lang_date.get(hl, ""):
             last_lang_date[hl] = d
 
@@ -389,14 +538,31 @@ def choose(
     for k in ordered_fields:
         en_groups[k].sort(key=_video_priority_key)
 
+    all_non_en_langs = set(non_en_by_lang.keys()) | set(non_en_baby_by_lang.keys())
     ordered_langs = sorted(
-        non_en_by_lang.keys(),
-        key=lambda l: (last_lang_date.get(l, ""), -len(non_en_by_lang[l]), l),
+        all_non_en_langs,
+        key=lambda l: (
+            last_lang_date.get(l, ""),
+            0 if l in non_en_baby_by_lang else 1,
+            -len(non_en_baby_by_lang.get(l, [])),
+            -len(non_en_by_lang.get(l, [])),
+            l,
+        ),
     )
     for l in ordered_langs:
-        non_en_by_lang[l].sort(key=_video_priority_key)
+        if l in non_en_by_lang:
+            non_en_by_lang[l].sort(key=_video_priority_key)
 
     def _fill_en(limit: int) -> None:
+        # 1. Priority Baby candidates (0-14d, 1-4 vids, fastest views growth first)
+        while len(selected_new) < limit and en_baby_pool:
+            cand = en_baby_pool.pop(0)
+            if cand["id"] in used_ids or cand["channel_id"] in used_new_cids:
+                continue
+            selected_new.append(cand)
+            used_ids.add(cand["id"])
+            used_new_cids.add(cand["channel_id"])
+        # 2. Rotating English category pools
         round_idx = 0
         while len(selected_new) < limit:
             added_any = False
@@ -420,13 +586,28 @@ def choose(
                 break
 
     def _fill_non_en(limit: int) -> None:
+        # Respect 22-language rotation order; within each rotated language pick priority Baby first
         round_idx = 0
         while len(selected_new) < limit:
             added_any = False
             for l in ordered_langs:
                 if len(selected_new) >= limit:
                     break
-                pool = non_en_by_lang[l]
+                picked = False
+                bpool = non_en_baby_by_lang.get(l) or []
+                while bpool:
+                    cand = bpool.pop(0)
+                    if cand["id"] in used_ids or cand["channel_id"] in used_new_cids:
+                        continue
+                    selected_new.append(cand)
+                    used_ids.add(cand["id"])
+                    used_new_cids.add(cand["channel_id"])
+                    added_any = True
+                    picked = True
+                    break
+                if picked:
+                    continue
+                pool = non_en_by_lang.get(l) or []
                 while pool:
                     cand = pool.pop(0)
                     if cand["id"] in used_ids or cand["channel_id"] in used_new_cids:
@@ -856,12 +1037,29 @@ def classify_rows(
     return classified, refs
 
 
+def _queue_entry(v: dict) -> dict:
+    """Serialize a batch item for persistent retry queue (preserving Baby fields if not in data.json)."""
+    is_old = (v.get("age_days") or 0) >= ARCHIVE_MIN_AGE_DAYS
+    entry: dict[str, Any] = {"id": v["id"], "old": is_old}
+    if v.get("_is_baby_candidate"):
+        for k in (
+            "channel_id", "channel_name", "title", "category", "language",
+            "published_at", "view_count", "views_per_day", "views_7d_velocity",
+            "views_per_sub", "channel_subs", "channel_age_days", "video_count",
+            "duration", "age_days", "_is_baby_candidate",
+        ):
+            if k in v:
+                entry[k] = v[k]
+    return entry
+
+
 def scan(
     data: dict,
     folder: str | Path,
     today: date | None = None,
     key: str | None = None,
     gemini_call: Callable[[str, bytes, str], dict] | None = None,
+    baby_candidates: list[dict] | None = None,
 ) -> dict:
     """Run daily rotating Emerging Formats scan with strict 12-attempt Gemini cap."""
     path = Path(folder) / "format_history_local.json"
@@ -933,7 +1131,13 @@ def scan(
             reliability.atomic_write_json(path, state)
             return state
 
-        batch = choose(data, history, checked_ids=checked_ids, existing_queue=queue)
+        batch = choose(
+            data,
+            history,
+            checked_ids=checked_ids,
+            existing_queue=queue,
+            baby_candidates=baby_candidates,
+        )
         if not batch:
             rows, refs = classify_rows(state.get("rows") or [], history, today=now)
             state.update(
@@ -956,7 +1160,7 @@ def scan(
             "history": history,
             "checked_ids": sorted(checked_ids),
             "rows": current_rows,
-            "queue": [{"id": v["id"], "old": (v.get("age_days") or 0) >= ARCHIVE_MIN_AGE_DAYS} for v in batch],
+            "queue": [_queue_entry(v) for v in batch],
             "pending": True,
             "attempts_date": today_str,
             "attempts_used": attempts_used,
@@ -978,15 +1182,11 @@ def scan(
 
         for idx, v in enumerate(batch):
             if stopped_reason is not None:
-                remaining_queue.append(
-                    {"id": v["id"], "old": (v.get("age_days") or 0) >= ARCHIVE_MIN_AGE_DAYS}
-                )
+                remaining_queue.append(_queue_entry(v))
                 continue
             if not can_attempt():
                 stopped_reason = "daily_limit"
-                remaining_queue.append(
-                    {"id": v["id"], "old": (v.get("age_days") or 0) >= ARCHIVE_MIN_AGE_DAYS}
-                )
+                remaining_queue.append(_queue_entry(v))
                 continue
 
             x, stop = inspect(
@@ -1009,16 +1209,11 @@ def scan(
                 stopped_reason = stop
                 if stop == "HTTP 503":
                     state["retry_after"] = time.time() + 4 * 3600
-                remaining_queue.append(
-                    {"id": v["id"], "old": (v.get("age_days") or 0) >= ARCHIVE_MIN_AGE_DAYS}
-                )
+                remaining_queue.append(_queue_entry(v))
 
             state["checked_ids"] = sorted(checked_ids)
             state["history"] = list({h["id"]: h for h in history if h.get("id")}.values())[-MAX_HISTORY_ITEMS:]
-            state["queue"] = remaining_queue + [
-                {"id": rv["id"], "old": (rv.get("age_days") or 0) >= ARCHIVE_MIN_AGE_DAYS}
-                for rv in batch[idx + 1 :]
-            ]
+            state["queue"] = remaining_queue + [_queue_entry(rv) for rv in batch[idx + 1 :]]
             state["stopped_reason"] = stopped_reason
             print(x["field"], x["id"], x.get("model", "failed"), flush=True)
             reliability.atomic_write_json(path, state)

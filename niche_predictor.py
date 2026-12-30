@@ -229,8 +229,9 @@ def main() -> int:
 
     import niche_discovery
 
-    # Load verified visual formats (if any) from format_history_local.json (0 API calls)
+    # Load verified visual formats & prior visual audit evidence from format_history_local.json (0 API calls)
     format_map: dict[str, str] = {}
+    visual_audit_by_id: dict[str, dict] = {}
     existing_format_keys: set[str] = set()
     fmt_hist_path = BASE / "format_history_local.json"
     if fmt_hist_path.exists():
@@ -239,6 +240,8 @@ def main() -> int:
             for row in (fh.get("history") or []) + (fh.get("rows") or []):
                 if not isinstance(row, dict):
                     continue
+                if row.get("id") and row.get("model"):
+                    visual_audit_by_id[str(row["id"])] = row
                 fk = str(row.get("format_key") or row.get("visual_style") or "").strip()
                 if fk:
                     norm_fk = niche_discovery._normalize_format_key(fk)
@@ -249,6 +252,25 @@ def main() -> int:
         except Exception:
             pass
 
+    def _apply_visual_evidence_to_babies(babies: list[dict], vis_map: dict[str, dict]) -> None:
+        if not babies or not vis_map:
+            return
+        import faceless_filter as _ff
+        for b in babies:
+            vid = str(b.get("video_id") or "")
+            vis = vis_map.get(vid)
+            if not vis or not vis.get("model"):
+                continue
+            f_res = _ff.classify_faceless(vis)
+            st = f_res["status"]
+            if st in (_ff.STATUS_CONFIRMED, _ff.STATUS_REJECTED):
+                b["faceless_status"] = st
+                b["faceless_verified"] = (st == _ff.STATUS_CONFIRMED)
+                b["faceless_source"] = "vision_audit"
+                b["faceless_reason"] = f_res["reason"]
+                b["model"] = vis.get("model")
+                b["host"] = vis.get("host")
+
     # 1. Unified 22-language Baby/Early (0-30d, 0-14d prioritized, 8+m, 1-4v kept)
     baby_early_22lang = niche_discovery.detect_baby_early(
         videos,
@@ -256,6 +278,7 @@ def main() -> int:
         format_map=format_map,
         channels=data.get("channels") or [],
     )
+    _apply_visual_evidence_to_babies(baby_early_22lang, visual_audit_by_id)
 
     # Load view-history snapshots (0 API calls) for real same-age Pivot comparisons
     view_history = None
@@ -710,8 +733,12 @@ def main() -> int:
                 print("Trend scan unavailable", type(err).__name__)
             try:
                 import format_scan
-                scan = format_scan.scan(data, BASE)
+                scan = format_scan.scan(data, BASE, baby_candidates=baby_early_22lang)
                 if scan:
+                    for row in (scan.get("history") or []) + (scan.get("rows") or []):
+                        if isinstance(row, dict) and row.get("id") and row.get("model"):
+                            visual_audit_by_id[str(row["id"])] = row
+                    _apply_visual_evidence_to_babies(baby_early_22lang, visual_audit_by_id)
                     wave["formats"] = dict(
                         date=scan["date"],
                         rows=scan["rows"],

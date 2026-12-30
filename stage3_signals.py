@@ -462,9 +462,14 @@ def evaluate_tracks(
             cid = str(b.get("channel_id") or "")
             if not cid:
                 continue
-            ev_sig = _sig("baby22", cid, b.get("video_id") or b.get("title") or "", int(views // 50000))
-            f_res = faceless_filter.classify_faceless(b)
-            early_cands.append((f"baby:{cid}", ev_sig, {"kind": "baby_channel", "faceless_status": f_res["status"], "faceless_reason": f_res["reason"], **b}))
+            vid = str(b.get("video_id") or "")
+            visual = visual_by_id.get(vid, {}) if vid else {}
+            statuses = [faceless_filter.classify_faceless(x) for x in (b, visual) if x]
+            f_res = next((x for x in statuses if x["status"] == "REJECTED"), None) or next((x for x in statuses if x["status"] == "CONFIRMED"), statuses[0])
+            if f_res["status"] == faceless_filter.STATUS_REJECTED:
+                continue
+            ev_sig = _sig("baby22", cid, vid or b.get("title") or "", int(views // 50000))
+            early_cands.append((f"baby:{cid}", ev_sig, {"kind": "baby_channel", **b, "faceless_status": f_res["status"], "faceless_reason": f_res["reason"]}))
     else:
         for b in (baby or {}).get("channels") or []:
             if b.get("category") in EXCLUDED_CATEGORIES or not _is_faceless_ok(b):

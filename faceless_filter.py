@@ -238,6 +238,9 @@ def classify_faceless(
                 if cst == STATUS_CONFIRMED:
                     return {"status": STATUS_CONFIRMED, "reason": "cached_vision_confirmed", "source": "vision_audit"}
 
+    if item.get("model") and str(item.get("host") or "").strip().lower() in ("intro", "persistent", "intermittent"):
+        return {"status": STATUS_REJECTED, "reason": "visual_audit_host_present", "source": "vision_audit"}
+
     if (
         str(item.get("faceless_status") or "").upper() == STATUS_CONFIRMED
         or item.get("faceless_verified") is True
