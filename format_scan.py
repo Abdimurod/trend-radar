@@ -301,7 +301,35 @@ def _canonical_language(raw: Any) -> str:
     return _LANG_CANONICAL.get(s.lower(), s or "English")
 
 
-def _normalize_baby_candidate(b: dict) -> dict | None:
+def _compute_real_age_days(
+    v: dict,
+    today: date | None = None,
+) -> tuple[int | None, int | None]:
+    """Recompute (video_age_days, channel_age_days) from real dates; NEVER default unknown age to 1."""
+    ref_today = today or date.today()
+    queued_d = _parse_date(v.get("queued_date"))
+    elapsed_since_queue = max(0, (ref_today - queued_d).days) if queued_d is not None else 0
+
+    pub_d = _parse_date(v.get("published_at") or v.get("published"))
+    if pub_d is not None:
+        vid_age: int | None = (ref_today - pub_d).days
+    elif v.get("age_days") is not None:
+        vid_age = int(v["age_days"]) + elapsed_since_queue
+    else:
+        vid_age = None
+
+    ch_d = _parse_date(v.get("channel_created_at") or v.get("created_at"))
+    if ch_d is not None:
+        ch_age: int | None = (ref_today - ch_d).days
+    elif v.get("channel_age_days") is not None:
+        ch_age = int(v["channel_age_days"]) + elapsed_since_queue
+    else:
+        ch_age = None
+
+    return vid_age, ch_age
+
+
+def _normalize_baby_candidate(b: dict, today: date | None = None) -> dict | None:
     """Convert a baby_early_22lang candidate into a format_scan video dict."""
     if not isinstance(b, dict):
         return None
@@ -311,10 +339,15 @@ def _normalize_baby_candidate(b: dict) -> dict | None:
         return None
     dur = int(b.get("duration") or round(float(b.get("duration_min") or 0) * 60))
     views = int(b.get("view_count") or b.get("views") or b.get("top_video_views") or 0)
-    age = b.get("age_days")
-    age_val = int(age) if age is not None else 1
-    vel = float(b.get("views_7d_velocity") or b.get("views_per_day") or (views / max(age_val, 1)))
-    ch_age = b.get("channel_age_days")
+    age_val, ch_age_val = _compute_real_age_days(b, today=today)
+    if b.get("views_7d_velocity") is not None:
+        vel = float(b["views_7d_velocity"])
+    elif b.get("views_per_day") is not None:
+        vel = float(b["views_per_day"])
+    elif age_val is not None:
+        vel = views / max(age_val, 1)
+    else:
+        vel = 0.0
     return {
         "id": vid,
         "channel_id": cid,
@@ -323,12 +356,14 @@ def _normalize_baby_candidate(b: dict) -> dict | None:
         "category": b.get("category") or "Other",
         "language": _canonical_language(b.get("language")),
         "published_at": b.get("published_at") or b.get("published") or "",
+        "channel_created_at": b.get("channel_created_at") or b.get("created_at") or "",
+        "queued_date": b.get("queued_date") or "",
         "view_count": views,
         "views_per_day": round(vel, 1),
         "views_7d_velocity": round(vel, 1),
         "views_per_sub": float(b.get("views_per_sub") or 0.0),
         "channel_subs": b.get("subs") if b.get("subs") is not None else b.get("channel_subs"),
-        "channel_age_days": int(ch_age) if ch_age is not None else None,
+        "channel_age_days": ch_age_val,
         "video_count": int(b.get("video_count") or 0),
         "duration": dur,
         "age_days": age_val,
@@ -341,17 +376,19 @@ def _normalize_baby_candidate(b: dict) -> dict | None:
     }
 
 
-def _is_eligible_baby(v: dict) -> bool:
-    """Eligible unverified Baby candidate (0-30d channel, <=7d video, 8+m, real breakout velocity)."""
+def _is_eligible_baby(v: dict, today: date | None = None) -> bool:
+    """Eligible unverified Baby candidate (0-30d channel, <=7d video, 8+m, real breakout velocity).
+
+    Unknown video or channel age is rejected (never defaulted to 1 day).
+    """
     if not v.get("id") or not v.get("channel_id"):
         return False
     if int(v.get("duration") or 0) < MIN_DURATION_SEC:
         return False
-    ch_age = v.get("channel_age_days")
-    if ch_age is None or not (0 <= int(ch_age) <= 30):
+    age, ch_age = _compute_real_age_days(v, today=today)
+    if ch_age is None or not (0 <= ch_age <= 30):
         return False
-    age = v.get("age_days")
-    if age is None or not (0 <= int(age) <= 7):
+    if age is None or not (0 <= age <= 7):
         return False
     views = int(v.get("view_count") or 0)
     vel = float(v.get("views_7d_velocity") or v.get("views_per_day") or 0.0)
@@ -443,6 +480,7 @@ def choose(
     max_en: int = MAX_NEW_EN_PER_DAY,
     max_non_en: int = MAX_NEW_NON_EN_PER_DAY,
     baby_candidates: list[dict] | None = None,
+    today: date | None = None,
 ) -> list[dict]:
     """Select up to 8 new breakout candidates (6 English + 2 non-English rotating
     across other languages, backfilling either side if short) plus up to 4 genuinely
@@ -452,6 +490,7 @@ def choose(
     4-archive, or 22-language rotation limits.
     Never selects already-inspected video IDs.
     """
+    ref_today = today or date.today()
     seen_ids = set(checked_ids or set()) | {x["id"] for x in history if x.get("id")}
     videos = data.get("videos") or []
     by_id: dict[str, dict] = {v["id"]: v for v in videos if v.get("id")}
@@ -459,15 +498,15 @@ def choose(
     # Index eligible Baby candidates (including those not yet in data.json)
     baby_by_id: dict[str, dict] = {}
     for raw_b in baby_candidates or []:
-        nb = _normalize_baby_candidate(raw_b)
-        if nb and nb["id"] not in seen_ids and _is_eligible_baby(nb):
+        nb = _normalize_baby_candidate(raw_b, today=ref_today)
+        if nb and nb["id"] not in seen_ids and _is_eligible_baby(nb, today=ref_today):
             prev_b = baby_by_id.get(nb["id"])
             if prev_b is None or _video_priority_key(nb) < _video_priority_key(prev_b):
                 baby_by_id[nb["id"]] = nb
             if nb["id"] not in by_id:
                 by_id[nb["id"]] = nb
 
-    # Drain valid queued items first (drop stale or already inspected; preserve Baby metadata on 429/503 retries)
+    # Drain valid queued items first (drop stale or already inspected; recompute real age on retries!)
     selected_new: list[dict] = []
     selected_arch: list[dict] = []
     used_ids: set[str] = set()
@@ -483,7 +522,13 @@ def choose(
                 selected_arch.append(live)
                 used_ids.add(qid)
         else:
-            if len(selected_new) < max_new and (_is_eligible_baby(live) or _is_eligible_recent(live)):
+            if live.get("_is_baby_candidate"):
+                live = _normalize_baby_candidate(live, today=ref_today) or live
+                if not _is_eligible_baby(live, today=ref_today):
+                    continue
+            elif not _is_eligible_recent(live):
+                continue
+            if len(selected_new) < max_new:
                 selected_new.append(live)
                 used_ids.add(qid)
                 if live.get("channel_id"):
@@ -1037,19 +1082,22 @@ def classify_rows(
     return classified, refs
 
 
-def _queue_entry(v: dict) -> dict:
-    """Serialize a batch item for persistent retry queue (preserving Baby fields if not in data.json)."""
+def _queue_entry(v: dict, queued_date: str = "") -> dict:
+    """Serialize a batch item for persistent retry queue (preserving Baby fields & date for real age recomputation)."""
     is_old = (v.get("age_days") or 0) >= ARCHIVE_MIN_AGE_DAYS
     entry: dict[str, Any] = {"id": v["id"], "old": is_old}
     if v.get("_is_baby_candidate"):
         for k in (
             "channel_id", "channel_name", "title", "category", "language",
-            "published_at", "view_count", "views_per_day", "views_7d_velocity",
-            "views_per_sub", "channel_subs", "channel_age_days", "video_count",
-            "duration", "age_days", "_is_baby_candidate",
+            "published_at", "channel_created_at", "view_count", "views_per_day",
+            "views_7d_velocity", "views_per_sub", "channel_subs",
+            "channel_age_days", "video_count", "duration", "age_days",
+            "_is_baby_candidate",
         ):
             if k in v:
                 entry[k] = v[k]
+        if queued_date:
+            entry["queued_date"] = queued_date
     return entry
 
 
@@ -1137,6 +1185,7 @@ def scan(
             checked_ids=checked_ids,
             existing_queue=queue,
             baby_candidates=baby_candidates,
+            today=now,
         )
         if not batch:
             rows, refs = classify_rows(state.get("rows") or [], history, today=now)
@@ -1160,7 +1209,7 @@ def scan(
             "history": history,
             "checked_ids": sorted(checked_ids),
             "rows": current_rows,
-            "queue": [_queue_entry(v) for v in batch],
+            "queue": [_queue_entry(v, today_str) for v in batch],
             "pending": True,
             "attempts_date": today_str,
             "attempts_used": attempts_used,
@@ -1182,11 +1231,11 @@ def scan(
 
         for idx, v in enumerate(batch):
             if stopped_reason is not None:
-                remaining_queue.append(_queue_entry(v))
+                remaining_queue.append(_queue_entry(v, today_str))
                 continue
             if not can_attempt():
                 stopped_reason = "daily_limit"
-                remaining_queue.append(_queue_entry(v))
+                remaining_queue.append(_queue_entry(v, today_str))
                 continue
 
             x, stop = inspect(
@@ -1209,11 +1258,11 @@ def scan(
                 stopped_reason = stop
                 if stop == "HTTP 503":
                     state["retry_after"] = time.time() + 4 * 3600
-                remaining_queue.append(_queue_entry(v))
+                remaining_queue.append(_queue_entry(v, today_str))
 
             state["checked_ids"] = sorted(checked_ids)
             state["history"] = list({h["id"]: h for h in history if h.get("id")}.values())[-MAX_HISTORY_ITEMS:]
-            state["queue"] = remaining_queue + [_queue_entry(rv) for rv in batch[idx + 1 :]]
+            state["queue"] = remaining_queue + [_queue_entry(rv, today_str) for rv in batch[idx + 1 :]]
             state["stopped_reason"] = stopped_reason
             print(x["field"], x["id"], x.get("model", "failed"), flush=True)
             reliability.atomic_write_json(path, state)
