@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-30T11:11:42",
+  "updated_at": "2026-12-30T11:39:17",
   "algorithm_version": "2.1-phase1",
-  "next_scheduled_run": "2026-12-30 12:59",
+  "next_scheduled_run": "2026-12-30 13:28",
   "today_date": "2026-12-30",
-  "today_runs": 1,
+  "today_runs": 2,
   "today_added_channels": 1,
-  "today_api_errors": 41,
+  "today_api_errors": 106,
   "today_sync_errors": 0,
   "today_step_errors": 0,
   "configured_rotate_queries": 16,
@@ -19,6 +19,38 @@
   ],
   "runs": [
     {
+      "timestamp": "2026-12-30T11:28:23",
+      "date": "2026-12-30",
+      "time": "11:28",
+      "evaluated": 2,
+      "added": 0,
+      "fast_evaluated": 0,
+      "fast_added": 0,
+      "wide_evaluated": 2,
+      "wide_added": 0,
+      "total_channels": 1185,
+      "total_videos": 20239,
+      "duration_sec": 653.0,
+      "fetch_duration_sec": 175.8,
+      "baby_count": 25,
+      "pivot_count": 222,
+      "api_errors": 65,
+      "api_error_samples": [
+        "[WARN] search '南海トラフ シミュレーション もし' (ja) failed: HTTP 429 (rateLimitExceeded: Quota exceeded for quota metric 'Search Queries' and limit 'Search Queries per day' of service 'youtube.",
+        "[WARN] search 'Billionaire Posed as Beggar' (en) failed: HTTP 429 (rateLimitExceeded: Quota exceeded for quota metric 'Search Queries' and limit 'Search Queries per day' of service",
+        "[WARN] search 'Wild Dogs Chased Ostrich' (en) failed: HTTP 429 (rateLimitExceeded: Quota exceeded for quota metric 'Search Queries' and limit 'Search Queries per day' of service 'y",
+        "[WARN] search 'PROYECTOS IMPOSIBLES túnel peligroso' (es) failed: HTTP 429 (rateLimitExceeded: Quota exceeded for quota metric 'Search Queries' and limit 'Search Queries per day' o",
+        "[WARN] search 'Eddie Stobart Collapse Story' (en) failed: HTTP 400 (invalidRegionCode: The <code>regionCode</code> parameter specifies an invalid region code.)"
+      ],
+      "sync_errors": 0,
+      "sync_error_samples": [],
+      "sync_failed": false,
+      "step_errors": [],
+      "status": "RUNNING",
+      "scan_completed": true,
+      "sync_completed": false
+    },
+    {
       "timestamp": "2026-12-30T10:59:55",
       "date": "2026-12-30",
       "time": "10:59",
@@ -30,7 +62,7 @@
       "wide_added": 1,
       "total_channels": 1185,
       "total_videos": 20239,
-      "duration_sec": 706.0,
+      "duration_sec": 722.0,
       "fetch_duration_sec": 178.5,
       "baby_count": 26,
       "pivot_count": 219,
@@ -46,9 +78,9 @@
       "sync_error_samples": [],
       "sync_failed": false,
       "step_errors": [],
-      "status": "RUNNING",
+      "status": "ERROR",
       "scan_completed": true,
-      "sync_completed": false
+      "sync_completed": true
     },
     {
       "timestamp": "2026-12-29T23:28:22",
@@ -895,34 +927,6 @@
         "[WARN] search '고대 건축물 불가사의' (ko) failed: HTTP 429 (rateLimitExceeded: Quota exceeded for quota metric 'Search Queries' and limit 'Search Queries per day' of service 'youtube.google",
         "[WARN] search 'Cité perdue Amazonie' (fr) failed: HTTP 429 (rateLimitExceeded: Quota exceeded for quota metric 'Search Queries' and limit 'Search Queries per day' of service 'youtu"
       ],
-      "sync_errors": 1,
-      "sync_error_samples": [
-        "git push (exit=1)"
-      ],
-      "sync_failed": true,
-      "step_errors": [],
-      "status": "ERROR",
-      "scan_completed": true,
-      "sync_completed": false
-    },
-    {
-      "timestamp": "2026-12-26T23:28:22",
-      "date": "2026-12-26",
-      "time": "23:28",
-      "evaluated": 3,
-      "added": 3,
-      "fast_evaluated": 0,
-      "fast_added": 0,
-      "wide_evaluated": 3,
-      "wide_added": 3,
-      "total_channels": 1015,
-      "total_videos": 17373,
-      "duration_sec": 429.0,
-      "fetch_duration_sec": 155.1,
-      "baby_count": null,
-      "pivot_count": null,
-      "api_errors": 0,
-      "api_error_samples": [],
       "sync_errors": 1,
       "sync_error_samples": [
         "git push (exit=1)"
