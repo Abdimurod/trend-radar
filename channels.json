@@ -13423,5 +13423,107 @@
     "faceless_reason": "AI drama channel with stories",
     "faceless_source": "channel_thumbnail_audit",
     "enabled": true
+  },
+  {
+    "name": "Iron Curtain Files",
+    "handle": "@ironcurtainfiles-r7t",
+    "channel_id": "UCgVwVx_XJZT8roIpA21yxzg",
+    "url": "https://www.youtube.com/@ironcurtainfiles-r7t/videos",
+    "category": "Documentary / History",
+    "language": "English",
+    "country": "US",
+    "source_query": "היסטוריה דוקומנטרי",
+    "source_queries": [
+      "היסטוריה דוקומנטרי"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent historical documentary series",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "TERRA PRIMA",
+    "handle": "@terraprimadocumentales",
+    "channel_id": "UCiPCq5RUCOXDakrdz_UwWyQ",
+    "url": "https://www.youtube.com/@terraprimadocumentales/videos",
+    "category": "Nature & Wildlife",
+    "language": "Spanish",
+    "country": "",
+    "source_query": "היסטוריה דוקומנטרי",
+    "source_queries": [
+      "היסטוריה דוקומנטרי"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent nature documentary channel.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "400YearsTired",
+    "handle": "@400yearstired",
+    "channel_id": "UCOdZrP7gbQsR2a-EjabxC8A",
+    "url": "https://www.youtube.com/@400yearstired/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "English",
+    "country": "DE",
+    "source_query": "ai cinematic story movie",
+    "source_queries": [
+      "ai cinematic story movie"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent animated sci-fi fantasy channel.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Wild Chronicles",
+    "handle": "@wildchronicles-g8i",
+    "channel_id": "UCRxST0fiiyDBPViti4DvNmQ",
+    "url": "https://www.youtube.com/@wildchronicles-g8i/videos",
+    "category": "Nature & Wildlife",
+    "language": "English",
+    "country": "US",
+    "source_query": "wildlife documentary animals survival",
+    "source_queries": [
+      "wildlife documentary animals survival"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent nature documentary style",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "noir hollows",
+    "handle": "@noirhollows",
+    "channel_id": "UCXesoyABXxcxpcPEa9C4mAQ",
+    "url": "https://www.youtube.com/@noirhollows/videos",
+    "category": "AI Horror",
+    "language": "English",
+    "country": "",
+    "source_query": "ai cinematic story movie",
+    "source_queries": [
+      "ai cinematic story movie"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "independent ai horror short films",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Loups - Animaux Sauvages",
+    "handle": "@loupsanimauxsauvages",
+    "channel_id": "UCJznPsFNKlDAfNWt9a_gWBA",
+    "url": "https://www.youtube.com/@loupsanimauxsauvages/videos",
+    "category": "Nature & Wildlife",
+    "language": "French",
+    "country": "FR",
+    "source_query": "documentaire animalier nature sauvage",
+    "source_queries": [
+      "documentaire animalier nature sauvage"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent nature wildlife documentary channel.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
   }
 ]
