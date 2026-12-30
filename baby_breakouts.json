@@ -1,5 +1,52 @@
 {
-  "generated_at": "2026-12-28T07:36:51.489353+00:00",
-  "count": 0,
-  "channels": []
+  "generated_at": "2026-12-30T14:33:48.491763+00:00",
+  "count": 2,
+  "channels": [
+    {
+      "channel_id": "UCCeRAG6ThPfqxnsoZaBLypQ",
+      "channel_name": "Clip Nation",
+      "channel_url": "https://www.youtube.com/channel/UCCeRAG6ThPfqxnsoZaBLypQ",
+      "language": "en",
+      "age_days": 8,
+      "priority_tier": "0-14d",
+      "created_at": "2026-12-22",
+      "subs": 1110,
+      "video_count": 7,
+      "early_sparse_catalog": false,
+      "country": "US",
+      "top_video_id": "MLKDtJ3L_3U",
+      "top_video_title": "Scalpers Finally LOSE BIG When Christmas Buyers Walk Away",
+      "top_video_url": "https://www.youtube.com/watch?v=MLKDtJ3L_3U",
+      "top_video_views": 567716,
+      "top_video_min": 18.9,
+      "views_7d_velocity": 94619.3,
+      "views_per_sub": 511.46,
+      "published_at": "2026-12-23",
+      "format_signal": "Faceless Long-Form",
+      "faceless_status": "UNVERIFIED"
+    },
+    {
+      "channel_id": "UCMj-9sFr4uwZE2z4YfKLkfw",
+      "channel_name": "Shifting Context",
+      "channel_url": "https://www.youtube.com/channel/UCMj-9sFr4uwZE2z4YfKLkfw",
+      "language": "en",
+      "age_days": 8,
+      "priority_tier": "0-14d",
+      "created_at": "2026-12-22",
+      "subs": 34,
+      "video_count": 1,
+      "early_sparse_catalog": true,
+      "country": "GB",
+      "top_video_id": "OfByXMBo4Hs",
+      "top_video_title": "Britain&#39;s Real Life Mr Burns: A £1 Deal and 11,000 Lost Jobs",
+      "top_video_url": "https://www.youtube.com/watch?v=OfByXMBo4Hs",
+      "top_video_views": 13229,
+      "top_video_min": 15.5,
+      "views_7d_velocity": 6614.5,
+      "views_per_sub": 389.09,
+      "published_at": "2026-12-27",
+      "format_signal": "Faceless Long-Form",
+      "faceless_status": "UNVERIFIED"
+    }
+  ]
 }
