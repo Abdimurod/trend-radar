@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-30T15:38:34",
+  "updated_at": "2026-12-30T17:37:29",
   "algorithm_version": "2.1-phase1",
-  "next_scheduled_run": "2026-12-30 17:28",
+  "next_scheduled_run": "2026-12-30 19:28",
   "today_date": "2026-12-30",
-  "today_runs": 4,
-  "today_added_channels": 14,
-  "today_api_errors": 110,
+  "today_runs": 5,
+  "today_added_channels": 25,
+  "today_api_errors": 112,
   "today_sync_errors": 0,
   "today_step_errors": 0,
   "configured_rotate_queries": 16,
@@ -19,6 +19,35 @@
   ],
   "runs": [
     {
+      "timestamp": "2026-12-30T17:28:22",
+      "date": "2026-12-30",
+      "time": "17:28",
+      "evaluated": 14,
+      "added": 11,
+      "fast_evaluated": 1,
+      "fast_added": 0,
+      "wide_evaluated": 13,
+      "wide_added": 11,
+      "total_channels": 1209,
+      "total_videos": 20635,
+      "duration_sec": 547.0,
+      "fetch_duration_sec": 190.4,
+      "baby_count": 29,
+      "pivot_count": 226,
+      "api_errors": 2,
+      "api_error_samples": [
+        "[WARN] search 'Eddie Stobart Collapse Story' (en) failed: HTTP 400 (invalidRegionCode: The <code>regionCode</code> parameter specifies an invalid region code.)",
+        "[WARN] search 'Yazoo Story Documentary' (sv) failed: HTTP 400 (invalidRegionCode: The <code>regionCode</code> parameter specifies an invalid region code.)"
+      ],
+      "sync_errors": 0,
+      "sync_error_samples": [],
+      "sync_failed": false,
+      "step_errors": [],
+      "status": "RUNNING",
+      "scan_completed": true,
+      "sync_completed": false
+    },
+    {
       "timestamp": "2026-12-30T15:28:23",
       "date": "2026-12-30",
       "time": "15:28",
@@ -30,7 +59,7 @@
       "wide_added": 7,
       "total_channels": 1198,
       "total_videos": 20451,
-      "duration_sec": 610.0,
+      "duration_sec": 629.0,
       "fetch_duration_sec": 180.9,
       "baby_count": 35,
       "pivot_count": 226,
@@ -45,9 +74,9 @@
       "sync_error_samples": [],
       "sync_failed": false,
       "step_errors": [],
-      "status": "RUNNING",
+      "status": "ERROR",
       "scan_completed": true,
-      "sync_completed": false
+      "sync_completed": true
     },
     {
       "timestamp": "2026-12-30T13:28:22",
@@ -889,40 +918,6 @@
       "sync_failed": false,
       "step_errors": [],
       "status": "RUNNING",
-      "scan_completed": true,
-      "sync_completed": false
-    },
-    {
-      "timestamp": "2026-12-27T10:18:38",
-      "date": "2026-12-27",
-      "time": "10:18",
-      "evaluated": 8,
-      "added": 7,
-      "fast_evaluated": 0,
-      "fast_added": 0,
-      "wide_evaluated": 8,
-      "wide_added": 7,
-      "total_channels": 1030,
-      "total_videos": 17590,
-      "duration_sec": 699.0,
-      "fetch_duration_sec": 153.3,
-      "baby_count": null,
-      "pivot_count": null,
-      "api_errors": 32,
-      "api_error_samples": [
-        "[WARN] search 'das harte leben im mittelalter' (de) failed: HTTP 429 (rateLimitExceeded: Quota exceeded for quota metric 'Search Queries' and limit 'Search Queries per day' of serv",
-        "[WARN] search 'sobrevivir a un desastre extremo' (es) failed: HTTP 429 (rateLimitExceeded: Quota exceeded for quota metric 'Search Queries' and limit 'Search Queries per day' of se",
-        "[WARN] search 'history of the ancient world ASMR' (en) failed: HTTP 429 (rateLimitExceeded: Quota exceeded for quota metric 'Search Queries' and limit 'Search Queries per day' of s",
-        "[WARN] search 'lutte des predateurs' (fr) failed: HTTP 429 (rateLimitExceeded: Quota exceeded for quota metric 'Search Queries' and limit 'Search Queries per day' of service 'youtu",
-        "[WARN] search 'rpg lore no nazo' (ja) failed: HTTP 429 (rateLimitExceeded: Quota exceeded for quota metric 'Search Queries' and limit 'Search Queries per day' of service 'youtube.g"
-      ],
-      "sync_errors": 1,
-      "sync_error_samples": [
-        "git push (exit=1)"
-      ],
-      "sync_failed": true,
-      "step_errors": [],
-      "status": "ERROR",
       "scan_completed": true,
       "sync_completed": false
     }

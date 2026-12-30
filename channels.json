@@ -13644,5 +13644,192 @@
     "faceless_reason": "AI documentary style travel content",
     "faceless_source": "channel_thumbnail_audit",
     "enabled": true
+  },
+  {
+    "name": "Cop Lens",
+    "handle": "@coplensshow",
+    "channel_id": "UCOZMWxXK7ni10QEeEXrGz3g",
+    "url": "https://www.youtube.com/@coplensshow/videos",
+    "category": "True Crime",
+    "language": "English",
+    "country": "US",
+    "source_query": "undercover cop bodycam arrest",
+    "source_queries": [
+      "undercover cop bodycam arrest"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Compelling true crime bodycam content",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "COST OF THE BADGE",
+    "handle": "@costofthebadge",
+    "channel_id": "UC99erGsKZVR_hWWFCE8HWzw",
+    "url": "https://www.youtube.com/@costofthebadge/videos",
+    "category": "True Crime",
+    "language": "English",
+    "country": "US",
+    "source_query": "undercover cop bodycam arrest",
+    "source_queries": [
+      "undercover cop bodycam arrest"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "True crime bodycam channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "APEX WILD - Animal Documentary",
+    "handle": "@apexwilddocs-q2p",
+    "channel_id": "UCGAULHE5C5PVL4KvPONs0iQ",
+    "url": "https://www.youtube.com/@apexwilddocs-q2p/videos",
+    "category": "Nature & Wildlife",
+    "language": "English",
+    "country": "AU",
+    "source_query": "documentário animais natureza selvagem",
+    "source_queries": [
+      "documentário animais natureza selvagem"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI-generated nature and tribal documentary",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Notes from the Red Planet",
+    "handle": "@redplanetnotes",
+    "channel_id": "UC2lBWOvKMCEXdYZHhahqBDg",
+    "url": "https://www.youtube.com/@redplanetnotes/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "English",
+    "country": "US",
+    "source_query": "last human alive cinematic",
+    "source_queries": [
+      "last human alive cinematic"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent AI sci-fi story series",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Drama Hearts",
+    "handle": "@midnightdramahearts",
+    "channel_id": "UCQ5NLXEwfEG1DSsEScc-rtw",
+    "url": "https://www.youtube.com/@midnightdramahearts/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "source_query": "billionaire posed as beggar",
+    "source_queries": [
+      "billionaire posed as beggar"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI generated dramatic fiction stories",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "El Viaje de los Sabores",
+    "handle": "@sabores.viajeros-o",
+    "channel_id": "UC7vHUY-nBbXd2PQgON9AIsw",
+    "url": "https://www.youtube.com/@sabores.viajeros-o/videos",
+    "category": "Documentary / History",
+    "language": "Spanish",
+    "country": "ES",
+    "source_query": "vida en la edad media",
+    "source_queries": [
+      "vida en la edad media"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Narrated documentary style history channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Mentes Antiguas",
+    "handle": "@mentesantiguas96",
+    "channel_id": "UCteXEVXxoAbJSyMnPZX8eRQ",
+    "url": "https://www.youtube.com/@mentesantiguas96/videos",
+    "category": "Ancient & Medieval Life",
+    "language": "Spanish",
+    "country": "ES",
+    "source_query": "vida en la edad media",
+    "source_queries": [
+      "vida en la edad media"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Animated historical documentary series",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Max Reconstruye La Historia",
+    "handle": "@max_reconstruye_la_historia",
+    "channel_id": "UCDMo-J1jgTNhpm0mxXzw0UQ",
+    "url": "https://www.youtube.com/@max_reconstruye_la_historia/videos",
+    "category": "Ancient & Medieval Life",
+    "language": "Spanish",
+    "country": "",
+    "source_query": "vida en la edad media",
+    "source_queries": [
+      "vida en la edad media"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI historical reconstruction content",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Ciro",
+    "handle": "@historiasdeciro",
+    "channel_id": "UCGSDxZVkpvTskWC7vudOpIg",
+    "url": "https://www.youtube.com/@historiasdeciro/videos",
+    "category": "Ancient & Medieval Life",
+    "language": "Spanish",
+    "country": "ES",
+    "source_query": "vida en la edad media",
+    "source_queries": [
+      "vida en la edad media"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Historical animated storytelling format",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "El lado B ",
+    "handle": "@berstinco",
+    "channel_id": "UCWZuOqSHYiMKbc8BFU1lzGg",
+    "url": "https://www.youtube.com/@berstinco/videos",
+    "category": "True Crime",
+    "language": "Spanish",
+    "country": "AR",
+    "source_query": "crimen sin resolver",
+    "source_queries": [
+      "crimen sin resolver"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent documentary true crime channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Hela Historien",
+    "handle": "@helahistoriensverige",
+    "channel_id": "UC4qZVuk02nKEcH95vDrH2cA",
+    "url": "https://www.youtube.com/@helahistoriensverige/videos",
+    "category": "Documentary / History",
+    "language": "Swedish",
+    "country": "SE",
+    "source_query": "story documentary swedish",
+    "source_queries": [
+      "story documentary swedish"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent documentary history channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
   }
 ]
