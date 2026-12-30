@@ -1579,7 +1579,8 @@
             <option value="long">8m+ baseline</option><option value="all">All tracked · 1m+</option>
           </select>
           <button class="action-btn hunt" id="btnHunt">Hunt New Niches</button>
-          <button class="action-btn" id="btnRefresh">Refresh</button>
+          <button class="action-btn" id="btnRefresh" type="button" title="Reload latest local JSON data (0 API quota)">Refresh</button>
+          <button class="action-btn" id="btnRescanYT" type="button" title="Run a live YouTube rescan on the server">Rescan YouTube</button>
           <button class="action-btn" id="btnThemeToggle" type="button">🌙 Dark</button>
           <span class="job-status" id="jobStatus"></span>
         </div>
@@ -3522,10 +3523,11 @@
       state.visibleCount = 60;
       init(false);
     });
-    async function init(forceReload = true) {
+    async function init(forceReload = true, opts = {}) {
+      const preserveFilters = Boolean(opts && opts.preserveFilters);
       try {
         if (forceReload || !state.rawData) {
-          const res = await fetch("./data.json", { cache: "no-store" });
+          const res = await fetch(`./data.json?t=${Date.now()}`, { cache: "no-store" });
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           state.rawData = await res.json();
         }
@@ -3543,8 +3545,8 @@
         const maxMult = data.max_multiplier ?? (data.videos?.[0]?.multiplier || 0);
         document.getElementById("kpiMax").textContent = `${Number(maxMult).toFixed(1)}x`;
 
-        if (forceReload) {
-          // Default to All Tracked sorted by highest outlier multiplier first on initial load/refresh
+        if (forceReload && !preserveFilters) {
+          // Default to All Tracked sorted by highest outlier multiplier first on initial load
           state.window = "all";
           document.querySelectorAll("#windowPills button").forEach((b) => {
             b.classList.toggle("active", b.dataset.window === state.window);
@@ -3560,6 +3562,11 @@
         renderLanguagePills(data.videos || []);
         renderBaselines(data.channels || []);
         renderVideos();
+        const dashActive = document.getElementById("tab-dashboard")?.classList.contains("active");
+        const nichesActive = document.getElementById("tab-niches")?.classList.contains("active");
+        if (dashActive || nichesActive) {
+          renderNicheIntel();
+        }
       } catch (err) {
         document.getElementById("updatedAt").textContent = `Failed to load data.json: ${err.message}`;
         document.getElementById("videoGrid").innerHTML = `<div class="empty">Run <code>python fetch.py</code> first to generate <code>data.json</code>.</div>`;
@@ -4033,9 +4040,14 @@
       }
     });
 
+    let activeServerJobRunning = false;
+
     function setJobButtons(disabled) {
-      document.getElementById("btnHunt").disabled = disabled;
-      document.getElementById("btnRefresh").disabled = disabled;
+      activeServerJobRunning = Boolean(disabled);
+      const huntBtn = document.getElementById("btnHunt");
+      const rescanBtn = document.getElementById("btnRescanYT");
+      if (huntBtn) huntBtn.disabled = disabled;
+      if (rescanBtn) rescanBtn.disabled = disabled;
     }
 
     async function pollJobStatus() {
@@ -4051,7 +4063,7 @@
         } else {
           setJobButtons(false);
           if (job.last_exit_code === 0) {
-            await init();
+            await reloadAllLocalSnapshots({ preserveFilters: true, source: "job" });
           }
         }
       } catch (err) {
@@ -4073,25 +4085,13 @@
         setJobButtons(false);
         statusEl.textContent = isLocalServer
           ? `Failed to start ${label}: ${err.message}`
-          : "Live Refresh works on PC (127.0.0.1:8080) · Auto-syncs every 2h";
+          : "Live YouTube Rescan works on PC (127.0.0.1:8080) · Auto-syncs every 2h";
       }
     }
 
     document.getElementById("brandHomeTitle").addEventListener("click", async () => {
       switchTab("dashboard");
-      const statusEl = document.getElementById("jobStatus");
-      statusEl.textContent = "Refreshing latest data...";
-      try {
-        await init();
-        const probe = await fetch(`${getApiBase()}/api/refresh`, { method: "POST", headers: { "X-NichePulse": "1" } });
-        if (probe.ok || probe.status === 202 || probe.status === 409) {
-          const job = await probe.json();
-          statusEl.textContent = job.message || "Updating from YouTube...";
-          setTimeout(pollJobStatus, 2500);
-          return;
-        }
-      } catch (_) {}
-      statusEl.textContent = "Reloaded latest snapshot";
+      await reloadAllLocalSnapshots({ preserveFilters: true, source: "manual" });
     });
 
     const isLocalServer = location.port === "8080" || location.hostname === "127.0.0.1" || location.hostname === "localhost";
@@ -4103,8 +4103,12 @@
       startJob(`${getApiBase()}/api/hunt`, "Hunt New Niches");
     });
 
-    document.getElementById("btnRefresh").addEventListener("click", () => {
-      startJob(`${getApiBase()}/api/refresh`, "Refresh");
+    document.getElementById("btnRefresh").addEventListener("click", async () => {
+      await reloadAllLocalSnapshots({ preserveFilters: true, source: "manual" });
+    });
+
+    document.getElementById("btnRescanYT").addEventListener("click", () => {
+      startJob(`${getApiBase()}/api/refresh`, "Rescan YouTube");
     });
 
     document.querySelectorAll("#viewModePills button").forEach((btn) => {
@@ -4128,8 +4132,8 @@
 
     const egState = { data: null, cat: "All", alive7d: true };
 
-    async function loadEvergreen() {
-      if (egState.data) {
+    async function loadEvergreen(forceReload = false) {
+      if (egState.data && !forceReload) {
         renderEvergreen();
         return;
       }
@@ -4941,15 +4945,36 @@
       }
     }
 
-    async function loadScanReport() {
+    let lastKnownScanSig = "";
+    let isLocalReloadRunning = false;
+    const AUTO_REFRESH_POLL_MS = 60000;
+
+    function getScanReportSignature(r) {
+      if (!r || typeof r !== "object") return "";
+      const firstRun = Array.isArray(r.runs) && r.runs.length ? r.runs[0] : null;
+      return [
+        r.updated_at || "",
+        firstRun?.timestamp || "",
+        r.today_date || "",
+        r.today_runs ?? "",
+        r.today_added_channels ?? "",
+      ].join("|");
+    }
+
+    async function loadScanReport(preloadedReport = null) {
       const meta = document.getElementById("scanLogMeta");
       const body = document.getElementById("scanLogBody");
-      if (!body) return;
+      if (!body) return null;
       try {
-        const res = await fetch(`scan_report.json?t=${Date.now()}`, { cache: "no-store" });
-        if (!res.ok) return;
-        const r = await res.json();
+        let r = preloadedReport;
+        if (!r) {
+          const res = await fetch(`scan_report.json?t=${Date.now()}`, { cache: "no-store" });
+          if (!res.ok) return null;
+          r = await res.json();
+        }
         scanReportCache = r;
+        const sig = getScanReportSignature(r);
+        if (sig) lastKnownScanSig = sig;
         renderNewNicheOpportunities();
         if (meta) {
           const latestRun = (r.runs || [])[0];
@@ -5001,7 +5026,75 @@
             </table>
           </div>`;
       } catch (e) {}
+      return scanReportCache;
     }
+
+    async function reloadAllLocalSnapshots(opts = {}) {
+      if (isLocalReloadRunning) return false;
+      isLocalReloadRunning = true;
+      const preserveFilters = opts.preserveFilters !== false;
+      const source = opts.source || "manual";
+      const statusEl = document.getElementById("jobStatus");
+      const refreshBtn = document.getElementById("btnRefresh");
+      if (refreshBtn && source === "manual") refreshBtn.disabled = true;
+      if (statusEl && !activeServerJobRunning && source === "manual") {
+        statusEl.textContent = "Reloading local data...";
+      }
+      try {
+        const pBadge = document.getElementById("provenanceBadge");
+        if (pBadge) delete pBadge.dataset.loaded;
+        const jobs = [
+          init(true, { preserveFilters }),
+          loadScanReport(opts.preloadedScanReport || null),
+          loadPivotsAndNext(),
+          loadBabyBreakouts(),
+        ];
+        const egActive = document.getElementById("tab-evergreen")?.classList.contains("active");
+        if (egState.data || egActive) {
+          jobs.push(loadEvergreen(true));
+        }
+        await Promise.all(jobs);
+        if (statusEl && !activeServerJobRunning) {
+          const ts = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+          statusEl.textContent = source === "auto"
+            ? `Auto-updated from latest scan · ${ts}`
+            : `Reloaded local snapshot · ${ts}`;
+        }
+        return true;
+      } catch (err) {
+        if (statusEl && !activeServerJobRunning) {
+          statusEl.textContent = `Local refresh failed: ${err.message}`;
+        }
+        return false;
+      } finally {
+        isLocalReloadRunning = false;
+        if (refreshBtn && source === "manual") refreshBtn.disabled = false;
+      }
+    }
+
+    async function checkForScanUpdate() {
+      if (isLocalReloadRunning) return false;
+      try {
+        const res = await fetch(`scan_report.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) return false;
+        const r = await res.json();
+        const sig = getScanReportSignature(r);
+        if (!sig) return false;
+        if (!lastKnownScanSig) {
+          lastKnownScanSig = sig;
+          return false;
+        }
+        if (sig !== lastKnownScanSig) {
+          lastKnownScanSig = sig;
+          await reloadAllLocalSnapshots({ preserveFilters: true, preloadedScanReport: r, source: "auto" });
+          return true;
+        }
+      } catch (_) {}
+      return false;
+    }
+
+    window.__npReloadLocalSnapshots = reloadAllLocalSnapshots;
+    window.__npCheckForScanUpdate = checkForScanUpdate;
 
     let lastVideoLabData = null;
 
@@ -5656,6 +5749,16 @@
     loadBabyBreakouts();
     loadPivotsAndNext();
     loadScanReport();
+    setInterval(() => {
+      if (!document.hidden) {
+        checkForScanUpdate();
+      }
+    }, AUTO_REFRESH_POLL_MS);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) {
+        checkForScanUpdate();
+      }
+    });
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("sw.js").catch(() => {});
     }

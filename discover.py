@@ -110,6 +110,138 @@ import faceless_filter
 
 NON_FACELESS_RE = faceless_filter.NON_FACELESS_RE
 
+REGION_NAME_TO_ISO: dict[str, str] = {
+    "JAPAN": "JP",
+    "UNITED STATES": "US",
+    "UNITED STATES OF AMERICA": "US",
+    "USA": "US",
+    "U.S.": "US",
+    "U.S.A.": "US",
+    "AMERICA": "US",
+    "SPAIN": "ES",
+    "UNITED KINGDOM": "GB",
+    "UK": "GB",
+    "GREAT BRITAIN": "GB",
+    "BRITAIN": "GB",
+    "ENGLAND": "GB",
+    "SWEDEN": "SE",
+    "GERMANY": "DE",
+    "FRANCE": "FR",
+    "NETHERLANDS": "NL",
+    "THE NETHERLANDS": "NL",
+    "HOLLAND": "NL",
+    "SOUTH KOREA": "KR",
+    "KOREA": "KR",
+    "REPUBLIC OF KOREA": "KR",
+    "NORWAY": "NO",
+    "DENMARK": "DK",
+    "FINLAND": "FI",
+    "POLAND": "PL",
+    "ITALY": "IT",
+    "CZECH REPUBLIC": "CZ",
+    "CZECHIA": "CZ",
+    "PORTUGAL": "PT",
+    "BRAZIL": "BR",
+    "MEXICO": "MX",
+    "ISRAEL": "IL",
+    "CROATIA": "HR",
+    "BULGARIA": "BG",
+    "HUNGARY": "HU",
+    "ROMANIA": "RO",
+    "SLOVAKIA": "SK",
+    "RUSSIA": "RU",
+    "RUSSIAN FEDERATION": "RU",
+    "CANADA": "CA",
+    "AUSTRALIA": "AU",
+    "NEW ZEALAND": "NZ",
+    "IRELAND": "IE",
+    "SINGAPORE": "SG",
+    "SWITZERLAND": "CH",
+    "AUSTRIA": "AT",
+    "BELGIUM": "BE",
+    "LUXEMBOURG": "LU",
+    "ICELAND": "IS",
+    "CHILE": "CL",
+    "COLOMBIA": "CO",
+    "ARGENTINA": "AR",
+    "KAZAKHSTAN": "KZ",
+    "UKRAINE": "UA",
+    "GLOBAL": "US",
+    "WORLDWIDE": "US",
+    "ALL": "US",
+}
+
+LANG_DEFAULT_REGION: dict[str, str] = {
+    "en": "US",
+    "de": "DE",
+    "fr": "FR",
+    "nl": "NL",
+    "ja": "JP",
+    "ko": "KR",
+    "es": "ES",
+    "sv": "SE",
+    "no": "NO",
+    "nb": "NO",
+    "nn": "NO",
+    "da": "DK",
+    "fi": "FI",
+    "pl": "PL",
+    "it": "IT",
+    "cs": "CZ",
+    "pt": "BR",
+    "he": "IL",
+    "iw": "IL",
+    "hr": "HR",
+    "bg": "BG",
+    "hu": "HU",
+    "ro": "RO",
+    "sk": "SK",
+    "ru": "RU",
+}
+
+_ISO2_RE = re.compile(r"^[A-Z]{2}$")
+_HTTP_STATUS_RE = re.compile(r"\bHTTP\s+(\d{3})\b", re.IGNORECASE)
+
+
+def normalize_region_code(region_code: str | None, lang_code: str | None = None) -> str:
+    """Normalize country names/aliases to valid 2-letter ISO-3166-1 alpha-2 YouTube regionCode."""
+    raw = re.sub(r"\s+", " ", (region_code or "").strip()).upper()
+    if raw in REGION_NAME_TO_ISO:
+        return REGION_NAME_TO_ISO[raw]
+    if _ISO2_RE.match(raw) and raw != "UK":
+        return raw
+    lc = (lang_code or "").strip().lower()
+    return LANG_DEFAULT_REGION.get(lc, "US")
+
+
+def normalize_query_row(row: list[Any] | tuple[Any, ...]) -> tuple[str, str, str, str, str]:
+    """Return a 5-tuple query row with normalized lowercase lang_code and 2-letter ISO regionCode."""
+    lc = str(row[0]).strip().lower()
+    ln = str(row[1]).strip()
+    reg = normalize_region_code(str(row[2]), lc)
+    cat = str(row[3]).strip()
+    q = str(row[4]).strip()
+    return (lc, ln, reg, cat, q)
+
+
+def is_retryable_search_error(exc: Exception | str) -> bool:
+    """Return False for permanent HTTP 400 / invalid parameter errors; True for transient 429/503/network errors."""
+    msg = str(exc)
+    low = msg.lower()
+    code = getattr(exc, "code", None)
+    if code is None:
+        m = _HTTP_STATUS_RE.search(msg)
+        if m:
+            try:
+                code = int(m.group(1))
+            except ValueError:
+                code = None
+    if code == 400 or "invalidregioncode" in low or "invalidparameter" in low or "badrequest" in low:
+        return False
+    if code is not None and 400 <= code < 500 and code not in (403, 408, 429):
+        return False
+    return True
+
 # (lang_code, language_label, regionCode, category, query)
 ALL_QUERIES: list[tuple[str, str, str, str, str]] = [
     ("en", "English", "US", "Documentary / History", "forgotten history documentary"),
@@ -486,10 +618,11 @@ def ai_invent_new_queries(
             lc, ln, reg, cat, q = [str(x).strip() for x in r]
             if not (lc and ln and reg and cat and q):
                 continue
+            reg_norm = normalize_region_code(reg, lc)
             if (lc.lower(), q.lower()) in existing_set:
                 continue
             existing_set.add((lc.lower(), q.lower()))
-            out.append((lc.lower(), ln, reg.upper(), cat, q))
+            out.append((lc.lower(), ln, reg_norm, cat, q))
             if len(out) >= count:
                 break
         if out and QUERY_BANK_PATH.exists():
@@ -562,7 +695,7 @@ def ai_chain_queries_from_winners(
             lc, ln, reg, cat, q = [str(x).strip() for x in r]
             if not (lc and ln and cat and q):
                 continue
-            out.append((lc.lower(), ln, (reg or "US").upper(), cat, q))
+            out.append((lc.lower(), ln, normalize_region_code(reg, lc), cat, q))
             if len(out) >= count:
                 break
         return out
@@ -833,8 +966,8 @@ def main() -> int:
         rot_path_for_retry = rot_path
         start_offset = int(rot_state.get("offset", 0))
         prev_retry = [
-            list(r) for r in (rot_state.get("retry_queue") or [])
-            if isinstance(r, list) and len(r) == 5 and str(r[0]) in target_codes
+            list(normalize_query_row(r)) for r in (rot_state.get("retry_queue") or [])
+            if isinstance(r, list) and len(r) == 5 and str(r[0]).strip().lower() in target_codes
         ]
         try:
             import niche_discovery as _nd
@@ -958,12 +1091,13 @@ def main() -> int:
             )
 
     for lang_code, lang_label, region_code, category, query in active_queries:
+        norm_region = normalize_region_code(region_code, lang_code)
         prov_cat_cov[category]["queries"] += 1
         try:
             search_params = {
                 "part": "snippet",
                 "type": "video",
-                "regionCode": region_code,
+                "regionCode": norm_region,
                 "relevanceLanguage": lang_code,
                 "order": "viewCount",
                 "publishedAfter": published_after,
@@ -991,10 +1125,14 @@ def main() -> int:
             prov_cat_cov[category]["unique_hits"] += unique_hits
             prov_queries.append({"query": query, "lang": lang_code, "category": category, "raw_hits": raw_hits, "unique_hits": unique_hits, "hits": raw_hits, "status": "ok"})
         except Exception as exc:
-            failed_queries.append([lang_code, lang_label, region_code, category, query])
+            err_txt = sanitize_error(str(exc))
             prov_cat_cov[category]["failed_queries"] += 1
-            prov_queries.append({"query": query, "lang": lang_code, "category": category, "raw_hits": 0, "unique_hits": 0, "hits": 0, "status": sanitize_error(str(exc))[:60]})
-            print(f"  [WARN] search '{query}' ({lang_code}) failed: {sanitize_error(str(exc))}")
+            prov_queries.append({"query": query, "lang": lang_code, "category": category, "raw_hits": 0, "unique_hits": 0, "hits": 0, "status": err_txt[:60]})
+            if is_retryable_search_error(exc):
+                failed_queries.append([lang_code, lang_label, norm_region, category, query])
+                print(f"  [WARN] search '{query}' ({lang_code}) failed: {err_txt}")
+            else:
+                print(f"  [WARN] search '{query}' ({lang_code}) permanent error (not re-queued): {err_txt}")
 
     if rot_path_for_retry is not None and (failed_queries or remaining_retry):
         try:
@@ -1002,10 +1140,11 @@ def main() -> int:
             dedup_retry: list[list[str]] = []
             seen_rq: set[str] = set()
             for r in remaining_retry + failed_queries:
-                rk = f"{r[0]}:{r[4].lower().strip()}"
+                nr = list(normalize_query_row(r))
+                rk = f"{nr[0]}:{nr[4].lower().strip()}"
                 if rk not in seen_rq:
                     seen_rq.add(rk)
-                    dedup_retry.append(r)
+                    dedup_retry.append(nr)
             cur_rot["retry_queue"] = dedup_retry[:max(1, len(query_pool))]
             rot_path_for_retry.write_text(json.dumps(cur_rot, indent=2), encoding="utf-8")
             if failed_queries:
