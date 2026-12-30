@@ -38,9 +38,12 @@ def test_evidence_states_confirmed_rejected_unverified() -> None:
         res = ff.classify_faceless(bad)
         assert res["status"] == ff.STATUS_REJECTED, (bad, res)
 
-    # REJECTED via explicit flag
-    assert ff.classify_faceless({"title": "Clean Doc", "faceless_verified": False})["status"] == ff.STATUS_REJECTED
+    # REJECTED via explicit flag (faceless_verified=False alone means UNVERIFIED, NOT REJECTED)
+    assert ff.classify_faceless({"title": "Clean Doc", "faceless": False})["status"] == ff.STATUS_REJECTED
+    assert ff.classify_faceless({"title": "Clean Doc", "is_faceless": False})["status"] == ff.STATUS_REJECTED
+    assert ff.classify_faceless({"title": "Clean Doc", "faceless_ok": False})["status"] == ff.STATUS_REJECTED
     assert ff.classify_faceless({"title": "Clean Doc", "faceless_status": "REJECTED"})["status"] == ff.STATUS_REJECTED
+    assert ff.classify_faceless({"title": "Clean Doc", "faceless_verified": False})["status"] == ff.STATUS_UNVERIFIED
 
     # UNVERIFIED: clean text but NO real visual audit evidence (must NOT claim CONFIRMED!)
     unv = ff.classify_faceless({"title": "How Roman Aqueducts Worked", "channel_name": "History Lab"})

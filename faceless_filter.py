@@ -1,7 +1,8 @@
 """Unified Faceless Filter — single source of truth across all Trend Radar tracks & Telegram.
 
 Evidence precedence (strictly separates CONFIRMED / REJECTED / UNVERIFIED):
-  1. Explicit REJECTED flag (faceless=False / faceless_verified=False / faceless_status='REJECTED') -> REJECTED.
+  1. Explicit REJECTED flag (faceless=False / is_faceless=False / faceless_ok=False / faceless_status='REJECTED') -> REJECTED.
+     Note: faceless_verified=False means "not yet visually verified" (UNVERIFIED), NOT REJECTED.
   2. Real visual audit CONFIRMED (cached vision audit, faceless_status='CONFIRMED',
      faceless_verified=True, faceless_ok=True, or format_scan model + host=='none') -> CONFIRMED.
      NOTE: A topic word like 'timeline' or a face in a thumbnail NEVER overrides a real CONFIRMED audit.
@@ -212,11 +213,10 @@ def classify_faceless(
     marker = broadcast_program_marker(item)
     if marker:
         return {"status": STATUS_REJECTED, "reason": "broadcast_program_label:" + marker, "source": "program_metadata"}
-    # 1. Explicit rejection always wins
+    # 1. Explicit rejection always wins (faceless_verified=False alone means unverified, NOT rejected)
     if (
         item.get("faceless") is False
         or item.get("is_faceless") is False
-        or item.get("faceless_verified") is False
         or item.get("faceless_ok") is False
         or str(item.get("faceless_status") or "").upper() == STATUS_REJECTED
     ):

@@ -212,7 +212,11 @@ def _honest_faceless_info(item: dict[str, Any]) -> dict[str, Any]:
     status = res["status"]
     return {
         "faceless_status": status,
-        "faceless_verified": status == faceless_filter.STATUS_CONFIRMED,
+        "faceless_verified": (
+            True
+            if status == faceless_filter.STATUS_CONFIRMED
+            else (False if status == faceless_filter.STATUS_REJECTED else None)
+        ),
         "faceless_reason": res["reason"],
         "faceless_note": (
             "Visually confirmed faceless"
