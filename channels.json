@@ -14069,5 +14069,141 @@
     "faceless_reason": "Independent documentary style natural disaster content",
     "faceless_source": "channel_thumbnail_audit",
     "enabled": true
+  },
+  {
+    "name": "DeadZone",
+    "handle": "@deadzonejason",
+    "channel_id": "UCHTw8qRqvobFq-8XhTVC8Zg",
+    "url": "https://www.youtube.com/@deadzonejason/videos",
+    "category": "Disasters & Survival",
+    "language": "English",
+    "country": "ES",
+    "source_query": "the only you story",
+    "source_queries": [
+      "the only you story"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Animated survival stories content",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Planet Vastora",
+    "handle": "@planetvastora",
+    "channel_id": "UCD9rrN-KDuCArzm7GuExYDw",
+    "url": "https://www.youtube.com/@planetvastora/videos",
+    "category": "Documentary / History",
+    "language": "English",
+    "country": "US",
+    "source_query": "extreme survival story",
+    "source_queries": [
+      "extreme survival story"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent narrated geography documentary.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Survive Until The End",
+    "handle": "@surviveuntiltheend",
+    "channel_id": "UC9L3aupEyt29lk6qumZyO_A",
+    "url": "https://www.youtube.com/@surviveuntiltheend/videos",
+    "category": "Disasters & Survival",
+    "language": "English",
+    "country": "IT",
+    "source_query": "the only you story",
+    "source_queries": [
+      "the only you story"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Engaging AI survival challenge content.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Whim Walker",
+    "handle": "@whimwalker",
+    "channel_id": "UC4JmzSMWOdrbbonnM-HeSjg",
+    "url": "https://www.youtube.com/@whimwalker/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "source_query": "the only you story",
+    "source_queries": [
+      "the only you story"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI story animation channel.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "IfGang",
+    "handle": "@ifgang-f4o",
+    "channel_id": "UCwmYZkRolGgzUMVl-21tD3A",
+    "url": "https://www.youtube.com/@ifgang-f4o/videos",
+    "category": "Micro-Niches",
+    "language": "English",
+    "country": "",
+    "source_query": "the only you story",
+    "source_queries": [
+      "the only you story"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Animated hypothetical storytelling format",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Wayne Mathes",
+    "handle": "@waynemathes-m9v",
+    "channel_id": "UCNkCGoPxez9kGi1u0EyPXMw",
+    "url": "https://www.youtube.com/@waynemathes-m9v/videos",
+    "category": "Mystery / UFO",
+    "language": "French",
+    "country": "",
+    "source_query": "secret sombre de",
+    "source_queries": [
+      "secret sombre de"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Clickbait sensationalist mystery storytelling",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "LajotaMine",
+    "handle": "@lajotamine",
+    "channel_id": "UCRWHTmX5ga7ih7YdWwTikzA",
+    "url": "https://www.youtube.com/@lajotamine/videos",
+    "category": "Gaming Lore & 3D Stories",
+    "language": "Portuguese",
+    "country": "BR",
+    "source_query": "sobrevivir a un tsunami",
+    "source_queries": [
+      "sobrevivir a un tsunami"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Animated gaming storytelling content",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "404TV",
+    "handle": "@payaso404tv",
+    "channel_id": "UChT6CxLSY6Kj0SmziZUCztw",
+    "url": "https://www.youtube.com/@payaso404tv/videos",
+    "category": "Gaming Lore & 3D Stories",
+    "language": "Spanish",
+    "country": "",
+    "source_query": "sobrevivir a un tsunami",
+    "source_queries": [
+      "sobrevivir a un tsunami"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent AI gaming story channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
   }
 ]
