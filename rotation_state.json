@@ -1,8 +1,8 @@
 {
-  "offset": 1686,
-  "runs": 155,
-  "last_run": "2026-12-29T18:28:24.091609+00:00",
-  "total_queries": 795,
+  "offset": 1734,
+  "runs": 156,
+  "last_run": "2026-12-30T02:43:28.172239+00:00",
+  "total_queries": 800,
   "retry_queue": [
     [
       "ja",
@@ -45,6 +45,55 @@
       "SWEDEN",
       "Micro-Niches",
       "Yazoo Story Documentary"
+    ],
+    [
+      "no",
+      "Norwegian",
+      "NO",
+      "Nature & Wildlife",
+      "naturdokumentar ville dyr"
+    ],
+    [
+      "pl",
+      "Polish",
+      "PL",
+      "Finance & Business",
+      "upadek wielkich firm biznes dokument"
+    ],
+    [
+      "ru",
+      "Russian",
+      "RU",
+      "Documentary / History",
+      "забытая история документальный фильм"
+    ],
+    [
+      "de",
+      "German",
+      "DE",
+      "AI Sci-Fi & Fantasy",
+      "paralleluniversum entdeckung"
+    ],
+    [
+      "fr",
+      "French",
+      "FR",
+      "Micro-Niches",
+      "les secrets cachés de l'histoire"
+    ],
+    [
+      "ja",
+      "Japanese",
+      "JP",
+      "3D What If & Simulations",
+      "南海トラフ 確率 シミュレーション"
+    ],
+    [
+      "pl",
+      "Polish",
+      "PL",
+      "AI Drama",
+      "film krótkometrażowy ai dramatyczna historia"
     ]
   ]
 }
