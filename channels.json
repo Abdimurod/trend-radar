@@ -13950,5 +13950,73 @@
     "faceless_reason": "AI-generated animated fiction story.",
     "faceless_source": "channel_thumbnail_audit",
     "enabled": true
+  },
+  {
+    "name": " Bodycam Recall",
+    "handle": "@bodycamrecallyt",
+    "channel_id": "UCl3ILm13mr6JG7fRqM7rtDQ",
+    "url": "https://www.youtube.com/@bodycamrecallyt/videos",
+    "category": "True Crime",
+    "language": "English",
+    "country": "",
+    "source_query": "bodycam footage interrogation",
+    "source_queries": [
+      "bodycam footage interrogation"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "True crime bodycam footage compilation",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Bodycam Yankee",
+    "handle": "@bodycamyankee",
+    "channel_id": "UCmIzBV2Wk89YMKsx5IMEBMQ",
+    "url": "https://www.youtube.com/@bodycamyankee/videos",
+    "category": "True Crime",
+    "language": "English",
+    "country": "US",
+    "source_query": "bodycam footage interrogation",
+    "source_queries": [
+      "bodycam footage interrogation"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "True crime bodycam narrative style.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "ICONARIUM",
+    "handle": "@iconariumtv",
+    "channel_id": "UCeRhVNTAIecR1L70JaWVzdA",
+    "url": "https://www.youtube.com/@iconariumtv/videos",
+    "category": "Quizzes & Riddles",
+    "language": "Russian",
+    "country": "",
+    "source_query": "настоящая история как было на самом деле",
+    "source_queries": [
+      "настоящая история как было на самом деле"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "independent narrated educational countdowns",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Cine Perfecto",
+    "handle": "@cineperfecto-i9m",
+    "channel_id": "UCpYtd2J3BoKpLxFJzSs0kOg",
+    "url": "https://www.youtube.com/@cineperfecto-i9m/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "Spanish",
+    "country": "AR",
+    "source_query": "mundo despues de la humanidad",
+    "source_queries": [
+      "mundo despues de la humanidad"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI-generated sci-fi and fantasy content",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
   }
 ]
