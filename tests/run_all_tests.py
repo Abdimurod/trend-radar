@@ -61,6 +61,7 @@ import os
 import re
 import socket
 import subprocess
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -89,48 +90,81 @@ def _is_under_tmp(p: Path) -> bool:
         return False
 
 
-def _find_git_config(start_dir: Path) -> Path | None:
-    cur = start_dir.resolve()
-    for candidate in (cur, *cur.parents):
-        dot_git = candidate / ".git"
-        if dot_git.is_dir():
-            cfg = dot_git / "config"
-            return cfg if cfg.exists() else None
-        if dot_git.is_file():
-            txt = dot_git.read_text(encoding="utf-8", errors="ignore").strip()
-            if txt.lower().startswith("gitdir:"):
-                gd = Path(txt.split(":", 1)[1].strip())
-                if not gd.is_absolute():
-                    gd = (candidate / gd).resolve()
-                commondir = gd / "commondir"
-                if commondir.exists():
-                    cd = Path(commondir.read_text(encoding="utf-8", errors="ignore").strip())
-                    if not cd.is_absolute():
-                        cd = (gd / cd).resolve()
-                    cfg = cd / "config"
-                    if cfg.exists():
-                        return cfg
-                cfg = gd / "config"
-                if cfg.exists():
-                    return cfg
-        if (candidate / "HEAD").is_file() and (candidate / "config").is_file():
-            return candidate / "config"
-    return None
+def _parse_local_git_path(raw_url: str, base_dir: Path) -> Path | None:
+    if not raw_url or _NET_URL_RE.search(raw_url):
+        return None
+    if raw_url.lower().startswith("file://"):
+        parsed = urllib.parse.urlparse(raw_url)
+        if parsed.netloc and parsed.netloc.lower() not in ("", "localhost"):
+            return None
+        local_str = urllib.request.url2pathname(parsed.path)
+        if not local_str:
+            return None
+        return Path(local_str)
+    p = Path(raw_url)
+    return p if p.is_absolute() else (base_dir / p)
+
+
+def _git_local_common_dir(repo_dir: Path) -> Path | None:
+    r = subprocess.run(
+        ["git", "rev-parse", "--path-format=absolute", "--git-common-dir"],
+        cwd=str(repo_dir),
+        capture_output=True,
+        text=True,
+    )
+    if r.returncode != 0:
+        return None
+    raw = (r.stdout or "").strip()
+    return Path(raw).resolve() if raw else None
 
 
 def _remote_urls_all_local_tmp(repo_dir: Path) -> bool:
-    cfg = _find_git_config(repo_dir)
-    if cfg is None or not _is_under_tmp(cfg):
+    common_dir = _git_local_common_dir(repo_dir)
+    if common_dir is None or not _is_under_tmp(common_dir):
         return False
-    text = cfg.read_text(encoding="utf-8", errors="ignore")
-    urls = re.findall(r"^\s*url\s*=\s*(.+?)\s*$", text, re.M)
+
+    # Use Git's own config parser (--null) so quotes, #, spaces, escapes, and Windows paths are exact
+    r = subprocess.run(
+        ["git", "config", "--local", "--null", "--get-regexp", r"^remote\..*\.(url|pushurl)$"],
+        cwd=str(repo_dir),
+        capture_output=True,
+        text=True,
+    )
+    if r.returncode != 0 or not r.stdout:
+        return False
+
+    urls: list[str] = []
+    for entry in r.stdout.split("\0"):
+        if not entry or "\n" not in entry:
+            continue
+        _, val = entry.split("\n", 1)
+        urls.append(val)
     if not urls:
         return False
+
+    # Also block any local url.<base>.insteadOf / pushInsteadOf pointing outside temp or to network
+    r_rw = subprocess.run(
+        ["git", "config", "--local", "--null", "--get-regexp", r"^url\..*\.(insteadof|pushinsteadof)$"],
+        cwd=str(repo_dir),
+        capture_output=True,
+        text=True,
+    )
+    if r_rw.returncode == 0 and r_rw.stdout:
+        for entry in r_rw.stdout.split("\0"):
+            if not entry or "\n" not in entry:
+                continue
+            key, _ = entry.split("\n", 1)
+            # key format: url.<base>.insteadof
+            parts = key.split(".", 1)
+            if len(parts) == 2 and "." in parts[1]:
+                base_url = parts[1].rsplit(".", 1)[0]
+                lp = _parse_local_git_path(base_url, repo_dir)
+                if lp is None or not _is_under_tmp(lp):
+                    return False
+
     for u in urls:
-        if _NET_URL_RE.search(u):
-            return False
-        raw = u[7:] if u.lower().startswith("file://") else u
-        if not _is_under_tmp(Path(raw)):
+        local_p = _parse_local_git_path(u, repo_dir)
+        if local_p is None or not _is_under_tmp(local_p):
             return False
     return True
 
@@ -268,7 +302,7 @@ def _check_index_html_syntax(sandbox_repo: Path, env: dict[str, str]) -> tuple[b
 
 def _check_offline_sandbox_guards(sandbox_repo: Path, env: dict[str, str]) -> tuple[bool, str]:
     probe = r"""
-import os, socket, subprocess, urllib.request
+import os, socket, subprocess, tempfile, urllib.request
 from pathlib import Path
 import reliability, fetch
 
@@ -289,6 +323,44 @@ for label, fn in [
         assert "OFFLINE TEST GUARD" in str(e), f"Unexpected error for {label}: {e}"
     else:
         raise AssertionError(f"{label} was NOT blocked!")
+
+# Verify native git config parser handles quotes, spaces, '#', Windows paths, and blocks external/network remotes
+with tempfile.TemporaryDirectory(dir=str(tmp_root)) as gtd:
+    gp = Path(gtd)
+    bare_special = gp / "bare repo #1 with spaces.git"
+    work_ok = gp / "work_ok"
+    work_bad_ext = gp / "work_bad_ext"
+    work_bad_pushurl = gp / "work_bad_pushurl"
+    for d in (bare_special, work_ok, work_bad_ext, work_bad_pushurl):
+        d.mkdir(parents=True)
+    subprocess.run(["git", "init", "--bare", "--initial-branch=main"], cwd=str(bare_special), check=True, capture_output=True)
+    subprocess.run(["git", "init", "--initial-branch=main"], cwd=str(work_ok), check=True, capture_output=True)
+    # Git quotes paths containing '#' and spaces in .git/config
+    subprocess.run(["git", "remote", "add", "origin", str(bare_special)], cwd=str(work_ok), check=True, capture_output=True)
+    # Local fetch to quoted path with '#' & spaces MUST be allowed
+    subprocess.run(["git", "fetch", "origin"], cwd=str(work_ok), check=True, capture_output=True)
+
+    # External path outside TREND_RADAR_TEST_TMP MUST be blocked
+    subprocess.run(["git", "init", "--initial-branch=main"], cwd=str(work_bad_ext), check=True, capture_output=True)
+    subprocess.run(["git", "remote", "add", "origin", str(Path.cwd())], cwd=str(work_bad_ext), check=True, capture_output=True)
+    try:
+        subprocess.run(["git", "fetch", "origin"], cwd=str(work_bad_ext), capture_output=True)
+    except RuntimeError as e:
+        assert "OFFLINE TEST GUARD" in str(e), f"Unexpected error for external remote: {e}"
+    else:
+        raise AssertionError("External remote path outside TREND_RADAR_TEST_TMP was NOT blocked!")
+
+    # Network pushurl hidden alongside local url MUST be blocked
+    subprocess.run(["git", "init", "--initial-branch=main"], cwd=str(work_bad_pushurl), check=True, capture_output=True)
+    subprocess.run(["git", "remote", "add", "origin", str(bare_special)], cwd=str(work_bad_pushurl), check=True, capture_output=True)
+    subprocess.run(["git", "remote", "set-url", "--push", "origin", "https://github.com/Abdimurod/trend-radar.git"], cwd=str(work_bad_pushurl), check=True, capture_output=True)
+    try:
+        subprocess.run(["git", "push", "origin", "main"], cwd=str(work_bad_pushurl), capture_output=True)
+    except RuntimeError as e:
+        assert "OFFLINE TEST GUARD" in str(e), f"Unexpected error for network pushurl: {e}"
+    else:
+        raise AssertionError("Network pushurl was NOT blocked!")
+
 print("OFFLINE_GUARDS_VERIFIED")
 """
     r = subprocess.run(
