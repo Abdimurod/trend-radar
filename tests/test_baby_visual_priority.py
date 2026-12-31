@@ -63,15 +63,10 @@ class TestBabyVisualPriorityAndTelegram(unittest.TestCase):
         self.assertEqual(en_ids[:4], ["b_top_en_1", "b_top_en_2", "b_young_many", "b_old_slow"])
         self.assertEqual(set(non_en_ids), {"b_es_top", "b_ja_top"})
 
-    @unittest.expectedFailure
     def test_old_queued_non_baby_must_not_jump_ahead_of_fresh_baby(self) -> None:
-        """Adverse regression guard for unmerged fix/baby-queue-resort (a31086e).
-
-        Old 889d/7030d/209d channels sitting in existing_queue must NOT jump ahead of
-        fresh 0-14d, 1-4 video Baby candidates. Marked @unittest.expectedFailure on
-        4fae149 (app code untouched in this CI branch); once a31086e is merged into
-        format_scan.py this test will report unexpectedSuccess so the decorator is removed.
-        """
+        """Adverse regression guard (a31086e): old 889d/7030d/209d channels sitting in
+        existing_queue must NOT jump ahead of fresh 0-14d, 1-4 video Baby candidates.
+        Also verifies same-day (age_days=0) breakouts are eligible in _is_eligible_recent."""
         d2 = (TODAY - timedelta(days=2)).isoformat()
         old_queued = [
             {"id": "q_old_889", "channel_id": "UC_OLD_889", "language": "English", "category": "History", "duration": 720, "age_days": 3, "channel_age_days": 889, "multiplier": 9.0, "view_count": 90000, "views_per_day": 30000, "title": "Old Channel 889d Video", "old": False},
@@ -85,6 +80,9 @@ class TestBabyVisualPriorityAndTelegram(unittest.TestCase):
         batch = fs.choose({"videos": old_queued}, [], existing_queue=old_queued, baby_candidates=fresh_babies, today=TODAY)
         new_ids = [v["id"] for v in batch if (v.get("age_days") or 0) < 90]
         self.assertEqual(new_ids[:2], ["b_fresh_1", "b_fresh_2"], f"Old queued items jumped ahead of Baby: {new_ids}")
+        # Same-day (age_days=0) recent breakout must be eligible
+        same_day_vid = {"id": "v_day0", "channel_id": "UC_D0", "language": "English", "category": "History", "duration": 600, "age_days": 0, "multiplier": 5.0, "view_count": 30000, "title": "Ancient Aqueduct Engineering"}
+        self.assertTrue(fs._is_eligible_recent(same_day_vid))
 
     def test_unknown_age_rejected_and_single_retry_age_recomputation(self) -> None:
         unknown = {

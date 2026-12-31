@@ -444,7 +444,7 @@ def _is_eligible_recent(v: dict) -> bool:
     if (v.get("duration") or 0) < MIN_DURATION_SEC:
         return False
     age = v.get("age_days")
-    if age is None or not (1 <= age <= RECENT_MAX_AGE_DAYS):
+    if age is None or not (0 <= age <= RECENT_MAX_AGE_DAYS):
         return False
     if (v.get("multiplier_8m") or v.get("multiplier") or 0) < MIN_BREAKOUT_MULTIPLIER:
         return False
@@ -507,11 +507,13 @@ def choose(
             if nb["id"] not in by_id:
                 by_id[nb["id"]] = nb
 
-    # Drain valid queued items first (drop stale or already inspected; recompute real age on retries!)
+    # Re-sort valid queued items TOGETHER with fresh candidates so 0-14d 1-4v Baby
+    # candidates ALWAYS come before older queued non-Baby channels (e.g. 200-7000d old).
     selected_new: list[dict] = []
     selected_arch: list[dict] = []
     used_ids: set[str] = set()
     used_new_cids: set[str] = set()
+    queued_recent_by_id: dict[str, dict] = {}
 
     for q in existing_queue or []:
         qid = q.get("id")
@@ -527,13 +529,11 @@ def choose(
                 live = _normalize_baby_candidate(live, today=ref_today) or live
                 if not _is_eligible_baby(live, today=ref_today):
                     continue
-            elif not _is_eligible_recent(live):
-                continue
-            if len(selected_new) < max_new:
-                selected_new.append(live)
-                used_ids.add(qid)
-                if live.get("channel_id"):
-                    used_new_cids.add(live["channel_id"])
+                prev_b = baby_by_id.get(qid)
+                if prev_b is None or _video_priority_key(live) < _video_priority_key(prev_b):
+                    baby_by_id[qid] = live
+            elif _is_eligible_recent(live):
+                queued_recent_by_id[qid] = live
 
     en_baby_pool: list[dict] = []
     non_en_baby_by_lang: dict[str, list[dict]] = {}
@@ -552,11 +552,13 @@ def choose(
     en_groups: dict[str, list[dict]] = {}
     non_en_by_lang: dict[str, list[dict]] = {}
     archive_pool: list[dict] = []
-    for v in videos:
+    added_recent_ids: set[str] = set()
+    for v in list(queued_recent_by_id.values()) + list(videos):
         vid = v.get("id")
-        if not vid or vid in seen_ids or vid in used_ids:
+        if not vid or vid in seen_ids or vid in used_ids or vid in baby_by_id or vid in added_recent_ids:
             continue
         if _is_eligible_recent(v):
+            added_recent_ids.add(vid)
             if _is_english(v):
                 en_groups.setdefault(v.get("category") or "Other", []).append(v)
             else:
