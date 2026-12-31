@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -959,8 +960,12 @@ def main() -> int:
         run_step("early_radar_gen.py", [py_exe, str(BASE_DIR / "early_radar_gen.py")], log_fh)
         run_step("signal_provenance.py", [py_exe, str(BASE_DIR / "signal_provenance.py")], log_fh)
         run_step("stage3_signals.py", [py_exe, str(BASE_DIR / "stage3_signals.py")], log_fh)
-        run_step("telegram_alerts.py", [py_exe, str(BASE_DIR / "telegram_alerts.py")], log_fh)
-        run_step("tg_channel_watcher.py", [py_exe, str(BASE_DIR / "tg_channel_watcher.py")], log_fh)
+        if os.environ.get("TREND_RADAR_ENABLE_TELEGRAM", "0").strip().lower() in ("1", "true", "yes"):
+            run_step("telegram_alerts.py", [py_exe, str(BASE_DIR / "telegram_alerts.py")], log_fh)
+            run_step("tg_channel_watcher.py", [py_exe, str(BASE_DIR / "tg_channel_watcher.py")], log_fh)
+        else:
+            log_fh.write("[daily_update] Auto Telegram alerts disabled by default (set TREND_RADAR_ENABLE_TELEGRAM=1 to enable).\n")
+            log_fh.flush()
         if datetime.now().hour in (13, 14):
             run_step("evergreen.py", [py_exe, str(BASE_DIR / "evergreen.py")], log_fh)
         run_step("scan_report_gen.py", [py_exe, str(BASE_DIR / "scan_report_gen.py")], log_fh)

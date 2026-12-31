@@ -226,6 +226,39 @@ class TestReconciledLocalCode(unittest.TestCase):
             self.assertIsNone(by_vid["pivUnknown1"]["monetized"])
             self.assertIs(by_vid["pivMonTrue1"]["monetized"], True)
 
+    def test_daily_update_and_workflows_disable_auto_telegram_by_default(self) -> None:
+        """Automatic Telegram sending is disabled by default on Windows (daily_update.py) and GitHub Actions (daily.yml),
+        while search, visual inspection, Dashboard data, and sync continue running normally with 0 Telegram sends."""
+        import os
+        import daily_update as du
+
+        wf_text = (REPO_ROOT / ".github" / "workflows" / "daily.yml").read_text(encoding="utf-8")
+        self.assertIn('TREND_RADAR_ENABLE_TELEGRAM: "0"', wf_text)
+        self.assertNotIn("telegram_alerts.py", wf_text)
+        self.assertNotIn("tg_channel_watcher.py", wf_text)
+        # Telegram code file itself is preserved (not deleted)
+        self.assertTrue((REPO_ROOT / "telegram_alerts.py").exists())
+
+        ran_steps: list[str] = []
+        with tempfile.TemporaryDirectory() as td:
+            td_path = Path(td)
+            (td_path / "logs").mkdir()
+            env_without_tg = {k: v for k, v in os.environ.items() if k != "TREND_RADAR_ENABLE_TELEGRAM"}
+            with mock.patch.dict(os.environ, env_without_tg, clear=True), \
+                 mock.patch.object(du, "BASE_DIR", td_path), \
+                 mock.patch.object(du, "LOG_PATH", td_path / "logs" / "daily_update.log"), \
+                 mock.patch.object(du, "merge_cloud_channels_from_origin", return_value=0), \
+                 mock.patch.object(du, "sync_cloud_rotation_states_from_origin", return_value={}), \
+                 mock.patch.object(du, "sync_data_to_github", return_value=0), \
+                 mock.patch.object(du, "run_step", side_effect=lambda label, cmd, fh, cwd=None: (ran_steps.append(label), 0)[1]), \
+                 mock.patch.object(du.subprocess, "run", return_value=mock.Mock(returncode=0)):
+                rc = du.main()
+        self.assertEqual(rc, 0)
+        for required_step in ("discover.py", "fetch.py", "baby_hunter.py", "niche_predictor.py", "early_radar_gen.py", "signal_provenance.py", "stage3_signals.py", "scan_report_gen.py"):
+            self.assertIn(required_step, ran_steps)
+        self.assertNotIn("telegram_alerts.py", ran_steps)
+        self.assertNotIn("tg_channel_watcher.py", ran_steps)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
