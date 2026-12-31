@@ -136,11 +136,18 @@ def _parse_iso_epoch(raw: Any) -> float:
     return dt.timestamp()
 
 
-def _make_seen_entry(ev_sig: str, prev_entry: Any, now_iso: str) -> dict[str, Any]:
+def _make_seen_entry(
+    ev_sig: str,
+    prev_entry: Any,
+    now_iso: str,
+    *,
+    faceless_status: str = faceless_filter.STATUS_CONFIRMED,
+) -> dict[str, Any]:
     return {
         "sig": ev_sig,
         "rev": _seen_rev(prev_entry) + 1,
         "updated_at": now_iso,
+        "faceless_status": faceless_status,
     }
 
 
@@ -173,33 +180,59 @@ def _apply_evidence_gate(
         if f_status != faceless_filter.STATUS_CONFIRMED:
             unverified.append({**item, "faceless_status": faceless_filter.STATUS_UNVERIFIED})
             if seeding_now and key not in track_seen:
-                track_seen[key] = _make_seen_entry(ev_sig, None, now_iso)
+                track_seen[key] = _make_seen_entry(
+                    ev_sig,
+                    None,
+                    now_iso,
+                    faceless_status=faceless_filter.STATUS_UNVERIFIED,
+                )
             continue
         prev_entry = track_seen.get(key)
         prev_sig = _seen_sig(prev_entry)
+        was_unverified = (
+            isinstance(prev_entry, dict)
+            and prev_entry.get("faceless_status") == faceless_filter.STATUS_UNVERIFIED
+        )
         # First-run baseline seeding
         if prev_sig is None and seeding_now:
-            track_seen[key] = _make_seen_entry(ev_sig, None, now_iso)
+            track_seen[key] = _make_seen_entry(
+                ev_sig,
+                None,
+                now_iso,
+                faceless_status=faceless_filter.STATUS_CONFIRMED,
+            )
             baseline_cnt += 1
             archived.append({**item, "evidence_state": "baseline", "evidence_signature": ev_sig})
             continue
         # Respect Stage 1 baseline ledger (if unchanged)
         if prev_sig is None and key in baseline_ids:
-            track_seen[key] = _make_seen_entry(ev_sig, None, now_iso)
+            track_seen[key] = _make_seen_entry(
+                ev_sig,
+                None,
+                now_iso,
+                faceless_status=faceless_filter.STATUS_CONFIRMED,
+            )
             baseline_cnt += 1
             archived.append({**item, "evidence_state": "baseline", "evidence_signature": ev_sig})
             continue
-        if prev_sig == ev_sig:
+        # Backward-compatible suppression: legacy entries (no faceless_status) are treated as previously confirmed;
+        # only an explicit UNVERIFIED -> CONFIRMED transition counts as new visual evidence even with unchanged views.
+        if prev_sig == ev_sig and not was_unverified:
             suppressed += 1
             archived.append({**item, "evidence_state": "previously_shown", "evidence_signature": ev_sig})
             continue
-        is_updated = prev_sig is not None
+        is_updated = (prev_sig is not None) and (not was_unverified)
         out_item = {
             **item,
-            "evidence_state": "updated_evidence" if is_updated else "new",
+            "evidence_state": "visual_confirmed" if was_unverified else ("updated_evidence" if is_updated else "new"),
             "evidence_signature": ev_sig,
         }
-        track_seen[key] = _make_seen_entry(ev_sig, prev_entry, now_iso)
+        track_seen[key] = _make_seen_entry(
+            ev_sig,
+            prev_entry,
+            now_iso,
+            faceless_status=faceless_filter.STATUS_CONFIRMED,
+        )
         active.append(out_item)
 
     if upstream_unavailable:
@@ -690,13 +723,14 @@ def merge_stage3_seen(local_seen: dict | None, remote_seen: dict | None) -> dict
     loc_doc_ts = _parse_iso_epoch(loc.get("updated_at"))
     rem_doc_ts = _parse_iso_epoch(rem.get("updated_at"))
 
-    def _entry_rank(val: Any, doc_ts: float) -> tuple[int, float]:
+    def _entry_rank(val: Any, doc_ts: float) -> tuple[int, int, float]:
         if isinstance(val, dict):
             rev = _seen_rev(val)
+            confirmed_flag = 0 if val.get("faceless_status") == faceless_filter.STATUS_UNVERIFIED else 1
             ts = _parse_iso_epoch(val.get("updated_at") or val.get("last_seen") or val.get("first_seen")) or doc_ts
             # Structured entry with rev/timestamp always ranks above unversioned bare string (rev=0)
-            return (max(1, rev) if val.get("sig") is not None else rev, ts)
-        return (0, doc_ts)
+            return (max(1, rev) if val.get("sig") is not None else rev, confirmed_flag, ts)
+        return (0, 1, doc_ts)
 
     merged_tracks: dict[str, dict[str, Any]] = {}
     for tname in sorted(set(loc_tracks) | set(rem_tracks)):

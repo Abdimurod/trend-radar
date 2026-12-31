@@ -1405,6 +1405,114 @@ class TestSharedVisualHistory(unittest.TestCase):
             s3_active_vids = {x.get("video_id") for x in final_s3["tracks"]["early_baby"]["active"]}
             self.assertIn("VID_OLD_B1", s3_active_vids)
 
+    def test_bug4_baby_unverified_baseline_to_confirmed_surfaces_once_then_suppresses(self) -> None:
+        """Adversarial Baby test: 85000 views unchanged across runs:
+        Run 1 (baseline, UNVERIFIED) -> active_count=0
+        Run 2 (visual audit -> CONFIRMED, still 85000 views) -> active_count=1
+        Run 3 (CONFIRMED unchanged, still 85000 views) -> active_count=0
+        Plus backward compatibility: legacy confirmed entry in stage3_seen.json stays suppressed."""
+        import stage3_signals as s3
+
+        today = fs.utc_today()
+        today_str = today.isoformat()
+        with tempfile.TemporaryDirectory(dir=_tmp_root()) as td:
+            seen_path = Path(td) / "stage3_seen.json"
+            baby_item = {
+                "channel_id": "UC_BABY_85K",
+                "channel_name": "Baby 85K",
+                "video_id": "VID_BABY_85K",
+                "title": "How Ancient Bridges Lasted 2000 Years",
+                "category": "History",
+                "language": "English",
+                "subs": 800,
+                "video_count": 2,
+                "view_count": 85000,
+                "views_7d_velocity": 42500.0,
+                "duration_min": 12,
+                "channel_age_days": 8,
+                "age_days": 2,
+            }
+            # Run 1: baseline seeding with UNVERIFIED baby (85000 views)
+            pred_unv = {"baby_early_22lang": [{**baby_item, "faceless_status": "UNVERIFIED"}]}
+            r1 = s3.evaluate_tracks(early=None, baby=None, predicted=pred_unv, seen_path=seen_path, today=today, persist=True)
+            self.assertTrue(r1["baseline_seeded_this_run"])
+            self.assertEqual(r1["tracks"]["early_baby"]["active_count"], 0)
+            self.assertEqual(r1["tracks"]["early_baby"]["unverified_count"], 1)
+
+            # Run 2: visual audit confirms the SAME baby with UNCHANGED 85000 views -> MUST surface once as active!
+            pred_conf = {
+                "baby_early_22lang": [
+                    {**baby_item, "faceless_status": "CONFIRMED", "model": "gemini-flash-lite-latest", "host": "none"}
+                ]
+            }
+            r2 = s3.evaluate_tracks(early=None, baby=None, predicted=pred_conf, seen_path=seen_path, today=today, persist=True)
+            self.assertFalse(r2["baseline_seeded_this_run"])
+            self.assertEqual(r2["tracks"]["early_baby"]["active_count"], 1)
+            self.assertEqual(r2["tracks"]["early_baby"]["active"][0]["video_id"], "VID_BABY_85K")
+
+            # Run 3: CONFIRMED unchanged (still 85000 views) -> MUST NOT repeat (active_count=0)!
+            r3 = s3.evaluate_tracks(early=None, baby=None, predicted=pred_conf, seen_path=seen_path, today=today, persist=True)
+            self.assertEqual(r3["tracks"]["early_baby"]["active_count"], 0)
+            self.assertEqual(r3["tracks"]["early_baby"]["suppressed_unchanged"], 1)
+
+            # Backward compatibility: old stage3_seen.json with bare hash / no faceless_status stays suppressed!
+            legacy_seen_path = Path(td) / "legacy_confirmed_seen.json"
+            confirmed_sig = r2["tracks"]["early_baby"]["active"][0]["evidence_signature"]
+            legacy_seen_path.write_text(json.dumps({
+                "version": 2,
+                "initialized": True,
+                "updated_at": today_str,
+                "tracks": {"early_baby": {"baby:UC_BABY_85K": confirmed_sig}},
+            }), encoding="utf-8")
+            r_leg = s3.evaluate_tracks(early=None, baby=None, predicted=pred_conf, seen_path=legacy_seen_path, today=today, persist=True)
+            self.assertEqual(r_leg["tracks"]["early_baby"]["active_count"], 0)
+            self.assertEqual(r_leg["tracks"]["early_baby"]["suppressed_unchanged"], 1)
+
+    def test_bug4_early_unverified_baseline_to_confirmed_surfaces_once_then_suppresses(self) -> None:
+        """Adversarial Early test: 85000 views unchanged across runs:
+        Run 1 (baseline, UNVERIFIED) -> active_count=0
+        Run 2 (visual audit -> CONFIRMED, still 85000 views) -> active_count=1
+        Run 3 (CONFIRMED unchanged, still 85000 views) -> active_count=0."""
+        import stage3_signals as s3
+
+        today = fs.utc_today()
+        with tempfile.TemporaryDirectory(dir=_tmp_root()) as td:
+            seen_path = Path(td) / "stage3_seen_early.json"
+            early_item = {
+                "video_id": "VID_EARLY_85K",
+                "channel_id": "UC_EARLY_85K",
+                "channel_name": "Early 85K",
+                "title": "Why Roman Concrete Self-Heals",
+                "category": "History",
+                "age_days": 2,
+                "subs": 1200,
+                "views": 85000,
+                "views_per_day": 42500.0,
+                "duration_min": 11,
+            }
+            # Run 1: baseline seeding with UNVERIFIED early video (85000 views)
+            early_unv = {"early_signals": [{**early_item, "faceless_status": "UNVERIFIED"}]}
+            r1 = s3.evaluate_tracks(early=early_unv, baby=None, predicted={"baby_early_22lang": []}, seen_path=seen_path, today=today, persist=True)
+            self.assertTrue(r1["baseline_seeded_this_run"])
+            self.assertEqual(r1["tracks"]["early_baby"]["active_count"], 0)
+            self.assertEqual(r1["tracks"]["early_baby"]["unverified_count"], 1)
+
+            # Run 2: visual audit confirms VID_EARLY_85K with UNCHANGED 85000 views -> MUST surface once as active!
+            early_conf = {
+                "early_signals": [
+                    {**early_item, "faceless_status": "CONFIRMED", "model": "gemini-flash-lite-latest", "host": "none"}
+                ]
+            }
+            r2 = s3.evaluate_tracks(early=early_conf, baby=None, predicted={"baby_early_22lang": []}, seen_path=seen_path, today=today, persist=True)
+            self.assertFalse(r2["baseline_seeded_this_run"])
+            self.assertEqual(r2["tracks"]["early_baby"]["active_count"], 1)
+            self.assertEqual(r2["tracks"]["early_baby"]["active"][0]["video_id"], "VID_EARLY_85K")
+
+            # Run 3: CONFIRMED unchanged (still 85000 views) -> MUST NOT repeat (active_count=0)!
+            r3 = s3.evaluate_tracks(early=early_conf, baby=None, predicted={"baby_early_22lang": []}, seen_path=seen_path, today=today, persist=True)
+            self.assertEqual(r3["tracks"]["early_baby"]["active_count"], 0)
+            self.assertEqual(r3["tracks"]["early_baby"]["suppressed_unchanged"], 1)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
