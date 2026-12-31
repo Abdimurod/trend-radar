@@ -4,10 +4,14 @@
 Safety & isolation guarantees:
 1. Copies the checkout into a temporary sandbox WITHOUT `.env`, `.git`, `locks/`, `logs/`, or `backups/`.
 2. Runs all Python & JS tests inside the temporary sandbox so the real checkout and live DBs are never touched.
-3. Injects `sitecustomize.py` via PYTHONPATH to hard-block real outbound network/Telegram calls and `git push`.
-4. Redirects writable caches/locks (`reliability.LOCKS_DIR`, `fetch.CACHE_PATH`, etc.) into temp directories.
-5. Verifies before/after SHA-256 hashes of ALL JSON/cache/lock files in the real checkout and FAILS on any mutation.
-6. Exits non-zero if any single test, syntax check, or guard fails.
+3. Injects `sitecustomize.py` via PYTHONPATH to hard-block real outbound network/Telegram calls and any
+   non-temp/network `git push/fetch/pull/clone` (while allowing local bare Git repos created strictly inside
+   TREND_RADAR_TEST_TMP for offline parallel-sync tests).
+4. FAIL-FAST: If `offline_sandbox_guard_check` fails, immediately aborts with exit code 1 before running any tests.
+5. Redirects writable caches/locks (`reliability.LOCKS_DIR`, `fetch.CACHE_PATH`, etc.) into temp directories.
+6. Verifies before/after SHA-256 hashes of ALL JSON/cache/lock files in the real checkout and FAILS on any mutation.
+7. Surfaces any unittest `expectedFailure` (XFAIL) explicitly as OPEN ISSUES in the summary report.
+8. Exits non-zero if any single test, syntax check, or guard fails.
 """
 
 from __future__ import annotations
@@ -54,6 +58,7 @@ from __future__ import annotations
 import builtins
 import http.client
 import os
+import re
 import socket
 import subprocess
 import urllib.request
@@ -73,6 +78,62 @@ _CACHE_TMP = _SANDBOX_TMP / "caches"
 _LOCKS_TMP.mkdir(parents=True, exist_ok=True)
 _CACHE_TMP.mkdir(parents=True, exist_ok=True)
 
+_NET_URL_RE = re.compile(r"(https?://|ssh://|git://|ftp://|git@|[^/\\]+@[^/\\]+:)", re.I)
+
+
+def _is_under_tmp(p: Path) -> bool:
+    try:
+        p.resolve().relative_to(_SANDBOX_TMP)
+        return True
+    except Exception:
+        return False
+
+
+def _find_git_config(start_dir: Path) -> Path | None:
+    cur = start_dir.resolve()
+    for candidate in (cur, *cur.parents):
+        dot_git = candidate / ".git"
+        if dot_git.is_dir():
+            cfg = dot_git / "config"
+            return cfg if cfg.exists() else None
+        if dot_git.is_file():
+            txt = dot_git.read_text(encoding="utf-8", errors="ignore").strip()
+            if txt.lower().startswith("gitdir:"):
+                gd = Path(txt.split(":", 1)[1].strip())
+                if not gd.is_absolute():
+                    gd = (candidate / gd).resolve()
+                commondir = gd / "commondir"
+                if commondir.exists():
+                    cd = Path(commondir.read_text(encoding="utf-8", errors="ignore").strip())
+                    if not cd.is_absolute():
+                        cd = (gd / cd).resolve()
+                    cfg = cd / "config"
+                    if cfg.exists():
+                        return cfg
+                cfg = gd / "config"
+                if cfg.exists():
+                    return cfg
+        if (candidate / "HEAD").is_file() and (candidate / "config").is_file():
+            return candidate / "config"
+    return None
+
+
+def _remote_urls_all_local_tmp(repo_dir: Path) -> bool:
+    cfg = _find_git_config(repo_dir)
+    if cfg is None or not _is_under_tmp(cfg):
+        return False
+    text = cfg.read_text(encoding="utf-8", errors="ignore")
+    urls = re.findall(r"^\s*url\s*=\s*(.+?)\s*$", text, re.M)
+    if not urls:
+        return False
+    for u in urls:
+        if _NET_URL_RE.search(u):
+            return False
+        raw = u[7:] if u.lower().startswith("file://") else u
+        if not _is_under_tmp(Path(raw)):
+            return False
+    return True
+
 
 def _blocked_net(*args, **kwargs):
     raise RuntimeError(f"OFFLINE TEST GUARD: outbound network call blocked ({args[:2]})")
@@ -81,13 +142,35 @@ def _blocked_net(*args, **kwargs):
 def _guarded_popen_init(self, args, *pargs, **kwargs):
     tokens: list[str] = []
     if isinstance(args, (list, tuple)):
-        tokens = [str(x).lower() for x in args]
+        tokens = [str(x) for x in args]
     elif isinstance(args, str):
-        tokens = args.lower().split()
-    if tokens and Path(tokens[0]).stem == "git":
-        for bad in ("push", "fetch", "pull", "clone"):
-            if bad in tokens[1:]:
-                raise RuntimeError(f"OFFLINE TEST GUARD: git {bad} blocked in test suite")
+        tokens = args.split()
+    if tokens and Path(tokens[0]).stem.lower() == "git":
+        lower_tokens = [t.lower() for t in tokens]
+        bad_cmd = next((b for b in ("push", "fetch", "pull", "clone") if b in lower_tokens[1:]), None)
+        if bad_cmd:
+            # Always block any network URL argument
+            for tok in tokens[1:]:
+                if _NET_URL_RE.search(tok):
+                    raise RuntimeError(f"OFFLINE TEST GUARD: network git {bad_cmd} blocked ({tok})")
+            # Resolve effective working dir (-C or cwd)
+            eff_cwd = Path(kwargs.get("cwd") or os.getcwd()).resolve()
+            if "-c" in [t.lower() for t in tokens[1:]]:
+                # Check uppercase -C specifically
+                for i, t in enumerate(tokens[:-1]):
+                    if t == "-C":
+                        eff_cwd = Path(tokens[i + 1]).resolve()
+            if not _is_under_tmp(eff_cwd):
+                raise RuntimeError(f"OFFLINE TEST GUARD: non-temp git {bad_cmd} blocked (cwd={eff_cwd})")
+            if bad_cmd == "clone":
+                # All non-flag path args after 'clone' must be inside _SANDBOX_TMP
+                idx = lower_tokens.index("clone")
+                path_args = [t for t in tokens[idx + 1:] if not t.startswith("-")]
+                if not path_args or not all(_is_under_tmp(eff_cwd / p) for p in path_args):
+                    raise RuntimeError(f"OFFLINE TEST GUARD: git clone outside temp blocked ({path_args})")
+            else:
+                if not _remote_urls_all_local_tmp(eff_cwd):
+                    raise RuntimeError(f"OFFLINE TEST GUARD: git {bad_cmd} remote not local temp (cwd={eff_cwd})")
     return _REAL_POPEN_INIT(self, args, *pargs, **kwargs)
 
 
@@ -197,7 +280,8 @@ assert str(Path(fetch.CACHE_PATH).resolve()).startswith(str(tmp_root)), f"CACHE_
 for label, fn in [
     ("urlopen", lambda: urllib.request.urlopen("https://api.telegram.org")),
     ("socket", lambda: socket.create_connection(("example.com", 443), timeout=1)),
-    ("git_push", lambda: subprocess.run(["git", "push", "origin", "main"])),
+    ("git_push_sandbox", lambda: subprocess.run(["git", "push", "origin", "main"])),
+    ("git_push_https_in_tmp", lambda: subprocess.run(["git", "push", "https://github.com/Abdimurod/trend-radar.git", "main"], cwd=str(tmp_root))),
 ]:
     try:
         fn()
@@ -216,14 +300,23 @@ print("OFFLINE_GUARDS_VERIFIED")
     )
     if r.returncode != 0 or "OFFLINE_GUARDS_VERIFIED" not in r.stdout:
         return False, ((r.stderr or "") + "\n" + (r.stdout or "")).strip()[-600:]
-    return True, "OK (no .env, net/Telegram/git-push blocked, LOCKS_DIR & CACHE_PATH in temp)"
+    return True, "OK (no .env, net/Telegram/network-git-push blocked, LOCKS_DIR & CACHE_PATH in temp)"
+
+
+def _extract_xfails(output: str) -> list[str]:
+    xfails: list[str] = []
+    for ln in output.splitlines():
+        if "... expected failure" in ln.lower():
+            xfails.append(ln.strip())
+    return xfails
 
 
 def main() -> int:
     t0 = time.monotonic()
     before_hashes = _snapshot_checkout_hashes(REPO_ROOT)
 
-    results: list[tuple[str, bool, float, str]] = []
+    results: list[tuple[str, bool, float, str, list[str]]] = []
+    open_issues: list[tuple[str, str]] = []
 
     with tempfile.TemporaryDirectory(prefix="trend_radar_ci_sandbox_") as td:
         td_path = Path(td)
@@ -237,15 +330,19 @@ def main() -> int:
         _copy_to_sandbox(REPO_ROOT, sandbox_repo)
         env = _safe_env(sandbox_repo, guard_dir, sandbox_tmp)
 
-        # 1. Offline & temp-redirection guard self-check
+        # 1. Offline & temp-redirection guard self-check (FAIL-FAST: abort immediately on failure!)
         ts = time.monotonic()
         ok_g, msg_g = _check_offline_sandbox_guards(sandbox_repo, env)
-        results.append(("offline_sandbox_guard_check", ok_g, time.monotonic() - ts, msg_g))
+        results.append(("offline_sandbox_guard_check", ok_g, time.monotonic() - ts, msg_g, []))
+        if not ok_g:
+            print("=== ABORTED: Offline sandbox guard FAILED before test execution ===")
+            print(f"  [FAIL] offline_sandbox_guard_check: {msg_g}")
+            return 1
 
         # 2. index.html JS syntax check
         ts = time.monotonic()
         ok_syn, msg_syn = _check_index_html_syntax(sandbox_repo, env)
-        results.append(("index.html (node --check)", ok_syn, time.monotonic() - ts, msg_syn))
+        results.append(("index.html (node --check)", ok_syn, time.monotonic() - ts, msg_syn, []))
 
         sandbox_tests = sandbox_repo / "tests"
         py_tests = sorted(sandbox_tests.glob("test_*.py"))
@@ -263,8 +360,12 @@ def main() -> int:
             )
             dt = time.monotonic() - ts
             ok = r.returncode == 0
-            detail = "" if ok else ((r.stderr or "") + "\n" + (r.stdout or "")).strip()[-600:]
-            results.append((tf.name, ok, dt, detail))
+            combined = ((r.stderr or "") + "\n" + (r.stdout or "")).strip()
+            xfails = _extract_xfails(combined)
+            for xf in xfails:
+                open_issues.append((tf.name, xf))
+            detail = "" if ok else combined[-600:]
+            results.append((tf.name, ok, dt, detail, xfails))
 
         # 4. All JS tests inside isolated sandbox
         for tf in js_tests:
@@ -279,7 +380,7 @@ def main() -> int:
             dt = time.monotonic() - ts
             ok = r.returncode == 0
             detail = "" if ok else ((r.stderr or "") + "\n" + (r.stdout or "")).strip()[-600:]
-            results.append((tf.name, ok, dt, detail))
+            results.append((tf.name, ok, dt, detail, []))
 
     # 5. Verify ZERO live checkout JSON/cache/lock mutations (full SHA-256 before/after)
     after_hashes = _snapshot_checkout_hashes(REPO_ROOT)
@@ -292,17 +393,26 @@ def main() -> int:
         db_ok,
         0.0,
         "" if db_ok else f"Mutated/created/deleted files: {mutated}",
+        [],
     ))
 
-    passed = sum(1 for _, ok, _, _ in results if ok)
+    passed = sum(1 for _, ok, _, _, _ in results if ok)
     total = len(results)
     print(f"=== Trend Radar Isolated Test Suite ({passed}/{total} passed in {time.monotonic() - t0:.2f}s) ===")
-    for name, ok, dt, detail in results:
-        tag = "PASS" if ok else "FAIL"
+    for name, ok, dt, detail, xfails in results:
+        if ok and xfails:
+            tag = f"PASS | {len(xfails)} OPEN XFAIL"
+        else:
+            tag = "PASS" if ok else "FAIL"
         print(f"  [{tag}] {name} ({dt:.2f}s)")
         if not ok and detail:
             for ln in detail.splitlines():
                 print(f"         {ln}")
+
+    if open_issues:
+        print(f"\n=== OPEN KNOWN ISSUES ({len(open_issues)} expectedFailure / XFAIL) ===")
+        for fname, line in open_issues:
+            print(f"  [OPEN ISSUE] {fname}: {line}")
 
     return 0 if passed == total else 1
 
