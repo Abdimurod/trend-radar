@@ -318,14 +318,20 @@ def main() -> int:
                 + (15 if p.get("format_shifted") else 0)
                 + (10 if out_val >= 10 else 5),
             )
+            fmt_short = str(p.get("format_label") or "Pivot").strip()
+            if len(fmt_short) > 36:
+                fmt_short = fmt_short[:35].rstrip() + "…"
+            vid_id = p["video_id"]
+            raw_mon = p.get("monetized")
             piv_out.append({
-                "video_id": p["video_id"],
+                "video_id": vid_id,
                 "url": p["url"],
+                "thumbnail": p.get("thumbnail") or f"https://i.ytimg.com/vi/{vid_id}/hqdefault.jpg",
                 "title": p["title"],
                 "views": p["view_count"],
                 "outlier": out_val,
                 "sniper_score": sniper_score,
-                "format_tag": p["format_label"],
+                "format_tag": fmt_short,
                 "format_key": p["format_key"],
                 "format_source": p["format_source"],
                 "duration_min": p["duration_min"],
@@ -338,6 +344,7 @@ def main() -> int:
                 "channel_age_days": p["channel_age_days"],
                 "subscribers": subs_val,
                 "category": p["category"],
+                "monetized": raw_mon if isinstance(raw_mon, bool) else None,
                 "previous_topic_example": p["previous_topic_example"],
                 "previous_views": p["previous_views"],
                 "older_median_views": p["older_median_views"],

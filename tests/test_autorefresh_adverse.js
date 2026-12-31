@@ -281,12 +281,13 @@ const flush = () => new Promise((r) => setImmediate(r));
   assert.strictEqual(getOrCreate("kpiChannels").textContent, "1179/1185");
   assert.strictEqual(apiCalls.length, 0);
 
-  // Set active tab, filters, and open folds
+  // Set active tab, filters, and open folds / Baby sub-tab / NNO filter & page
   getOrCreate("tab-videos").classList.add("active");
   getOrCreate("tab-dashboard").classList.remove("active");
-  vm.runInContext('state.window = "7"; state.tier = "10";', sandbox);
-  documentMock.getElementById("nnoInspirationFold").open = true;
-  getOrCreate("babyGrid").querySelector('details[data-baby-group="unverified"]').open = true;
+  vm.runInContext('state.window = "7"; state.tier = "10"; window.__babySubTab = "confirmed"; window.__nnoFilter = "unverified"; window.__nnoPage = 1;', sandbox);
+  if (documentMock.getElementById("nnoTechDetails")) {
+    documentMock.getElementById("nnoTechDetails").open = true;
+  }
 
   // 2. {} and RUNNING scan_report rejected
   mockResponses.scan = { status: 200, body: {} };
@@ -317,8 +318,12 @@ const flush = () => new Promise((r) => setImmediate(r));
   assert.strictEqual(getOrCreate("tab-videos").classList.contains("active"), true);
   assert.strictEqual(vm.runInContext("state.window", sandbox), "7");
   assert.strictEqual(vm.runInContext("state.tier", sandbox), "10");
-  assert.strictEqual(documentMock.getElementById("nnoInspirationFold").open, true);
-  assert.strictEqual(getOrCreate("babyGrid").querySelector('details[data-baby-group="unverified"]').open, true);
+  assert.strictEqual(sandbox.window.__babySubTab, "confirmed");
+  assert.strictEqual(sandbox.window.__nnoFilter, "unverified");
+  assert.strictEqual(sandbox.window.__nnoPage, 1);
+  if (documentMock.getElementById("nnoTechDetails")) {
+    assert.strictEqual(documentMock.getElementById("nnoTechDetails").open, true);
+  }
 
   // 5. Corrupt {} data.json on Refresh rejected
   mockResponses.data = { status: 200, body: {} };

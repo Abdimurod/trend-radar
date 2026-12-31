@@ -9,6 +9,9 @@ on:
 permissions:
   contents: write
 
+env:
+  TREND_RADAR_ENABLE_TELEGRAM: "0"
+
 concurrency:
   group: trend-radar-daily
   cancel-in-progress: false

@@ -45,6 +45,11 @@
       max-width: 1360px;
       margin: 0 auto;
       padding: 20px 16px 48px;
+      min-width: 0;
+    }
+    .tab-panel, #pivotsGrid, #babyGrid, #evergreenGrid {
+      min-width: 0;
+      max-width: 100%;
     }
 
     header {
@@ -1624,7 +1629,7 @@
           <div style="height:1px;background:var(--border);margin:6px 6px;"></div>
           <div style="font-size:0.72rem;font-weight:700;letter-spacing:0.08em;color:rgba(134,239,172,0.82);padding:4px 10px 3px;text-transform:uppercase;white-space:nowrap;">📡 Auto Radar</div>
           <button class="nav-tab" data-tab="channels" type="button"><span aria-hidden="true" style="display:inline-flex;width:1.35rem;flex:0 0 1.35rem;justify-content:center;margin-inline-end:.34rem">⚡</span> Detected Channels</button>
-          <button class="nav-tab" data-tab="baby" type="button" title="Brand-new breakout channels ≤35 days old (8+ min, 10K+ views)"><span aria-hidden="true" style="display:inline-flex;width:1.35rem;flex:0 0 1.35rem;justify-content:center;margin-inline-end:.34rem">🚀</span> Baby (≤35d)</button>
+          <button class="nav-tab" data-tab="baby" type="button" title="Brand-new breakout channels ≤35 days old (8+ min, 10K+ views)"><span aria-hidden="true" style="display:inline-flex;width:1.35rem;flex:0 0 1.35rem;justify-content:center;margin-inline-end:.34rem">🚀</span> Baby (≤30d)</button>
           <button class="nav-tab" data-tab="pivots" type="button"><span aria-hidden="true" style="display:inline-flex;width:1.35rem;flex:0 0 1.35rem;justify-content:center;margin-inline-end:.34rem">🧭</span> Niche Explorer</button>
           <button class="nav-tab" data-tab="videos" type="button"><span aria-hidden="true" style="display:inline-flex;width:1.35rem;flex:0 0 1.35rem;justify-content:center;margin-inline-end:.34rem">🎬</span> Viral Videos</button>
           <button class="nav-tab" data-tab="evergreen" type="button"><span aria-hidden="true" style="display:inline-flex;width:1.35rem;flex:0 0 1.35rem;justify-content:center;margin-inline-end:.34rem">🏛️</span> Evergreen (3y+)</button>
@@ -1646,19 +1651,14 @@
       </div>
 
     <div id="tab-dashboard" class="tab-panel active">
-      <section class="niche-intel" id="newNicheOpportunitiesPanel" style="padding:16px 18px;margin-bottom:14px;">
-        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
-          <div>
-            <div style="display:flex;align-items:center;gap:8px;font-size:1.02rem;font-weight:800;color:var(--text);">
-              <span class="filter-dot dot-live"></span> NEW NICHE OPPORTUNITIES
-            </div>
-            <div id="nnoProvenanceMeta" style="font-size:0.76rem;color:var(--muted);margin-top:3px;">Loading scan provenance from predicted_niches.json &amp; scan_report.json...</div>
+      <section class="niche-intel" id="newNicheOpportunitiesPanel" style="padding:14px 16px;margin-bottom:14px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <div style="display:flex;align-items:center;gap:8px;font-size:0.98rem;font-weight:800;color:var(--text);">
+            <span class="filter-dot dot-live"></span> NEW NICHE OPPORTUNITIES
           </div>
-          <div id="nnoCountsStrip" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;"></div>
+          <div id="nnoCountsStrip" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;"></div>
         </div>
-        <div id="nnoDisclaimer" style="font-size:0.74rem;color:var(--muted);margin-bottom:12px;padding:7px 10px;border-radius:8px;background:rgba(148,163,184,0.06);border:1px solid var(--border);">
-          <strong style="color:var(--text);">Signal honesty:</strong> <code>STRONG_SIGNAL</code> means 2+ independent breakout channels with matching verified visual evidence in the scan — <strong>not</strong> an income guarantee or full business validation.
-        </div>
+        <div id="nnoProvenanceMeta" style="display:none;"></div>
         <div id="nnoBody"></div>
       </section>
       <section class="niche-intel" id="nicheIntelPanel" style="padding:16px 18px;">
@@ -4363,23 +4363,40 @@
         </article>`;
       };
       const totalActive = list.length + earlyVids.length;
-      if (meta) {
-        meta.innerHTML = totalActive
-          ? `Showing <strong style="color:#4ade80;font-weight:800;">${list.length}</strong> baby channels · <strong style="color:#facc15;font-weight:800;">${earlyVids.length}</strong> early videos (Stage 3 verified)`
-          : (ebTrack.status === "baseline_seeded" ? escapeHtml(ebTrack.message || "Baseline initialized — waiting for new signals") : "No new signals");
-      }
+        if (meta) {
+          meta.innerHTML = `<span style="color:var(--muted);">Baby channels (0–30d) · videos ≤7d · <strong>${totalActive}</strong> confirmed today</span>`;
+        }
       const unvTotal = unvBaby.length + unvEarly.length;
-      const unvHtml = unvTotal
-        ? `<details data-baby-group="unverified" ${openUnv ? "open" : ""} style="grid-column:1/-1;margin-top:12px;"><summary>Unverified faceless (${unvTotal})</summary><div class="grid" style="margin-top:10px;">${unvBaby.map(renderBabyCard).join("")}${unvEarly.map(renderEarlyCard).join("")}</div></details>`
-        : "";
       const archivedTotal = archived.length + archivedEarly.length;
-      const archivedHtml = archivedTotal
-        ? `<details data-baby-group="archived" ${openArch ? "open" : ""} style="grid-column:1/-1;margin-top:12px;"><summary>Previous / archived signals (${archivedTotal})</summary><div class="grid" style="margin-top:10px;">${archived.map(renderBabyCard).join("")}${archivedEarly.map(renderEarlyCard).join("")}</div></details>`
-        : "";
-      const activeHtml = totalActive
-        ? list.map(renderBabyCard).join("") + earlyVids.map(renderEarlyCard).join("")
-        : `<div class="empty">${escapeHtml(ebTrack.status === "baseline_seeded" ? (ebTrack.message || "Baseline initialized") : "No new signals")}</div>`;
-      grid.innerHTML = activeHtml + unvHtml + archivedHtml;
+      if (!window.__babySubTab) {
+        window.__babySubTab = totalActive > 0 ? "confirmed" : (archivedTotal > 0 ? "archived" : "unverified");
+      }
+      const bTab = window.__babySubTab;
+      const babyTabs = `
+        <div style="grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:10px 14px;border-radius:12px;border:1px solid var(--border);background:rgba(255,255,255,0.03);margin-bottom:6px;">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <button type="button" class="pill-btn ${bTab==='confirmed'?'active':''}" onclick="window.__babySubTab='confirmed';loadBabyBreakouts();">✅ Confirmed Today (${totalActive})</button>
+            <button type="button" class="pill-btn ${bTab==='archived'?'active':''}" onclick="window.__babySubTab='archived';loadBabyBreakouts();">📦 Saved / Archived (${archivedTotal})</button>
+            <button type="button" class="pill-btn ${bTab==='unverified'?'active':''}" onclick="window.__babySubTab='unverified';loadBabyBreakouts();">🔍 Needs Visual Check (${unvTotal})</button>
+          </div>
+          <span style="font-size:0.78rem;color:var(--muted);">0–30d channels · videos ≤7d</span>
+        </div>`;
+      let bodyHtml = "";
+      if (bTab === "confirmed") {
+        bodyHtml = totalActive
+          ? list.map(renderBabyCard).join("") + earlyVids.map(renderEarlyCard).join("")
+          : `<div style="grid-column:1/-1;padding:18px;border-radius:12px;border:1px solid var(--border);color:var(--muted);text-align:center;">No newly confirmed faceless Baby channels today. Switch to <strong>Saved / Archived (${archivedTotal})</strong> or <strong>Needs Visual Check (${unvTotal})</strong> above.</div>`;
+      } else if (bTab === "archived") {
+        bodyHtml = archivedTotal
+          ? archived.map(renderBabyCard).join("") + archivedEarly.map(renderEarlyCard).join("")
+          : `<div style="grid-column:1/-1;padding:18px;border-radius:12px;border:1px solid var(--border);color:var(--muted);text-align:center;">No archived Baby signals yet.</div>`;
+      } else {
+        const warnBar = `<div style="grid-column:1/-1;padding:8px 12px;border-radius:10px;border:1px solid rgba(250,204,21,0.35);background:rgba(250,204,21,0.08);color:#fde68a;font-size:0.8rem;">⚠ Not yet visually audited — may include on-camera or news channels. Always verify thumbnail before cloning.</div>`;
+        bodyHtml = unvTotal
+          ? warnBar + unvBaby.map(renderBabyCard).join("") + unvEarly.map(renderEarlyCard).join("")
+          : `<div style="grid-column:1/-1;padding:18px;border-radius:12px;border:1px solid var(--border);color:var(--muted);text-align:center;">No unverified candidates waiting.</div>`;
+      }
+      grid.innerHTML = babyTabs + bodyHtml;
       return Boolean(window.__stage3LastLoadOk);
     }
 
@@ -4477,157 +4494,192 @@
       const strongCount = strongRawItems.length;
       const confirmedStrongCount = confirmedStrongItems.length;
       const earlyCount = earlyItems.length;
-      const unverifiedCount = unverifiedItems.length;
+      const allUnv = [...unqualifiedStrongItems.map((x) => x.item), ...unverifiedItems];
+      const unverifiedTotal = allUnv.length;
       const visualVerifiedCount = allMicros.filter((m) => m.format_source === "verified_visual" || m.format_confirmed === true).length;
 
+      if (!window.__nnoFilter || !["strong", "early", "unverified"].includes(window.__nnoFilter)) {
+        window.__nnoFilter = confirmedStrongCount > 0 ? "strong" : (earlyCount > 0 ? "early" : "unverified");
+      }
+      if (!window.__nnoPage || Number(window.__nnoPage) < 1) {
+        window.__nnoPage = 1;
+      }
+      window.__setNnoFilter = (mode) => {
+        if (!["strong", "early", "unverified"].includes(mode)) return;
+        window.__nnoFilter = mode;
+        window.__nnoPage = 1;
+        renderNewNicheOpportunities();
+      };
+      window.__setNnoPage = (page) => {
+        window.__nnoPage = Math.max(1, Number(page) || 1);
+        renderNewNicheOpportunities();
+      };
+
+      const activeFilter = window.__nnoFilter;
       metaEl.innerHTML = `Source: <strong>predicted_niches.json</strong> · Latest scan: <strong>${escapeHtml(scanLabel)}</strong> · Updated: <strong>${escapeHtml(updatedLabel)}</strong>`
         + (geminiNote ? ` · <strong style="color:${geminiStoppedReason ? "#f59e0b" : "var(--text)"};">${escapeHtml(geminiNote)}</strong>` : "");
       countsEl.innerHTML = `
-        <span class="cat-tag" id="nnoCountStrong" style="color:#4ade80;border-color:rgba(34,197,94,0.45);font-weight:700;" title="Multi-channel + visual format verified signal (not an income guarantee)">STRONG_SIGNAL: ${strongCount}</span>
-        <span class="cat-tag" id="nnoCountEarly" style="color:#facc15;border-color:rgba(250,204,21,0.45);font-weight:700;" title="Early confirmed-faceless candidates awaiting multi-channel/visual confirmation">EARLY: ${earlyCount}</span>
-        <span class="cat-tag" id="nnoCountUnverified" style="color:#94a3b8;border-color:rgba(148,163,184,0.45);font-weight:700;" title="Candidates missing faceless or visual verification">UNVERIFIED: ${unverifiedCount}</span>
+        <button type="button" class="pill-btn ${activeFilter === "strong" ? "active" : ""}" id="nnoCountStrong" data-nno-filter="strong" onclick="window.__setNnoFilter('strong')" style="font-size:0.75rem;padding:4px 10px;border-color:${activeFilter === "strong" ? "#4ade80" : "rgba(34,197,94,0.45)"};color:#4ade80;font-weight:700;">🟢 Kuchli nomzod (${confirmedStrongCount})</button>
+        <button type="button" class="pill-btn ${activeFilter === "early" ? "active" : ""}" id="nnoCountEarly" data-nno-filter="early" onclick="window.__setNnoFilter('early')" style="font-size:0.75rem;padding:4px 10px;border-color:${activeFilter === "early" ? "#facc15" : "rgba(250,204,21,0.45)"};color:#facc15;font-weight:700;">🟡 Erta signal (${earlyCount})</button>
+        <button type="button" class="pill-btn ${activeFilter === "unverified" ? "active" : ""}" id="nnoCountUnverified" data-nno-filter="unverified" onclick="window.__setNnoFilter('unverified')" style="font-size:0.75rem;padding:4px 10px;border-color:${activeFilter === "unverified" ? "#cbd5e1" : "rgba(148,163,184,0.45)"};color:#cbd5e1;font-weight:700;">⚪ Tekşirilmagan (${unverifiedTotal})</button>
       `;
 
-      const renderOppCard = (m, badgeColor, badgeText, extraNote = "") => {
+      const fmtChAge = (days) => {
+        if (days == null || isNaN(Number(days))) return "—";
+        const dNum = Math.max(0, Math.round(Number(days)));
+        if (dNum < 30) return `${dNum} kun`;
+        if (dNum < 365) return `${Math.round(dNum / 30)} oy`;
+        return `${(dNum / 365).toFixed(1)} yil`;
+      };
+      const rawVidMap = new Map((state.rawData?.videos || []).map((v) => [v.id, v]));
+      const rawChMap = new Map((state.rawData?.channels || []).map((c) => [c.channel_id, c]));
+
+      const renderOppCard = (m, statusKind) => {
         const pv = m.primary_video || {};
-        const vidUrl = pv.url || (pv.video_id ? `https://www.youtube.com/watch?v=${pv.video_id}` : "");
-        const chUrl = pv.channel_url || (pv.channel_id ? `https://www.youtube.com/channel/${pv.channel_id}` : "");
-        const langs = Array.isArray(m.languages_seen) && m.languages_seen.length ? m.languages_seen.join(", ") : (pv.language || "—");
-        const sources = Array.isArray(m.sources_seen) && m.sources_seen.length ? m.sources_seen.join(", ") : (pv.source || "niche_explorer");
-        const viewsVal = pv.view_count ?? pv.views ?? 0;
-        const multVal = pv.multiplier ?? pv.views_per_sub ?? null;
-        const supporting = Array.isArray(m.supporting_channels) ? m.supporting_channels : [];
-        const supLinks = supporting.slice(0, 3).map((s) => {
-          const sUrl = s.url || (s.video_id ? `https://www.youtube.com/watch?v=${s.video_id}` : (s.channel_url || ""));
-          const sName = s.channel_name || s.channel || s.title || "Supporting channel";
-          return sUrl
-            ? `<a href="${escapeHtml(sUrl)}" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;text-decoration:none;font-weight:600;">${escapeHtml(sName)} ↗</a>`
-            : `<span>${escapeHtml(sName)}</span>`;
-        }).join(" · ");
+        const vidId = String(pv.video_id || pv.id || "");
+        const rv = vidId ? (rawVidMap.get(vidId) || {}) : {};
+        const cid = String(pv.channel_id || rv.channel_id || "");
+        const rc = cid ? (rawChMap.get(cid) || {}) : {};
+        const vidUrl = pv.url || (vidId ? `https://www.youtube.com/watch?v=${vidId}` : "");
+        const chUrl = pv.channel_url || (cid ? `https://www.youtube.com/channel/${cid}` : "");
+        const thumbUrl = pv.thumbnail || (vidId ? `https://i.ytimg.com/vi/${vidId}/mqdefault.jpg` : "");
+        const chName = pv.channel_name || rv.channel_name || rc.name || "Kanal";
+        const viewsVal = pv.view_count ?? pv.views ?? rv.view_count ?? 0;
+        const subsVal = pv.subs ?? pv.channel_subs ?? pv.subscribers ?? rv.channel_subs ?? rc.subscriber_count ?? null;
+        const durMinVal = pv.duration_min ?? (pv.duration ? pv.duration / 60 : (rv.duration ? rv.duration / 60 : null));
+        const outlierVal = pv.pivot_multiplier ?? pv.multiplier ?? rv.multiplier ?? null;
+        const vpsVal = pv.views_per_sub ?? rv.views_per_sub ?? (subsVal && Number(subsVal) > 0 && viewsVal ? Number(viewsVal) / Number(subsVal) : null);
+        const chAgeDays = pv.channel_age_days ?? m.channel_age_days ?? rv.channel_age_days ?? rc.channel_age_days ?? null;
+        const indCh = Number(m.independent_channel_count || 1);
+        const qualCh = Number(m.qualified_breakout_count || 0);
+        const langs = Array.isArray(m.languages_seen) && m.languages_seen.length ? m.languages_seen.slice(0, 2).join(", ") : (pv.language || "");
+        const topic = String(m.topic_label || m.topic_key || "").trim();
+        const fmtLbl = String(m.format_label || "").trim();
+        const nicheTitle = (topic && fmtLbl && fmtLbl.toLowerCase() !== "unclassified long-form" && !fmtLbl.toLowerCase().includes(topic.toLowerCase()))
+          ? `${topic} · ${fmtLbl}`
+          : (topic || fmtLbl || "Micro-Niche");
+
+        const badgeMap = {
+          strong: { color: "#4ade80", bg: "rgba(34,197,94,0.12)", text: "🟢 Kuchli nomzod" },
+          early: { color: "#facc15", bg: "rgba(250,204,21,0.12)", text: "🟡 Erta signal" },
+          unverified: { color: "#94a3b8", bg: "rgba(148,163,184,0.12)", text: "⚪ Tekşirilmagan" },
+        };
+        const badge = badgeMap[statusKind] || badgeMap.unverified;
+
+        const indChText = indCh >= 2
+          ? `${indCh} ta (${qualCh} tasdiqlangan)`
+          : `1 ta${langs ? " · " + langs : ""}`;
+        const durText = (durMinVal != null && !isNaN(Number(durMinVal)) && Number(durMinVal) > 0)
+          ? `${Math.round(Number(durMinVal))} daq`
+          : "—";
+        const outlierText = (outlierVal != null && !isNaN(Number(outlierVal)) && Number(outlierVal) > 0)
+          ? `${Number(outlierVal).toFixed(1)}x`
+          : "—";
+        const vpsText = (vpsVal != null && !isNaN(Number(vpsVal)) && Number(vpsVal) > 0)
+          ? `${Number(vpsVal).toFixed(1)}x`
+          : "—";
 
         return `
-          <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:7px;">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-              <span style="font-size:0.74rem;color:var(--muted);font-weight:600;">${escapeHtml(m.topic_label || m.topic_key || "Topic")} · ${escapeHtml(langs)}</span>
-              <span class="cat-tag" style="color:${badgeColor};border-color:${badgeColor}66;font-weight:800;font-size:0.71rem;">${escapeHtml(badgeText)}</span>
+          <div class="nno-card" style="background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+              <div style="font-size:0.9rem;font-weight:800;color:var(--text);line-height:1.25;">${escapeHtml(nicheTitle)}</div>
+              <span style="flex-shrink:0;padding:2px 8px;border-radius:999px;font-size:0.71rem;font-weight:700;color:${badge.color};background:${badge.bg};border:1px solid ${badge.color}55;white-space:nowrap;">${badge.text}</span>
             </div>
-            <div style="font-size:0.94rem;font-weight:800;color:var(--text);">${escapeHtml(m.format_label || m.format_key || "Micro-Niche")}</div>
-            <div style="font-size:0.77rem;color:var(--muted);line-height:1.45;">
-              Evidence: <strong style="color:var(--text);">${Number(m.qualified_breakout_count || 0)}/${Number(m.independent_channel_count || 1)} qualified channels</strong>
-              · Visual: <strong style="color:var(--text);">${escapeHtml(m.format_source || "unverified")}</strong> (${escapeHtml(m.format_novelty_status || "FORMAT_UNVERIFIED")})
-              · Faceless: <strong style="color:var(--text);">${m.faceless_unverified ? "UNVERIFIED" : escapeHtml(m.faceless_status || "CONFIRMED")}</strong>
-            </div>
-            ${extraNote ? `<div style="font-size:0.74rem;color:#f59e0b;font-weight:600;">⚠️ Not promoted: ${escapeHtml(extraNote)}</div>` : ""}
-            ${pv.title ? `
-              <div style="font-size:0.79rem;line-height:1.4;padding:7px 9px;border-radius:8px;background:rgba(148,163,184,0.06);border:1px solid var(--border);">
-                ${vidUrl ? `<a href="${escapeHtml(vidUrl)}" target="_blank" rel="noopener noreferrer" style="color:var(--text);font-weight:700;text-decoration:none;">▶ ${escapeHtml(pv.title)} ↗</a>` : `<strong>${escapeHtml(pv.title)}</strong>`}
-                <div style="font-size:0.73rem;color:var(--muted);margin-top:3px;">
-                  ${chUrl ? `<a href="${escapeHtml(chUrl)}" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;text-decoration:none;font-weight:600;">${escapeHtml(pv.channel_name || "Channel")}</a>` : escapeHtml(pv.channel_name || "")}
-                  ${viewsVal ? ` · <strong>${fmtNum(viewsVal)}</strong> views` : ""}
-                  ${multVal ? ` · <strong>${multVal}x</strong>` : ""}
-                  ${pv.published_at ? ` · ${escapeHtml(pv.published_at)}` : ""}
+            <div style="display:flex;gap:10px;align-items:flex-start;">
+              ${thumbUrl ? `<a href="${escapeHtml(vidUrl || chUrl || "#")}" target="_blank" rel="noopener noreferrer" style="flex-shrink:0;display:block;width:112px;height:63px;border-radius:7px;overflow:hidden;border:1px solid var(--border);background:#0f172a;"><img src="${escapeHtml(thumbUrl)}" alt="${escapeHtml(pv.title || nicheTitle)}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" /></a>` : ""}
+              <div style="min-width:0;flex:1;display:flex;flex-direction:column;gap:4px;">
+                ${vidUrl ? `<a href="${escapeHtml(vidUrl)}" target="_blank" rel="noopener noreferrer" style="color:var(--text);text-decoration:none;font-size:0.79rem;font-weight:700;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;" title="${escapeHtml(pv.title || "")}">${escapeHtml(pv.title || "Video")} ↗</a>` : `<div style="font-size:0.79rem;font-weight:700;color:var(--text);">${escapeHtml(pv.title || "Video")}</div>`}
+                <div style="font-size:0.74rem;color:var(--muted);">
+                  ${chUrl ? `<a href="${escapeHtml(chUrl)}" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;font-weight:700;text-decoration:none;">${escapeHtml(chName)} ↗</a>` : `<strong style="color:#38bdf8;">${escapeHtml(chName)}</strong>`}
                 </div>
-                ${supLinks ? `<div style="font-size:0.72rem;color:var(--muted);margin-top:4px;">Peers: ${supLinks}</div>` : ""}
-              </div>` : ""}
-            <div style="font-size:0.7rem;color:var(--muted);border-top:1px solid rgba(148,163,184,0.12);padding-top:5px;">
-              From: <strong>${escapeHtml(sources)}</strong> · ${escapeHtml(scanLabel)} · Updated: <strong>${escapeHtml(m.updated_at || updatedLabel)}</strong>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 8px;font-size:0.72rem;color:var(--muted);padding-top:6px;border-top:1px solid rgba(148,163,184,0.12);">
+              <div>Obunaçi: <strong style="color:var(--text);">${subsVal != null ? fmtNum(subsVal) : "—"}</strong></div>
+              <div>Yosh: <strong style="color:var(--text);">${escapeHtml(fmtChAge(chAgeDays))}</strong></div>
+              <div>Köriliş: <strong style="color:var(--text);">${viewsVal ? fmtNum(viewsVal) : "—"}</strong></div>
+              <div>Davomiylik: <strong style="color:var(--text);">${escapeHtml(durText)}</strong></div>
+              <div>Outlier: <strong style="color:#4ade80;">${escapeHtml(outlierText)}</strong></div>
+              <div>Views/sub: <strong style="color:#38bdf8;">${escapeHtml(vpsText)}</strong></div>
+            </div>
+            <div style="font-size:0.72rem;color:var(--muted);padding-top:4px;border-top:1px solid rgba(148,163,184,0.10);">
+              Topilgan mustaqil kanallar: <strong style="color:var(--text);">${escapeHtml(indChText)}</strong>
             </div>
           </div>`;
       };
 
-      let html = "";
-
-      // 1. Strong New-Format Candidates block (top) — ONLY STRONG_SIGNAL + confirmed faceless + is_new_format===true & UNSEEN_FORMAT_CANDIDATE
-      html += `<div id="nnoStrongSection" style="margin-bottom:14px;">`;
-      html += `<div style="font-size:0.84rem;font-weight:800;color:#4ade80;margin-bottom:8px;">STRONG_SIGNAL — Strong New-Format Candidates (${confirmedStrongCount})</div>`;
-      if (confirmedStrongCount > 0) {
-        html += `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:10px;">${confirmedStrongItems.map((m) => renderOppCard(m, "#4ade80", "STRONG NEW-FORMAT CANDIDATE")).join("")}</div>`;
-      } else {
-        const reasonParts = [];
-        if (allMicros.length === 0) {
-          reasonParts.push("No micro-niche records are currently loaded in predicted_niches.json.");
-        } else {
-          reasonParts.push(`0 of ${allMicros.length} scanned micro-niches currently qualify as a Strong New-Format Candidate (STRONG_SIGNAL + confirmed faceless + verified visual + is_new_format=true & UNSEEN_FORMAT_CANDIDATE).`);
-          if (unqualifiedStrongItems.length > 0) {
-            reasonParts.push(`${unqualifiedStrongItems.length} STRONG_SIGNAL item(s) were NOT promoted because faceless or UNSEEN_FORMAT_CANDIDATE verification is incomplete.`);
-          }
-          reasonParts.push(`Current breakdown: ${earlyCount} EARLY (confirmed faceless), ${unverifiedCount} UNVERIFIED (awaiting faceless/visual check), ${visualVerifiedCount} visually verified.`);
-          if (geminiNote) {
-            reasonParts.push(`${geminiNote}.`);
-          }
-        }
-        html += `
-          <div id="nnoZeroReason" style="padding:12px 14px;border-radius:10px;background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.35);font-size:0.82rem;color:var(--text);line-height:1.5;">
-            <div><strong style="color:#fbbf24;">0 strong new-format candidates right now.</strong></div>
-            <div style="color:var(--muted);margin-top:3px;">Reason: ${escapeHtml(reasonParts.join(" "))}</div>
-            <div style="font-size:0.72rem;color:var(--muted);margin-top:6px;">From: <strong>predicted_niches.json (niche_explorer)</strong> · ${escapeHtml(scanLabel)} · Updated: <strong>${escapeHtml(updatedLabel)}</strong></div>
-          </div>`;
-      }
-      html += `</div>`;
-
-      const prevOpenUnq = Boolean(document.getElementById("nnoUnqualifiedStrongFold")?.open);
-      const prevOpenUnv = Boolean(document.getElementById("nnoUnverifiedFold")?.open);
       const prevOpenInsp = Boolean(document.getElementById("nnoInspirationFold")?.open);
-      if (unqualifiedStrongItems.length > 0) {
-        html += `
-          <details id="nnoUnqualifiedStrongFold" ${prevOpenUnq ? "open" : ""} style="margin-bottom:12px;border:1px solid rgba(245,158,11,0.35);border-radius:10px;padding:8px 12px;background:rgba(245,158,11,0.05);">
-            <summary style="cursor:pointer;font-size:0.8rem;font-weight:700;color:#fbbf24;">STRONG_SIGNAL Not Promoted to Strong New-Format Candidate (${unqualifiedStrongItems.length} · faceless or UNSEEN_FORMAT_CANDIDATE missing)</summary>
-            <div style="margin-top:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;">
-              ${unqualifiedStrongItems.map((x) => renderOppCard(x.item, "#f59e0b", "STRONG_SIGNAL · UNCONFIRMED", x.reasons.join(", "))).join("")}
-            </div>
-          </details>`;
-      }
+      const prevOpenTech = Boolean(document.getElementById("nnoTechDetails")?.open);
 
-      // 2. EARLY candidates (separate block below strong signals)
-      html += `<div id="nnoEarlySection" style="margin-bottom:12px;">`;
-      html += `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-        <div style="font-size:0.84rem;font-weight:800;color:#facc15;">EARLY — Early Candidates (${earlyCount})</div>
-        <button class="pill-btn" type="button" onclick="switchTab('pivots')" style="font-size:0.74rem;padding:4px 10px;">Open Full Niche Explorer →</button>
-      </div>`;
-      if (earlyCount > 0) {
-        html += `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:10px;">${earlyItems.slice(0, 6).map((m) => renderOppCard(m, "#facc15", "EARLY")).join("")}</div>`;
-        if (earlyCount > 6) {
-          html += `<div style="font-size:0.74rem;color:var(--muted);margin-top:6px;">Showing 6 of ${earlyCount} EARLY candidates. Open Niche Explorer for the complete list.</div>`;
+      const activeList = activeFilter === "strong"
+        ? confirmedStrongItems
+        : (activeFilter === "early" ? earlyItems : allUnv);
+      const pageSize = 6;
+      const totalPages = Math.max(1, Math.ceil(activeList.length / pageSize));
+      const curPage = Math.min(Math.max(1, Number(window.__nnoPage) || 1), totalPages);
+      window.__nnoPage = curPage;
+      const pageItems = activeList.slice((curPage - 1) * pageSize, curPage * pageSize);
+
+      let html = "";
+      if (pageItems.length > 0) {
+        html += `<div id="nnoPrimaryGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:10px;margin-bottom:10px;">${pageItems.map((m) => renderOppCard(m, activeFilter)).join("")}</div>`;
+        if (totalPages > 1) {
+          html += `
+            <div id="nnoPagination" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;padding:6px 10px;border-radius:9px;background:rgba(148,163,184,0.05);border:1px solid var(--border);font-size:0.76rem;">
+              <button type="button" class="pill-btn" id="nnoPrevBtn" ${curPage <= 1 ? "disabled" : ""} onclick="window.__setNnoPage(${curPage - 1})" style="font-size:0.74rem;padding:4px 10px;${curPage <= 1 ? "opacity:0.45;cursor:not-allowed;" : ""}">← Oldingi</button>
+              <span id="nnoPageInfo" style="color:var(--muted);">Sahifa <strong style="color:var(--text);">${curPage}</strong> / ${totalPages} (${activeList.length} ta nişa)</span>
+              <button type="button" class="pill-btn" id="nnoNextBtn" ${curPage >= totalPages ? "disabled" : ""} onclick="window.__setNnoPage(${curPage + 1})" style="font-size:0.74rem;padding:4px 10px;${curPage >= totalPages ? "opacity:0.45;cursor:not-allowed;" : ""}">Keyingi →</button>
+            </div>`;
         }
       } else {
-        html += `<div style="font-size:0.79rem;color:var(--muted);padding:8px 10px;border-radius:8px;border:1px solid var(--border);">0 confirmed-faceless EARLY candidates in the latest scan (${escapeHtml(scanLabel)} · Updated: ${escapeHtml(updatedLabel)}).</div>`;
-      }
-      html += `</div>`;
-
-      // 3. Unverified candidates (collapsed)
-      if (unverifiedCount > 0) {
-        html += `
-          <details id="nnoUnverifiedFold" ${prevOpenUnv ? "open" : ""} style="margin-bottom:10px;border:1px solid var(--border);border-radius:10px;padding:8px 12px;background:rgba(148,163,184,0.04);">
-            <summary style="cursor:pointer;font-size:0.8rem;font-weight:700;color:var(--muted);">UNVERIFIED Candidates (${unverifiedCount} · awaiting faceless/visual confirmation)</summary>
-            <div style="margin-top:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;">
-              ${unverifiedItems.slice(0, 6).map((m) => renderOppCard(m, "#94a3b8", "UNVERIFIED")).join("")}
-            </div>
-            ${unverifiedCount > 6 ? `<div style="font-size:0.73rem;color:var(--muted);margin-top:6px;">Showing 6 of ${unverifiedCount} unverified candidates.</div>` : ""}
-          </details>`;
+        const emptyMsg = activeFilter === "strong"
+          ? "Hozircha tasdiqlangan kuchli nişa nomzodi yöq. Tepadan <strong>Erta signal</strong> yoki <strong>Tekşirilmagan</strong> filtrini tanlang."
+          : (activeFilter === "early"
+            ? "Hozircha erta signal kartalari yöq. Tepadan <strong>Tekşirilmagan</strong> filtrini tanlang."
+            : "Hozircha tekşirilmagan nomzodlar yöq.");
+        html += `<div id="nnoZeroReason" style="padding:10px 12px;border-radius:10px;background:rgba(148,163,184,0.06);border:1px solid var(--border);font-size:0.8rem;color:var(--muted);margin-bottom:10px;">${emptyMsg}</div>`;
       }
 
-      // 4. Inspiration (collapsed by default)
       html += `
-        <details id="nnoInspirationFold" ${prevOpenInsp ? "open" : ""} style="border:1px solid var(--border);border-radius:10px;padding:8px 12px;background:rgba(148,163,184,0.04);">
-          <summary style="cursor:pointer;font-size:0.8rem;font-weight:700;color:var(--muted);">💡 Inspiration — Unverified Reference Ideas (${inspirationList.length} · collapsed)</summary>
-          <div style="margin-top:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;">
+        <details id="nnoInspirationFold" ${prevOpenInsp ? "open" : ""} style="margin-bottom:8px;border:1px solid var(--border);border-radius:10px;padding:7px 11px;background:rgba(148,163,184,0.04);">
+          <summary style="cursor:pointer;font-size:0.78rem;font-weight:700;color:var(--muted);">💡 Inspiration — Reference Ideas (${inspirationList.length})</summary>
+          <div style="margin-top:8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px;">
             ${inspirationList.length ? inspirationList.map((x) => `
-              <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:5px;">
+              <div style="background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:9px 11px;display:flex;flex-direction:column;gap:4px;">
                 <div style="display:flex;justify-content:space-between;gap:6px;align-items:center;">
-                  <span style="font-size:0.72rem;color:var(--muted);">${escapeHtml(x.parent_format || "Reference")}</span>
-                  <span class="cat-badge" style="font-size:0.69rem;padding:2px 7px;">Inspiration · Unverified</span>
+                  <strong style="font-size:0.84rem;color:var(--text);">${escapeHtml(x.niche || "")}</strong>
+                  <span style="font-size:0.68rem;color:#94a3b8;white-space:nowrap;">⚪ Tekşirilmagan</span>
                 </div>
-                <div style="font-size:0.86rem;font-weight:700;color:var(--text);">${escapeHtml(x.niche || "")}</div>
-                <div style="font-size:0.75rem;color:var(--muted);line-height:1.35;">${escapeHtml(x.why_now || x.format_dna || "")}</div>
-                <div style="font-size:0.69rem;color:var(--muted);border-top:1px solid rgba(148,163,184,0.12);padding-top:4px;">From: <strong>predicted_niches.json (inspiration)</strong> · ${escapeHtml(scanLabel)} · Updated: <strong>${escapeHtml(updatedLabel)}</strong></div>
+                <div style="font-size:0.74rem;color:var(--muted);line-height:1.35;">${escapeHtml(x.why_now || x.format_dna || "")}</div>
               </div>
-            `).join("") : `<div style="font-size:0.78rem;color:var(--muted);">No inspiration ideas in predicted_niches.json.</div>`}
+            `).join("") : `<div style="font-size:0.76rem;color:var(--muted);">No inspiration ideas in predicted_niches.json.</div>`}
+          </div>
+        </details>`;
+
+      const reasonParts = [];
+      if (confirmedStrongCount === 0) {
+        reasonParts.push(`0/${allMicros.length} micro-niche qualified as STRONG_SIGNAL (requires 2+ independent channels + verified visual + UNSEEN_FORMAT_CANDIDATE).`);
+      }
+      if (unqualifiedStrongItems.length > 0) {
+        reasonParts.push(`${unqualifiedStrongItems.length} STRONG_SIGNAL item(s) not promoted.`);
+      }
+      reasonParts.push(`Visually verified: ${visualVerifiedCount}/${allMicros.length}.`);
+      if (geminiNote) reasonParts.push(geminiNote);
+
+      html += `
+        <details id="nnoTechDetails" ${prevOpenTech ? "open" : ""} style="border:1px solid var(--border);border-radius:10px;padding:7px 11px;background:rgba(148,163,184,0.03);">
+          <summary style="cursor:pointer;font-size:0.75rem;font-weight:600;color:var(--muted);">⚙️ Texnik izohlar va API holati</summary>
+          <div style="margin-top:8px;font-size:0.74rem;color:var(--muted);line-height:1.5;display:flex;flex-direction:column;gap:4px;">
+            <div><strong style="color:var(--text);">Manba:</strong> <code>predicted_niches.json</code> · ${escapeHtml(scanLabel)} · Updated: <strong>${escapeHtml(updatedLabel)}</strong></div>
+            ${geminiNote ? `<div><strong style="color:var(--text);">API holati:</strong> <span style="color:${geminiStoppedReason ? "#f59e0b" : "var(--text)"};">${escapeHtml(geminiNote)}</span></div>` : ""}
+            <div><strong style="color:var(--text);">Signal izohi:</strong> ${escapeHtml(reasonParts.join(" "))} <code>STRONG_SIGNAL</code> daromad kafolati emas.</div>
+            <div style="margin-top:4px;"><button class="pill-btn" type="button" onclick="switchTab('pivots')" style="font-size:0.72rem;padding:3px 9px;">Open Full Niche Explorer →</button></div>
           </div>
         </details>`;
 
       bodyEl.innerHTML = html;
     }
-    let pivotSubView="verified";
+    let pivotSubView="pivots";
     function setPivotSubView(mode){
       pivotSubView=mode;
       renderPivotsAndNext();
@@ -4742,21 +4794,47 @@
         const activeCards=gtActive.map(renderTopicCard);
         const unvCards=gtUnv.map(renderTopicCard);
         const archivedCards=gtArchived.map(renderTopicCard);
-        grid.innerHTML=head('Growing topics','Purpose: confirm rising demand across 2+ independent channels in the same window.')+trackNote('growing_topics')+(activeCards.length?group(activeCards):'')+(unvCards.length?fold('Unverified faceless ('+unvCards.length+')',group(unvCards)):'')+(archivedCards.length?fold('Previous / archived verified topics ('+archivedCards.length+')',group(archivedCards)):'')+fold('Keyword leads & history ('+keywordLeads.length+')',group(keywordLeads))+fold('Search shortlist (unverified)',group(pick))+details;
+        if (!window.__gtSubTab) {
+          window.__gtSubTab = activeCards.length ? "confirmed" : (keywordLeads.length ? "leads" : "shortlist");
+        }
+        const gTab = window.__gtSubTab;
+        const gtBar = `
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:10px 14px;border-radius:12px;border:1px solid var(--border);background:rgba(255,255,255,0.03);margin:10px 0 14px;">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <button type="button" class="pill-btn ${gTab==='confirmed'?'active':''}" onclick="window.__gtSubTab='confirmed';renderPivotsAndNext();">📈 Confirmed (${activeCards.length})</button>
+              <button type="button" class="pill-btn ${gTab==='leads'?'active':''}" onclick="window.__gtSubTab='leads';renderPivotsAndNext();">💡 Keyword Leads (${keywordLeads.length})</button>
+              <button type="button" class="pill-btn ${gTab==='shortlist'?'active':''}" onclick="window.__gtSubTab='shortlist';renderPivotsAndNext();">🔎 Search Shortlist (${pick.length})</button>
+              ${archivedCards.length ? `<button type="button" class="pill-btn ${gTab==='archived'?'active':''}" onclick="window.__gtSubTab='archived';renderPivotsAndNext();">📦 Archived (${archivedCards.length})</button>` : ''}
+            </div>
+            <button type="button" class="pill-btn active" onclick="setPivotSubView('pivots');">→ Open Channel pivots</button>
+          </div>`;
+        let gtBody = '';
+        if (gTab === 'confirmed') {
+          gtBody = activeCards.length
+            ? group(activeCards)
+            : `<div style="padding:18px;border-radius:12px;border:1px solid var(--border);color:var(--muted);text-align:center;">Needs ~14 days of same-age view history before confirming 2+ channel trends. Check <strong>Keyword Leads (${keywordLeads.length})</strong> or <strong>Channel pivots</strong> right now.</div>`;
+        } else if (gTab === 'leads') {
+          gtBody = keywordLeads.length ? group(keywordLeads) : `<div style="padding:18px;border-radius:12px;border:1px solid var(--border);color:var(--muted);text-align:center;">No keyword leads in this scan.</div>`;
+        } else if (gTab === 'archived') {
+          gtBody = archivedCards.length ? group(archivedCards) : '';
+        } else {
+          gtBody = pick.length ? group(pick) : `<div style="padding:18px;border-radius:12px;border:1px solid var(--border);color:var(--muted);text-align:center;">Search shortlist is empty.</div>`;
+        }
+        grid.innerHTML=head('Growing topics','2+ independent channels beating their same-age baseline by ≥3×.')+gtBar+gtBody;
       }else if(mode==='pivots'){
         const allPivots=(d.pivot_breakouts||[]).filter(p=>classifyFacelessUi(p)!=='REJECTED'&&!establishedOpportunityCategory(p));
         const confPivots=allPivots.filter(p=>classifyFacelessUi(p)==='CONFIRMED');
         const unvPivots=allPivots.filter(p=>classifyFacelessUi(p)!=='CONFIRMED');
         const renderPivotCard=p=>`
           <article class="card">
-            <a class="thumb-wrap" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">
-              <img class="thumb" src="${escapeHtml(p.thumbnail)}" alt="" loading="lazy" />
-              <span class="badge-mult" style="background:rgba(34,197,94,0.92);color:#052e16;font-weight:800;">${p.outlier}x PIVOT</span>
-              <span class="badge-dur">${p.duration_min}m</span>
-            </a>
-            <div class="card-body" style="padding:14px;">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap;">
-                <span class="monetized-yes" style="padding:2px 8px;border-radius:999px;font-size:0.72rem;font-weight:700;">🎯 ${p.sniper_score || 80}/100 · ${escapeHtml(p.format_tag || 'Pivot')}</span>
+          <a class="thumb-wrap" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">
+            <img class="thumb" src="${escapeHtml(p.thumbnail || (p.video_id ? 'https://i.ytimg.com/vi/' + p.video_id + '/hqdefault.jpg' : ''))}" alt="" loading="lazy" />
+            <span class="badge-mult" style="background:rgba(34,197,94,0.92);color:#052e16;font-weight:800;">${p.outlier}x PIVOT</span>
+            <span class="badge-dur">${p.duration_min}m</span>
+          </a>
+          <div class="card-body" style="padding:14px;">
+            <div style="display:flex;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap;">
+              <span class="monetized-yes" style="padding:2px 8px;border-radius:999px;font-size:0.72rem;font-weight:700;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${escapeHtml(p.format_tag || 'Pivot')}">🎯 ${p.sniper_score || 80}/100 · ${escapeHtml(String(p.format_tag || 'Pivot').length > 34 ? String(p.format_tag).slice(0, 33) + '…' : (p.format_tag || 'Pivot'))}</span>
                 ${p.monetized ? '<span class="monetized-yes" style="padding:2px 8px;border-radius:999px;font-size:0.72rem;" title="Estimated from yt_ad signal — YouTube may also show ads on non-YPP channels">$ Likely Mon.</span>' : ''}
                 <span class="cat-badge" style="padding:2px 8px;border-radius:999px;font-size:0.72rem;">🔄 ${p.topic_novelty_pct}% ${escapeHtml(p.pivot_type || 'topic change')} · ${p.age_days}d ago${p.language ? ' · ' + escapeHtml(p.language) : ''}</span>
                 ${p.comparison_basis ? `<span class="cat-badge" style="padding:2px 8px;border-radius:999px;font-size:0.7rem;">${p.same_age_verified ? '✓ same-age' : '≈ velocity proxy'}</span>` : ''}
@@ -4881,20 +4959,32 @@
         };
         const neStrong=neList.filter(m=>m.signal_tier==='STRONG_SIGNAL').map(renderNeCard);
         const neEarly=neList.filter(m=>m.signal_tier!=='STRONG_SIGNAL').map(renderNeCard);
-        grid.innerHTML=head('Emerging formats', (scan.date||'Pending')+' · '+ok.length+' of '+batch.length+' videos analyzed · '+archiveSamples.length+' archive samples'+budgetNote)+
-          '<p class="nf">One best video per concrete format. Generic tags alone (single, footage, story) never prove a new format. Never claims first use on YouTube. Legacy formats (including Bodycam) are excluded from candidates.</p>'+trackNote('emerging_formats')+
-          (neStrong.length?'<h3 style="margin:12px 0 8px;">Unified Niche Explorer · Strong signals (2+ qualified ch)</h3>'+group(neStrong):'')+
-          (neEarly.length?fold('Unified Niche Explorer · Early candidates ('+neEarly.length+')',group(neEarly)):'')+
-          (emergingActive.length?'<h3 style="margin:12px 0 8px;">Emerging candidates (2+ independent channels)</h3>'+group(emergingActive):'')+
-          (earlyActive.length?'<h3 style="margin:16px 0 8px;">Early leads (1 strong channel · separate signal)</h3>'+group(earlyActive):'')+
-          (efUnv.length?fold('Unverified faceless · '+efUnv.length,group(efUnv.map(r=>renderFormatCard(r,1)))):'')+
-          (efArchived.length?fold('Previous / archived format signals · '+efArchived.length,group(efArchived.map(r=>renderFormatCard(r,1)))):'')+
-          (unverifiedRows.length?fold('Unverified / missing archive evidence · '+unverifiedRows.length,group(unverifiedRows.map(r=>renderFormatCard(r,1)))):'')+
-          (oldOrExcluded.length?fold('Previously observed & excluded legacy · '+oldOrExcluded.length,group(oldOrExcluded.map(r=>renderFormatCard(r,1)))):'')+
-          (archiveSamples.length?fold('Archive comparison samples (90+ days) · '+archiveSamples.length,videos(archiveSamples)):'')+
-          (unavailableRows.length?fold('Unavailable video evidence · '+unavailableRows.length,videos(unavailableRows)):'')+
-          fold('How verification works','EMERGING CANDIDATE requires 2+ independent channels sharing concrete visual style and storytelling mechanic AND a topic/format-matched 90+ day archive comparison showing a concrete difference. EARLY LEAD is 1 strong breakout example with an archive difference. UNVERIFIED lacks enough archive proof or concrete visual/mechanic evidence. PREVIOUSLY OBSERVED matches an older comparable video. Bodycam and AI Drama are excluded.')+
-          '<button type="button" class="pill-btn" onclick="setPivotSubView(&quot;verified&quot;)">Review growing topics</button>';
+        if (!window.__efSubTab) {
+          window.__efSubTab = emergingActive.length ? "emerging" : (earlyActive.length ? "early" : (neEarly.length ? "explorer" : "unverified"));
+        }
+        const efTab = window.__efSubTab;
+        const efBar = `
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:10px 14px;border-radius:12px;border:1px solid var(--border);background:rgba(255,255,255,0.03);margin:10px 0 14px;">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <button type="button" class="pill-btn ${efTab==='explorer'?'active':''}" onclick="window.__efSubTab='explorer';renderPivotsAndNext();">🧭 Niche Explorer (${neStrong.length + neEarly.length})</button>
+              <button type="button" class="pill-btn ${efTab==='emerging'?'active':''}" onclick="window.__efSubTab='emerging';renderPivotsAndNext();">✅ Emerging (${emergingActive.length})</button>
+              <button type="button" class="pill-btn ${efTab==='early'?'active':''}" onclick="window.__efSubTab='early';renderPivotsAndNext();">⚡ Early Leads (${earlyActive.length})</button>
+              <button type="button" class="pill-btn ${efTab==='unverified'?'active':''}" onclick="window.__efSubTab='unverified';renderPivotsAndNext();">🔍 Unverified (${unverifiedRows.length + efUnv.length})</button>
+            </div>
+            <button type="button" class="pill-btn" onclick="setPivotSubView('pivots');">→ Open Channel pivots</button>
+          </div>`;
+        let efBody = '';
+        if (efTab === 'explorer') {
+          efBody = (neStrong.length ? group(neStrong) : '') + (neEarly.length ? group(neEarly) : '') || `<div style="padding:18px;border-radius:12px;border:1px solid var(--border);color:var(--muted);text-align:center;">No micro-niches in this scan.</div>`;
+        } else if (efTab === 'emerging') {
+          efBody = emergingActive.length ? group(emergingActive) : `<div style="padding:18px;border-radius:12px;border:1px solid var(--border);color:var(--muted);text-align:center;">No newly confirmed emerging formats today (Gemini budget${budgetNote}). Open <strong>Niche Explorer (${neStrong.length + neEarly.length})</strong> above.</div>`;
+        } else if (efTab === 'early') {
+          efBody = earlyActive.length ? group(earlyActive) : `<div style="padding:18px;border-radius:12px;border:1px solid var(--border);color:var(--muted);text-align:center;">No new early leads today.</div>`;
+        } else {
+          const allUnv = [...efUnv, ...unverifiedRows];
+          efBody = allUnv.length ? group(allUnv.map(r=>renderFormatCard(r,1))) : `<div style="padding:18px;border-radius:12px;border:1px solid var(--border);color:var(--muted);text-align:center;">No unverified formats waiting.</div>`;
+        }
+        grid.innerHTML=head('Emerging formats', (scan.date||'Pending')+' · '+ok.length+'/'+batch.length+' analyzed'+budgetNote)+efBar+efBody;
       }else if(mode==='ideas'){
         const evidence=(v)=>v?v.count+' channels · '+(v.median??'—')+' median views/day':'Check incomplete';
         const idTrack=s3Tracks.ideas;
@@ -4905,11 +4995,32 @@
           (x.decision==='Pilot candidate'?'Test one episode. ':'Hold production. ')+(x.risk||''),
           videos((x.marketEvidence?.examples||[]).slice(0,2).map(v=>({...v,cid:v.channel,channel:lookup.get(v.id)?.channel_name||''}))),
           fold('Pilot, audience & format',`<p>${e(x.need)}</p><p>${e(x.transfer)}</p><p>${e(x.opening)}</p>${(x.episodes||[]).map(t=>'<p>'+e(t)+'</p>').join('')}`),x.market);
-        grid.innerHTML=head('Ideas to verify','Purpose: testable pilot concepts backed by viewer questions & live demand.')+trackNote('ideas')+
-        (validIdeas.length?group(validIdeas.map(renderIdeaCard)):'')+
-        (unvIdeas.length?fold('Unverified faceless ('+unvIdeas.length+')',group(unvIdeas.map(renderIdeaCard))):'')+
-        (archivedIdeas.length?fold('Previous / archived ideas ('+archivedIdeas.length+')',group(archivedIdeas.map(renderIdeaCard))):'')+
-        fold('Inspiration only · unverified',group((d.predicted_niches||[]).map(x=>card('Reference · '+x.parent_format,x.niche,x.format_dna,'No exact topics or formats confirmed.','Check the audience before production.','',fold('Episode ideas',e(x.ideas.join(' · '))),x.search_query))));
+        const inspCards=(d.predicted_niches||[]).map(x=>card('Reference · '+x.parent_format,x.niche,x.format_dna,'No exact topics or formats confirmed.','Check the audience before production.','',fold('Episode ideas',e(x.ideas.join(' · '))),x.search_query));
+        if (!window.__idSubTab) {
+          window.__idSubTab = validIdeas.length ? "verified" : (inspCards.length ? "inspiration" : "archived");
+        }
+        const iTab = window.__idSubTab;
+        const idBar = `
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:10px 14px;border-radius:12px;border:1px solid var(--border);background:rgba(255,255,255,0.03);margin:10px 0 14px;">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <button type="button" class="pill-btn ${iTab==='verified'?'active':''}" onclick="window.__idSubTab='verified';renderPivotsAndNext();">✅ Verified (${validIdeas.length})</button>
+              <button type="button" class="pill-btn ${iTab==='inspiration'?'active':''}" onclick="window.__idSubTab='inspiration';renderPivotsAndNext();">💡 Inspiration (${inspCards.length})</button>
+              ${unvIdeas.length ? `<button type="button" class="pill-btn ${iTab==='unverified'?'active':''}" onclick="window.__idSubTab='unverified';renderPivotsAndNext();">🔍 Unverified (${unvIdeas.length})</button>` : ''}
+              ${archivedIdeas.length ? `<button type="button" class="pill-btn ${iTab==='archived'?'active':''}" onclick="window.__idSubTab='archived';renderPivotsAndNext();">📦 Archived (${archivedIdeas.length})</button>` : ''}
+            </div>
+            <button type="button" class="pill-btn" onclick="setPivotSubView('pivots');">→ Open Channel pivots</button>
+          </div>`;
+        let idBody = '';
+        if (iTab === 'verified') {
+          idBody = validIdeas.length ? group(validIdeas.map(renderIdeaCard)) : `<div style="padding:18px;border-radius:12px;border:1px solid var(--border);color:var(--muted);text-align:center;">No newly verified pilot ideas today (waiting for next Gemini scan). Check <strong>Inspiration (${inspCards.length})</strong> above.</div>`;
+        } else if (iTab === 'unverified') {
+          idBody = unvIdeas.length ? group(unvIdeas.map(renderIdeaCard)) : '';
+        } else if (iTab === 'archived') {
+          idBody = archivedIdeas.length ? group(archivedIdeas.map(renderIdeaCard)) : '';
+        } else {
+          idBody = inspCards.length ? group(inspCards) : `<div style="padding:18px;border-radius:12px;border:1px solid var(--border);color:var(--muted);text-align:center;">No inspiration references available.</div>`;
+        }
+        grid.innerHTML=head('Ideas to verify','Testable pilot concepts backed by viewer questions & live demand.')+idBar+idBody;
       }else{
         const historyByKey=new Map();
         for(const h of [...(w.history||[]),...rows.map(r=>({date:w.date,query:r.query,baseline:r.current,results:{}}))]){

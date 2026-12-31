@@ -85,20 +85,22 @@ def main() -> int:
         dur = v.get("duration") or 0
         if dur < MIN_DURATION_SEC:
             failures.append(f"Short detected (<60s): {v.get('id')} ({dur}s)")
-        by_channel[v.get("channel_name", "")].append(int(v.get("view_count", 0)))
+        ch_key = v.get("channel_id") or v.get("channel_handle") or v.get("channel_name", "")
+        by_channel[ch_key].append(int(v.get("view_count", 0)))
 
     recomputed_medians = {
         ch: int(round(statistics.median(views))) for ch, views in by_channel.items() if views
     }
 
     for v in videos:
-        ch = v.get("channel_name", "")
-        med = recomputed_medians.get(ch, 0)
+        ch_key = v.get("channel_id") or v.get("channel_handle") or v.get("channel_name", "")
+        ch_label = v.get("channel_name", ch_key)
+        med = recomputed_medians.get(ch_key, 0)
         expected_mult = round(int(v["view_count"]) / med, 2) if med > 0 else 0.0
         actual_mult = float(v.get("multiplier", 0.0))
         if abs(actual_mult - expected_mult) > MAX_MATH_DIFF:
             failures.append(
-                f"Math mismatch on {v.get('id')} ({ch}): stored={actual_mult}x vs expected={expected_mult}x (median={med})"
+                f"Math mismatch on {v.get('id')} ({ch_label}): stored={actual_mult}x vs expected={expected_mult}x (median={med})"
             )
 
     local_status = "PASS" if not failures else "FAIL"
