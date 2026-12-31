@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-31T15:35:51",
+  "updated_at": "2026-12-31T17:36:38",
   "algorithm_version": "2.1-phase1",
-  "next_scheduled_run": "2026-12-31 17:28",
+  "next_scheduled_run": "2026-12-31 19:28",
   "today_date": "2026-12-31",
-  "today_runs": 5,
-  "today_added_channels": 30,
+  "today_runs": 6,
+  "today_added_channels": 32,
   "today_api_errors": 51,
   "today_sync_errors": 0,
   "today_step_errors": 0,
@@ -19,6 +19,32 @@
   ],
   "runs": [
     {
+      "timestamp": "2026-12-31T17:28:23",
+      "date": "2026-12-31",
+      "time": "17:28",
+      "evaluated": 4,
+      "added": 2,
+      "fast_evaluated": 2,
+      "fast_added": 1,
+      "wide_evaluated": 2,
+      "wide_added": 1,
+      "total_channels": 1252,
+      "total_videos": 21229,
+      "duration_sec": 494.0,
+      "fetch_duration_sec": 192.5,
+      "baby_count": 38,
+      "pivot_count": 240,
+      "api_errors": 0,
+      "api_error_samples": [],
+      "sync_errors": 0,
+      "sync_error_samples": [],
+      "sync_failed": false,
+      "step_errors": [],
+      "status": "RUNNING",
+      "scan_completed": true,
+      "sync_completed": false
+    },
+    {
       "timestamp": "2026-12-31T15:28:23",
       "date": "2026-12-31",
       "time": "15:28",
@@ -30,7 +56,7 @@
       "wide_added": 5,
       "total_channels": 1250,
       "total_videos": 21206,
-      "duration_sec": 448.0,
+      "duration_sec": 461.0,
       "fetch_duration_sec": 188.6,
       "baby_count": 33,
       "pivot_count": 239,
@@ -40,9 +66,9 @@
       "sync_error_samples": [],
       "sync_failed": false,
       "step_errors": [],
-      "status": "RUNNING",
+      "status": "OK",
       "scan_completed": true,
-      "sync_completed": false
+      "sync_completed": true
     },
     {
       "timestamp": "2026-12-31T13:28:23",
@@ -871,40 +897,6 @@
       "status": "OK",
       "scan_completed": true,
       "sync_completed": true
-    },
-    {
-      "timestamp": "2026-12-28T12:30:56",
-      "date": "2026-12-28",
-      "time": "12:30",
-      "evaluated": 4,
-      "added": 2,
-      "fast_evaluated": 0,
-      "fast_added": 0,
-      "wide_evaluated": 4,
-      "wide_added": 2,
-      "total_channels": 1076,
-      "total_videos": 18351,
-      "duration_sec": 770.0,
-      "fetch_duration_sec": 158.2,
-      "baby_count": 24,
-      "pivot_count": 208,
-      "api_errors": 49,
-      "api_error_samples": [
-        "[WARN] search 'истинската история на' (bg) failed: HTTP 429 (rateLimitExceeded: Quota exceeded for quota metric 'Search Queries' and limit 'Search Queries per day' of service 'yout",
-        "[WARN] search 'was roemer den ganzen tag' (de) failed: HTTP 429 (rateLimitExceeded: Quota exceeded for quota metric 'Search Queries' and limit 'Search Queries per day' of service '",
-        "[WARN] search 'how mega factories make giant machines' (en) failed: HTTP 429 (rateLimitExceeded: Quota exceeded for quota metric 'Search Queries' and limit 'Search Queries per day'",
-        "[WARN] search 'secret sombre de' (fr) failed: HTTP 429 (rateLimitExceeded: Quota exceeded for quota metric 'Search Queries' and limit 'Search Queries per day' of service 'youtube.g",
-        "[WARN] search 'ai kratki film emotivna priča' (hr) failed: HTTP 429 (rateLimitExceeded: Quota exceeded for quota metric 'Search Queries' and limit 'Search Queries per day' of servi"
-      ],
-      "sync_errors": 1,
-      "sync_error_samples": [
-        "git push (exit=1)"
-      ],
-      "sync_failed": true,
-      "step_errors": [],
-      "status": "ERROR",
-      "scan_completed": true,
-      "sync_completed": false
     }
   ]
 }

@@ -14528,5 +14528,39 @@
     "faceless_reason": "AI fantasy movie channels",
     "faceless_source": "channel_thumbnail_audit",
     "enabled": true
+  },
+  {
+    "name": "CAGGIÉ",
+    "handle": "@caggie7",
+    "channel_id": "UCLGLITVwRoiR_Uyo7NOr1ew",
+    "url": "https://www.youtube.com/@caggie7/videos",
+    "category": "Micro-Niches",
+    "language": "English",
+    "country": "US",
+    "source_query": "les secrets cachés de l'histoire",
+    "source_queries": [
+      "les secrets cachés de l'histoire"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "narrated video essay micro niche",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Kenny Explains",
+    "handle": "@kennyexplainsepisodes",
+    "channel_id": "UCKOQ7slBoIt6pyJ6WT3pcow",
+    "url": "https://www.youtube.com/@kennyexplainsepisodes/videos",
+    "category": "Gaming Lore & 3D Stories",
+    "language": "English",
+    "country": "",
+    "source_query": "game lore explained",
+    "source_queries": [
+      "game lore explained"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent narrated gaming and history",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
   }
 ]
