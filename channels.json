@@ -14817,5 +14817,56 @@
     "faceless_reason": "Animated educational finance content",
     "faceless_source": "channel_thumbnail_audit",
     "enabled": true
+  },
+  {
+    "name": "Tomes of the Fallen",
+    "handle": "@tomesofthefallen",
+    "channel_id": "UCV-DLP8truqlTDSaji47W9Q",
+    "url": "https://www.youtube.com/@tomesofthefallen/videos",
+    "category": "Gaming Lore & 3D Stories",
+    "language": "English",
+    "country": "US",
+    "source_query": "dark souls lore explained",
+    "source_queries": [
+      "dark souls lore explained"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent narrated gaming lore videos",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "흥미로꾸나",
+    "handle": "@ai-interestgo",
+    "channel_id": "UC2MNBuJeeZQBrIwualUI5MQ",
+    "url": "https://www.youtube.com/@ai-interestgo/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "Korean",
+    "country": "KR",
+    "source_query": "ai 단편 영화 sf",
+    "source_queries": [
+      "ai 단편 영화 sf"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI-generated sci-fi apocalyptic storytelling",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Lugares Ocultos",
+    "handle": "@lugaresocultos-v4i",
+    "channel_id": "UCbaujMonidykqMgKqY9_vBw",
+    "url": "https://www.youtube.com/@lugaresocultos-v4i/videos",
+    "category": "Documentary / History",
+    "language": "Spanish",
+    "country": "ES",
+    "source_query": "secretos ocultos de la historia documental",
+    "source_queries": [
+      "secretos ocultos de la historia documental"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI narrated travel documentary channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
   }
 ]
