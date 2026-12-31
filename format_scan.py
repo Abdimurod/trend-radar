@@ -14,7 +14,9 @@ Hard rules:
 """
 from __future__ import annotations
 
+import argparse
 import json
+import os
 import re
 import time
 import urllib.request
@@ -1157,6 +1159,252 @@ def _defer_unpicked_queue(
     return deferred
 
 
+_HALT_STOP_REASONS = {
+    "HTTP 429",
+    "HTTP 503",
+    "HTTP 401",
+    "HTTP 403",
+    "daily_limit",
+}
+
+
+def is_visual_api_allowed() -> bool:
+    """Single-owner visual auditor policy: GitHub Actions runs visual API calls; Windows uses ready evidence.
+
+    Explicit override via TREND_RADAR_ALLOW_VISUAL_API=1/0 always wins.
+    Otherwise allowed ONLY when GITHUB_ACTIONS=true.
+    """
+    override = os.environ.get("TREND_RADAR_ALLOW_VISUAL_API", "").strip().lower()
+    if override in ("1", "true", "yes"):
+        return True
+    if override in ("0", "false", "no"):
+        return False
+    return os.environ.get("GITHUB_ACTIONS", "").strip().lower() == "true"
+
+
+def _has_visual_state_content(state: object) -> bool:
+    if not isinstance(state, dict) or not state:
+        return False
+    if state.get("history") or state.get("checked_ids") or state.get("queue") or state.get("rows"):
+        return True
+    if int(state.get("attempts_used") or 0) > 0:
+        return True
+    if state.get("stopped_reason") in _HALT_STOP_REASONS:
+        return True
+    return False
+
+
+def _pick_richer_history_entry(a: dict, b: dict) -> dict:
+    score_a = (
+        1 if a.get("model") else 0,
+        1 if has_concrete_evidence(a) else 0,
+        str(a.get("date") or ""),
+        len(a),
+    )
+    score_b = (
+        1 if b.get("model") else 0,
+        1 if has_concrete_evidence(b) else 0,
+        str(b.get("date") or ""),
+        len(b),
+    )
+    return b if score_b > score_a else a
+
+
+def merge_format_history(local_data: dict | None, remote_data: dict | None) -> dict:
+    """Non-destructive union merge of two shared visual audit history snapshots.
+
+    Preserves:
+    - history (union by video id, never drops existing evidence)
+    - checked_ids (union of both sides + all history entries with model)
+    - queue (union of retry queues minus any already-checked id)
+    - attempts_date / attempts_used / attempts_limit (keeps newer day or max attempts on same day)
+    - 429/503/401/403/daily_limit halt states, retry_after, recovery_used, pending
+    - anti-empty-JSON guard: an empty dict never wipes existing evidence.
+    """
+    loc = dict(local_data) if isinstance(local_data, dict) else {}
+    rem = dict(remote_data) if isinstance(remote_data, dict) else {}
+
+    loc_has = _has_visual_state_content(loc)
+    rem_has = _has_visual_state_content(rem)
+    if not loc_has and rem_has:
+        rem["attempts_limit"] = MAX_DAILY_ATTEMPTS
+        return rem
+    if loc_has and not rem_has:
+        loc["attempts_limit"] = MAX_DAILY_ATTEMPTS
+        return loc
+    if not loc_has and not rem_has:
+        return dict(rem or loc)
+
+    # 1. Merge history by video id (never lose prior verified evidence)
+    hist_by_id: dict[str, dict] = {}
+    for src in (rem, loc):
+        for item in src.get("history") or []:
+            if not isinstance(item, dict):
+                continue
+            vid = str(item.get("id") or "").strip()
+            if not vid:
+                continue
+            if vid in hist_by_id:
+                hist_by_id[vid] = _pick_richer_history_entry(hist_by_id[vid], item)
+            else:
+                hist_by_id[vid] = dict(item)
+    merged_history = list(hist_by_id.values())[-MAX_HISTORY_ITEMS:]
+
+    # 2. Union checked_ids from both sides + all verified history items
+    checked_set: set[str] = set()
+    for src in (rem, loc):
+        for cid in src.get("checked_ids") or []:
+            s = str(cid or "").strip()
+            if s:
+                checked_set.add(s)
+    for h in merged_history:
+        if h.get("id") and h.get("model"):
+            checked_set.add(str(h["id"]))
+
+    # 3. Merge retry queue (union by id, excluding already-checked IDs)
+    queue_by_id: dict[str, dict] = {}
+    for src in (rem, loc):
+        for q in src.get("queue") or []:
+            if not isinstance(q, dict):
+                continue
+            qid = str(q.get("id") or "").strip()
+            if not qid or qid in checked_set:
+                continue
+            if qid in queue_by_id:
+                prev = queue_by_id[qid]
+                # Keep richer metadata (e.g., Baby candidate fields)
+                queue_by_id[qid] = {**prev, **q} if len(q) >= len(prev) else {**q, **prev}
+            else:
+                queue_by_id[qid] = dict(q)
+    merged_queue = list(queue_by_id.values())
+
+    # 4. Daily attempts & 429/503 halt state
+    loc_ad = str(loc.get("attempts_date") or loc.get("date") or "")
+    rem_ad = str(rem.get("attempts_date") or rem.get("date") or "")
+    loc_used = max(0, int(loc.get("attempts_used") or 0))
+    rem_used = max(0, int(rem.get("attempts_used") or 0))
+
+    if loc_ad > rem_ad:
+        attempts_date = loc_ad
+        attempts_used = loc_used
+        stopped_reason = loc.get("stopped_reason")
+        retry_after = loc.get("retry_after")
+        recovery_used = bool(loc.get("recovery_used"))
+        pending = bool(loc.get("pending"))
+    elif rem_ad > loc_ad:
+        attempts_date = rem_ad
+        attempts_used = rem_used
+        stopped_reason = rem.get("stopped_reason")
+        retry_after = rem.get("retry_after")
+        recovery_used = bool(rem.get("recovery_used"))
+        pending = bool(rem.get("pending"))
+    else:
+        attempts_date = loc_ad or rem_ad
+        attempts_used = max(loc_used, rem_used)
+        if loc_used > rem_used:
+            stopped_reason = loc.get("stopped_reason")
+            retry_after = loc.get("retry_after")
+            pending = bool(loc.get("pending"))
+        elif rem_used > loc_used:
+            stopped_reason = rem.get("stopped_reason")
+            retry_after = rem.get("retry_after")
+            pending = bool(rem.get("pending"))
+        else:
+            # Equal attempts on same day: preserve any active halt reason (429/503/401/403/daily_limit)
+            l_sr = loc.get("stopped_reason")
+            r_sr = rem.get("stopped_reason")
+            if l_sr in _HALT_STOP_REASONS:
+                stopped_reason = l_sr
+            elif r_sr in _HALT_STOP_REASONS:
+                stopped_reason = r_sr
+            else:
+                stopped_reason = l_sr or r_sr
+            ra_vals = [float(v) for v in (loc.get("retry_after"), rem.get("retry_after")) if v]
+            retry_after = max(ra_vals) if ra_vals else None
+            pending = bool(loc.get("pending")) or bool(rem.get("pending"))
+        recovery_used = bool(loc.get("recovery_used")) or bool(rem.get("recovery_used"))
+
+    if attempts_used >= MAX_DAILY_ATTEMPTS and stopped_reason is None:
+        stopped_reason = "daily_limit"
+    if stopped_reason in _HALT_STOP_REASONS:
+        pending = False
+
+    # 5. Date, rows, references
+    loc_d = str(loc.get("date") or "")
+    rem_d = str(rem.get("date") or "")
+    merged_date = max(loc_d, rem_d) or attempts_date
+
+    rows_by_id: dict[str, dict] = {}
+    for src, src_d in ((rem, rem_d), (loc, loc_d)):
+        if merged_date and src_d and src_d != merged_date:
+            continue
+        for r in src.get("rows") or []:
+            if not isinstance(r, dict):
+                continue
+            rid = str(r.get("id") or "").strip()
+            if not rid:
+                continue
+            if rid in rows_by_id:
+                rows_by_id[rid] = _pick_richer_history_entry(rows_by_id[rid], r)
+            else:
+                rows_by_id[rid] = dict(r)
+
+    refs_by_id: dict[str, dict] = {}
+    for src in (rem, loc):
+        for rf in src.get("references") or []:
+            if not isinstance(rf, dict):
+                continue
+            rid = str(rf.get("id") or "").strip()
+            if rid:
+                refs_by_id[rid] = dict(rf)
+
+    merged: dict[str, Any] = {
+        "date": merged_date,
+        "history": merged_history,
+        "checked_ids": sorted(checked_set),
+        "rows": list(rows_by_id.values()),
+        "references": list(refs_by_id.values()),
+        "queue": merged_queue,
+        "pending": pending,
+        "attempts_date": attempts_date,
+        "attempts_used": attempts_used,
+        "attempts_limit": MAX_DAILY_ATTEMPTS,
+        "stopped_reason": stopped_reason,
+        "recovery_used": recovery_used,
+    }
+    if retry_after is not None:
+        merged["retry_after"] = retry_after
+    return merged
+
+
+def _safe_write_format_history(path: Path, state: dict) -> dict:
+    """Write format_history_local.json atomically while refusing to overwrite existing evidence with empty JSON."""
+    existing: dict = {}
+    if path.exists():
+        try:
+            parsed = json.loads(path.read_text(encoding="utf-8"))
+            if isinstance(parsed, dict):
+                existing = parsed
+        except Exception:
+            existing = {}
+
+    if not _has_visual_state_content(state):
+        if _has_visual_state_content(existing):
+            return existing
+        return state
+
+    to_write = dict(state)
+    if _has_visual_state_content(existing):
+        # Guard against accidentally dropping existing history or checked_ids
+        if (existing.get("history") and not to_write.get("history")) or (
+            existing.get("checked_ids") and not to_write.get("checked_ids")
+        ):
+            to_write = merge_format_history(to_write, existing)
+
+    reliability.atomic_write_json(path, to_write)
+    return to_write
+
+
 def scan(
     data: dict,
     folder: str | Path,
@@ -1164,13 +1412,21 @@ def scan(
     key: str | None = None,
     gemini_call: Callable[[str, bytes, str], dict] | None = None,
     baby_candidates: list[dict] | None = None,
+    allow_api: bool | None = None,
 ) -> dict:
-    """Run daily rotating Emerging Formats scan with strict 12-attempt Gemini cap."""
+    """Run daily rotating Emerging Formats scan with strict 12-attempt Gemini cap.
+
+    When allow_api is False (or on Windows where GitHub Actions is the sole visual auditor),
+    returns classified ready evidence from format_history_local.json with 0 API calls and
+    without mutating or clearing the shared queue/history.
+    """
     path = Path(folder) / "format_history_local.json"
     with reliability.file_lock("format_scan", timeout_sec=2) as ok:
         if not ok:
             return {}
         state = json.loads(path.read_text("utf8")) if path.exists() else {}
+        if not isinstance(state, dict):
+            state = {}
         now = today or date.today()
         today_str = str(now)
 
@@ -1179,6 +1435,27 @@ def scan(
             x["id"] for x in history if x.get("id") and x.get("model")
         }
         queue: list[dict] = list(state.get("queue") or [])
+
+        if allow_api is not None:
+            api_allowed = bool(allow_api)
+        elif gemini_call is not None or key is not None:
+            api_allowed = True
+        else:
+            api_allowed = is_visual_api_allowed()
+
+        # Windows / read-only consumer mode: use ready visual evidence, spend 0 visual API calls,
+        # never wipe queue or overwrite existing evidence with empty JSON.
+        if not api_allowed:
+            rows, refs = classify_rows(state.get("rows") or [], history, today=now)
+            out_state = dict(state)
+            out_state.setdefault("date", today_str)
+            out_state["history"] = history
+            out_state["checked_ids"] = sorted(checked_ids)
+            out_state["queue"] = queue
+            out_state["rows"] = rows
+            out_state["references"] = refs
+            out_state["attempts_limit"] = MAX_DAILY_ATTEMPTS
+            return out_state
 
         # Daily rotation: reset attempts counter on a new day
         if state.get("attempts_date") == today_str:
@@ -1189,13 +1466,7 @@ def scan(
         # If today's scan already finished cleanly OR halted on quota/rate/auth/limit,
         # do NOT make any more Gemini calls today — keep queue saved for the next day.
         same_day = state.get("attempts_date") == today_str or state.get("date") == today_str
-        halted_today = same_day and state.get("stopped_reason") in {
-            "HTTP 429",
-            "HTTP 503",
-            "HTTP 401",
-            "HTTP 403",
-            "daily_limit",
-        }
+        halted_today = same_day and state.get("stopped_reason") in _HALT_STOP_REASONS
         recovery_used = bool(state.get("recovery_used")) if same_day else False
         if same_day and state.get("stopped_reason") == "HTTP 503":
             retry_after = float(state.get("retry_after") or 0)
@@ -1212,7 +1483,7 @@ def scan(
             state["rows"] = rows
             state["references"] = refs
             state["attempts_limit"] = MAX_DAILY_ATTEMPTS
-            reliability.atomic_write_json(path, state)
+            _safe_write_format_history(path, state)
             return state
 
         api_key = key if key is not None else discover.load_gemini_key()
@@ -1232,7 +1503,7 @@ def scan(
             state["attempts_used"] = attempts_used
             state["attempts_limit"] = MAX_DAILY_ATTEMPTS
             state["stopped_reason"] = "daily_limit"
-            reliability.atomic_write_json(path, state)
+            _safe_write_format_history(path, state)
             return state
 
         batch = choose(
@@ -1255,7 +1526,7 @@ def scan(
                 attempts_used=attempts_used,
                 attempts_limit=MAX_DAILY_ATTEMPTS,
             )
-            reliability.atomic_write_json(path, state)
+            _safe_write_format_history(path, state)
             return state
 
         batch_ids = {v["id"] for v in batch if v.get("id")}
@@ -1284,19 +1555,21 @@ def scan(
             "stopped_reason": None,
             "recovery_used": recovery_used,
         }
-        reliability.atomic_write_json(path, state)
+        _safe_write_format_history(path, state)
 
         def can_attempt() -> bool:
             return state["attempts_used"] < MAX_DAILY_ATTEMPTS
 
         def record_attempt() -> None:
             state["attempts_used"] += 1
-            reliability.atomic_write_json(path, state)
+            _safe_write_format_history(path, state)
 
         remaining_queue: list[dict] = []
         stopped_reason: str | None = None
 
         for idx, v in enumerate(batch):
+            if v.get("id") in checked_ids:
+                continue
             if stopped_reason is not None:
                 remaining_queue.append(_queue_entry(v, today_str))
                 continue
@@ -1332,7 +1605,7 @@ def scan(
             state["queue"] = remaining_queue + [_queue_entry(rv, today_str) for rv in batch[idx + 1 :]] + deferred_queue
             state["stopped_reason"] = stopped_reason
             print(x["field"], x["id"], x.get("model", "failed"), flush=True)
-            reliability.atomic_write_json(path, state)
+            _safe_write_format_history(path, state)
 
         if stopped_reason is not None:
             state["stopped_reason"] = stopped_reason
@@ -1435,5 +1708,37 @@ def finish(state: dict, path: Path, today: date | None = None) -> dict:
     state["references"] = refs
     state["history"] = list({h["id"]: h for h in history if h.get("id")}.values())[-MAX_HISTORY_ITEMS:]
     state["attempts_limit"] = MAX_DAILY_ATTEMPTS
-    reliability.atomic_write_json(path, state)
-    return state
+    return _safe_write_format_history(path, state)
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Run shared visual audit queue (single-owner cloud auditor).")
+    parser.add_argument("--base-dir", default=str(Path(__file__).resolve().parent), help="Repository directory.")
+    args = parser.parse_args(argv)
+    base_dir = Path(args.base_dir)
+    data_path = base_dir / "data.json"
+    if not data_path.exists():
+        print("[format_scan] data.json not found; skipping visual queue.", flush=True)
+        return 0
+    data = json.loads(data_path.read_text(encoding="utf-8"))
+    baby_candidates: list[dict] = []
+    pred_path = base_dir / "predicted_niches.json"
+    if pred_path.exists():
+        try:
+            pred = json.loads(pred_path.read_text(encoding="utf-8"))
+            if isinstance(pred, dict) and isinstance(pred.get("baby_early_22lang"), list):
+                baby_candidates = pred["baby_early_22lang"]
+        except Exception:
+            baby_candidates = []
+    res = scan(data, base_dir, baby_candidates=baby_candidates)
+    print(
+        f"[format_scan] done: attempts={res.get('attempts_used', 0)}/{res.get('attempts_limit', MAX_DAILY_ATTEMPTS)}, "
+        f"history={len(res.get('history') or [])}, queue={len(res.get('queue') or [])}, "
+        f"stopped_reason={res.get('stopped_reason')}",
+        flush=True,
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

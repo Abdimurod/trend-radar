@@ -119,9 +119,11 @@ DEFAULT_SYNC_FILES = (
     "signal_provenance_summary.json",
     "stage3_signals.json",
     "evergreen_data.json",
+    "format_history_local.json",
     "scan_report.json",
 )
 DEFAULT_SYNC_COMMIT_MESSAGE = "chore: local Trend Radar sync & monetization verify [skip ci]"
+FORMAT_HISTORY_FILE = "format_history_local.json"
 CHANNEL_DICT_MERGE_FILES = {"monetization_cache.json", "rejected_cache.json"}
 ROTATION_STATE_FILES = {"rotation_state.json", "fast_rotation_state.json"}
 LAST_SYNCED_ROTATION_REL = Path("locks") / "last_synced_rotation_state.json"
@@ -135,7 +137,7 @@ TIMESTAMPED_SIGNAL_FILES = {
     "stage3_signals.json",
 }
 WRITEBACK_MERGED_FILES = (
-    {"channels.json", "data.json"}
+    {"channels.json", "data.json", FORMAT_HISTORY_FILE}
     | CHANNEL_DICT_MERGE_FILES
     | ROTATION_STATE_FILES
     | TIMESTAMPED_SIGNAL_FILES
@@ -534,6 +536,30 @@ def merge_json_with_remote(
         shutil.copy2(local_path, dst_path)
         return
 
+    if name == FORMAT_HISTORY_FILE:
+        import format_scan
+
+        def _read_dict_or_empty(p: Path) -> dict:
+            try:
+                parsed = json.loads(p.read_text(encoding="utf-8"))
+                return parsed if isinstance(parsed, dict) else {}
+            except Exception:
+                return {}
+
+        local_fh = _read_dict_or_empty(local_path)
+        remote_fh = _read_dict_or_empty(remote_path)
+        merged_fh = format_scan.merge_format_history(local_fh, remote_fh)
+        _write_json_atomic(dst_path, merged_fh)
+        log_fh.write(
+            f"[sync] Merged {rel}: history={len(merged_fh.get('history') or [])}, "
+            f"checked_ids={len(merged_fh.get('checked_ids') or [])}, "
+            f"queue={len(merged_fh.get('queue') or [])}, "
+            f"attempts={merged_fh.get('attempts_used', 0)}/{merged_fh.get('attempts_limit', format_scan.MAX_DAILY_ATTEMPTS)}, "
+            f"stopped_reason={merged_fh.get('stopped_reason')}\n"
+        )
+        log_fh.flush()
+        return
+
     if name in ROTATION_STATE_FILES:
         local_data = json.loads(local_path.read_text(encoding="utf-8"))
         remote_data = json.loads(remote_path.read_text(encoding="utf-8"))
@@ -889,14 +915,119 @@ def sync_cloud_rotation_states_from_origin(
     return base_rotation_states
 
 
+def sync_cloud_format_history_from_origin(
+    log_fh,
+    repo_dir: Path | None = None,
+) -> bool:
+    """Import and merge shared visual audit history from origin/main before local Windows steps run.
+    Preserves history, checked_ids, retry queue, attempt counts, and 429/503 states without ever
+    overwriting existing evidence with empty JSON."""
+    import format_scan
+
+    target_dir = repo_dir or BASE_DIR
+    remote_fh = _load_git_json_at_ref(target_dir, "origin/main", FORMAT_HISTORY_FILE)
+    if not isinstance(remote_fh, dict) or not format_scan._has_visual_state_content(remote_fh):
+        return False
+
+    local_path = target_dir / FORMAT_HISTORY_FILE
+    local_fh: dict = {}
+    if local_path.exists():
+        try:
+            parsed = json.loads(local_path.read_text(encoding="utf-8"))
+            if isinstance(parsed, dict):
+                local_fh = parsed
+        except Exception:
+            local_fh = {}
+
+    merged = format_scan.merge_format_history(local_fh, remote_fh)
+    if merged != local_fh:
+        format_scan._safe_write_format_history(local_path, merged)
+        log_fh.write(
+            f"[sync] Loaded shared {FORMAT_HISTORY_FILE} from origin/main "
+            f"(history={len(merged.get('history') or [])}, "
+            f"checked_ids={len(merged.get('checked_ids') or [])}, "
+            f"queue={len(merged.get('queue') or [])}, "
+            f"attempts={merged.get('attempts_used', 0)}/{merged.get('attempts_limit', format_scan.MAX_DAILY_ATTEMPTS)})\n"
+        )
+        log_fh.flush()
+        return True
+    return False
+
+
+def decide_cloud_run_mode(
+    repo_dir: Path | None = None,
+    *,
+    event_name: str = "schedule",
+    now_epoch: int | None = None,
+    active_window_sec: int = 12600,
+) -> dict[str, object]:
+    """Decide GitHub Actions cloud execution mode based on recent Windows PC sync activity.
+
+    - PC-off (no recent local sync >= 3.5h) or manual workflow_dispatch:
+      mode='full' -> run cloud discovery/search + visual audit queue.
+    - PC-on (local PC synced < 3.5h ago):
+      mode='visual_only' -> skip duplicate cloud discovery/search, run visual audit queue only.
+    """
+    target_dir = repo_dir or BASE_DIR
+    now_ts = int(now_epoch) if now_epoch is not None else int(time.time())
+    age_sec: int | None = None
+    proc = subprocess.run(
+        ["git", "log", "-1", "--grep=local Trend Radar sync", "--format=%ct"],
+        cwd=str(target_dir),
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+    )
+    raw_ts = (proc.stdout or "").strip()
+    if proc.returncode == 0 and raw_ts.isdigit():
+        age_sec = max(0, now_ts - int(raw_ts))
+
+    if str(event_name or "").strip().lower() == "workflow_dispatch":
+        return {
+            "mode": "full",
+            "run_discovery": True,
+            "run_visual": True,
+            "pc_active": False,
+            "age_sec": age_sec,
+            "reason": "Manual workflow_dispatch: running full cloud scan + visual audit.",
+        }
+
+    if age_sec is not None and age_sec < active_window_sec:
+        return {
+            "mode": "visual_only",
+            "run_discovery": False,
+            "run_visual": True,
+            "pc_active": True,
+            "age_sec": age_sec,
+            "reason": (
+                f"PC is active (last local sync {age_sec}s ago < {active_window_sec}s): "
+                "skipping duplicate cloud discovery and running visual audit queue only."
+            ),
+        }
+
+    return {
+        "mode": "full",
+        "run_discovery": True,
+        "run_visual": True,
+        "pc_active": False,
+        "age_sec": age_sec,
+        "reason": "PC appears offline: running full cloud discovery + visual audit.",
+    }
+
+
 def main() -> int:
     LOGS_DIR.mkdir(exist_ok=True)
+    # Single-owner visual auditor policy: Windows runner uses ready visual evidence and spends 0 visual API calls.
+    os.environ.setdefault("TREND_RADAR_ALLOW_VISUAL_API", "0")
     py_exe = resolve_python()
     with open(LOG_PATH, "a", encoding="utf-8") as log_fh:
         log_fh.write(f"\n=== Trend Radar Daily Update {datetime.now().isoformat(timespec='seconds')} ===\n")
         # Safely import any channels discovered by GitHub Actions while PC was off (read-only git show; never touches code files)
         merge_cloud_channels_from_origin(log_fh)
         base_rotation_states = sync_cloud_rotation_states_from_origin(log_fh)
+        sync_cloud_format_history_from_origin(log_fh)
 
         run_hour = datetime.now().hour
         # Fast lane (every ~4h on odd schedule hours: 1,5,9,13,17,21): same 16-query budget rotated round-robin across ALL 22 languages
@@ -1005,11 +1136,29 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         default=4,
         help="Maximum fetch+merge+push attempts on concurrent push races.",
     )
+    parser.add_argument(
+        "--cloud-mode",
+        action="store_true",
+        help="Print GitHub Actions outputs (mode, run_discovery, run_visual) based on recent Windows PC sync.",
+    )
+    parser.add_argument(
+        "--event",
+        default="schedule",
+        help="GitHub Actions event name for --cloud-mode (e.g. schedule, workflow_dispatch).",
+    )
     return parser.parse_args(argv)
 
 
 if __name__ == "__main__":
     args = parse_args()
+    if args.cloud_mode:
+        decision = decide_cloud_run_mode(BASE_DIR, event_name=args.event)
+        print(f"mode={decision['mode']}")
+        print(f"run_discovery={'true' if decision['run_discovery'] else 'false'}")
+        print(f"run_visual={'true' if decision['run_visual'] else 'false'}")
+        print(f"pc_active={'true' if decision['pc_active'] else 'false'}")
+        print(decision["reason"], file=sys.stderr)
+        raise SystemExit(0)
     if args.sync_only:
         LOGS_DIR.mkdir(exist_ok=True)
         files = args.sync_files or [f for f in DEFAULT_SYNC_FILES if (BASE_DIR / f).exists()]

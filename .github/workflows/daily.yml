@@ -11,6 +11,7 @@ permissions:
 
 env:
   TREND_RADAR_ENABLE_TELEGRAM: "0"
+  TREND_RADAR_ALLOW_VISUAL_API: "1"
 
 concurrency:
   group: trend-radar-daily
@@ -25,36 +26,18 @@ jobs:
         with:
           fetch-depth: 20
 
-      - name: Check if Windows PC synced recently
-        id: fresh
-        run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            echo "skip=false" >> "$GITHUB_OUTPUT"
-            echo "Manual workflow_dispatch: running cloud scan."
-            exit 0
-          fi
-          last_local=$(git log -1 --grep="local Trend Radar sync" --format=%ct || true)
-          now=$(date +%s)
-          if [ -n "$last_local" ]; then
-            age=$((now - last_local))
-            echo "Last local PC sync was ${age}s ago."
-            if [ "$age" -lt 12600 ]; then
-              echo "skip=true" >> "$GITHUB_OUTPUT"
-              echo "PC is active (synced < 3.5h ago) - skipping cloud scan to avoid push conflicts."
-              exit 0
-            fi
-          fi
-          echo "skip=false" >> "$GITHUB_OUTPUT"
-          echo "PC appears offline (>3.5h since last local sync) - running cloud fallback scan."
-
       - name: Set up Python
-        if: steps.fresh.outputs.skip != 'true'
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
+      - name: Check PC activity & decide cloud mode
+        id: mode
+        run: |
+          python daily_update.py --cloud-mode --event "${{ github.event_name }}" >> "$GITHUB_OUTPUT"
+
       - name: Backfill missing languages (if any have 0 channels)
-        if: steps.fresh.outputs.skip != 'true'
+        if: steps.mode.outputs.run_discovery == 'true'
         continue-on-error: true
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
@@ -64,7 +47,7 @@ jobs:
           python -c "import json, subprocess, sys; chs=json.load(open('channels.json', encoding='utf-8')); have={c.get('language') for c in chs}; want={'pt':'Portuguese','he':'Hebrew','bg':'Bulgarian','hu':'Hungarian','ro':'Romanian','sk':'Slovak'}; miss=[k for k,v in want.items() if v not in have]; print('Missing languages:', miss); sys.exit(0) if not miss else subprocess.run(['python','discover.py','--langs',','.join(miss),'--days','90','--max-subs','100000','--min-duration','480'], check=False)"
 
       - name: Backfill new categories (Long-form)
-        if: steps.fresh.outputs.skip != 'true'
+        if: steps.mode.outputs.run_discovery == 'true'
         continue-on-error: true
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
@@ -74,7 +57,7 @@ jobs:
           python -c "import json, subprocess, collections; chs=json.load(open('channels.json', encoding='utf-8')); cnt=collections.Counter(c.get('category') for c in chs); need=[cat for cat in ['AI Drama','AI Sci-Fi & Fantasy','True Crime','Disasters','Nature & Wildlife','Finance & Business','Tech & AI'] if cnt[cat] < 8]; print('Backfill categories:', need); [subprocess.run(['python','discover.py','--category',cat,'--langs','en,de,fr,es,ru,ja,ko,pl,it,nl','--days','90','--max-subs','100000','--min-duration','480'], check=False) for cat in need[:3]]"
 
       - name: Discover new faceless breakouts
-        if: steps.fresh.outputs.skip != 'true'
+        if: steps.mode.outputs.run_discovery == 'true'
         continue-on-error: true
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
@@ -83,8 +66,8 @@ jobs:
         run: |
           python -c "import subprocess; from fetch import load_api_keys; n=max(1, len(load_api_keys())); rot=str(min(55, 6*n)); print(f'API keys: {n} -> rotating {rot} queries'); subprocess.run(['python','discover.py','--rotate',rot,'--days','30','--max-subs','250000','--min-views-per-sub','5.0','--max-seed-views','1000000','--min-duration','480'], check=False)"
 
-      - name: Refresh data, baby channels & pivot predictor
-        if: steps.fresh.outputs.skip != 'true'
+      - name: Refresh data, baby channels, visual audit & signals (PC offline / full mode)
+        if: steps.mode.outputs.run_discovery == 'true'
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
           YOUTUBE_API_KEYS: ${{ secrets.YOUTUBE_API_KEYS }}
@@ -93,12 +76,31 @@ jobs:
           python fetch.py
           python baby_hunter.py || true
           python niche_predictor.py || true
+          python early_radar_gen.py || true
+          python signal_provenance.py || true
+          python stage3_signals.py || true
 
-      - name: Commit and push updates
-        if: steps.fresh.outputs.skip != 'true'
+      - name: Run visual audit queue only (PC active)
+        if: steps.mode.outputs.run_discovery != 'true' && steps.mode.outputs.run_visual == 'true'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python format_scan.py
+
+      - name: Commit and push full cloud updates (PC offline / full mode)
+        if: steps.mode.outputs.run_discovery == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           python daily_update.py --sync-only \
             --commit-message "chore: daily Trend Radar update [skip ci]" \
-            --sync-files channels.json data.json rotation_state.json monetization_cache.json baby_breakouts.json predicted_niches.json
+            --sync-files channels.json data.json rotation_state.json monetization_cache.json baby_breakouts.json predicted_niches.json early_radar.json signal_provenance_summary.json stage3_signals.json format_history_local.json
+
+      - name: Commit and push visual audit history only (PC active)
+        if: steps.mode.outputs.run_discovery != 'true' && steps.mode.outputs.run_visual == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python daily_update.py --sync-only \
+            --commit-message "chore: cloud visual audit update [skip ci]" \
+            --sync-files format_history_local.json
