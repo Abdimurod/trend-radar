@@ -14749,5 +14749,73 @@
     "faceless_reason": "Narrated historical documentary content.",
     "faceless_source": "channel_thumbnail_audit",
     "enabled": true
+  },
+  {
+    "name": "Maya Creates History",
+    "handle": "@mayacreateshistory",
+    "channel_id": "UC_ihmjJhgvqTf1Zj74p07jQ",
+    "url": "https://www.youtube.com/@mayacreateshistory/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "",
+    "source_query": "Short AI Film channel",
+    "source_queries": [
+      "Short AI Film channel"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI history and survival drama",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "후유량",
+    "handle": "@후유량",
+    "channel_id": "UCvQnsS2PitjlVhzag27bOAQ",
+    "url": "https://www.youtube.com/@후유량/videos",
+    "category": "Gaming Lore & 3D Stories",
+    "language": "Korean",
+    "country": "KR",
+    "source_query": "타임라인 정리 스토리",
+    "source_queries": [
+      "타임라인 정리 스토리"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "independent anime lore and history",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "문명의 열쇠",
+    "handle": "@문명의열쇠",
+    "channel_id": "UCUVOhv_2xYRZS5Hj_UaxvxA",
+    "url": "https://www.youtube.com/@문명의열쇠/videos",
+    "category": "Ancient & Medieval Life",
+    "language": "Korean",
+    "country": "KR",
+    "source_query": "미스터리 다큐멘터리",
+    "source_queries": [
+      "미스터리 다큐멘터리"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI thumbnail narrative history documentary",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Economía Ilustrada",
+    "handle": "@ilustrada_economia",
+    "channel_id": "UCtxyxEi9VSSRiPzuJMCAfSw",
+    "url": "https://www.youtube.com/@ilustrada_economia/videos",
+    "category": "Finance & Business",
+    "language": "Spanish",
+    "country": "ES",
+    "source_query": "crisis economica burbujas historia documental",
+    "source_queries": [
+      "crisis economica burbujas historia documental"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Animated educational finance content",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
   }
 ]
