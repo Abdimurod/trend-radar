@@ -14562,5 +14562,73 @@
     "faceless_reason": "Independent narrated gaming and history",
     "faceless_source": "channel_thumbnail_audit",
     "enabled": true
+  },
+  {
+    "name": "Scriptures Illustrator",
+    "handle": "@scripturesillustrator",
+    "channel_id": "UCzM9ijiEdTI1kOVuNpHjgWg",
+    "url": "https://www.youtube.com/@scripturesillustrator/videos",
+    "category": "Documentary / History",
+    "language": "English",
+    "country": "US",
+    "source_query": "The Full Story documentary",
+    "source_queries": [
+      "The Full Story documentary"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Narrated religious and biblical documentaries",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "INCOGNITO CRIME",
+    "handle": "@incognitocrime96",
+    "channel_id": "UCGL_UNNpXb51WHTnowad3mw",
+    "url": "https://www.youtube.com/@incognitocrime96/videos",
+    "category": "True Crime",
+    "language": "German",
+    "country": "DE",
+    "source_query": "vermisst fall ungeklärt",
+    "source_queries": [
+      "vermisst fall ungeklärt"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent narrated true crime videos",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "마음을 지키는 철학",
+    "handle": "@마음을지키는철학",
+    "channel_id": "UC3N_jrMcoJC2eSdZo_4DnNg",
+    "url": "https://www.youtube.com/@마음을지키는철학/videos",
+    "category": "Stoicism & Wisdom",
+    "language": "Korean",
+    "country": "KR",
+    "source_query": "인생 명언 쇼펜하우어",
+    "source_queries": [
+      "인생 명언 쇼펜하우어"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Narrated philosophical wisdom channel.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Zunami",
+    "handle": "@realzunami",
+    "channel_id": "UChxI45YctVShatIk95mpEwQ",
+    "url": "https://www.youtube.com/@realzunami/videos",
+    "category": "Disasters & Survival",
+    "language": "Spanish",
+    "country": "ES",
+    "source_query": "sobrevivio 30 dias solo",
+    "source_queries": [
+      "sobrevivio 30 dias solo"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Animated survival hypothetical storytelling.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
   }
 ]

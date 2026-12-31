@@ -1,36 +1,7 @@
 {
-  "offset": 2453,
-  "runs": 170,
-  "last_run": "2026-12-31T12:28:44.072026+00:00",
-  "total_queries": 843,
-  "retry_queue": [
-    [
-      "ja",
-      "Japanese",
-      "JP",
-      "Disasters & Survival",
-      "南海トラフ シミュレーション パニック"
-    ],
-    [
-      "es",
-      "Spanish",
-      "MX",
-      "Megaprojects & Engineering",
-      "tunel peligroso excavado mano"
-    ],
-    [
-      "sv",
-      "Swedish",
-      "SE",
-      "Micro-Niches",
-      "music documentary sweden story"
-    ],
-    [
-      "en",
-      "English",
-      "GB",
-      "Finance & Business",
-      "company collapse full story"
-    ]
-  ]
+  "offset": 2509,
+  "runs": 171,
+  "last_run": "2026-12-31T14:28:24.820957+00:00",
+  "total_queries": 845,
+  "retry_queue": []
 }
