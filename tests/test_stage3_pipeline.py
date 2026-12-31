@@ -318,15 +318,16 @@ global.escapeHtml = (s) => String(s ?? "");
 global.fmtNum = (n) => String(n ?? 0);
 
 (async () => {
-  // Case 1: active=[], archived=[old] -> 0 active cards, archived inside <details>
+  // Case 1: active=[], archived=[old] -> Confirmed Today (0), Saved / Archived (1) tab active with archived card
+  global.window.__babySubTab = "confirmed";
   global.fetch = async () => ({ ok: true, json: async () => ({ tracks: { early_baby: { status: "no_new_signals", active: [], archived: [{ kind: "baby_channel", channel_name: "OldCh", top_video_title: "OldVid", age_days: 10, top_video_min: 10, top_video_views: 50000, top_video_url: "https://youtu.be/aaaaaaaaaaa", channel_url: "https://youtube.com/@old" }] } } }) });
   await loadBabyBreakouts();
-  const activePart1 = els.babyGrid.innerHTML.split("<details")[0];
-  if (activePart1.includes("article")) throw new Error("Case 1 leaked active card!");
-  if (!activePart1.includes("No new signals")) throw new Error("Case 1 missing No new signals");
-  if (!els.babyGrid.innerHTML.includes("Previous / archived signals (1)")) throw new Error("Case 1 missing archived fold");
+  if (els.babyGrid.innerHTML.includes("<article")) throw new Error("Case 1 leaked active card on confirmed tab!");
+  if (!els.babyGrid.innerHTML.includes("Confirmed Today (0)")) throw new Error("Case 1 missing Confirmed Today (0)");
+  if (!els.babyGrid.innerHTML.includes("Saved / Archived (1)")) throw new Error("Case 1 missing Saved / Archived (1)");
 
-  // Case 2: active=[1 CONFIRMED baby + 1 CONFIRMED early + 1 UNVERIFIED baby] -> ONLY 2 active cards, 1 in Unverified fold!
+  // Case 2: active=[1 CONFIRMED baby + 1 CONFIRMED early + 1 UNVERIFIED baby] -> ONLY 2 active cards on confirmed tab, 1 in Needs Visual Check!
+  global.window.__babySubTab = "confirmed";
   global.fetch = async () => ({ ok: true, json: async () => ({ tracks: { early_baby: { status: "active", active: [
     { kind: "baby_channel", faceless_status: "CONFIRMED", channel_name: "NewCh", top_video_title: "NewVid", age_days: 5, top_video_min: 12, top_video_views: 60000, top_video_url: "https://youtu.be/bbbbbbbbbbb", channel_url: "https://youtube.com/@new" },
     { kind: "early_video", faceless_status: "CONFIRMED", video_id: "ccccccccccc", channel_name: "EarlyCh", title: "EarlyVid", age_days: 3, subs: 1200, duration_min: 10, views_per_day: 5000, url: "https://youtu.be/ccccccccccc" },
@@ -335,12 +336,11 @@ global.fmtNum = (n) => String(n ?? 0);
     { kind: "baby_channel", faceless_status: "UNVERIFIED", channel_name: "UnvCh", top_video_title: "UnvVid", age_days: 5, top_video_min: 12, top_video_views: 60000, top_video_url: "https://youtu.be/eeeeeeeeeee", channel_url: "https://youtube.com/@unv2" }
   ], archived: [] } } }) });
   await loadBabyBreakouts();
-  const activePart2 = els.babyGrid.innerHTML.split("<details")[0];
-  const cardMatches = (activePart2.match(/<article/g) || []).length;
+  const cardMatches = (els.babyGrid.innerHTML.match(/<article/g) || []).length;
   if (cardMatches !== 2) throw new Error("Case 2 expected 2 CONFIRMED active cards, got " + cardMatches);
-  if (!activePart2.includes("EARLY 3d")) throw new Error("Case 2 missing early video badge");
-  if (activePart2.includes("ShouldNotBeActive")) throw new Error("Case 2 leaked UNVERIFIED into active!");
-  if (!els.babyGrid.innerHTML.includes("Unverified faceless (1)")) throw new Error("Case 2 missing Unverified fold");
+  if (!els.babyGrid.innerHTML.includes("EARLY 3d")) throw new Error("Case 2 missing early video badge");
+  if (els.babyGrid.innerHTML.includes("ShouldNotBeActive")) throw new Error("Case 2 leaked UNVERIFIED into active!");
+  if (!els.babyGrid.innerHTML.includes("Needs Visual Check (1)")) throw new Error("Case 2 missing Needs Visual Check (1)");
 
   // Case 3: fetch fails -> Scan unavailable, 0 cards
   global.fetch = async () => ({ ok: false });
