@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-31T12:41:22",
+  "updated_at": "2026-12-31T13:39:08",
   "algorithm_version": "2.1-phase1",
-  "next_scheduled_run": "2026-12-31 14:29",
+  "next_scheduled_run": "2026-12-31 15:28",
   "today_date": "2026-12-31",
-  "today_runs": 3,
-  "today_added_channels": 16,
+  "today_runs": 4,
+  "today_added_channels": 25,
   "today_api_errors": 51,
   "today_sync_errors": 0,
   "today_step_errors": 0,
@@ -19,6 +19,32 @@
   ],
   "runs": [
     {
+      "timestamp": "2026-12-31T13:28:23",
+      "date": "2026-12-31",
+      "time": "13:28",
+      "evaluated": 11,
+      "added": 9,
+      "fast_evaluated": 1,
+      "fast_added": 1,
+      "wide_evaluated": 10,
+      "wide_added": 8,
+      "total_channels": 1245,
+      "total_videos": 21116,
+      "duration_sec": 644.0,
+      "fetch_duration_sec": 232.2,
+      "baby_count": 30,
+      "pivot_count": 236,
+      "api_errors": 0,
+      "api_error_samples": [],
+      "sync_errors": 0,
+      "sync_error_samples": [],
+      "sync_failed": false,
+      "step_errors": [],
+      "status": "RUNNING",
+      "scan_completed": true,
+      "sync_completed": false
+    },
+    {
       "timestamp": "2026-12-31T12:29:05",
       "date": "2026-12-31",
       "time": "12:29",
@@ -30,7 +56,7 @@
       "wide_added": 5,
       "total_channels": 1236,
       "total_videos": 20976,
-      "duration_sec": 736.0,
+      "duration_sec": 755.0,
       "fetch_duration_sec": 186.4,
       "baby_count": 30,
       "pivot_count": 234,
@@ -46,9 +72,9 @@
       "sync_error_samples": [],
       "sync_failed": false,
       "step_errors": [],
-      "status": "RUNNING",
+      "status": "ERROR",
       "scan_completed": true,
-      "sync_completed": false
+      "sync_completed": true
     },
     {
       "timestamp": "2026-12-31T03:28:22",
@@ -889,34 +915,6 @@
       ],
       "status": "ERROR",
       "scan_completed": false,
-      "sync_completed": false
-    },
-    {
-      "timestamp": "2026-12-27T23:28:22",
-      "date": "2026-12-27",
-      "time": "23:28",
-      "evaluated": 11,
-      "added": 7,
-      "fast_evaluated": 0,
-      "fast_added": 0,
-      "wide_evaluated": 11,
-      "wide_added": 7,
-      "total_channels": 1074,
-      "total_videos": 18288,
-      "duration_sec": 448.0,
-      "fetch_duration_sec": 165.0,
-      "baby_count": 30,
-      "pivot_count": 210,
-      "api_errors": 0,
-      "api_error_samples": [],
-      "sync_errors": 1,
-      "sync_error_samples": [
-        "git push (exit=1)"
-      ],
-      "sync_failed": true,
-      "step_errors": [],
-      "status": "ERROR",
-      "scan_completed": true,
       "sync_completed": false
     }
   ]

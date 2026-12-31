@@ -14290,5 +14290,158 @@
     "faceless_reason": "Narrated documentary about maritime survival.",
     "faceless_source": "channel_thumbnail_audit",
     "enabled": true
+  },
+  {
+    "name": "Mirror Wars History",
+    "handle": "@mirrorwarshistory",
+    "channel_id": "UCb_DOBjjlfG-B_tUlCnvRJg",
+    "url": "https://www.youtube.com/@mirrorwarshistory/videos",
+    "category": "Documentary / History",
+    "language": "English",
+    "country": "CA",
+    "source_query": "היסטוריה דוקומנטרי",
+    "source_queries": [
+      "היסטוריה דוקומנטרי"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI narrated historical documentary format",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "MINELA STUDIOS",
+    "handle": "@minelastudios",
+    "channel_id": "UCtS8_DSJbPh42tgMq10MjeA",
+    "url": "https://www.youtube.com/@minelastudios/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "BE",
+    "source_query": "short ai film drama",
+    "source_queries": [
+      "short ai film drama"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI drama channel with stories",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Babaji and Me",
+    "handle": "@babajibliss",
+    "channel_id": "UCIOh2DIIQJ60Wh3LeSrNgPQ",
+    "url": "https://www.youtube.com/@babajibliss/videos",
+    "category": "Documentary / History",
+    "language": "English",
+    "country": "US",
+    "source_query": "The Full Story documentary",
+    "source_queries": [
+      "The Full Story documentary"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "independent spiritual documentary content",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Hieu AI MEDIA",
+    "handle": "@hieuaimedia",
+    "channel_id": "UCrK-sTAO_hRfxkq7TDCTbjg",
+    "url": "https://www.youtube.com/@hieuaimedia/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "English",
+    "country": "US",
+    "source_query": "ai sci fi short film full movie",
+    "source_queries": [
+      "ai sci fi short film full movie"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI generated sci fi action stories",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Ancient Worlds",
+    "handle": "@ancientworlds_documentaries",
+    "channel_id": "UC5xy7NSTzvX2TpnyX0alXrw",
+    "url": "https://www.youtube.com/@ancientworlds_documentaries/videos",
+    "category": "Documentary / History",
+    "language": "English",
+    "country": "GB",
+    "source_query": "The Full Story documentary",
+    "source_queries": [
+      "The Full Story documentary"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent documentary history channel content",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Polizeiüberwachung",
+    "handle": "@policewatchh_de",
+    "channel_id": "UCquJtbvALH_9H894KGREV0A",
+    "url": "https://www.youtube.com/@policewatchh_de/videos",
+    "category": "True Crime",
+    "language": "German",
+    "country": "DE",
+    "source_query": "versteckte kamera polizei",
+    "source_queries": [
+      "versteckte kamera polizei"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "True crime bodycam narrative format",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Alfombra Roja",
+    "handle": "@alfombrarojacine",
+    "channel_id": "UCaoM8ePhBZGx8AjS-Y9I8Fg",
+    "url": "https://www.youtube.com/@alfombrarojacine/videos",
+    "category": "AI Drama",
+    "language": "Spanish",
+    "country": "BR",
+    "source_query": "sobrevivió a una caída",
+    "source_queries": [
+      "sobrevivió a una caída"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI drama storytelling channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Historia para soñadores",
+    "handle": "@factsparadormir",
+    "channel_id": "UCNeebeGa9fqD-tdLEr0WPsA",
+    "url": "https://www.youtube.com/@factsparadormir/videos",
+    "category": "Sleep History",
+    "language": "Spanish",
+    "country": "ES",
+    "source_query": "dokumentär historia",
+    "source_queries": [
+      "dokumentär historia"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI narrated history documentary style",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "PITT DOCS",
+    "handle": "@pittdocs",
+    "channel_id": "UCT1Ct1Dxmk_pYGcwhL76GoQ",
+    "url": "https://www.youtube.com/@pittdocs/videos",
+    "category": "Documentary / History",
+    "language": "Spanish",
+    "country": "ES",
+    "source_query": "dokumentär historia",
+    "source_queries": [
+      "dokumentär historia"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "narrated pop culture history documentary",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
   }
 ]
