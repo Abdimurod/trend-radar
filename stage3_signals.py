@@ -19,7 +19,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -614,6 +614,48 @@ def evaluate_tracks(
     }
 
 
+def merge_stage3_seen(local_seen: dict | None, remote_seen: dict | None) -> dict[str, Any]:
+    """Non-destructive union merge of two stage3_seen.json states (Windows + Cloud).
+
+    Preserves all previously seen track signatures from both sides and keeps initialized=True
+    once either side has initialized, so fresh cloud runners never reset to baseline.
+    """
+    loc = dict(local_seen) if isinstance(local_seen, dict) else {}
+    rem = dict(remote_seen) if isinstance(remote_seen, dict) else {}
+    loc_tracks = loc.get("tracks") if isinstance(loc.get("tracks"), dict) else {}
+    rem_tracks = rem.get("tracks") if isinstance(rem.get("tracks"), dict) else {}
+
+    merged_tracks: dict[str, dict[str, Any]] = {}
+    for tname in sorted(set(loc_tracks) | set(rem_tracks)):
+        lt = loc_tracks.get(tname) if isinstance(loc_tracks.get(tname), dict) else {}
+        rt = rem_tracks.get(tname) if isinstance(rem_tracks.get(tname), dict) else {}
+        t_out: dict[str, Any] = {}
+        for k in sorted(set(lt) | set(rt)):
+            lv = lt.get(k)
+            rv = rt.get(k)
+            if isinstance(lv, dict) and isinstance(rv, dict):
+                l_ts = str(lv.get("last_seen") or lv.get("updated_at") or lv.get("first_seen") or "")
+                r_ts = str(rv.get("last_seen") or rv.get("updated_at") or rv.get("first_seen") or "")
+                t_out[k] = {**lv, **rv} if r_ts >= l_ts else {**rv, **lv}
+            elif lv is not None and rv is not None:
+                t_out[k] = rv if str(rv) >= str(lv) else lv
+            else:
+                t_out[k] = lv if lv is not None else rv
+        merged_tracks[tname] = t_out
+
+    initialized = bool(loc.get("initialized")) or bool(rem.get("initialized")) or any(
+        bool(v) for v in merged_tracks.values()
+    )
+    updated_at = max(str(loc.get("updated_at") or ""), str(rem.get("updated_at") or ""))
+    version = max(2, int(loc.get("version") or 2), int(rem.get("version") or 2))
+    return {
+        "version": version,
+        "initialized": initialized,
+        "updated_at": updated_at or datetime.now(timezone.utc).date().isoformat(),
+        "tracks": merged_tracks,
+    }
+
+
 def main(base_dir: str | Path | None = None) -> int:
     base = Path(base_dir) if base_dir is not None else Path(__file__).resolve().parent
     load = lambda name: json.loads((base / name).read_text(encoding="utf-8")) if (base / name).exists() else None
@@ -625,17 +667,31 @@ def main(base_dir: str | Path | None = None) -> int:
         for x in (fmt_hist.get("history") or []) + (fmt_hist.get("rows") or [])
         if isinstance(x, dict) and x.get("id") and (x.get("format_key") or x.get("visual_style"))
     }
+    shared_seen = base / "stage3_seen.json"
+    legacy_seen = base / "logs" / "stage3_seen.json"
+    if legacy_seen.exists():
+        try:
+            leg_data = json.loads(legacy_seen.read_text(encoding="utf-8"))
+            cur_data = json.loads(shared_seen.read_text(encoding="utf-8")) if shared_seen.exists() else {}
+            merged_seen = merge_stage3_seen(cur_data, leg_data)
+            if merged_seen != cur_data:
+                _atomic_write_json(shared_seen, merged_seen)
+        except Exception:
+            pass
     out = evaluate_tracks(
         early=load("early_radar.json"),
         baby=load("baby_breakouts.json"),
         predicted=load("predicted_niches.json"),
-        seen_path=base / "logs" / "stage3_seen.json",
+        seen_path=shared_seen,
         ledger_path=base / "logs" / "signal_ledger.json",
         data=data,
         view_history=view_hist,
         format_map=format_map,
         persist=True,
     )
+    out["updated_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    if isinstance(data, dict) and data.get("generated_at"):
+        out["data_generated_at"] = data["generated_at"]
     _atomic_write_json(base / "stage3_signals.json", out)
     summary = " | ".join(f"{k}={v['active_count']} ({v['status']})" for k, v in out["tracks"].items())
     print(f"Stage 3 signals saved: {summary}")

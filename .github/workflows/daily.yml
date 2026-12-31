@@ -101,11 +101,11 @@ jobs:
         run: |
           python daily_update.py --sync-only \
             --commit-message "chore: daily Trend Radar update [skip ci]" \
-            --sync-files channels.json data.json rotation_state.json monetization_cache.json baby_breakouts.json predicted_niches.json early_radar.json signal_provenance_summary.json stage3_signals.json format_history_local.json
+            --sync-files channels.json data.json rotation_state.json monetization_cache.json baby_breakouts.json predicted_niches.json early_radar.json signal_provenance_summary.json stage3_signals.json stage3_seen.json format_history_local.json
 
       - name: Commit and push visual audit & recomputed signals (PC active)
         if: steps.mode.outputs.run_discovery != 'true' && steps.mode.outputs.run_visual == 'true'
         run: |
           python daily_update.py --sync-only \
             --commit-message "chore: cloud visual audit update [skip ci]" \
-            --sync-files format_history_local.json predicted_niches.json stage3_signals.json
+            --sync-files format_history_local.json predicted_niches.json stage3_signals.json stage3_seen.json

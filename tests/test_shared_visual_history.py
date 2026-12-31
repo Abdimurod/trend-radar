@@ -580,13 +580,15 @@ class TestSharedVisualHistory(unittest.TestCase):
     def test_adversarial_visual_only_recomputes_baby_niche_explorer_stage3_with_zero_extra_api(self) -> None:
         """Adversarial 2: Cloud visual_only recomputes Baby, Niche Explorer & Stage3 from new
         visual evidence with 0 extra API calls, preserving prior non-visual sections."""
+        import analyzer
+        import discover
         import niche_predictor as npred
         import stage3_signals as s3
 
         wf_text = (REPO_ROOT / ".github" / "workflows" / "daily.yml").read_text(encoding="utf-8")
         self.assertIn("python niche_predictor.py --recompute-visual-only", wf_text)
         self.assertIn("python stage3_signals.py", wf_text)
-        self.assertIn("format_history_local.json predicted_niches.json stage3_signals.json", wf_text)
+        self.assertIn("format_history_local.json predicted_niches.json stage3_signals.json stage3_seen.json", wf_text)
         self.assertIn('TREND_RADAR_REQUIRE_MIGRATED_HISTORY: "1"', wf_text)
         self.assertIn('TREND_RADAR_PERSIST_QUOTA_TO_GITHUB: "1"', wf_text)
 
@@ -623,7 +625,25 @@ class TestSharedVisualHistory(unittest.TestCase):
                         "views_7d_velocity": 45000.0,
                         "views_per_sub": 112.5,
                         "multiplier": 10.0,
-                    }
+                    },
+                    # Old-channel 15x breakout that WOULD trigger Gemini query extractor + analyzer.analyze_niche in full mode!
+                    {
+                        "id": "VID_OLD_BRK1",
+                        "channel_id": "UC_OLD_CH1",
+                        "channel_name": "Old Breakout Channel",
+                        "title": "Why Medieval Castles Had Secret Spiral Stairs",
+                        "category": "History",
+                        "language": "English",
+                        "published_at": pub_iso,
+                        "channel_age_days": 400,
+                        "channel_subs": 50000,
+                        "video_count": 80,
+                        "age_days": 5,
+                        "duration": 900,
+                        "view_count": 300000,
+                        "views_per_day": 60000.0,
+                        "multiplier": 15.0,
+                    },
                 ],
             }), encoding="utf-8")
             (td_path / "baby_breakouts.json").write_text(json.dumps({"channels": []}), encoding="utf-8")
@@ -655,18 +675,26 @@ class TestSharedVisualHistory(unittest.TestCase):
                 "stopped_reason": None,
             }), encoding="utf-8")
 
-            # Seed initialized stage3_seen.json so new confirmed visual evidence surfaces as active
-            (td_path / "logs" / "stage3_seen.json").write_text(json.dumps({
+            # Seed initialized shared stage3_seen.json so new confirmed visual evidence surfaces as active
+            (td_path / "stage3_seen.json").write_text(json.dumps({
                 "version": 2,
                 "initialized": True,
                 "updated_at": today_str,
                 "tracks": {},
             }), encoding="utf-8")
 
-            with mock.patch.object(npred, "BASE", td_path), \
+            # Mock REAL API keys present in env AND assert 0 calls to Gemini query extractor, analyzer.analyze_niche, urlopen, format_scan
+            real_keys_env = {
+                "GEMINI_API_KEY": "real-gemini-key-mock",
+                "YOUTUBE_API_KEY": "real-youtube-key-mock",
+                "SERPAPI_KEY": "real-serpapi-key-mock",
+            }
+            with mock.patch.dict(os.environ, real_keys_env, clear=False), \
+                 mock.patch.object(discover, "load_gemini_key", side_effect=AssertionError("visual_only MUST NOT call Gemini query extractor!")), \
+                 mock.patch.object(analyzer, "analyze_niche", side_effect=AssertionError("visual_only MUST NOT call analyzer.analyze_niche()!")), \
                  mock.patch.object(fs, "scan", side_effect=AssertionError("visual_only recompute MUST NOT call format_scan.scan!")), \
                  mock.patch.object(fs, "inspect", side_effect=AssertionError("visual_only recompute MUST NOT call visual API!")):
-                rc_np = npred.main(["--recompute-visual-only"])
+                rc_np = npred.main(["--recompute-visual-only"], base_dir=td_path)
                 self.assertEqual(rc_np, 0)
                 rc_s3 = s3.main(base_dir=td_path)
                 self.assertEqual(rc_s3, 0)
@@ -845,6 +873,252 @@ class TestSharedVisualHistory(unittest.TestCase):
             self.assertEqual(len(r2_calls), 2)
             self.assertEqual(r2_res["attempts_used"], 12)
             self.assertEqual(r2_res["stopped_reason"], "daily_limit")
+
+    def test_adversarial_stage3_shared_seen_no_baseline_reset_on_fresh_cloud_runner(self) -> None:
+        """Fresh cloud runner (no logs/ directory) uses shared stage3_seen.json from origin/main,
+        remembers prior seen evidence without baseline reset, and preserves Windows + Cloud history."""
+        import stage3_signals as s3
+
+        today = fs.utc_today()
+        today_str = today.isoformat()
+        pub_iso = (today - timedelta(days=2)).isoformat() + "T10:00:00Z"
+        created_iso = (today - timedelta(days=8)).isoformat() + "T10:00:00Z"
+
+        with tempfile.TemporaryDirectory(dir=_tmp_root()) as td:
+            root = Path(td)
+            bare = root / "origin.git"
+            win_repo = root / "win"
+            fresh_cloud = root / "fresh_cloud"
+            bare.mkdir()
+            _git(bare, "init", "--bare", "--initial-branch=main")
+
+            seed = root / "seed"
+            seed.mkdir()
+            _git(seed, "init", "--initial-branch=main")
+            _git(seed, "config", "user.name", "Seed")
+            _git(seed, "config", "user.email", "seed@example.com")
+            _git(seed, "remote", "add", "origin", str(bare))
+            (seed / "data.json").write_text(json.dumps({
+                "generated_at": f"{today_str}T10:00:00+00:00",
+                "channels": [
+                    {"id": "UC_SEEN_1", "name": "Old Seen", "category": "History", "language": "English", "subs": 700, "video_count": 2, "created_at": created_iso},
+                    {"id": "UC_NEW_2", "name": "New Confirmed", "category": "History", "language": "English", "subs": 800, "video_count": 2, "created_at": created_iso},
+                ],
+                "videos": [
+                    {"id": "VID_SEEN_1", "channel_id": "UC_SEEN_1", "channel_name": "Old Seen", "title": "Seen Video", "category": "History", "language": "English", "published_at": pub_iso, "channel_created_at": created_iso, "channel_age_days": 8, "channel_subs": 700, "video_count": 2, "age_days": 2, "duration": 720, "view_count": 80000, "views_per_day": 40000.0, "views_7d_velocity": 40000.0, "views_per_sub": 114.0, "multiplier": 9.0},
+                    {"id": "VID_NEW_2", "channel_id": "UC_NEW_2", "channel_name": "New Confirmed", "title": "New Video", "category": "History", "language": "English", "published_at": pub_iso, "channel_created_at": created_iso, "channel_age_days": 8, "channel_subs": 800, "video_count": 2, "age_days": 2, "duration": 720, "view_count": 95000, "views_per_day": 47500.0, "views_7d_velocity": 47500.0, "views_per_sub": 118.0, "multiplier": 10.0},
+                ],
+            }), encoding="utf-8")
+            (seed / "early_radar.json").write_text(json.dumps({"early_signals": [], "niche_clusters": []}), encoding="utf-8")
+            (seed / "baby_breakouts.json").write_text(json.dumps({"channels": []}), encoding="utf-8")
+            (seed / "predicted_niches.json").write_text(json.dumps({
+                "updated_at": f"{today_str}T10:00:00+00:00",
+                "data_generated_at": f"{today_str}T10:00:00+00:00",
+                "baby_early_22lang": [
+                    {"video_id": "VID_SEEN_1", "channel_id": "UC_SEEN_1", "channel_name": "Old Seen", "title": "Seen Video", "category": "History", "language": "English", "subs": 700, "video_count": 2, "view_count": 80000, "views_7d_velocity": 40000.0, "duration_min": 12, "channel_age_days": 8, "age_days": 2, "faceless_status": "CONFIRMED", "model": "gemini-flash-lite-latest", "host": "none"},
+                ],
+                "pivot_breakouts": [],
+                "niche_explorer": {"total_microniches": 0, "strong_signal_count": 0, "early_candidate_count": 0, "microniches": []},
+            }), encoding="utf-8")
+            _git(seed, "add", ".")
+            _git(seed, "commit", "-m", "seed")
+            _git(seed, "push", "origin", "main")
+
+            # Windows runs Stage 3 (baseline seeds VID_SEEN_1) and syncs stage3_seen.json to origin/main
+            _git(root, "clone", str(bare), str(win_repo))
+            _git(win_repo, "config", "user.name", "PC")
+            _git(win_repo, "config", "user.email", "pc@example.com")
+            self.assertEqual(s3.main(base_dir=win_repo), 0)
+            s3_win = json.loads((win_repo / "stage3_signals.json").read_text(encoding="utf-8"))
+            self.assertTrue(s3_win["baseline_seeded_this_run"])
+            self.assertTrue((win_repo / "stage3_seen.json").exists())
+            rc_push = du.sync_data_to_github(["stage3_seen.json", "stage3_signals.json"], io.StringIO(), base_dir=win_repo)
+            self.assertEqual(rc_push, 0)
+
+            # Brand-new Cloud runner clones origin/main (NO logs/ directory exists!)
+            _git(root, "clone", str(bare), str(fresh_cloud))
+            self.assertFalse((fresh_cloud / "logs").exists())
+            # Cloud adds new confirmed visual evidence for VID_NEW_2
+            pred_c = json.loads((fresh_cloud / "predicted_niches.json").read_text(encoding="utf-8"))
+            pred_c["baby_early_22lang"].append({
+                "video_id": "VID_NEW_2", "channel_id": "UC_NEW_2", "channel_name": "New Confirmed",
+                "title": "New Video", "category": "History", "language": "English",
+                "subs": 800, "video_count": 2, "view_count": 95000, "views_7d_velocity": 47500.0,
+                "duration_min": 12, "channel_age_days": 8, "age_days": 2,
+                "faceless_status": "CONFIRMED", "model": "gemini-flash-lite-latest", "host": "none",
+            })
+            (fresh_cloud / "predicted_niches.json").write_text(json.dumps(pred_c), encoding="utf-8")
+            self.assertEqual(s3.main(base_dir=fresh_cloud), 0)
+
+            s3_cloud = json.loads((fresh_cloud / "stage3_signals.json").read_text(encoding="utf-8"))
+            # MUST NOT reset to baseline on fresh cloud runner!
+            self.assertFalse(s3_cloud["baseline_seeded_this_run"])
+            # VID_SEEN_1 stays remembered (archived/seen), while VID_NEW_2 surfaces as active!
+            active_vids = {x.get("video_id") for x in s3_cloud["tracks"]["early_baby"]["active"]}
+            self.assertIn("VID_NEW_2", active_vids)
+            self.assertNotIn("VID_SEEN_1", active_vids)
+
+            # Non-destructive merge preserves both Windows and Cloud seen history
+            merged_seen = s3.merge_stage3_seen(
+                {"version": 2, "initialized": True, "tracks": {"early_baby": {"baby:UC_WIN": {"sig": "a", "last_seen": today_str}}}},
+                {"version": 2, "initialized": True, "tracks": {"early_baby": {"baby:UC_CLD": {"sig": "b", "last_seen": today_str}}}},
+            )
+            self.assertTrue(merged_seen["initialized"])
+            self.assertIn("baby:UC_WIN", merged_seen["tracks"]["early_baby"])
+            self.assertIn("baby:UC_CLD", merged_seen["tracks"]["early_baby"])
+
+    def test_adversarial_parallel_windows_push_does_not_get_overwritten_by_stale_cloud_visual_only(self) -> None:
+        """During Cloud visual_only, if Windows pushes a newer data.json + signals in parallel,
+        Cloud MUST NOT overwrite newer Windows signals with stale-data signals; instead Cloud
+        recomputes on fresh origin/main data.json + merged visual evidence with 0 API calls."""
+        import analyzer
+        import discover
+
+        today = fs.utc_today()
+        today_str = today.isoformat()
+        pub_iso = (today - timedelta(days=2)).isoformat() + "T10:00:00Z"
+        created_iso = (today - timedelta(days=8)).isoformat() + "T10:00:00Z"
+        t1 = f"{today_str}T10:00:00+00:00"
+        t2 = f"{today_str}T12:00:00+00:00"
+        t3_later_stale = f"{today_str}T12:05:00+00:00"
+
+        v_old = {
+            "id": "VID_OLD_B1", "channel_id": "UC_OLD_B1", "channel_name": "Old Baby",
+            "title": "How Ancient Aqueducts Worked", "category": "History", "language": "English",
+            "published_at": pub_iso, "channel_created_at": created_iso, "channel_age_days": 8,
+            "channel_subs": 800, "video_count": 2, "age_days": 2, "duration": 720,
+            "view_count": 85000, "views_per_day": 42500.0, "views_7d_velocity": 42500.0,
+            "views_per_sub": 106.0, "multiplier": 9.0,
+        }
+        v_win_new = {
+            "id": "VID_WIN_NEW2", "channel_id": "UC_WIN_NEW2", "channel_name": "Fresh PC Baby",
+            "title": "Deep Sea Trench Engineering Mystery", "category": "Science", "language": "English",
+            "published_at": pub_iso, "channel_created_at": created_iso, "channel_age_days": 7,
+            "channel_subs": 900, "video_count": 2, "age_days": 2, "duration": 780,
+            "view_count": 95000, "views_per_day": 47500.0, "views_7d_velocity": 47500.0,
+            "views_per_sub": 105.0, "multiplier": 11.0,
+        }
+
+        with tempfile.TemporaryDirectory(dir=_tmp_root()) as td:
+            root = Path(td)
+            bare = root / "origin.git"
+            pc = root / "pc"
+            cloud = root / "cloud"
+            bare.mkdir()
+            _git(bare, "init", "--bare", "--initial-branch=main")
+
+            # Seed T1 state on origin/main
+            seed = root / "seed"
+            seed.mkdir()
+            _git(seed, "init", "--initial-branch=main")
+            _git(seed, "config", "user.name", "Seed")
+            _git(seed, "config", "user.email", "seed@example.com")
+            _git(seed, "remote", "add", "origin", str(bare))
+            (seed / "data.json").write_text(json.dumps({
+                "generated_at": t1,
+                "channels": [{"id": "UC_OLD_B1", "name": "Old Baby", "category": "History", "language": "English", "subs": 800, "video_count": 2, "created_at": created_iso}],
+                "videos": [v_old],
+            }), encoding="utf-8")
+            (seed / "baby_breakouts.json").write_text(json.dumps({"channels": []}), encoding="utf-8")
+            (seed / "early_radar.json").write_text(json.dumps({"early_signals": [], "niche_clusters": []}), encoding="utf-8")
+            (seed / "stage3_seen.json").write_text(json.dumps({"version": 2, "initialized": True, "updated_at": today_str, "tracks": {}}), encoding="utf-8")
+            (seed / "format_history_local.json").write_text(json.dumps({
+                "date": today_str, "shared_history_migrated": True, "history": [], "checked_ids": [],
+                "rows": [], "references": [], "queue": [], "attempts_date": today_str, "attempts_used": 0, "attempts_limit": 12,
+            }), encoding="utf-8")
+            (seed / "predicted_niches.json").write_text(json.dumps({
+                "updated_at": t1, "data_generated_at": t1, "verified_recommendations": [{"id": "OLD_REC"}],
+                "predicted_niches": [], "old_channel_breakouts": [], "baby_early_22lang": [], "pivot_breakouts": [],
+                "niche_explorer": {"total_microniches": 0, "strong_signal_count": 0, "early_candidate_count": 0, "microniches": []},
+            }), encoding="utf-8")
+            (seed / "stage3_signals.json").write_text(json.dumps({
+                "updated_at": t1, "data_generated_at": t1, "tracks": {},
+            }), encoding="utf-8")
+            _git(seed, "add", ".")
+            _git(seed, "commit", "-m", "seed T1")
+            _git(seed, "push", "origin", "main")
+
+            _git(root, "clone", str(bare), str(pc))
+            _git(root, "clone", str(bare), str(cloud))
+            for c in (pc, cloud):
+                _git(c, "config", "user.name", "Bot")
+                _git(c, "config", "user.email", "bot@example.com")
+
+            # Parallel PC run at T2 pushes newer data.json (with VID_WIN_NEW2) + fresh predicted_niches (PC_FRESH_REC)
+            (pc / "data.json").write_text(json.dumps({
+                "generated_at": t2,
+                "channels": [
+                    {"id": "UC_OLD_B1", "name": "Old Baby", "category": "History", "language": "English", "subs": 800, "video_count": 2, "created_at": created_iso},
+                    {"id": "UC_WIN_NEW2", "name": "Fresh PC Baby", "category": "Science", "language": "English", "subs": 900, "video_count": 2, "created_at": created_iso},
+                ],
+                "videos": [v_old, v_win_new],
+            }), encoding="utf-8")
+            (pc / "predicted_niches.json").write_text(json.dumps({
+                "updated_at": t2, "data_generated_at": t2, "verified_recommendations": [{"id": "PC_FRESH_REC"}],
+                "predicted_niches": [], "old_channel_breakouts": [], "baby_early_22lang": [], "pivot_breakouts": [],
+                "niche_explorer": {"total_microniches": 0, "strong_signal_count": 0, "early_candidate_count": 0, "microniches": []},
+            }), encoding="utf-8")
+            (pc / "stage3_signals.json").write_text(json.dumps({
+                "updated_at": t2, "data_generated_at": t2, "tracks": {},
+            }), encoding="utf-8")
+            rc_pc = du.sync_data_to_github(["data.json", "predicted_niches.json", "stage3_signals.json"], io.StringIO(), base_dir=pc)
+            self.assertEqual(rc_pc, 0)
+
+            # Meanwhile Cloud (still holding STALE T1 data.json!) finishes visual audit confirming VID_OLD_B1
+            # and writes a STALE-data predicted_niches.json with LATER updated_at (T3 > T2)!
+            (cloud / "format_history_local.json").write_text(json.dumps({
+                "date": today_str,
+                "shared_history_migrated": True,
+                "history": [_make_concrete_result("VID_OLD_B1", "UC_OLD_B1", today_str=today_str)],
+                "checked_ids": ["VID_OLD_B1"],
+                "rows": [_make_concrete_result("VID_OLD_B1", "UC_OLD_B1", today_str=today_str)],
+                "references": [],
+                "queue": [],
+                "attempts_date": today_str,
+                "attempts_used": 1,
+                "attempts_limit": 12,
+                "stopped_reason": None,
+            }), encoding="utf-8")
+            (cloud / "predicted_niches.json").write_text(json.dumps({
+                "updated_at": t3_later_stale, "data_generated_at": t1, "verified_recommendations": [{"id": "OLD_REC"}],
+                "predicted_niches": [], "old_channel_breakouts": [], "baby_early_22lang": [], "pivot_breakouts": [],
+                "niche_explorer": {"total_microniches": 0, "strong_signal_count": 0, "early_candidate_count": 0, "microniches": []},
+            }), encoding="utf-8")
+            (cloud / "stage3_signals.json").write_text(json.dumps({
+                "updated_at": t3_later_stale, "data_generated_at": t1, "tracks": {},
+            }), encoding="utf-8")
+
+            # Cloud pushes visual_only outputs with 0 extra API allowed
+            with mock.patch.object(discover, "load_gemini_key", side_effect=AssertionError("Recompute MUST NOT call Gemini!")), \
+                 mock.patch.object(analyzer, "analyze_niche", side_effect=AssertionError("Recompute MUST NOT call analyzer!")):
+                rc_cloud = du.sync_data_to_github(
+                    ["format_history_local.json", "predicted_niches.json", "stage3_signals.json", "stage3_seen.json"],
+                    io.StringIO(),
+                    commit_message="chore: cloud visual audit update [skip ci]",
+                    base_dir=cloud,
+                )
+            self.assertEqual(rc_cloud, 0)
+
+            # Inspect final origin/main state
+            verify = root / "verify"
+            _git(root, "clone", str(bare), str(verify))
+            final_pred = json.loads((verify / "predicted_niches.json").read_text(encoding="utf-8"))
+            final_s3 = json.loads((verify / "stage3_signals.json").read_text(encoding="utf-8"))
+
+            # 1) Built from NEW T2 data.json (NOT stale T1!) and preserves Windows' PC_FRESH_REC
+            self.assertEqual(final_pred["data_generated_at"], t2)
+            self.assertEqual(final_pred["verified_recommendations"], [{"id": "PC_FRESH_REC"}])
+            # 2) Contains BOTH Windows' fresh VID_WIN_NEW2 AND Cloud's newly CONFIRMED VID_OLD_B1!
+            by_vid = {b["video_id"]: b for b in final_pred["baby_early_22lang"]}
+            self.assertIn("VID_WIN_NEW2", by_vid)
+            self.assertIn("VID_OLD_B1", by_vid)
+            self.assertEqual(by_vid["VID_OLD_B1"]["faceless_status"], "CONFIRMED")
+            self.assertEqual(by_vid["VID_OLD_B1"]["faceless_source"], "vision_audit")
+            # 3) Stage 3 also built on T2 data.json with VID_OLD_B1 CONFIRMED in active track and NO baseline reset!
+            self.assertEqual(final_s3["data_generated_at"], t2)
+            self.assertFalse(final_s3["baseline_seeded_this_run"])
+            s3_active_vids = {x.get("video_id") for x in final_s3["tracks"]["early_baby"]["active"]}
+            self.assertIn("VID_OLD_B1", s3_active_vids)
 
 
 if __name__ == "__main__":

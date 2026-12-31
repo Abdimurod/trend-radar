@@ -120,12 +120,14 @@ DEFAULT_SYNC_FILES = (
     "early_radar.json",
     "signal_provenance_summary.json",
     "stage3_signals.json",
+    "stage3_seen.json",
     "evergreen_data.json",
     "format_history_local.json",
     "scan_report.json",
 )
 DEFAULT_SYNC_COMMIT_MESSAGE = "chore: local Trend Radar sync & monetization verify [skip ci]"
 FORMAT_HISTORY_FILE = "format_history_local.json"
+STAGE3_SEEN_FILE = "stage3_seen.json"
 CHANNEL_DICT_MERGE_FILES = {"monetization_cache.json", "rejected_cache.json"}
 ROTATION_STATE_FILES = {"rotation_state.json", "fast_rotation_state.json"}
 LAST_SYNCED_ROTATION_REL = Path("locks") / "last_synced_rotation_state.json"
@@ -139,7 +141,7 @@ TIMESTAMPED_SIGNAL_FILES = {
     "stage3_signals.json",
 }
 WRITEBACK_MERGED_FILES = (
-    {"channels.json", "data.json", FORMAT_HISTORY_FILE}
+    {"channels.json", "data.json", FORMAT_HISTORY_FILE, STAGE3_SEEN_FILE}
     | CHANNEL_DICT_MERGE_FILES
     | ROTATION_STATE_FILES
     | TIMESTAMPED_SIGNAL_FILES
@@ -562,6 +564,27 @@ def merge_json_with_remote(
         log_fh.flush()
         return
 
+    if name == STAGE3_SEEN_FILE:
+        import stage3_signals
+
+        def _read_seen_dict(p: Path) -> dict:
+            try:
+                parsed = json.loads(p.read_text(encoding="utf-8"))
+                return parsed if isinstance(parsed, dict) else {}
+            except Exception:
+                return {}
+
+        local_seen = _read_seen_dict(local_path)
+        remote_seen = _read_seen_dict(remote_path)
+        merged_seen = stage3_signals.merge_stage3_seen(local_seen, remote_seen)
+        _write_json_atomic(dst_path, merged_seen)
+        log_fh.write(
+            f"[sync] Merged {rel}: initialized={merged_seen.get('initialized')}, "
+            f"tracks={ {k: len(v) for k, v in (merged_seen.get('tracks') or {}).items()} }\n"
+        )
+        log_fh.flush()
+        return
+
     if name in ROTATION_STATE_FILES:
         local_data = json.loads(local_path.read_text(encoding="utf-8"))
         remote_data = json.loads(remote_path.read_text(encoding="utf-8"))
@@ -579,6 +602,17 @@ def merge_json_with_remote(
     if name in TIMESTAMPED_SIGNAL_FILES:
         local_data = json.loads(local_path.read_text(encoding="utf-8"))
         remote_data = json.loads(remote_path.read_text(encoding="utf-8"))
+        local_data_ts = _parse_iso_utc(local_data.get("data_generated_at")) if isinstance(local_data, dict) else None
+        remote_data_ts = _parse_iso_utc(remote_data.get("data_generated_at")) if isinstance(remote_data, dict) else None
+        if remote_data_ts is not None and (local_data_ts is None or remote_data_ts > local_data_ts):
+            if dst_path != remote_path:
+                shutil.copy2(remote_path, dst_path)
+            log_fh.write(
+                f"[sync] Kept remote signal snapshot for {rel} built from newer data.json "
+                f"(remote_data={remote_data_ts.isoformat()} > local_data={local_data_ts})\n"
+            )
+            log_fh.flush()
+            return
         local_fresh = _extract_snapshot_freshness(local_data)
         remote_fresh = _extract_snapshot_freshness(remote_data)
         if remote_fresh is not None and (local_fresh is None or remote_fresh > local_fresh):
@@ -749,6 +783,46 @@ def sync_data_to_github(
 
             if not staged:
                 return 0
+
+            # Parallel Windows push guard for cloud visual_only sync:
+            # If origin/main now has a strictly newer data.json than local repo_dir's data.json,
+            # recompute predicted_niches.json (0 API) + stage3_signals.json (0 API) inside sync_wt_dir
+            # using BOTH the newer origin/main data.json AND the merged visual history + stage3_seen!
+            staged_names = {Path(r).name for r in staged}
+            if (
+                FORMAT_HISTORY_FILE in staged_names
+                and ("predicted_niches.json" in staged_names or "stage3_signals.json" in staged_names)
+                and "data.json" not in staged_names
+                and (sync_wt_dir / "data.json").exists()
+            ):
+                remote_data_ts = None
+                local_data_ts = None
+                try:
+                    remote_d = json.loads((sync_wt_dir / "data.json").read_text(encoding="utf-8"))
+                    remote_data_ts = _parse_iso_utc(remote_d.get("generated_at")) if isinstance(remote_d, dict) else None
+                except Exception:
+                    remote_data_ts = None
+                if (repo_dir / "data.json").exists():
+                    try:
+                        local_d = json.loads((repo_dir / "data.json").read_text(encoding="utf-8"))
+                        local_data_ts = _parse_iso_utc(local_d.get("generated_at")) if isinstance(local_d, dict) else None
+                    except Exception:
+                        local_data_ts = None
+                if remote_data_ts is not None and (local_data_ts is None or remote_data_ts > local_data_ts):
+                    log_fh.write(
+                        f"[sync] Newer origin/main data.json detected during visual_only push "
+                        f"(remote={remote_data_ts.isoformat()} > local={local_data_ts}); "
+                        "recomputing Baby, Niche Explorer & Stage3 on fresh data.json + merged visual evidence (0 API).\n"
+                    )
+                    log_fh.flush()
+                    import niche_predictor as _npred
+                    import stage3_signals as _s3
+
+                    _npred.main(["--recompute-visual-only"], base_dir=sync_wt_dir)
+                    _s3.main(base_dir=sync_wt_dir)
+                    for extra in ("predicted_niches.json", "stage3_signals.json", STAGE3_SEEN_FILE):
+                        if (sync_wt_dir / extra).exists() and extra not in staged:
+                            staged.append(extra)
 
             add_rc = run_step("git add (sync)", ["git", "add", "--", *staged], log_fh, cwd=sync_wt_dir)
             if add_rc != 0:
@@ -1170,6 +1244,40 @@ def decide_cloud_run_mode(
     }
 
 
+def sync_cloud_stage3_seen_from_origin(
+    log_fh,
+    repo_dir: Path | None = None,
+) -> bool:
+    """Import and merge shared Stage 3 seen history from origin/main before local Windows steps run."""
+    import stage3_signals
+
+    target_dir = repo_dir or BASE_DIR
+    remote_seen = _load_git_json_at_ref(target_dir, "origin/main", STAGE3_SEEN_FILE)
+    if not isinstance(remote_seen, dict) or not remote_seen:
+        return False
+
+    local_path = target_dir / STAGE3_SEEN_FILE
+    local_seen: dict = {}
+    if local_path.exists():
+        try:
+            parsed = json.loads(local_path.read_text(encoding="utf-8"))
+            if isinstance(parsed, dict):
+                local_seen = parsed
+        except Exception:
+            local_seen = {}
+
+    merged = stage3_signals.merge_stage3_seen(local_seen, remote_seen)
+    if merged != local_seen:
+        _write_json_atomic(local_path, merged)
+        log_fh.write(
+            f"[sync] Loaded shared {STAGE3_SEEN_FILE} from origin/main "
+            f"(initialized={merged.get('initialized')})\n"
+        )
+        log_fh.flush()
+        return True
+    return False
+
+
 def main() -> int:
     LOGS_DIR.mkdir(exist_ok=True)
     # Single-owner visual auditor policy: Windows runner uses ready visual evidence and spends 0 visual API calls.
@@ -1181,6 +1289,7 @@ def main() -> int:
         merge_cloud_channels_from_origin(log_fh)
         base_rotation_states = sync_cloud_rotation_states_from_origin(log_fh)
         sync_cloud_format_history_from_origin(log_fh)
+        sync_cloud_stage3_seen_from_origin(log_fh)
 
         run_hour = datetime.now().hour
         # Fast lane (every ~4h on odd schedule hours: 1,5,9,13,17,21): same 16-query budget rotated round-robin across ALL 22 languages

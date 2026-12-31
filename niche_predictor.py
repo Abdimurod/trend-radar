@@ -211,7 +211,7 @@ def is_blocked(title: str) -> bool:
     return any(w in tl for w in BLOCK_TITLE_WORDS)
 
 
-def main(argv: list[str] | None = None, *, visual_only: bool = False) -> int:
+def main(argv: list[str] | None = None, *, visual_only: bool = False, base_dir: Path | None = None) -> int:
     if argv is not None:
         parser = argparse.ArgumentParser(description="Trend Radar niche predictor.")
         parser.add_argument(
@@ -221,8 +221,9 @@ def main(argv: list[str] | None = None, *, visual_only: bool = False) -> int:
         )
         parsed_args = parser.parse_args(argv)
         visual_only = visual_only or bool(parsed_args.recompute_visual_only)
-    data_path = BASE / "data.json"
-    baby_path = BASE / "baby_breakouts.json"
+    base = Path(base_dir) if base_dir is not None else BASE
+    data_path = base / "data.json"
+    baby_path = base / "baby_breakouts.json"
     if not data_path.exists():
         print("data.json not found")
         return 1
@@ -233,6 +234,7 @@ def main(argv: list[str] | None = None, *, visual_only: bool = False) -> int:
     videos = data.get("videos", [])
     baby_channels = baby_data.get("channels", [])
     now = datetime.now(timezone.utc)
+    data_generated_at = data.get("generated_at")
 
     old_channel_breakouts = []
     pivot_breakouts = []
@@ -244,7 +246,7 @@ def main(argv: list[str] | None = None, *, visual_only: bool = False) -> int:
     # Load prior visual audit evidence from format_history_local.json (0 API calls)
     visual_history_rows: list[dict] = []
     visual_audit_by_id: dict[str, dict] = {}
-    fmt_hist_path = BASE / "format_history_local.json"
+    fmt_hist_path = base / "format_history_local.json"
     if fmt_hist_path.exists():
         try:
             fh = json.loads(fmt_hist_path.read_text(encoding="utf-8"))
@@ -280,7 +282,7 @@ def main(argv: list[str] | None = None, *, visual_only: bool = False) -> int:
 
     # Load view-history snapshots (0 API calls) for real same-age Pivot comparisons
     view_history = None
-    vh_path = BASE / "logs" / "view_history_snapshots.json"
+    vh_path = base / "logs" / "view_history_snapshots.json"
     if vh_path.exists():
         try:
             view_history = json.loads(vh_path.read_text(encoding="utf-8"))
@@ -381,6 +383,69 @@ def main(argv: list[str] | None = None, *, visual_only: bool = False) -> int:
         visual_history_rows,
         visual_audit_by_id,
     )
+
+    if visual_only:
+        out_path = base / "predicted_niches.json"
+        existing_out: dict[str, Any] = {}
+        if out_path.exists():
+            try:
+                parsed_out = json.loads(out_path.read_text(encoding="utf-8"))
+                if isinstance(parsed_out, dict):
+                    existing_out = parsed_out
+            except Exception:
+                existing_out = {}
+        merged_out = dict(existing_out) if existing_out else {
+            "verified_recommendations": [],
+            "predicted_niches": [],
+            "old_channel_breakouts": [],
+        }
+        merged_out["updated_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        if data_generated_at:
+            merged_out["data_generated_at"] = data_generated_at
+        merged_out["algorithm_version"] = reliability.ALGORITHM_VERSION
+        merged_out["baby_early_22lang"] = baby_early_22lang
+        merged_out["pivot_breakouts"] = pivot_breakouts
+        merged_out["niche_explorer"] = niche_explorer
+        summary = dict(merged_out.get("summary") or {})
+        summary.setdefault("verified_recommendations", len(merged_out.get("verified_recommendations") or []))
+        summary.setdefault("predicted_niches", len(merged_out.get("predicted_niches") or []))
+        summary.setdefault("old_channel_new_breakouts", len(merged_out.get("old_channel_breakouts") or []))
+        summary["baby_channels_35d"] = len(baby_channels)
+        summary["pivot_breakouts"] = len(pivot_breakouts)
+        summary["baby_early_22lang_30d"] = len(baby_early_22lang)
+        summary["niche_explorer_total"] = niche_explorer["total_microniches"]
+        summary["niche_explorer_strong"] = niche_explorer["strong_signal_count"]
+        summary["niche_explorer_early"] = niche_explorer["early_candidate_count"]
+        merged_out["summary"] = summary
+        if fmt_hist_path.exists():
+            try:
+                fh_now = json.loads(fmt_hist_path.read_text(encoding="utf-8"))
+                if isinstance(fh_now, dict):
+                    cls_rows, cls_refs = format_scan.classify_rows(
+                        fh_now.get("rows") or [],
+                        fh_now.get("history") or [],
+                    )
+                    em = dict(merged_out.get("emerging") or {})
+                    em["formats"] = dict(
+                        date=fh_now.get("date") or format_scan.utc_today().isoformat(),
+                        rows=cls_rows,
+                        references=cls_refs,
+                        attempts_used=fh_now.get("attempts_used", 0),
+                        attempts_limit=fh_now.get("attempts_limit", format_scan.MAX_DAILY_ATTEMPTS),
+                        queue_remaining=len(fh_now.get("queue") or []),
+                        stopped_reason=fh_now.get("stopped_reason"),
+                    )
+                    merged_out["emerging"] = em
+            except Exception:
+                pass
+        reliability.atomic_write_json(out_path, merged_out)
+        print(
+            f"[visual_only] Recomputed {out_path.name} (0 extra API): "
+            f"{len(baby_early_22lang)} baby_early_22lang, "
+            f"{len(pivot_breakouts)} pivot_breakouts, "
+            f"{niche_explorer['total_microniches']} niche_explorer."
+        )
+        return 0
 
     STOP = {
         "the", "and", "for", "that", "this", "with", "from", "your", "have", "what",
@@ -692,6 +757,7 @@ def main(argv: list[str] | None = None, *, visual_only: bool = False) -> int:
 
     out = {
         "updated_at": now.isoformat(timespec="seconds"),
+        **({"data_generated_at": data_generated_at} if data_generated_at else {}),
         "algorithm_version": reliability.ALGORITHM_VERSION,
         "summary": {
             "verified_recommendations": len(verified_recs),
@@ -712,63 +778,11 @@ def main(argv: list[str] | None = None, *, visual_only: bool = False) -> int:
         "old_channel_breakouts": old_channel_breakouts[:30],
     }
 
-    out_path = BASE / "predicted_niches.json"
-    if visual_only:
-        existing_out: dict[str, Any] = {}
-        if out_path.exists():
-            try:
-                parsed_out = json.loads(out_path.read_text(encoding="utf-8"))
-                if isinstance(parsed_out, dict):
-                    existing_out = parsed_out
-            except Exception:
-                existing_out = {}
-        merged_out = dict(existing_out) if existing_out else dict(out)
-        merged_out["updated_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
-        merged_out["algorithm_version"] = reliability.ALGORITHM_VERSION
-        merged_out["baby_early_22lang"] = baby_early_22lang
-        merged_out["pivot_breakouts"] = pivot_breakouts
-        merged_out["niche_explorer"] = niche_explorer
-        summary = dict(merged_out.get("summary") or out["summary"])
-        summary["pivot_breakouts"] = len(pivot_breakouts)
-        summary["baby_early_22lang_30d"] = len(baby_early_22lang)
-        summary["niche_explorer_total"] = niche_explorer["total_microniches"]
-        summary["niche_explorer_strong"] = niche_explorer["strong_signal_count"]
-        summary["niche_explorer_early"] = niche_explorer["early_candidate_count"]
-        merged_out["summary"] = summary
-        if fmt_hist_path.exists():
-            try:
-                fh_now = json.loads(fmt_hist_path.read_text(encoding="utf-8"))
-                if isinstance(fh_now, dict):
-                    cls_rows, cls_refs = format_scan.classify_rows(
-                        fh_now.get("rows") or [],
-                        fh_now.get("history") or [],
-                    )
-                    em = dict(merged_out.get("emerging") or {})
-                    em["formats"] = dict(
-                        date=fh_now.get("date") or format_scan.utc_today().isoformat(),
-                        rows=cls_rows,
-                        references=cls_refs,
-                        attempts_used=fh_now.get("attempts_used", 0),
-                        attempts_limit=fh_now.get("attempts_limit", format_scan.MAX_DAILY_ATTEMPTS),
-                        queue_remaining=len(fh_now.get("queue") or []),
-                        stopped_reason=fh_now.get("stopped_reason"),
-                    )
-                    merged_out["emerging"] = em
-            except Exception:
-                pass
-        reliability.atomic_write_json(out_path, merged_out)
-        print(
-            f"[visual_only] Recomputed {out_path.name} (0 extra API): "
-            f"{len(baby_early_22lang)} baby_early_22lang, "
-            f"{len(pivot_breakouts)} pivot_breakouts, "
-            f"{niche_explorer['total_microniches']} niche_explorer."
-        )
-        return 0
-
+    out_path = base / "predicted_niches.json"
     prior = {}
     try:
         import emerging
-        archive = BASE / "wave_history_local.json"
+        archive = base / "wave_history_local.json"
         with reliability.file_lock("emerging_daily", timeout_sec=20) as acquired:
             if not acquired:
                 print("Another forecast run is active")
@@ -816,7 +830,7 @@ def main(argv: list[str] | None = None, *, visual_only: bool = False) -> int:
             except Exception as err:
                 print("Trend scan unavailable", type(err).__name__)
             try:
-                scan = format_scan.scan(data, BASE, baby_candidates=baby_early_22lang)
+                scan = format_scan.scan(data, base, baby_candidates=baby_early_22lang)
                 if scan:
                     fresh_visual_rows = [
                         r for r in (scan.get("history") or []) + (scan.get("rows") or [])
