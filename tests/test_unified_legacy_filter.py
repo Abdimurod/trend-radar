@@ -14,7 +14,6 @@ import unittest
 from pathlib import Path
 
 WORKTREE = Path(__file__).resolve().parent.parent
-REAL_DB = Path(r"D:\MRDM2N\YT\trend-radar\data.json")
 if str(WORKTREE) not in sys.path:
     sys.path.insert(0, str(WORKTREE))
 

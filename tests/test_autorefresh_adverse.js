@@ -131,9 +131,17 @@ const allFetchUrls = [];
 let mockResponses = {};
 let delayedStage3Resolver = null;
 
+function isoDay(offsetDays) {
+  const d = new Date();
+  d.setUTCDate(d.getUTCDate() + offsetDays);
+  return d.toISOString().slice(0, 10);
+}
+const DAY_PREV = isoDay(-1);
+const DAY_CURR = isoDay(0);
+
 function makeData(ver) {
   return {
-    generated_at: ver === 1 ? "2026-12-29T23:30:36+05:00" : "2026-12-30T17:37:45+05:00",
+    generated_at: ver === 1 ? `${DAY_PREV}T23:30:36+05:00` : `${DAY_CURR}T17:37:45+05:00`,
     channel_count: ver === 1 ? 1185 : 1209,
     ok_channel_count: ver === 1 ? 1179 : 1204,
     monetized_channel_count: ver === 1 ? 702 : 725,
@@ -143,23 +151,23 @@ function makeData(ver) {
     x50_count: ver === 1 ? 555 : 580,
     max_multiplier: ver === 1 ? 18884.1 : 19120.5,
     channels: [{ channel_id: `UC_${ver}`, name: `Ch ${ver}`, handle: `@ch${ver}`, category: "History", language: "English", subscriber_count: 1500, median_views: 3000, monetized: true, status: "ok" }],
-    videos: [{ id: `vid0000000${ver}`, title: `Video v${ver}`, channel_id: `UC_${ver}`, channel_name: `Ch ${ver}`, category: "History", language: "English", view_count: 50000, channel_subs: 1500, median_views: 3000, multiplier: 16.6, views_per_sub: 33.3, duration: 900, age_days: 2, published_at: "2026-12-29T10:00:00Z", url: `https://youtu.be/vid0000000${ver}`, monetized: true }],
+    videos: [{ id: `vid0000000${ver}`, title: `Video v${ver}`, channel_id: `UC_${ver}`, channel_name: `Ch ${ver}`, category: "History", language: "English", view_count: 50000, channel_subs: 1500, median_views: 3000, multiplier: 16.6, views_per_sub: 33.3, duration: 900, age_days: 2, published_at: `${DAY_PREV}T10:00:00Z`, url: `https://youtu.be/vid0000000${ver}`, monetized: true }],
   };
 }
 
 function makeScanReport(ver, status = "OK", scanCompleted = true) {
   return {
-    updated_at: ver === 1 ? "2026-12-29T23:30:36" : "2026-12-30T17:37:45",
-    next_scheduled_run: ver === 1 ? "2026-12-30 01:28" : "2026-12-30 19:28",
-    today_date: ver === 1 ? "2026-12-29" : "2026-12-30",
+    updated_at: ver === 1 ? `${DAY_PREV}T23:30:36` : `${DAY_CURR}T17:37:45`,
+    next_scheduled_run: ver === 1 ? `${DAY_CURR} 01:28` : `${DAY_CURR} 19:28`,
+    today_date: ver === 1 ? DAY_PREV : DAY_CURR,
     today_runs: ver === 1 ? 10 : 5,
     today_added_channels: ver === 1 ? 69 : 25,
     today_api_errors: 0,
     today_sync_errors: 0,
     admission_rules: ["Strict Faceless-only"],
     runs: [{
-      timestamp: ver === 1 ? "2026-12-29T23:28:22" : "2026-12-30T17:28:22",
-      date: ver === 1 ? "2026-12-29" : "2026-12-30",
+      timestamp: ver === 1 ? `${DAY_PREV}T23:28:22` : `${DAY_CURR}T17:28:22`,
+      date: ver === 1 ? DAY_PREV : DAY_CURR,
       time: ver === 1 ? "23:28" : "17:28",
       added: ver === 1 ? 6 : 11,
       evaluated: ver === 1 ? 7 : 14,
@@ -177,7 +185,7 @@ function makeScanReport(ver, status = "OK", scanCompleted = true) {
 
 function makePivots(ver) {
   return {
-    updated_at: ver === 1 ? "2026-12-29T23:30:36" : "2026-12-30T17:37:45",
+    updated_at: ver === 1 ? `${DAY_PREV}T23:30:36` : `${DAY_CURR}T17:37:45`,
     emerging: { rows: [] },
     niche_explorer: { microniches: [] },
     predicted_niches: [{ niche: `Idea v${ver}`, parent_format: "Doc", why_now: "Strong", format_dna: "3D", ideas: ["ep1"], search_query: "doc" }],
@@ -336,7 +344,7 @@ const flush = () => new Promise((r) => setImmediate(r));
 
   // 7. Non-array admission_rules rejected + apply failure rollback
   const badScan = makeScanReport(2);
-  badScan.updated_at = "2026-12-30T19:37:45";
+  badScan.updated_at = `${DAY_CURR}T19:37:45`;
   badScan.admission_rules = "not-an-array";
   mockResponses.scan = { status: 200, body: badScan };
   const sigBefore7 = sandbox.window.__npGetSnapshotHealth().lastKnownScanSig;
@@ -344,7 +352,7 @@ const flush = () => new Promise((r) => setImmediate(r));
   assert.strictEqual(sandbox.window.__npGetSnapshotHealth().lastKnownScanSig, sigBefore7);
 
   const v3Data = { ...makeData(2), channel_count: 1300, ok_channel_count: 1295 };
-  const v3Scan = { ...makeScanReport(2), updated_at: "2026-12-30T20:00:00" };
+  const v3Scan = { ...makeScanReport(2), updated_at: `${DAY_CURR}T20:00:00` };
   mockResponses = { ...mockResponses, data: { status: 200, body: v3Data }, scan: { status: 200, body: v3Scan } };
   vm.runInContext("window.__origLSR=loadScanReport; let __f1=true; loadScanReport=async(p,o)=>{if(__f1){__f1=false;return false;} return window.__origLSR(p,o);};", sandbox);
   assert.strictEqual(await sandbox.window.__npCheckForScanUpdate(), false);

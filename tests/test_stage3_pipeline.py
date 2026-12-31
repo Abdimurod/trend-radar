@@ -32,7 +32,7 @@ import signal_provenance as sp
 import stage3_signals as s3
 import telegram_alerts as ta
 
-TODAY = date(2026, 12, 25)
+TODAY = date.today()
 
 
 def test_negative_gates_and_unavailable() -> None:
@@ -364,7 +364,7 @@ def test_daily_update_order_and_real_json_dry_run() -> None:
     i_tg = du.index('run_step("telegram_alerts.py"')
     assert i_early < i_prov < i_s3 < i_tg, (i_early, i_prov, i_s3, i_tg)
 
-    main_dir = Path(r"D:\MRDM2N\YT\trend-radar")
+    main_dir = ROOT
     if (main_dir / "data.json").exists():
         load = lambda name: json.loads((main_dir / name).read_text(encoding="utf-8")) if (main_dir / name).exists() else None
         with tempfile.TemporaryDirectory() as tmp:

@@ -7,6 +7,7 @@ import json
 import sys
 import tempfile
 import unittest
+from datetime import date, timedelta
 from pathlib import Path
 from unittest import mock
 
@@ -90,26 +91,30 @@ class TestStrongSignalChain(unittest.TestCase):
         self.assertNotEqual(cmap_chain["vid_1_map3d"], cmap_chain["vid_3_stick"])
 
     def test_niche_predictor_main_same_scan_recompute(self) -> None:
+        today = date.today()
+        today_iso = today.isoformat()
+        d3_iso = (today - timedelta(days=3)).isoformat()
+        d2_iso = (today - timedelta(days=2)).isoformat()
         with tempfile.TemporaryDirectory() as td:
             td_path = Path(td)
             (td_path / "logs").mkdir()
             (td_path / "data.json").write_text(json.dumps({
-                "generated_at": "2026-12-30T16:00:00+00:00",
+                "generated_at": f"{today_iso}T16:00:00+00:00",
                 "channels": [
                     {"channel_id": "UC_A", "name": "MapVault", "channel_age_days": 10, "subscriber_count": 3000, "video_count": 2, "language": "English"},
                     {"channel_id": "UC_B", "name": "Chronicle3D", "channel_age_days": 12, "subscriber_count": 2800, "video_count": 3, "language": "English"},
                 ],
                 "videos": [
-                    {"id": "vidA0000001", "channel_id": "UC_A", "channel_name": "MapVault", "title": "How Ancient Roman Aqueducts Survived 2000 Years", "url": "https://www.youtube.com/watch?v=vidA0000001", "view_count": 120000, "duration": 840, "age_days": 3, "channel_age_days": 10, "channel_subs": 3000, "channel_video_count": 2, "views_per_sub": 40.0, "views_per_day": 40000.0, "multiplier": 12.0, "language": "English", "category": "History", "published_at": "2026-12-27T10:00:00Z"},
-                    {"id": "vidB0000002", "channel_id": "UC_B", "channel_name": "Chronicle3D", "title": "Why Ancient Roman Aqueducts Still Work Today", "url": "https://www.youtube.com/watch?v=vidB0000002", "view_count": 95000, "duration": 780, "age_days": 2, "channel_age_days": 12, "channel_subs": 2800, "channel_video_count": 3, "views_per_sub": 33.9, "views_per_day": 47500.0, "multiplier": 10.5, "language": "English", "category": "History", "published_at": "2026-12-28T10:00:00Z"},
+                    {"id": "vidA0000001", "channel_id": "UC_A", "channel_name": "MapVault", "title": "How Ancient Roman Aqueducts Survived 2000 Years", "url": "https://www.youtube.com/watch?v=vidA0000001", "view_count": 120000, "duration": 840, "age_days": 3, "channel_age_days": 10, "channel_subs": 3000, "channel_video_count": 2, "views_per_sub": 40.0, "views_per_day": 40000.0, "multiplier": 12.0, "language": "English", "category": "History", "published_at": f"{d3_iso}T10:00:00Z"},
+                    {"id": "vidB0000002", "channel_id": "UC_B", "channel_name": "Chronicle3D", "title": "Why Ancient Roman Aqueducts Still Work Today", "url": "https://www.youtube.com/watch?v=vidB0000002", "view_count": 95000, "duration": 780, "age_days": 2, "channel_age_days": 12, "channel_subs": 2800, "channel_video_count": 3, "views_per_sub": 33.9, "views_per_day": 47500.0, "multiplier": 10.5, "language": "English", "category": "History", "published_at": f"{d2_iso}T10:00:00Z"},
                 ],
             }), encoding="utf-8")
             (td_path / "baby_breakouts.json").write_text(json.dumps({"channels": []}), encoding="utf-8")
-            fake_scan = {"date": "2026-12-30", "history": [VIS_A, VIS_B], "rows": [VIS_A, VIS_B], "references": [], "attempts_used": 2, "attempts_limit": 12, "queue": [], "stopped_reason": None}
+            fake_scan = {"date": today_iso, "history": [VIS_A, VIS_B], "rows": [VIS_A, VIS_B], "references": [], "attempts_used": 2, "attempts_limit": 12, "queue": [], "stopped_reason": None}
             with mock.patch.object(npred, "BASE", td_path), \
                  mock.patch.object(fs, "scan", return_value=fake_scan), \
-                 mock.patch("emerging.update", return_value={"date": "2026-12-30", "rows": []}), \
-                 mock.patch("invention.generate", return_value={"date": "2026-12-30", "status": "ok", "ideas": []}), \
+                 mock.patch("emerging.update", return_value={"date": today_iso, "rows": []}), \
+                 mock.patch("invention.generate", return_value={"date": today_iso, "status": "ok", "ideas": []}), \
                  mock.patch("trends_budget.explore", return_value={}), \
                  mock.patch("analyzer.analyze_niche", side_effect=AssertionError("No live API allowed")), \
                  mock.patch("analyzer._load_serpapi_key", return_value=""):

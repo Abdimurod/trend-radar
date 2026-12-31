@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Portable 0-API, 0-DB-write tests for Baby visual priority, retry age recomputation, and telegram_alerts.main()."""
+"""Portable 0-API, 0-DB-write tests for Baby visual priority, retry queue ordering, retry age recomputation, and telegram_alerts.main()."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ import json
 import sys
 import tempfile
 import unittest
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 from unittest import mock
 
@@ -19,7 +19,7 @@ import discover
 import format_scan as fs
 import telegram_alerts as ta
 
-TODAY = date(2026, 12, 30)
+TODAY = date.today()
 
 
 class TestBabyVisualPriorityAndTelegram(unittest.TestCase):
@@ -31,14 +31,17 @@ class TestBabyVisualPriorityAndTelegram(unittest.TestCase):
         self.assertEqual(fs.MAX_ARCHIVE_PER_DAY, 4)
 
     def test_baby_priority_and_22lang_rotation(self) -> None:
+        d2 = (TODAY - timedelta(days=2)).isoformat()
+        d3 = (TODAY - timedelta(days=3)).isoformat()
+        d1 = (TODAY - timedelta(days=1)).isoformat()
         babies = [
-            {"video_id": "b_old_slow", "channel_id": "c1", "channel_age_days": 25, "video_count": 6, "age_days": 2, "published_at": "2026-12-28", "duration_min": 12, "view_count": 40000, "views_7d_velocity": 15000, "language": "English", "title": "Ancient Siege"},
-            {"video_id": "b_young_many", "channel_id": "c2", "channel_age_days": 8, "video_count": 7, "age_days": 2, "published_at": "2026-12-28", "duration_min": 12, "view_count": 90000, "views_7d_velocity": 45000, "language": "English", "title": "Medieval Castle"},
-            {"video_id": "b_top_en_1", "channel_id": "c3", "channel_age_days": 6, "video_count": 2, "age_days": 2, "published_at": "2026-12-28", "duration_min": 14, "view_count": 120000, "views_7d_velocity": 60000, "language": "English", "title": "Lost Submarine"},
-            {"video_id": "b_top_en_2", "channel_id": "c4", "channel_age_days": 11, "video_count": 3, "age_days": 3, "published_at": "2026-12-27", "duration_min": 11, "view_count": 95000, "views_7d_velocity": 31000, "language": "English", "title": "Deep Sea Mystery"},
-            {"video_id": "b_ko_top", "channel_id": "c5", "channel_age_days": 5, "video_count": 2, "age_days": 2, "published_at": "2026-12-28", "duration_min": 13, "view_count": 80000, "views_7d_velocity": 40000, "language": "ko", "title": "시베리아 야생 다큐"},
-            {"video_id": "b_es_top", "channel_id": "c6", "channel_age_days": 9, "video_count": 1, "age_days": 2, "published_at": "2026-12-28", "duration_min": 15, "view_count": 70000, "views_7d_velocity": 35000, "language": "es", "title": "Misterio Submarino"},
-            {"video_id": "b_ja_top", "channel_id": "c7", "channel_age_days": 7, "video_count": 2, "age_days": 2, "published_at": "2026-12-28", "duration_min": 15, "view_count": 65000, "views_7d_velocity": 32000, "language": "ja", "title": "深海の謎ドキュメンタリー"},
+            {"video_id": "b_old_slow", "channel_id": "c1", "channel_age_days": 25, "video_count": 6, "age_days": 2, "published_at": d2, "duration_min": 12, "view_count": 40000, "views_7d_velocity": 15000, "language": "English", "title": "Ancient Siege"},
+            {"video_id": "b_young_many", "channel_id": "c2", "channel_age_days": 8, "video_count": 7, "age_days": 2, "published_at": d2, "duration_min": 12, "view_count": 90000, "views_7d_velocity": 45000, "language": "English", "title": "Medieval Castle"},
+            {"video_id": "b_top_en_1", "channel_id": "c3", "channel_age_days": 6, "video_count": 2, "age_days": 2, "published_at": d2, "duration_min": 14, "view_count": 120000, "views_7d_velocity": 60000, "language": "English", "title": "Lost Submarine"},
+            {"video_id": "b_top_en_2", "channel_id": "c4", "channel_age_days": 11, "video_count": 3, "age_days": 3, "published_at": d3, "duration_min": 11, "view_count": 95000, "views_7d_velocity": 31000, "language": "English", "title": "Deep Sea Mystery"},
+            {"video_id": "b_ko_top", "channel_id": "c5", "channel_age_days": 5, "video_count": 2, "age_days": 2, "published_at": d2, "duration_min": 13, "view_count": 80000, "views_7d_velocity": 40000, "language": "ko", "title": "시베리아 야생 다큐"},
+            {"video_id": "b_es_top", "channel_id": "c6", "channel_age_days": 9, "video_count": 1, "age_days": 2, "published_at": d2, "duration_min": 15, "view_count": 70000, "views_7d_velocity": 35000, "language": "es", "title": "Misterio Submarino"},
+            {"video_id": "b_ja_top", "channel_id": "c7", "channel_age_days": 7, "video_count": 2, "age_days": 2, "published_at": d2, "duration_min": 15, "view_count": 65000, "views_7d_velocity": 32000, "language": "ja", "title": "深海の謎ドキュメンタリー"},
         ]
         regular_vids = [
             {"id": f"reg_en_{i}", "channel_id": f"rc_{i}", "language": "English", "category": "History", "duration": 700, "age_days": 3, "multiplier": 5.0, "view_count": 50000, "views_per_day": 15000, "title": f"Roman History Part {i}"}
@@ -47,7 +50,7 @@ class TestBabyVisualPriorityAndTelegram(unittest.TestCase):
             {"id": f"arch_{i}", "channel_id": f"ac_{i}", "language": "English", "category": "History", "duration": 700, "age_days": 120, "view_count": 200000, "title": f"Lost Submarine Deep Sea Roman History {i}"}
             for i in range(6)
         ]
-        history = [{"id": "old_ko_1", "language": "Korean", "field": "History", "date": "2026-12-29", "model": "gemini-flash-lite-latest", "host": "none"}]
+        history = [{"id": "old_ko_1", "language": "Korean", "field": "History", "date": d1, "model": "gemini-flash-lite-latest", "host": "none"}]
 
         batch = fs.choose({"videos": regular_vids}, history, baby_candidates=babies, today=TODAY)
         new_batch = [v for v in batch if (v.get("age_days") or 0) < 90]
@@ -60,6 +63,29 @@ class TestBabyVisualPriorityAndTelegram(unittest.TestCase):
         self.assertEqual(en_ids[:4], ["b_top_en_1", "b_top_en_2", "b_young_many", "b_old_slow"])
         self.assertEqual(set(non_en_ids), {"b_es_top", "b_ja_top"})
 
+    @unittest.expectedFailure
+    def test_old_queued_non_baby_must_not_jump_ahead_of_fresh_baby(self) -> None:
+        """Adverse regression guard for unmerged fix/baby-queue-resort (a31086e).
+
+        Old 889d/7030d/209d channels sitting in existing_queue must NOT jump ahead of
+        fresh 0-14d, 1-4 video Baby candidates. Marked @unittest.expectedFailure on
+        4fae149 (app code untouched in this CI branch); once a31086e is merged into
+        format_scan.py this test will report unexpectedSuccess so the decorator is removed.
+        """
+        d2 = (TODAY - timedelta(days=2)).isoformat()
+        old_queued = [
+            {"id": "q_old_889", "channel_id": "UC_OLD_889", "language": "English", "category": "History", "duration": 720, "age_days": 3, "channel_age_days": 889, "multiplier": 9.0, "view_count": 90000, "views_per_day": 30000, "title": "Old Channel 889d Video", "old": False},
+            {"id": "q_old_7030", "channel_id": "UC_OLD_7030", "language": "English", "category": "Science", "duration": 780, "age_days": 3, "channel_age_days": 7030, "multiplier": 8.0, "view_count": 80000, "views_per_day": 26000, "title": "Old Channel 7030d Video", "old": False},
+            {"id": "q_old_209", "channel_id": "UC_OLD_209", "language": "English", "category": "History", "duration": 750, "age_days": 2, "channel_age_days": 209, "multiplier": 7.5, "view_count": 75000, "views_per_day": 37000, "title": "Old Channel 209d Video", "old": False},
+        ]
+        fresh_babies = [
+            {"video_id": "b_fresh_1", "channel_id": "UC_BF1", "channel_age_days": 5, "video_count": 2, "age_days": 2, "published_at": d2, "duration_min": 13, "view_count": 110000, "views_7d_velocity": 55000, "language": "English", "title": "Fresh Baby Doc 1"},
+            {"video_id": "b_fresh_2", "channel_id": "UC_BF2", "channel_age_days": 9, "video_count": 3, "age_days": 2, "published_at": d2, "duration_min": 12, "view_count": 95000, "views_7d_velocity": 47000, "language": "English", "title": "Fresh Baby Doc 2"},
+        ]
+        batch = fs.choose({"videos": old_queued}, [], existing_queue=old_queued, baby_candidates=fresh_babies, today=TODAY)
+        new_ids = [v["id"] for v in batch if (v.get("age_days") or 0) < 90]
+        self.assertEqual(new_ids[:2], ["b_fresh_1", "b_fresh_2"], f"Old queued items jumped ahead of Baby: {new_ids}")
+
     def test_unknown_age_rejected_and_single_retry_age_recomputation(self) -> None:
         unknown = {
             "video_id": "v_no_age", "channel_id": "c_no_age", "channel_age_days": 5, "video_count": 2,
@@ -69,18 +95,21 @@ class TestBabyVisualPriorityAndTelegram(unittest.TestCase):
         self.assertIsNone(norm["age_days"])
         self.assertFalse(fs._is_eligible_baby(norm, today=TODAY))
 
-        dec28_4d_q = {
-            "id": "v_dec28_4d", "old": False, "channel_id": "c_dec28_4d", "channel_age_days": 28,
+        queued_day = TODAY - timedelta(days=2)
+        q_4d = {
+            "id": "v_queued_4d", "old": False, "channel_id": "c_queued_4d", "channel_age_days": 28,
             "video_count": 2, "duration": 720, "view_count": 80000, "views_7d_velocity": 20000,
-            "age_days": 4, "queued_date": "2026-12-28", "_is_baby_candidate": True,
+            "age_days": 4, "queued_date": queued_day.isoformat(), "_is_baby_candidate": True,
         }
-        kept_dec30 = fs.choose({"videos": []}, [], existing_queue=[dec28_4d_q], today=date(2026, 12, 30))
-        self.assertEqual(len(kept_dec30), 1)
-        self.assertEqual(kept_dec30[0]["age_days"], 6)
-        self.assertEqual(kept_dec30[0]["channel_age_days"], 30)
-        self.assertEqual(fs.choose({"videos": []}, [], existing_queue=[dec28_4d_q], today=date(2026, 12, 31)), [])
-        dec28_ch10_q = {**dec28_4d_q, "channel_age_days": 10}
-        self.assertEqual(fs.choose({"videos": []}, [], existing_queue=[dec28_ch10_q], today=date(2027, 1, 1)), [])
+        kept_today = fs.choose({"videos": []}, [], existing_queue=[q_4d], today=TODAY)
+        self.assertEqual(len(kept_today), 1)
+        self.assertEqual(kept_today[0]["age_days"], 6)
+        self.assertEqual(kept_today[0]["channel_age_days"], 30)
+        # +1 day: channel_age_days=31 (>30d cap) -> dropped
+        self.assertEqual(fs.choose({"videos": []}, [], existing_queue=[q_4d], today=TODAY + timedelta(days=1)), [])
+        # +2 days with young channel: video age_days=8 (>7d cap) -> dropped
+        q_ch10 = {**q_4d, "channel_age_days": 10}
+        self.assertEqual(fs.choose({"videos": []}, [], existing_queue=[q_ch10], today=TODAY + timedelta(days=2)), [])
 
     def test_telegram_main_exact_pair_zero_thumbnail_api_and_poisoned_queue(self) -> None:
         with tempfile.TemporaryDirectory() as td:

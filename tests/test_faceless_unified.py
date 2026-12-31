@@ -198,7 +198,7 @@ console.log("UI_FACELESS_NODE_PASS");
 
 
 def test_real_db_audit_preserves_all_videos_and_channels() -> None:
-    main_dir = Path(r"D:\MRDM2N\YT\trend-radar")
+    main_dir = Path(__file__).resolve().parent.parent
     data_p = main_dir / "data.json"
     ch_p = main_dir / "channels.json"
     if not data_p.exists():

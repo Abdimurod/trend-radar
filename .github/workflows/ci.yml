@@ -11,8 +11,12 @@ permissions:
 
 jobs:
   regression-tests:
-    name: Offline Python & JS Regression Suite (0 API)
-    runs-on: ubuntu-latest
+    name: Offline Regression Suite (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -27,5 +31,5 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Run full offline regression suite (Python + JS + DB guard)
+      - name: Run full isolated offline regression suite (Python + JS + SHA-256 guard)
         run: python tests/run_all_tests.py

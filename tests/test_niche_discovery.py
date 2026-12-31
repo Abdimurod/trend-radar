@@ -1,6 +1,6 @@
 """Offline unit & real-database regression tests for niche_discovery.py.
 
-Zero external API calls. Never modifies D:\\MRDM2N\\YT\\trend-radar.
+Zero external API calls. Never modifies live repository databases.
 """
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ import unittest
 from pathlib import Path
 
 WORKTREE = Path(__file__).resolve().parent.parent
-REAL_BASE = Path(r"D:\MRDM2N\YT\trend-radar")
+REAL_BASE = WORKTREE
 
 if str(WORKTREE) not in sys.path:
     sys.path.insert(0, str(WORKTREE))

@@ -5,7 +5,7 @@ import sys
 import tempfile
 import unittest
 import urllib.error
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 WORKTREE = Path(__file__).resolve().parent.parent
@@ -13,6 +13,8 @@ if str(WORKTREE) not in sys.path:
     sys.path.insert(0, str(WORKTREE))
 
 import format_scan as fs
+
+TODAY = date.today()
 
 
 def _vid(vid, cid, lang="English", cat="Science & Space", age=5, mult=4.0, title="Ocean submarine mystery documentary", subs=5000, ch_age=90, vpd=5000):
@@ -29,7 +31,7 @@ def _vid(vid, cid, lang="English", cat="Science & Space", age=5, mult=4.0, title
         "views_per_day": vpd,
         "channel_subs": subs,
         "channel_age_days": ch_age,
-        "published_at": "2026-12-22",
+        "published_at": (TODAY - timedelta(days=age)).isoformat(),
         "title": title,
     }
 
@@ -93,7 +95,7 @@ class TestFormatScan22Lang(unittest.TestCase):
             _vid("es1", "ce1", lang="Spanish", mult=5.0),
             _vid("fr1", "cf1", lang="French", mult=4.0),
         ]
-        history = [{"id": "old_ko", "language": "Korean", "date": "2026-12-26", "field": "History", "model": "m"}]
+        history = [{"id": "old_ko", "language": "Korean", "date": (TODAY - timedelta(days=1)).isoformat(), "field": "History", "model": "m"}]
         b = fs.choose({"videos": vids}, history=history, max_new=2, max_en=0, max_non_en=2)
         self.assertEqual({x["language"] for x in b}, {"Spanish", "French"})
 
@@ -108,7 +110,7 @@ class TestFormatScan22Lang(unittest.TestCase):
             raise RuntimeError("transient")
 
         with tempfile.TemporaryDirectory() as td:
-            res = fs.scan({"videos": vids}, td, today=date(2026, 12, 27), key="dummy-key", gemini_call=mock_429)
+            res = fs.scan({"videos": vids}, td, today=TODAY, key="dummy-key", gemini_call=mock_429)
             self.assertEqual(res["stopped_reason"], "HTTP 429")
             self.assertEqual(res["attempts_used"], 2)
             self.assertEqual(res["attempts_limit"], 12)
