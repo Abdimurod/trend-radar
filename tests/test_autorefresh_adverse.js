@@ -281,10 +281,10 @@ const flush = () => new Promise((r) => setImmediate(r));
   assert.strictEqual(getOrCreate("kpiChannels").textContent, "1179/1185");
   assert.strictEqual(apiCalls.length, 0);
 
-  // Set active tab, filters, and open folds / Baby sub-tab
+  // Set active tab, filters, and open folds / Baby sub-tab / NNO filter & page
   getOrCreate("tab-videos").classList.add("active");
   getOrCreate("tab-dashboard").classList.remove("active");
-  vm.runInContext('state.window = "7"; state.tier = "10"; window.__babySubTab = "confirmed";', sandbox);
+  vm.runInContext('state.window = "7"; state.tier = "10"; window.__babySubTab = "confirmed"; window.__nnoFilter = "unverified"; window.__nnoPage = 1;', sandbox);
   if (documentMock.getElementById("nnoTechDetails")) {
     documentMock.getElementById("nnoTechDetails").open = true;
   }
@@ -319,6 +319,8 @@ const flush = () => new Promise((r) => setImmediate(r));
   assert.strictEqual(vm.runInContext("state.window", sandbox), "7");
   assert.strictEqual(vm.runInContext("state.tier", sandbox), "10");
   assert.strictEqual(sandbox.window.__babySubTab, "confirmed");
+  assert.strictEqual(sandbox.window.__nnoFilter, "unverified");
+  assert.strictEqual(sandbox.window.__nnoPage, 1);
   if (documentMock.getElementById("nnoTechDetails")) {
     assert.strictEqual(documentMock.getElementById("nnoTechDetails").open, true);
   }

@@ -54,6 +54,8 @@ class TestReconciledLocalCode(unittest.TestCase):
                 "early_signals": [
                     {"video_id": "VID_BOTH001", "channel_id": "UC_BABY1111", "channel_name": "BabyBoth", "category": "History", "age_days": 2, "subs": 500, "views": 80000, "views_per_day": 40000, "duration_min": 12, "title": "Ancient Dam", "url": "https://www.youtube.com/watch?v=VID_BOTH001"},
                     {"video_id": "VID_DUP_E01", "channel_id": "UC_EARLY111", "channel_name": "EarlyDup", "category": "History", "age_days": 2, "subs": 500, "views": 50000, "views_per_day": 25000, "duration_min": 12, "title": "Deep Trench", "url": "https://www.youtube.com/watch?v=VID_DUP_E01"},
+                    # Ineligible Baby (in stage3_active_baby_by_pair but fails Baby views/vel threshold) -> EARLY MUST NOT BE DROPPED!
+                    {"video_id": "VID_INELIG1", "channel_id": "UC_INELIG11", "channel_name": "IneligBaby", "category": "History", "age_days": 2, "subs": 400, "views": 18000, "views_per_day": 4500, "duration_min": 11, "title": "Lost Bridge", "url": "https://www.youtube.com/watch?v=VID_INELIG1"},
                 ],
                 "niche_clusters": [
                     {"category": "History", "phrase": "deep trench", "channel_count": 2, "avg_views_per_day": 15000, "channels": ["EarlyDup", "PeerCh"], "examples": [{"video_id": "VID_DUP_E01", "title": "Deep Trench", "url": "https://www.youtube.com/watch?v=VID_DUP_E01", "channel_age_days": 30}]},
@@ -66,8 +68,10 @@ class TestReconciledLocalCode(unittest.TestCase):
                         "active": [
                             {"kind": "early_video", "video_id": "VID_BOTH001", "faceless_status": "CONFIRMED"},
                             {"kind": "early_video", "video_id": "VID_DUP_E01", "faceless_status": "CONFIRMED"},
+                            {"kind": "early_video", "video_id": "VID_INELIG1", "faceless_status": "CONFIRMED"},
                             {"kind": "baby_channel", "channel_id": "UC_BABY1111", "video_id": "VID_BOTH001", "faceless_status": "CONFIRMED", "model": "gemini-flash-lite-latest", "host": "none"},
                             {"kind": "baby_channel", "channel_id": "UC_PROMO111", "video_id": "VID_PROMO01", "faceless_status": "CONFIRMED", "model": "gemini-flash-lite-latest", "host": "none"},
+                            {"kind": "baby_channel", "channel_id": "UC_INELIG11", "video_id": "VID_INELIG1", "faceless_status": "CONFIRMED", "model": "gemini-flash-lite-latest", "host": "none"},
                         ],
                         "unverified": [],
                         "archived": [],
@@ -79,6 +83,7 @@ class TestReconciledLocalCode(unittest.TestCase):
                     {"id": "VID_BOTH001", "model": "gemini-flash-lite-latest", "host": "none"},
                     {"id": "VID_PROMO01", "model": "gemini-flash-lite-latest", "host": "none"},
                     {"id": "VID_DUP_E01", "model": "gemini-flash-lite-latest", "host": "none"},
+                    {"id": "VID_INELIG1", "model": "gemini-flash-lite-latest", "host": "none"},
                 ],
                 "rows": [],
             }), encoding="utf-8")
@@ -86,6 +91,8 @@ class TestReconciledLocalCode(unittest.TestCase):
                 "baby_early_22lang": [
                     {"channel_id": "UC_BABY1111", "channel_name": "BabyBoth", "video_id": "VID_BOTH001", "title": "Ancient Dam", "url": "https://www.youtube.com/watch?v=VID_BOTH001", "subs": 500, "video_count": 2, "view_count": 80000, "views_7d_velocity": 40000, "duration_min": 12, "channel_age_days": 8, "age_days": 2, "language": "English", "faceless_status": "CONFIRMED"},
                     {"channel_id": "UC_PROMO111", "channel_name": "BabyPromo", "video_id": "VID_PROMO01", "title": "Lost City", "url": "https://www.youtube.com/watch?v=VID_PROMO01", "subs": 600, "video_count": 2, "view_count": 70000, "views_7d_velocity": 35000, "duration_min": 13, "channel_age_days": 7, "age_days": 2, "language": "English", "faceless_status": "CONFIRMED"},
+                    # Fails Baby threshold (views<25000 & vel_7d<5000) -> Baby is NOT sendable, so EARLY for VID_INELIG1 MUST still be sent!
+                    {"channel_id": "UC_INELIG11", "channel_name": "IneligBaby", "video_id": "VID_INELIG1", "title": "Lost Bridge", "url": "https://www.youtube.com/watch?v=VID_INELIG1", "subs": 400, "video_count": 2, "view_count": 18000, "views_7d_velocity": 4500, "duration_min": 11, "channel_age_days": 9, "age_days": 2, "language": "English", "faceless_status": "CONFIRMED"},
                     # Wrong video_id for UC_BABY1111 must be blocked by exact (cid, vid) guard!
                     {"channel_id": "UC_BABY1111", "channel_name": "BabyBoth", "video_id": "VID_WRONG99", "title": "Wrong Vid", "url": "https://www.youtube.com/watch?v=VID_WRONG99", "subs": 500, "video_count": 2, "view_count": 80000, "views_7d_velocity": 40000, "duration_min": 12, "channel_age_days": 8, "age_days": 2, "language": "English", "faceless_status": "CONFIRMED"},
                 ],
@@ -109,13 +116,15 @@ class TestReconciledLocalCode(unittest.TestCase):
                  mock.patch.object(discover, "ai_audit_faceless_channel", side_effect=_mock_thumb_audit):
                 rc = ta.main()
             self.assertEqual(rc, 0)
-            # Expected:
+            # Expected 4 alerts:
             # 1) early:VID_DUP_E01 sent once (cluster with same lead vid VID_DUP_E01 deduplicated!)
-            # 2) baby:UC_BABY1111 (VID_BOTH001) sent as Baby (early:VID_BOTH001 yielded, no duplicate!)
-            # 3) baby:UC_PROMO111 (VID_PROMO01) sent as Baby despite prior early:VID_PROMO01 in alerts_sent.json!
-            # 4) VID_WRONG99 blocked by exact (cid, vid) guard!
-            self.assertEqual(len(sent_msgs), 3, sent_msgs)
+            # 2) early:VID_INELIG1 sent (because Baby for VID_INELIG1 was ineligible, EARLY was NOT lost!)
+            # 3) baby:UC_BABY1111 (VID_BOTH001) sent as Baby (early:VID_BOTH001 yielded, no duplicate!)
+            # 4) baby:UC_PROMO111 (VID_PROMO01) sent as Baby despite prior early:VID_PROMO01 in alerts_sent.json!
+            # 5) VID_WRONG99 blocked by exact (cid, vid) guard!
+            self.assertEqual(len(sent_msgs), 4, sent_msgs)
             self.assertEqual(sum(1 for m in sent_msgs if "VID_DUP_E01" in m), 1)
+            self.assertEqual(sum(1 for m in sent_msgs if "VID_INELIG1" in m and "EARLY" in m), 1)
             self.assertEqual(sum(1 for m in sent_msgs if "VID_BOTH001" in m and "NEW BABY BREAKOUT" in m), 1)
             self.assertEqual(sum(1 for m in sent_msgs if "VID_PROMO01" in m and "NEW BABY BREAKOUT" in m), 1)
             self.assertFalse(any("VID_WRONG99" in m for m in sent_msgs))
