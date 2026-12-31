@@ -14868,5 +14868,22 @@
     "faceless_reason": "AI narrated travel documentary channel",
     "faceless_source": "channel_thumbnail_audit",
     "enabled": true
+  },
+  {
+    "name": "4K Sightings",
+    "handle": "@4ksightings",
+    "channel_id": "UC6D6ZPkv9lHRCXSX8n5COpw",
+    "url": "https://www.youtube.com/@4ksightings/videos",
+    "category": "Nature & Wildlife",
+    "language": "English",
+    "country": "US",
+    "source_query": "documentario animali natura selvaggia",
+    "source_queries": [
+      "documentario animali natura selvaggia"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent nature wildlife documentary content",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
   }
 ]
