@@ -1,8 +1,8 @@
 {
-  "offset": 2243,
-  "runs": 166,
-  "last_run": "2026-12-30T22:28:24.937977+00:00",
-  "total_queries": 833,
+  "offset": 2302,
+  "runs": 167,
+  "last_run": "2026-12-31T07:29:11.082123+00:00",
+  "total_queries": 835,
   "retry_queue": [
     [
       "de",
@@ -10,6 +10,342 @@
       "DE",
       "True Crime",
       "vermisste personen mahlstrom"
+    ],
+    [
+      "sv",
+      "Swedish",
+      "SE",
+      "Mystery / UFO",
+      "olösta mysterier dokumentär"
+    ],
+    [
+      "bg",
+      "Bulgarian",
+      "BG",
+      "Documentary / History",
+      "забравена история документален филм"
+    ],
+    [
+      "en",
+      "English",
+      "US",
+      "Stoicism & Wisdom",
+      "ancient stoic mindset life advice"
+    ],
+    [
+      "hr",
+      "Croatian",
+      "HR",
+      "Micro-Niches",
+      "istinita priča povijest"
+    ],
+    [
+      "hu",
+      "Hungarian",
+      "HU",
+      "Finance & Business",
+      "gazdaság cégek története"
+    ],
+    [
+      "it",
+      "Italian",
+      "IT",
+      "Finance & Business",
+      "storia aziende crisi economia documentario"
+    ],
+    [
+      "ja",
+      "Japanese",
+      "JP",
+      "Disasters & Survival",
+      "生き残り 絶望的 シチュエーション"
+    ],
+    [
+      "ko",
+      "Korean",
+      "KR",
+      "Psychology & Behavior",
+      "인간 심리 소름 돋는 사실"
+    ],
+    [
+      "no",
+      "Norwegian",
+      "NO",
+      "Documentary / History",
+      "historie dokumentar"
+    ],
+    [
+      "pl",
+      "Polish",
+      "PL",
+      "Finance & Business",
+      "upadek wielkich firm biznes dokument"
+    ],
+    [
+      "pt",
+      "Portuguese",
+      "BR",
+      "Nature & Wildlife",
+      "documentário animais natureza selvagem"
+    ],
+    [
+      "da",
+      "Danish",
+      "DK",
+      "Mystery / UFO",
+      "mysterier dokumentar"
+    ],
+    [
+      "en",
+      "English",
+      "US",
+      "Tech & AI",
+      "how ai is changing the world documentary"
+    ],
+    [
+      "es",
+      "Spanish",
+      "ES",
+      "Disasters & Survival",
+      "sobrevivió solo en la selva"
+    ],
+    [
+      "fi",
+      "Finnish",
+      "FI",
+      "Nature & Wildlife",
+      "luontodokumentti villieläimet"
+    ],
+    [
+      "fr",
+      "French",
+      "FR",
+      "True Crime",
+      "enquete policiere secrete meurtre"
+    ],
+    [
+      "he",
+      "Hebrew",
+      "IL",
+      "Mystery / UFO",
+      "תעלומות לא פתורות"
+    ],
+    [
+      "hr",
+      "Croatian",
+      "HR",
+      "AI Drama",
+      "ai kratki film emotivna priča"
+    ],
+    [
+      "hu",
+      "Hungarian",
+      "HU",
+      "AI Drama",
+      "ai rövidfilm drámai történet"
+    ],
+    [
+      "it",
+      "Italian",
+      "IT",
+      "AI Drama",
+      "cortometraggio ia storia drammatica"
+    ],
+    [
+      "ja",
+      "Japanese",
+      "JP",
+      "Stoicism & Wisdom",
+      "偉人たちのダークな秘密"
+    ],
+    [
+      "nl",
+      "Dutch",
+      "NL",
+      "Nature & Wildlife",
+      "natuurdocumentaire wilde dieren"
+    ],
+    [
+      "pl",
+      "Polish",
+      "PL",
+      "AI Drama",
+      "film krótkometrażowy ai dramatyczna historia"
+    ],
+    [
+      "pt",
+      "Portuguese",
+      "BR",
+      "AI & Code Explainers",
+      "e se animação 3d explicado"
+    ],
+    [
+      "ro",
+      "Romanian",
+      "RO",
+      "Mystery / UFO",
+      "mistere neelucidate documentar"
+    ],
+    [
+      "ru",
+      "Russian",
+      "RU",
+      "Science & Space",
+      "тайны космоса наука документальный"
+    ],
+    [
+      "sk",
+      "Slovak",
+      "SK",
+      "Mystery / UFO",
+      "nevyriešené záhady dokument"
+    ],
+    [
+      "sv",
+      "Swedish",
+      "SE",
+      "Nature & Wildlife",
+      "naturdokumentär vilda djur"
+    ],
+    [
+      "bg",
+      "Bulgarian",
+      "BG",
+      "Micro-Niches",
+      "истинската история на"
+    ],
+    [
+      "cs",
+      "Czech",
+      "CZ",
+      "Nature & Wildlife",
+      "přírodopisný dokument divoká zvířata"
+    ],
+    [
+      "da",
+      "Danish",
+      "DK",
+      "Nature & Wildlife",
+      "naturdokumentar vilde dyr"
+    ],
+    [
+      "en",
+      "English",
+      "US",
+      "Tech & AI",
+      "rise and fall tech company documentary"
+    ],
+    [
+      "es",
+      "Spanish",
+      "ES",
+      "Micro-Niches",
+      "la verdadera historia de documental"
+    ],
+    [
+      "fi",
+      "Finnish",
+      "FI",
+      "Documentary / History",
+      "historia dokumentti"
+    ],
+    [
+      "fr",
+      "French",
+      "FR",
+      "Ancient & Medieval Life",
+      "la vie au moyen age"
+    ],
+    [
+      "he",
+      "Hebrew",
+      "IL",
+      "Finance & Business",
+      "כלכלה היסטוריה עסקים"
+    ],
+    [
+      "hr",
+      "Croatian",
+      "HR",
+      "Documentary / History",
+      "zaboravljena povijest dokumentarac"
+    ],
+    [
+      "hu",
+      "Hungarian",
+      "HU",
+      "Documentary / History",
+      "elfeledett történelem dokumentumfilm"
+    ],
+    [
+      "it",
+      "Italian",
+      "IT",
+      "Nature & Wildlife",
+      "documentario animali natura selvaggia"
+    ],
+    [
+      "ja",
+      "Japanese",
+      "JP",
+      "Gaming Lore & 3D Stories",
+      "ゲーム 隠された lore"
+    ],
+    [
+      "ko",
+      "Korean",
+      "KR",
+      "Psychology & Behavior",
+      "saramui simni gulseo"
+    ],
+    [
+      "es",
+      "Spanish",
+      "ES",
+      "Disasters & Survival",
+      "sobrevivio a la selva"
+    ],
+    [
+      "en",
+      "English",
+      "US",
+      "Business Collapses",
+      "why did they collapse"
+    ],
+    [
+      "fr",
+      "French",
+      "FR",
+      "True Crime",
+      "interrogateur police bodycam"
+    ],
+    [
+      "ja",
+      "Japanese",
+      "JP",
+      "Disasters & Survival",
+      "南海トラフ シミュレーション パニック"
+    ],
+    [
+      "es",
+      "Spanish",
+      "MX",
+      "Megaprojects & Engineering",
+      "tunel peligroso excavado mano"
+    ],
+    [
+      "sv",
+      "Swedish",
+      "SE",
+      "Micro-Niches",
+      "music documentary sweden story"
+    ],
+    [
+      "en",
+      "English",
+      "GB",
+      "Finance & Business",
+      "company collapse full story"
     ]
   ]
 }
