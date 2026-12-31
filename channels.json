@@ -14443,5 +14443,90 @@
     "faceless_reason": "narrated pop culture history documentary",
     "faceless_source": "channel_thumbnail_audit",
     "enabled": true
+  },
+  {
+    "name": "Wild Sphere",
+    "handle": "@wildsphere-p5y",
+    "channel_id": "UC_oukGvM3tuIt2avekAbhaQ",
+    "url": "https://www.youtube.com/@wildsphere-p5y/videos",
+    "category": "Nature & Wildlife",
+    "language": "English",
+    "country": "US",
+    "source_query": "wild animals attack river",
+    "source_queries": [
+      "wild animals attack river"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent nature documentary style content",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Police Prime",
+    "handle": "@police-prime",
+    "channel_id": "UCF7evaQSDbm7vqFa459zi-g",
+    "url": "https://www.youtube.com/@police-prime/videos",
+    "category": "True Crime",
+    "language": "English",
+    "country": "",
+    "source_query": "enquete policiere secrete meurtre",
+    "source_queries": [
+      "enquete policiere secrete meurtre"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "True crime bodycam narrative channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Discover Wildlife",
+    "handle": "@discoverwildlifeen",
+    "channel_id": "UCRxL0nf9H3ZL-CeI8wGmPHQ",
+    "url": "https://www.youtube.com/@discoverwildlifeen/videos",
+    "category": "Nature & Wildlife",
+    "language": "English",
+    "country": "US",
+    "source_query": "wild animals attack river",
+    "source_queries": [
+      "wild animals attack river"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Nature documentary style video content",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Era One",
+    "handle": "@eraone2026",
+    "channel_id": "UCoJ8ApmkULNnyzWA5nhk2Cg",
+    "url": "https://www.youtube.com/@eraone2026/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "English",
+    "country": "US",
+    "source_query": "ai fantasy full movie 4k",
+    "source_queries": [
+      "ai fantasy full movie 4k"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI-generated fantasy movie shorts",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Shanhay Studio",
+    "handle": "@shanhaystudio",
+    "channel_id": "UCzmjWmTHBO6IyqexyGXD5LQ",
+    "url": "https://www.youtube.com/@shanhaystudio/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "English",
+    "country": "US",
+    "source_query": "ai fantasy full movie 4k",
+    "source_queries": [
+      "ai fantasy full movie 4k"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI fantasy movie channels",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
   }
 ]
