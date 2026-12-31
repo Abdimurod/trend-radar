@@ -1,0 +1,144 @@
+#!/usr/bin/env python3
+"""Portable 0-API, 0-DB-write tests for Baby visual priority, retry age recomputation, and telegram_alerts.main()."""
+
+from __future__ import annotations
+
+import json
+import sys
+import tempfile
+import unittest
+from datetime import date
+from pathlib import Path
+from unittest import mock
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+import discover
+import format_scan as fs
+import telegram_alerts as ta
+
+TODAY = date(2026, 12, 30)
+
+
+class TestBabyVisualPriorityAndTelegram(unittest.TestCase):
+    def test_quota_constants_preserved(self) -> None:
+        self.assertEqual(fs.MAX_DAILY_ATTEMPTS, 12)
+        self.assertEqual(fs.MAX_NEW_PER_DAY, 8)
+        self.assertEqual(fs.MAX_NEW_EN_PER_DAY, 6)
+        self.assertEqual(fs.MAX_NEW_NON_EN_PER_DAY, 2)
+        self.assertEqual(fs.MAX_ARCHIVE_PER_DAY, 4)
+
+    def test_baby_priority_and_22lang_rotation(self) -> None:
+        babies = [
+            {"video_id": "b_old_slow", "channel_id": "c1", "channel_age_days": 25, "video_count": 6, "age_days": 2, "published_at": "2026-12-28", "duration_min": 12, "view_count": 40000, "views_7d_velocity": 15000, "language": "English", "title": "Ancient Siege"},
+            {"video_id": "b_young_many", "channel_id": "c2", "channel_age_days": 8, "video_count": 7, "age_days": 2, "published_at": "2026-12-28", "duration_min": 12, "view_count": 90000, "views_7d_velocity": 45000, "language": "English", "title": "Medieval Castle"},
+            {"video_id": "b_top_en_1", "channel_id": "c3", "channel_age_days": 6, "video_count": 2, "age_days": 2, "published_at": "2026-12-28", "duration_min": 14, "view_count": 120000, "views_7d_velocity": 60000, "language": "English", "title": "Lost Submarine"},
+            {"video_id": "b_top_en_2", "channel_id": "c4", "channel_age_days": 11, "video_count": 3, "age_days": 3, "published_at": "2026-12-27", "duration_min": 11, "view_count": 95000, "views_7d_velocity": 31000, "language": "English", "title": "Deep Sea Mystery"},
+            {"video_id": "b_ko_top", "channel_id": "c5", "channel_age_days": 5, "video_count": 2, "age_days": 2, "published_at": "2026-12-28", "duration_min": 13, "view_count": 80000, "views_7d_velocity": 40000, "language": "ko", "title": "시베리아 야생 다큐"},
+            {"video_id": "b_es_top", "channel_id": "c6", "channel_age_days": 9, "video_count": 1, "age_days": 2, "published_at": "2026-12-28", "duration_min": 15, "view_count": 70000, "views_7d_velocity": 35000, "language": "es", "title": "Misterio Submarino"},
+            {"video_id": "b_ja_top", "channel_id": "c7", "channel_age_days": 7, "video_count": 2, "age_days": 2, "published_at": "2026-12-28", "duration_min": 15, "view_count": 65000, "views_7d_velocity": 32000, "language": "ja", "title": "深海の謎ドキュメンタリー"},
+        ]
+        regular_vids = [
+            {"id": f"reg_en_{i}", "channel_id": f"rc_{i}", "language": "English", "category": "History", "duration": 700, "age_days": 3, "multiplier": 5.0, "view_count": 50000, "views_per_day": 15000, "title": f"Roman History Part {i}"}
+            for i in range(6)
+        ] + [
+            {"id": f"arch_{i}", "channel_id": f"ac_{i}", "language": "English", "category": "History", "duration": 700, "age_days": 120, "view_count": 200000, "title": f"Lost Submarine Deep Sea Roman History {i}"}
+            for i in range(6)
+        ]
+        history = [{"id": "old_ko_1", "language": "Korean", "field": "History", "date": "2026-12-29", "model": "gemini-flash-lite-latest", "host": "none"}]
+
+        batch = fs.choose({"videos": regular_vids}, history, baby_candidates=babies, today=TODAY)
+        new_batch = [v for v in batch if (v.get("age_days") or 0) < 90]
+        arch_batch = [v for v in batch if (v.get("age_days") or 0) >= 90]
+        self.assertEqual(len(new_batch), 8)
+        self.assertLessEqual(len(arch_batch), 4)
+        self.assertLessEqual(len(batch), 12)
+        en_ids = [v["id"] for v in new_batch if fs._is_english(v)]
+        non_en_ids = [v["id"] for v in new_batch if not fs._is_english(v)]
+        self.assertEqual(en_ids[:4], ["b_top_en_1", "b_top_en_2", "b_young_many", "b_old_slow"])
+        self.assertEqual(set(non_en_ids), {"b_es_top", "b_ja_top"})
+
+    def test_unknown_age_rejected_and_single_retry_age_recomputation(self) -> None:
+        unknown = {
+            "video_id": "v_no_age", "channel_id": "c_no_age", "channel_age_days": 5, "video_count": 2,
+            "duration_min": 12, "view_count": 90000, "views_7d_velocity": 40000, "language": "English", "title": "Unknown Age",
+        }
+        norm = fs._normalize_baby_candidate(unknown, today=TODAY)
+        self.assertIsNone(norm["age_days"])
+        self.assertFalse(fs._is_eligible_baby(norm, today=TODAY))
+
+        dec28_4d_q = {
+            "id": "v_dec28_4d", "old": False, "channel_id": "c_dec28_4d", "channel_age_days": 28,
+            "video_count": 2, "duration": 720, "view_count": 80000, "views_7d_velocity": 20000,
+            "age_days": 4, "queued_date": "2026-12-28", "_is_baby_candidate": True,
+        }
+        kept_dec30 = fs.choose({"videos": []}, [], existing_queue=[dec28_4d_q], today=date(2026, 12, 30))
+        self.assertEqual(len(kept_dec30), 1)
+        self.assertEqual(kept_dec30[0]["age_days"], 6)
+        self.assertEqual(kept_dec30[0]["channel_age_days"], 30)
+        self.assertEqual(fs.choose({"videos": []}, [], existing_queue=[dec28_4d_q], today=date(2026, 12, 31)), [])
+        dec28_ch10_q = {**dec28_4d_q, "channel_age_days": 10}
+        self.assertEqual(fs.choose({"videos": []}, [], existing_queue=[dec28_ch10_q], today=date(2027, 1, 1)), [])
+
+    def test_telegram_main_exact_pair_zero_thumbnail_api_and_poisoned_queue(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            td_path = Path(td)
+            (td_path / "logs").mkdir()
+            (td_path / "alerts_sent.json").write_text("[]", encoding="utf-8")
+            (td_path / "stage3_signals.json").write_text(json.dumps({
+                "tracks": {
+                    "early_baby": {
+                        "status": "active",
+                        "active": [{
+                            "kind": "baby_channel", "channel_id": "UC_GOOD11111", "video_id": "VID_GOOD_01",
+                            "faceless_status": "CONFIRMED", "model": "gemini-flash-lite-latest", "host": "none",
+                        }],
+                        "unverified": [{"kind": "baby_channel", "channel_id": "UC_UNV111111", "video_id": "VID_UNV_001", "faceless_status": "UNVERIFIED"}],
+                        "archived": [],
+                    }
+                }
+            }), encoding="utf-8")
+            (td_path / "format_history_local.json").write_text(json.dumps({
+                "history": [
+                    {"id": "VID_GOOD_01", "model": "gemini-flash-lite-latest", "host": "none"},
+                    {"id": "VID_REJ_001", "model": "gemini-flash-lite-latest", "host": "persistent"},
+                ],
+                "rows": [],
+            }), encoding="utf-8")
+            pred_payload = {
+                "baby_early_22lang": [{
+                    "channel_id": "UC_GOOD11111", "channel_name": "Good Baby Doc", "video_id": "VID_GOOD_01",
+                    "title": "Deep Trench Mystery", "url": "https://www.youtube.com/watch?v=VID_GOOD_01",
+                    "subs": 900, "video_count": 2, "view_count": 85000, "views_7d_velocity": 28000,
+                    "duration_min": 14, "channel_age_days": 8, "age_days": 3, "language": "English",
+                    "early_sparse_catalog": True, "faceless_status": "CONFIRMED",
+                }],
+                "pivot_breakouts": [],
+            }
+            (td_path / "predicted_niches.json").write_text(json.dumps(pred_payload), encoding="utf-8")
+            (td_path / "logs" / "telegram_queue.json").write_text(json.dumps([
+                {"key": "baby:UC_STALE9999", "video_id": "VID_STALE01", "msg": "🚀 STALE\n🔗 https://www.youtube.com/watch?v=VID_STALE01"},
+                {"key": "baby:UC_REJ111111", "video_id": "VID_REJ_001", "msg": "🚀 REJ\n🔗 https://www.youtube.com/watch?v=VID_REJ_001"},
+                {"key": "baby:UC_UNV111111", "video_id": "VID_UNV_001", "msg": "🚀 UNV\n🔗 https://www.youtube.com/watch?v=VID_UNV_001"},
+                {"key": "baby:UC_GOOD11111", "video_id": "VID_GOOD_01", "msg": "🚀 SPOOFED\n🔗 https://www.youtube.com/watch?v=VID_UNCONF2"},
+            ]), encoding="utf-8")
+
+            sent_msgs: list[str] = []
+            with mock.patch.object(ta, "BASE", td_path), \
+                 mock.patch.object(ta, "SENT_PATH", td_path / "alerts_sent.json"), \
+                 mock.patch.object(ta, "EARLY_OUT_PATH", td_path / "early_radar.json"), \
+                 mock.patch.object(ta, "load_tg_config", return_value=("tok", "chat")), \
+                 mock.patch.object(ta, "send_tg", side_effect=lambda t, c, m: (sent_msgs.append(m), True)[1]), \
+                 mock.patch.object(discover, "load_gemini_key", return_value="fake-key"), \
+                 mock.patch.object(discover, "ai_audit_faceless_channel", side_effect=AssertionError("No thumbnail API allowed")):
+                rc = ta.main()
+            self.assertEqual(rc, 0)
+            self.assertEqual(len(sent_msgs), 1)
+            self.assertIn("VID_GOOD_01", sent_msgs[0])
+            self.assertEqual(json.loads((td_path / "logs" / "telegram_queue.json").read_text(encoding="utf-8")), [])
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

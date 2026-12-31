@@ -64,12 +64,19 @@ class TestUnifiedLegacyFilter(unittest.TestCase):
         for name in ("red handed", "suspect tape", "bad cop", "crookstar", "real crime cam"):
             self.assertNotIn(name, pat)
 
-        d = json.loads(REAL_DB.read_text(encoding="utf-8"))
-        legacy_cids = ff.screen_legacy_police_channels(d["videos"])
-        matched_vids = [
-            v for v in d["videos"]
-            if any(t in (v.get("channel_name") or "").lower() for t in TARGET_BAD_CHANNELS)
-        ]
+        # Deterministic 5-channel police/bodycam fixture (does not drift with live data.json churn)
+        matched_vids = []
+        for idx, ch_name in enumerate(["Red Handed", "Suspect Tape", "Bad Cop", "Crookstar", "Real Crime Cam"], start=1):
+            cid = f"UC_BAD_FIXTURE_{idx}"
+            for j in range(3):
+                matched_vids.append({
+                    "id": f"bad_v_{idx}_{j}", "channel_id": cid, "channel_name": ch_name,
+                    "category": "True Crime", "language": "English", "duration": 900, "age_days": 3,
+                    "channel_age_days": 20, "channel_subs": 2000, "view_count": 90000, "views_per_day": 30000,
+                    "multiplier": 9.0, "faceless_status": "CONFIRMED",
+                    "title": f"Police Bodycam Arrest During Traffic Stop #{j + 1}",
+                })
+        legacy_cids = ff.screen_legacy_police_channels(matched_vids + GENUINE_TRUE_CRIME)
         target_cids = {v["channel_id"] for v in matched_vids}
         self.assertGreaterEqual(len(target_cids), 5)
         # All 5 channels MUST be caught strictly by video content screening

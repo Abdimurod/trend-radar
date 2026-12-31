@@ -297,11 +297,18 @@ def test_real_js_render_baby_breakouts() -> None:
         os.unlink(tmp_js)
 
     # Extract actual loadStage3Signals + loadBabyBreakouts and run in Node with DOM stub
-    m = re.search(r"(async function loadStage3Signals\(\).*?\n    async function loadBabyBreakouts\(\).*?\n    \}\n\n    let pivotDataCache)", html, re.S)
+    m = re.search(
+        r"((?:let stage3SnapshotEpoch = 0;\s*)?async function loadStage3Signals\([^)]*\).*?\n    async function loadBabyBreakouts\([^)]*\).*?\n    \}\n\n    let pivotDataCache)",
+        html,
+        re.S,
+    )
     assert m, "loadStage3Signals/loadBabyBreakouts not found"
     fn_code = m.group(1).rsplit("\n\n    let pivotDataCache", 1)[0]
-    js_test = fn_code + """
-const els = { babyMeta: { innerHTML: "", textContent: "" }, babyGrid: { innerHTML: "" } };
+    js_test = """
+const snapshotHealth = { data: true, scanReport: true, pivots: true, stage3: false, provenance: true };
+const isValidStage3Signals = (d) => Boolean(d && typeof d === "object" && !Array.isArray(d) && d.tracks && typeof d.tracks === "object");
+""" + fn_code + """
+const els = { babyMeta: { innerHTML: "", textContent: "" }, babyGrid: { innerHTML: "", querySelector: () => null } };
 global.window = {};
 global.document = {
   getElementById: (id) => els[id] || null,
