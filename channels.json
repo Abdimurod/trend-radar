@@ -14630,5 +14630,124 @@
     "faceless_reason": "Animated survival hypothetical storytelling.",
     "faceless_source": "channel_thumbnail_audit",
     "enabled": true
+  },
+  {
+    "name": "RoseRell",
+    "handle": "@yyk-t6f",
+    "channel_id": "UCkPIjzcLYMQKqLOUT0uHw7A",
+    "url": "https://www.youtube.com/@yyk-t6f/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "source_query": "court métrage ia histoire dramatique",
+    "source_queries": [
+      "court métrage ia histoire dramatique"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI drama channel with stories",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Lilith TV",
+    "handle": "@lilithtv-c3o",
+    "channel_id": "UCa6fjMBnwTpk7NtRRIczZKg",
+    "url": "https://www.youtube.com/@lilithtv-c3o/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "source_query": "court métrage ia histoire dramatique",
+    "source_queries": [
+      "court métrage ia histoire dramatique"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI drama channel with custom thumbnails",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Ben Hargrove's Lab",
+    "handle": "@benhargroveslab",
+    "channel_id": "UCc-R-vvlM5L1cSAIRt591OA",
+    "url": "https://www.youtube.com/@benhargroveslab/videos",
+    "category": "Science & Space",
+    "language": "English",
+    "country": "US",
+    "source_query": "how it works 3d animation explained",
+    "source_queries": [
+      "how it works 3d animation explained"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent animated science educational channel.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Orelisse GT",
+    "handle": "@orelisse_gt",
+    "channel_id": "UCLyxHW2swuELQYHMEE20zKA",
+    "url": "https://www.youtube.com/@orelisse_gt/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "English",
+    "country": "GB",
+    "source_query": "film court ia sci fi",
+    "source_queries": [
+      "film court ia sci fi"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI generated sci-fi western series",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "gajoly",
+    "handle": "@gajoly",
+    "channel_id": "UCumWJs8QjtNTZ4QabHITgRw",
+    "url": "https://www.youtube.com/@gajoly/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "French",
+    "country": "",
+    "source_query": "film court ia sci fi",
+    "source_queries": [
+      "film court ia sci fi"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI generated sci fi shorts",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "TerraCipher",
+    "handle": "@terracipherdoc",
+    "channel_id": "UCEURiBZuhC75U_9iquJaEFg",
+    "url": "https://www.youtube.com/@terracipherdoc/videos",
+    "category": "Disasters & Survival",
+    "language": "Spanish",
+    "country": "ES",
+    "source_query": "sobrevivio solo selva",
+    "source_queries": [
+      "sobrevivio solo selva"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Original narrated documentary and survival content",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Mundo Inedito",
+    "handle": "@mundo_inedito",
+    "channel_id": "UCKZNzZU3ohs3M0nIZufKWNw",
+    "url": "https://www.youtube.com/@mundo_inedito/videos",
+    "category": "Ancient & Medieval Life",
+    "language": "Spanish",
+    "country": "ES",
+    "source_query": "historia oculta documental",
+    "source_queries": [
+      "historia oculta documental"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Narrated historical documentary content.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
   }
 ]
