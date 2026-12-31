@@ -1120,6 +1120,291 @@ class TestSharedVisualHistory(unittest.TestCase):
             s3_active_vids = {x.get("video_id") for x in final_s3["tracks"]["early_baby"]["active"]}
             self.assertIn("VID_OLD_B1", s3_active_vids)
 
+    def test_bug1_merge_json_bidirectional_data_generated_at_precedence(self) -> None:
+        """Bug 1 proof: data_generated_at must take bidirectional precedence over updated_at.
+        Local data T2 > remote data T1 MUST keep T2 even when remote updated_at T3 > T2.
+        updated_at is used ONLY when data_generated_at is equal or absent on both sides."""
+        t1 = "2026-12-31T10:00:00+00:00"
+        t2 = "2026-12-31T12:00:00+00:00"
+        t3 = "2026-12-31T12:30:00+00:00"
+        with tempfile.TemporaryDirectory(dir=_tmp_root()) as td:
+            p = Path(td)
+            # Case A: local data_generated_at (T2) > remote data_generated_at (T1), remote updated_at (T3) > T2 -> MUST keep LOCAL T2
+            loc_a = p / "loc_a.json"
+            rem_a = p / "rem_a.json"
+            dst_a = p / "dst_a.json"
+            loc_a.write_text(json.dumps({"data_generated_at": t2, "updated_at": t2, "marker": "LOCAL_T2"}), encoding="utf-8")
+            rem_a.write_text(json.dumps({"data_generated_at": t1, "updated_at": t3, "marker": "REMOTE_STALE_T1"}), encoding="utf-8")
+            du.merge_json_with_remote("predicted_niches.json", loc_a, rem_a, dst_a, io.StringIO())
+            out_a = json.loads(dst_a.read_text(encoding="utf-8"))
+            self.assertEqual(out_a["marker"], "LOCAL_T2")
+            self.assertEqual(out_a["data_generated_at"], t2)
+
+            # Case B: equal data_generated_at (T2 == T2), remote updated_at (T3) > local updated_at (T2) -> remote T3 wins
+            loc_b = p / "loc_b.json"
+            rem_b = p / "rem_b.json"
+            dst_b = p / "dst_b.json"
+            loc_b.write_text(json.dumps({"data_generated_at": t2, "updated_at": t2, "marker": "LOCAL_T2"}), encoding="utf-8")
+            rem_b.write_text(json.dumps({"data_generated_at": t2, "updated_at": t3, "marker": "REMOTE_T2_NEWER_UPD"}), encoding="utf-8")
+            du.merge_json_with_remote("predicted_niches.json", loc_b, rem_b, dst_b, io.StringIO())
+            out_b = json.loads(dst_b.read_text(encoding="utf-8"))
+            self.assertEqual(out_b["marker"], "REMOTE_T2_NEWER_UPD")
+
+            # Case C: neither has data_generated_at -> updated_at decides
+            loc_c = p / "loc_c.json"
+            rem_c = p / "rem_c.json"
+            dst_c = p / "dst_c.json"
+            loc_c.write_text(json.dumps({"updated_at": t2, "marker": "LOCAL_NO_DATA_TS"}), encoding="utf-8")
+            rem_c.write_text(json.dumps({"updated_at": t3, "marker": "REMOTE_NO_DATA_TS"}), encoding="utf-8")
+            du.merge_json_with_remote("predicted_niches.json", loc_c, rem_c, dst_c, io.StringIO())
+            out_c = json.loads(dst_c.read_text(encoding="utf-8"))
+            self.assertEqual(out_c["marker"], "REMOTE_NO_DATA_TS")
+
+    def test_bug2_stage3_seen_revision_merge_and_one_time_legacy_migration(self) -> None:
+        """Bug 2 proof: merge_stage3_seen must NEVER compare signature hashes lexicographically;
+        it must compare by (rev, updated_at), never let an old signature overwrite a newer one,
+        suppress unchanged signals, and migrate legacy logs/stage3_seen.json strictly ONCE."""
+        import stage3_signals as s3
+
+        t1 = "2026-12-31T08:00:00+00:00"
+        t2 = "2026-12-31T12:00:00+00:00"
+        # Lexicographically: "ffff..." > "0000...", but "0000..." is NEWER (rev=2, t2)!
+        old_state = {
+            "version": 2,
+            "initialized": True,
+            "updated_at": t1,
+            "tracks": {"early_baby": {"baby:UC_X": {"sig": "ffffffffffff_old", "rev": 1, "updated_at": t1}}},
+        }
+        new_state = {
+            "version": 2,
+            "initialized": True,
+            "updated_at": t2,
+            "tracks": {"early_baby": {"baby:UC_X": {"sig": "000000000001_new", "rev": 2, "updated_at": t2}}},
+        }
+        # Test both merge directions AND bare-string legacy vs versioned entry
+        m1 = s3.merge_stage3_seen(old_state, new_state)
+        m2 = s3.merge_stage3_seen(new_state, old_state)
+        self.assertEqual(m1["tracks"]["early_baby"]["baby:UC_X"]["sig"], "000000000001_new")
+        self.assertEqual(m2["tracks"]["early_baby"]["baby:UC_X"]["sig"], "000000000001_new")
+
+        legacy_bare = {
+            "version": 2,
+            "initialized": True,
+            "updated_at": t1,
+            "tracks": {"early_baby": {"baby:UC_X": "ffffffffffff_legacy_bare"}},
+        }
+        m3 = s3.merge_stage3_seen(legacy_bare, new_state)
+        m4 = s3.merge_stage3_seen(new_state, legacy_bare)
+        self.assertEqual(m3["tracks"]["early_baby"]["baby:UC_X"]["sig"], "000000000001_new")
+        self.assertEqual(m4["tracks"]["early_baby"]["baby:UC_X"]["sig"], "000000000001_new")
+
+        # Legacy logs/stage3_seen.json must migrate STRICTLY ONCE and never overwrite newer sig on run 2
+        today = fs.utc_today()
+        today_str = today.isoformat()
+        pub_iso = (today - timedelta(days=2)).isoformat() + "T10:00:00Z"
+        created_iso = (today - timedelta(days=8)).isoformat() + "T10:00:00Z"
+        with tempfile.TemporaryDirectory(dir=_tmp_root()) as td:
+            base = Path(td)
+            (base / "logs").mkdir()
+            (base / "data.json").write_text(json.dumps({
+                "generated_at": f"{today_str}T10:00:00+00:00",
+                "channels": [{"id": "UC_LEG1", "name": "Leg", "category": "History", "language": "English", "subs": 700, "video_count": 2, "created_at": created_iso}],
+                "videos": [{"id": "VID_LEG1", "channel_id": "UC_LEG1", "channel_name": "Leg", "title": "Leg Vid", "category": "History", "language": "English", "published_at": pub_iso, "channel_created_at": created_iso, "channel_age_days": 8, "channel_subs": 700, "video_count": 2, "age_days": 2, "duration": 720, "view_count": 80000, "views_per_day": 40000.0, "views_7d_velocity": 40000.0, "views_per_sub": 114.0, "multiplier": 9.0}],
+            }), encoding="utf-8")
+            (base / "early_radar.json").write_text(json.dumps({"early_signals": [], "niche_clusters": []}), encoding="utf-8")
+            (base / "baby_breakouts.json").write_text(json.dumps({"channels": []}), encoding="utf-8")
+            (base / "predicted_niches.json").write_text(json.dumps({
+                "updated_at": f"{today_str}T10:00:00+00:00",
+                "data_generated_at": f"{today_str}T10:00:00+00:00",
+                "baby_early_22lang": [{"video_id": "VID_LEG1", "channel_id": "UC_LEG1", "channel_name": "Leg", "title": "Leg Vid", "category": "History", "language": "English", "subs": 700, "video_count": 2, "view_count": 80000, "views_7d_velocity": 40000.0, "duration_min": 12, "channel_age_days": 8, "age_days": 2, "faceless_status": "CONFIRMED", "model": "gemini-flash-lite-latest", "host": "none"}],
+                "pivot_breakouts": [],
+                "niche_explorer": {"total_microniches": 0, "strong_signal_count": 0, "early_candidate_count": 0, "microniches": []},
+            }), encoding="utf-8")
+            # Stale legacy file with lexicographically high hash "ffff..."
+            (base / "logs" / "stage3_seen.json").write_text(json.dumps({
+                "version": 2,
+                "initialized": True,
+                "updated_at": t1,
+                "tracks": {"early_baby": {"baby:UC_LEG1": "ffffffffffff_stale_legacy"}},
+            }), encoding="utf-8")
+
+            # Run 1: migrates legacy once, sees updated evidence -> stores structured entry with rev >= 1 & legacy_logs_migrated=True
+            self.assertEqual(s3.main(base_dir=base), 0)
+            seen_after_1 = json.loads((base / "stage3_seen.json").read_text(encoding="utf-8"))
+            self.assertTrue(seen_after_1.get("legacy_logs_migrated"))
+            entry_1 = seen_after_1["tracks"]["early_baby"]["baby:UC_LEG1"]
+            self.assertIsInstance(entry_1, dict)
+            self.assertIn("sig", entry_1)
+            self.assertIn("rev", entry_1)
+            self.assertIn("updated_at", entry_1)
+
+            # Mutate legacy file with an even higher lexicographic hash "zzzz..." -> Run 2 MUST ignore legacy (already migrated!)
+            # AND unchanged signal MUST be suppressed (not repeated)!
+            (base / "logs" / "stage3_seen.json").write_text(json.dumps({
+                "version": 2,
+                "initialized": True,
+                "updated_at": "2099-01-01T00:00:00+00:00",
+                "tracks": {"early_baby": {"baby:UC_LEG1": "zzzzzzzzzzzz_must_be_ignored"}},
+            }), encoding="utf-8")
+            self.assertEqual(s3.main(base_dir=base), 0)
+            s3_after_2 = json.loads((base / "stage3_signals.json").read_text(encoding="utf-8"))
+            seen_after_2 = json.loads((base / "stage3_seen.json").read_text(encoding="utf-8"))
+            self.assertEqual(seen_after_2["tracks"]["early_baby"]["baby:UC_LEG1"]["sig"], entry_1["sig"])
+            self.assertEqual(s3_after_2["tracks"]["early_baby"]["active_count"], 0)
+            self.assertEqual(s3_after_2["tracks"]["early_baby"]["suppressed_unchanged"], 1)
+
+    def test_bug3_parallel_visual_only_recompute_and_push_retry_preserve_active_signal(self) -> None:
+        """Bug 3 proof: When Cloud visual_only runs stage3_signals.main() locally (writing newly active
+        VID_OLD_B1 into local stage3_seen.json) BEFORE syncing, and then hits a parallel Windows T2 push
+        (and even a push retry!), the second recompute MUST use the last successfully synced origin/main
+        seen state as its base so VID_OLD_B1 stays ACTIVE (NOT dropped as previously_shown)."""
+        import niche_predictor as npred
+        import stage3_signals as s3
+
+        today = fs.utc_today()
+        today_str = today.isoformat()
+        pub_iso = (today - timedelta(days=2)).isoformat() + "T10:00:00Z"
+        created_iso = (today - timedelta(days=8)).isoformat() + "T10:00:00Z"
+        t1 = f"{today_str}T10:00:00+00:00"
+        t2 = f"{today_str}T12:00:00+00:00"
+
+        v_old = {
+            "id": "VID_OLD_B1", "channel_id": "UC_OLD_B1", "channel_name": "Old Baby",
+            "title": "How Ancient Aqueducts Worked", "category": "History", "language": "English",
+            "published_at": pub_iso, "channel_created_at": created_iso, "channel_age_days": 8,
+            "channel_subs": 800, "video_count": 2, "age_days": 2, "duration": 720,
+            "view_count": 85000, "views_per_day": 42500.0, "views_7d_velocity": 42500.0,
+            "views_per_sub": 106.0, "multiplier": 9.0,
+        }
+        v_win_new = {
+            "id": "VID_WIN_NEW2", "channel_id": "UC_WIN_NEW2", "channel_name": "Fresh PC Baby",
+            "title": "Deep Sea Trench Engineering Mystery", "category": "Science", "language": "English",
+            "published_at": pub_iso, "channel_created_at": created_iso, "channel_age_days": 7,
+            "channel_subs": 900, "video_count": 2, "age_days": 2, "duration": 780,
+            "view_count": 95000, "views_per_day": 47500.0, "views_7d_velocity": 47500.0,
+            "views_per_sub": 105.0, "multiplier": 11.0,
+        }
+
+        with tempfile.TemporaryDirectory(dir=_tmp_root()) as td:
+            root = Path(td)
+            bare = root / "origin.git"
+            pc = root / "pc"
+            cloud = root / "cloud"
+            bare.mkdir()
+            _git(bare, "init", "--bare", "--initial-branch=main")
+
+            seed = root / "seed"
+            seed.mkdir()
+            _git(seed, "init", "--initial-branch=main")
+            _git(seed, "config", "user.name", "Seed")
+            _git(seed, "config", "user.email", "seed@example.com")
+            _git(seed, "remote", "add", "origin", str(bare))
+            (seed / "data.json").write_text(json.dumps({
+                "generated_at": t1,
+                "channels": [{"id": "UC_OLD_B1", "name": "Old Baby", "category": "History", "language": "English", "subs": 800, "video_count": 2, "created_at": created_iso}],
+                "videos": [v_old],
+            }), encoding="utf-8")
+            (seed / "baby_breakouts.json").write_text(json.dumps({"channels": []}), encoding="utf-8")
+            (seed / "early_radar.json").write_text(json.dumps({"early_signals": [], "niche_clusters": []}), encoding="utf-8")
+            (seed / "stage3_seen.json").write_text(json.dumps({
+                "version": 2, "initialized": True, "updated_at": t1, "tracks": {},
+            }), encoding="utf-8")
+            (seed / "format_history_local.json").write_text(json.dumps({
+                "date": today_str, "shared_history_migrated": True, "history": [], "checked_ids": [],
+                "rows": [], "references": [], "queue": [], "attempts_date": today_str, "attempts_used": 0, "attempts_limit": 12,
+            }), encoding="utf-8")
+            (seed / "predicted_niches.json").write_text(json.dumps({
+                "updated_at": t1, "data_generated_at": t1, "verified_recommendations": [{"id": "OLD_REC"}],
+                "predicted_niches": [], "old_channel_breakouts": [], "baby_early_22lang": [], "pivot_breakouts": [],
+                "niche_explorer": {"total_microniches": 0, "strong_signal_count": 0, "early_candidate_count": 0, "microniches": []},
+            }), encoding="utf-8")
+            (seed / "stage3_signals.json").write_text(json.dumps({
+                "updated_at": t1, "data_generated_at": t1, "tracks": {},
+            }), encoding="utf-8")
+            _git(seed, "add", ".")
+            _git(seed, "commit", "-m", "seed T1")
+            _git(seed, "push", "origin", "main")
+
+            _git(root, "clone", str(bare), str(pc))
+            _git(root, "clone", str(bare), str(cloud))
+            for c in (pc, cloud):
+                _git(c, "config", "user.name", "Bot")
+                _git(c, "config", "user.email", "bot@example.com")
+
+            # 1) Cloud runs REAL visual_only pipeline locally on T1:
+            #    format_scan confirms VID_OLD_B1 -> niche_predictor --recompute-visual-only -> stage3_signals.main()!
+            #    NOTE: stage3_signals.main() writes VID_OLD_B1 into cloud/stage3_seen.json!
+            (cloud / "format_history_local.json").write_text(json.dumps({
+                "date": today_str,
+                "shared_history_migrated": True,
+                "history": [_make_concrete_result("VID_OLD_B1", "UC_OLD_B1", today_str=today_str)],
+                "checked_ids": ["VID_OLD_B1"],
+                "rows": [_make_concrete_result("VID_OLD_B1", "UC_OLD_B1", today_str=today_str)],
+                "references": [],
+                "queue": [],
+                "attempts_date": today_str,
+                "attempts_used": 1,
+                "attempts_limit": 12,
+                "stopped_reason": None,
+            }), encoding="utf-8")
+            self.assertEqual(npred.main(["--recompute-visual-only"], base_dir=cloud), 0)
+            self.assertEqual(s3.main(base_dir=cloud), 0)
+            cloud_s3_pass1 = json.loads((cloud / "stage3_signals.json").read_text(encoding="utf-8"))
+            self.assertIn("VID_OLD_B1", {x.get("video_id") for x in cloud_s3_pass1["tracks"]["early_baby"]["active"]})
+            # Confirm pass 1 DID write VID_OLD_B1 to local cloud/stage3_seen.json
+            cloud_seen_pass1 = json.loads((cloud / "stage3_seen.json").read_text(encoding="utf-8"))
+            self.assertIn("baby:UC_OLD_B1", cloud_seen_pass1["tracks"]["early_baby"])
+
+            # 2) Parallel Windows push at T2 lands newer data.json + predicted_niches.json BEFORE Cloud pushes!
+            (pc / "data.json").write_text(json.dumps({
+                "generated_at": t2,
+                "channels": [
+                    {"id": "UC_OLD_B1", "name": "Old Baby", "category": "History", "language": "English", "subs": 800, "video_count": 2, "created_at": created_iso},
+                    {"id": "UC_WIN_NEW2", "name": "Fresh PC Baby", "category": "Science", "language": "English", "subs": 900, "video_count": 2, "created_at": created_iso},
+                ],
+                "videos": [v_old, v_win_new],
+            }), encoding="utf-8")
+            (pc / "predicted_niches.json").write_text(json.dumps({
+                "updated_at": t2, "data_generated_at": t2, "verified_recommendations": [{"id": "PC_FRESH_REC"}],
+                "predicted_niches": [], "old_channel_breakouts": [], "baby_early_22lang": [], "pivot_breakouts": [],
+                "niche_explorer": {"total_microniches": 0, "strong_signal_count": 0, "early_candidate_count": 0, "microniches": []},
+            }), encoding="utf-8")
+            (pc / "stage3_signals.json").write_text(json.dumps({
+                "updated_at": t2, "data_generated_at": t2, "tracks": {},
+            }), encoding="utf-8")
+            self.assertEqual(du.sync_data_to_github(["data.json", "predicted_niches.json", "stage3_signals.json"], io.StringIO(), base_dir=pc), 0)
+
+            # 3) Cloud pushes with simulated 1st-attempt push failure -> retry on attempt 2!
+            orig_run_step = du.run_step
+            push_attempts = {"count": 0}
+
+            def _flaky_push(label, cmd, fh, cwd=None):
+                if label.startswith("git push"):
+                    push_attempts["count"] += 1
+                    if push_attempts["count"] == 1:
+                        return 1  # Force push retry!
+                return orig_run_step(label, cmd, fh, cwd=cwd)
+
+            with mock.patch.object(du, "run_step", side_effect=_flaky_push):
+                rc_cloud = du.sync_data_to_github(
+                    ["format_history_local.json", "predicted_niches.json", "stage3_signals.json", "stage3_seen.json"],
+                    io.StringIO(),
+                    commit_message="chore: cloud visual audit update [skip ci]",
+                    base_dir=cloud,
+                )
+            self.assertEqual(rc_cloud, 0)
+            self.assertEqual(push_attempts["count"], 2)
+
+            # 4) Verify final origin/main: VID_OLD_B1 MUST STILL BE ACTIVE (NOT dropped as previously_shown!)
+            verify = root / "verify"
+            _git(root, "clone", str(bare), str(verify))
+            final_s3 = json.loads((verify / "stage3_signals.json").read_text(encoding="utf-8"))
+            final_pred = json.loads((verify / "predicted_niches.json").read_text(encoding="utf-8"))
+            self.assertEqual(final_pred["data_generated_at"], t2)
+            self.assertEqual(final_s3["data_generated_at"], t2)
+            s3_active_vids = {x.get("video_id") for x in final_s3["tracks"]["early_baby"]["active"]}
+            self.assertIn("VID_OLD_B1", s3_active_vids)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

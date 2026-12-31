@@ -100,10 +100,54 @@ def _is_faceless_ok(item: dict[str, Any]) -> bool:
     return faceless_filter.is_allowed(item)
 
 
+def _seen_sig(entry: Any) -> str | None:
+    if isinstance(entry, dict):
+        s = entry.get("sig")
+        return str(s) if s is not None else None
+    if isinstance(entry, str) and entry:
+        return entry
+    return None
+
+
+def _seen_rev(entry: Any) -> int:
+    if isinstance(entry, dict):
+        try:
+            return max(0, int(entry.get("rev") or 0))
+        except Exception:
+            return 0
+    return 0
+
+
+def _parse_iso_epoch(raw: Any) -> float:
+    if not isinstance(raw, str) or not raw.strip():
+        return 0.0
+    txt = raw.strip()
+    if txt.endswith("Z"):
+        txt = txt[:-1] + "+00:00"
+    try:
+        dt = datetime.fromisoformat(txt)
+    except ValueError:
+        try:
+            dt = datetime.fromisoformat(txt[:10])
+        except ValueError:
+            return 0.0
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return dt.timestamp()
+
+
+def _make_seen_entry(ev_sig: str, prev_entry: Any, now_iso: str) -> dict[str, Any]:
+    return {
+        "sig": ev_sig,
+        "rev": _seen_rev(prev_entry) + 1,
+        "updated_at": now_iso,
+    }
+
+
 def _apply_evidence_gate(
     track_name: str,
     candidates: list[tuple[str, str, dict[str, Any]]],
-    seen_tracks: dict[str, dict[str, str]],
+    seen_tracks: dict[str, dict[str, Any]],
     seeding_now: bool,
     baseline_ids: set[str],
     upstream_unavailable: bool = False,
@@ -115,6 +159,7 @@ def _apply_evidence_gate(
       - Unchanged/baseline items never re-surface as 'new'.
     """
     track_seen = seen_tracks.setdefault(track_name, {})
+    now_iso = datetime.now(timezone.utc).isoformat(timespec="seconds")
     active: list[dict[str, Any]] = []
     archived: list[dict[str, Any]] = []
     unverified: list[dict[str, Any]] = []
@@ -128,18 +173,19 @@ def _apply_evidence_gate(
         if f_status != faceless_filter.STATUS_CONFIRMED:
             unverified.append({**item, "faceless_status": faceless_filter.STATUS_UNVERIFIED})
             if seeding_now and key not in track_seen:
-                track_seen[key] = ev_sig
+                track_seen[key] = _make_seen_entry(ev_sig, None, now_iso)
             continue
-        prev_sig = track_seen.get(key)
+        prev_entry = track_seen.get(key)
+        prev_sig = _seen_sig(prev_entry)
         # First-run baseline seeding
         if prev_sig is None and seeding_now:
-            track_seen[key] = ev_sig
+            track_seen[key] = _make_seen_entry(ev_sig, None, now_iso)
             baseline_cnt += 1
             archived.append({**item, "evidence_state": "baseline", "evidence_signature": ev_sig})
             continue
         # Respect Stage 1 baseline ledger (if unchanged)
         if prev_sig is None and key in baseline_ids:
-            track_seen[key] = ev_sig
+            track_seen[key] = _make_seen_entry(ev_sig, None, now_iso)
             baseline_cnt += 1
             archived.append({**item, "evidence_state": "baseline", "evidence_signature": ev_sig})
             continue
@@ -153,7 +199,7 @@ def _apply_evidence_gate(
             "evidence_state": "updated_evidence" if is_updated else "new",
             "evidence_signature": ev_sig,
         }
-        track_seen[key] = ev_sig
+        track_seen[key] = _make_seen_entry(ev_sig, prev_entry, now_iso)
         active.append(out_item)
 
     if upstream_unavailable:
@@ -599,7 +645,23 @@ def evaluate_tracks(
     idea_res["evidence_gate"] = f"Fresh (non-stale), decision in ('Pilot candidate','Test'), marketEvidence >= {IDEAS_MIN_CHANNELS} ch & >= {IDEAS_MIN_MEDIAN_VPD} median vpd"
 
     if persist:
-        _atomic_write_json(spath, {"version": 2, "initialized": True, "updated_at": str(now), "tracks": seen_tracks})
+        legacy_migrated = False
+        if spath.exists():
+            try:
+                prev_doc = json.loads(spath.read_text(encoding="utf-8"))
+                if isinstance(prev_doc, dict) and prev_doc.get("legacy_logs_migrated"):
+                    legacy_migrated = True
+            except Exception:
+                pass
+        out_seen: dict[str, Any] = {
+            "version": 2,
+            "initialized": True,
+            "updated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "tracks": seen_tracks,
+        }
+        if legacy_migrated:
+            out_seen["legacy_logs_migrated"] = True
+        _atomic_write_json(spath, out_seen)
 
     return {
         "date": str(now),
@@ -617,13 +679,24 @@ def evaluate_tracks(
 def merge_stage3_seen(local_seen: dict | None, remote_seen: dict | None) -> dict[str, Any]:
     """Non-destructive union merge of two stage3_seen.json states (Windows + Cloud).
 
-    Preserves all previously seen track signatures from both sides and keeps initialized=True
-    once either side has initialized, so fresh cloud runners never reset to baseline.
+    Never compares signature hashes lexicographically: compares entries strictly by
+    (rev, updated_at_epoch), falling back to parent document updated_at for legacy bare strings.
+    Preserves initialized=True and legacy_logs_migrated=True once set on either side.
     """
     loc = dict(local_seen) if isinstance(local_seen, dict) else {}
     rem = dict(remote_seen) if isinstance(remote_seen, dict) else {}
     loc_tracks = loc.get("tracks") if isinstance(loc.get("tracks"), dict) else {}
     rem_tracks = rem.get("tracks") if isinstance(rem.get("tracks"), dict) else {}
+    loc_doc_ts = _parse_iso_epoch(loc.get("updated_at"))
+    rem_doc_ts = _parse_iso_epoch(rem.get("updated_at"))
+
+    def _entry_rank(val: Any, doc_ts: float) -> tuple[int, float]:
+        if isinstance(val, dict):
+            rev = _seen_rev(val)
+            ts = _parse_iso_epoch(val.get("updated_at") or val.get("last_seen") or val.get("first_seen")) or doc_ts
+            # Structured entry with rev/timestamp always ranks above unversioned bare string (rev=0)
+            return (max(1, rev) if val.get("sig") is not None else rev, ts)
+        return (0, doc_ts)
 
     merged_tracks: dict[str, dict[str, Any]] = {}
     for tname in sorted(set(loc_tracks) | set(rem_tracks)):
@@ -633,12 +706,10 @@ def merge_stage3_seen(local_seen: dict | None, remote_seen: dict | None) -> dict
         for k in sorted(set(lt) | set(rt)):
             lv = lt.get(k)
             rv = rt.get(k)
-            if isinstance(lv, dict) and isinstance(rv, dict):
-                l_ts = str(lv.get("last_seen") or lv.get("updated_at") or lv.get("first_seen") or "")
-                r_ts = str(rv.get("last_seen") or rv.get("updated_at") or rv.get("first_seen") or "")
-                t_out[k] = {**lv, **rv} if r_ts >= l_ts else {**rv, **lv}
-            elif lv is not None and rv is not None:
-                t_out[k] = rv if str(rv) >= str(lv) else lv
+            if lv is not None and rv is not None:
+                l_rank = _entry_rank(lv, loc_doc_ts)
+                r_rank = _entry_rank(rv, rem_doc_ts)
+                t_out[k] = rv if r_rank > l_rank else lv
             else:
                 t_out[k] = lv if lv is not None else rv
         merged_tracks[tname] = t_out
@@ -646,14 +717,21 @@ def merge_stage3_seen(local_seen: dict | None, remote_seen: dict | None) -> dict
     initialized = bool(loc.get("initialized")) or bool(rem.get("initialized")) or any(
         bool(v) for v in merged_tracks.values()
     )
-    updated_at = max(str(loc.get("updated_at") or ""), str(rem.get("updated_at") or ""))
+    legacy_migrated = bool(loc.get("legacy_logs_migrated")) or bool(rem.get("legacy_logs_migrated"))
+    updated_at = (
+        str(rem.get("updated_at")) if rem_doc_ts > loc_doc_ts and rem.get("updated_at")
+        else str(loc.get("updated_at") or rem.get("updated_at") or datetime.now(timezone.utc).isoformat(timespec="seconds"))
+    )
     version = max(2, int(loc.get("version") or 2), int(rem.get("version") or 2))
-    return {
+    out: dict[str, Any] = {
         "version": version,
         "initialized": initialized,
-        "updated_at": updated_at or datetime.now(timezone.utc).date().isoformat(),
+        "updated_at": updated_at,
         "tracks": merged_tracks,
     }
+    if legacy_migrated:
+        out["legacy_logs_migrated"] = True
+    return out
 
 
 def main(base_dir: str | Path | None = None) -> int:
@@ -669,12 +747,21 @@ def main(base_dir: str | Path | None = None) -> int:
     }
     shared_seen = base / "stage3_seen.json"
     legacy_seen = base / "logs" / "stage3_seen.json"
-    if legacy_seen.exists():
+    cur_data: dict[str, Any] = {}
+    if shared_seen.exists():
+        try:
+            parsed_cur = json.loads(shared_seen.read_text(encoding="utf-8"))
+            if isinstance(parsed_cur, dict):
+                cur_data = parsed_cur
+        except Exception:
+            cur_data = {}
+    # Migrate legacy logs/stage3_seen.json STRICTLY ONCE (when legacy_logs_migrated is not yet True)
+    if legacy_seen.exists() and not cur_data.get("legacy_logs_migrated"):
         try:
             leg_data = json.loads(legacy_seen.read_text(encoding="utf-8"))
-            cur_data = json.loads(shared_seen.read_text(encoding="utf-8")) if shared_seen.exists() else {}
-            merged_seen = merge_stage3_seen(cur_data, leg_data)
-            if merged_seen != cur_data:
+            if isinstance(leg_data, dict):
+                merged_seen = merge_stage3_seen(cur_data, leg_data)
+                merged_seen["legacy_logs_migrated"] = True
                 _atomic_write_json(shared_seen, merged_seen)
         except Exception:
             pass

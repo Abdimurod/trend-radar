@@ -604,12 +604,22 @@ def merge_json_with_remote(
         remote_data = json.loads(remote_path.read_text(encoding="utf-8"))
         local_data_ts = _parse_iso_utc(local_data.get("data_generated_at")) if isinstance(local_data, dict) else None
         remote_data_ts = _parse_iso_utc(remote_data.get("data_generated_at")) if isinstance(remote_data, dict) else None
+        # Bidirectional data_generated_at precedence: fresher underlying data.json ALWAYS wins
+        # regardless of updated_at; updated_at is used ONLY when data_generated_at is equal or absent on both sides.
         if remote_data_ts is not None and (local_data_ts is None or remote_data_ts > local_data_ts):
             if dst_path != remote_path:
                 shutil.copy2(remote_path, dst_path)
             log_fh.write(
                 f"[sync] Kept remote signal snapshot for {rel} built from newer data.json "
                 f"(remote_data={remote_data_ts.isoformat()} > local_data={local_data_ts})\n"
+            )
+            log_fh.flush()
+            return
+        if local_data_ts is not None and (remote_data_ts is None or local_data_ts > remote_data_ts):
+            shutil.copy2(local_path, dst_path)
+            log_fh.write(
+                f"[sync] Kept local signal snapshot for {rel} built from newer data.json "
+                f"(local_data={local_data_ts.isoformat()} > remote_data={remote_data_ts})\n"
             )
             log_fh.flush()
             return
@@ -762,6 +772,13 @@ def sync_data_to_github(
                     return clean_rc
 
             staged: list[str] = []
+            # Snapshot the last successfully synced origin/main stage3_seen.json BEFORE merging uncommitted local state,
+            # so parallel visual_only recompute (and push retries) never treat unpushed active signals as previously_shown.
+            remote_stage3_seen_bytes: bytes | None = (
+                (sync_wt_dir / STAGE3_SEEN_FILE).read_bytes()
+                if (sync_wt_dir / STAGE3_SEEN_FILE).exists()
+                else None
+            )
             rotation_base_ref = None if base_rotation_states is not None else _resolve_rotation_base_ref(repo_dir)
             try:
                 for rel in sync_files:
@@ -812,9 +829,17 @@ def sync_data_to_github(
                     log_fh.write(
                         f"[sync] Newer origin/main data.json detected during visual_only push "
                         f"(remote={remote_data_ts.isoformat()} > local={local_data_ts}); "
-                        "recomputing Baby, Niche Explorer & Stage3 on fresh data.json + merged visual evidence (0 API).\n"
+                        "recomputing Baby, Niche Explorer & Stage3 on fresh data.json + last synced seen state + merged visual evidence (0 API).\n"
                     )
                     log_fh.flush()
+                    # Restore last successfully synced origin/main stage3_seen.json as the recompute base
+                    # so newly discovered unpushed active signals from pass 1 are NOT suppressed as previously_shown.
+                    wt_seen_path = sync_wt_dir / STAGE3_SEEN_FILE
+                    if remote_stage3_seen_bytes is not None:
+                        wt_seen_path.write_bytes(remote_stage3_seen_bytes)
+                    elif wt_seen_path.exists():
+                        wt_seen_path.unlink()
+
                     import niche_predictor as _npred
                     import stage3_signals as _s3
 
