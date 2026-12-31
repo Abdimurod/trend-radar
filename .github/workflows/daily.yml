@@ -12,6 +12,8 @@ permissions:
 env:
   TREND_RADAR_ENABLE_TELEGRAM: "0"
   TREND_RADAR_ALLOW_VISUAL_API: "1"
+  TREND_RADAR_REQUIRE_MIGRATED_HISTORY: "1"
+  TREND_RADAR_PERSIST_QUOTA_TO_GITHUB: "1"
 
 concurrency:
   group: trend-radar-daily
@@ -30,6 +32,11 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+
+      - name: Configure git identity for durable quota & data sync
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
       - name: Check PC activity & decide cloud mode
         id: mode
@@ -80,27 +87,25 @@ jobs:
           python signal_provenance.py || true
           python stage3_signals.py || true
 
-      - name: Run visual audit queue only (PC active)
+      - name: Run visual audit queue & recompute Baby, Niche Explorer, Stage3 (0 extra API, PC active)
         if: steps.mode.outputs.run_discovery != 'true' && steps.mode.outputs.run_visual == 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           python format_scan.py
+          python niche_predictor.py --recompute-visual-only
+          python stage3_signals.py
 
       - name: Commit and push full cloud updates (PC offline / full mode)
         if: steps.mode.outputs.run_discovery == 'true'
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           python daily_update.py --sync-only \
             --commit-message "chore: daily Trend Radar update [skip ci]" \
             --sync-files channels.json data.json rotation_state.json monetization_cache.json baby_breakouts.json predicted_niches.json early_radar.json signal_provenance_summary.json stage3_signals.json format_history_local.json
 
-      - name: Commit and push visual audit history only (PC active)
+      - name: Commit and push visual audit & recomputed signals (PC active)
         if: steps.mode.outputs.run_discovery != 'true' && steps.mode.outputs.run_visual == 'true'
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           python daily_update.py --sync-only \
             --commit-message "chore: cloud visual audit update [skip ci]" \
-            --sync-files format_history_local.json
+            --sync-files format_history_local.json predicted_niches.json stage3_signals.json

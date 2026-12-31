@@ -11,6 +11,7 @@ Outputs: predicted_niches.json
 
 from __future__ import annotations
 
+import argparse
 import json
 import math
 import re
@@ -18,6 +19,7 @@ import urllib.request
 from collections import Counter, defaultdict
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from typing import Any
 import reliability
 
 BASE = Path(__file__).resolve().parent
@@ -209,7 +211,16 @@ def is_blocked(title: str) -> bool:
     return any(w in tl for w in BLOCK_TITLE_WORDS)
 
 
-def main() -> int:
+def main(argv: list[str] | None = None, *, visual_only: bool = False) -> int:
+    if argv is not None:
+        parser = argparse.ArgumentParser(description="Trend Radar niche predictor.")
+        parser.add_argument(
+            "--recompute-visual-only",
+            action="store_true",
+            help="Recompute Baby, Pivots, Niche Explorer & emerging.formats from format_history_local.json with 0 extra API calls.",
+        )
+        parsed_args = parser.parse_args(argv)
+        visual_only = visual_only or bool(parsed_args.recompute_visual_only)
     data_path = BASE / "data.json"
     baby_path = BASE / "baby_breakouts.json"
     if not data_path.exists():
@@ -702,6 +713,58 @@ def main() -> int:
     }
 
     out_path = BASE / "predicted_niches.json"
+    if visual_only:
+        existing_out: dict[str, Any] = {}
+        if out_path.exists():
+            try:
+                parsed_out = json.loads(out_path.read_text(encoding="utf-8"))
+                if isinstance(parsed_out, dict):
+                    existing_out = parsed_out
+            except Exception:
+                existing_out = {}
+        merged_out = dict(existing_out) if existing_out else dict(out)
+        merged_out["updated_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        merged_out["algorithm_version"] = reliability.ALGORITHM_VERSION
+        merged_out["baby_early_22lang"] = baby_early_22lang
+        merged_out["pivot_breakouts"] = pivot_breakouts
+        merged_out["niche_explorer"] = niche_explorer
+        summary = dict(merged_out.get("summary") or out["summary"])
+        summary["pivot_breakouts"] = len(pivot_breakouts)
+        summary["baby_early_22lang_30d"] = len(baby_early_22lang)
+        summary["niche_explorer_total"] = niche_explorer["total_microniches"]
+        summary["niche_explorer_strong"] = niche_explorer["strong_signal_count"]
+        summary["niche_explorer_early"] = niche_explorer["early_candidate_count"]
+        merged_out["summary"] = summary
+        if fmt_hist_path.exists():
+            try:
+                fh_now = json.loads(fmt_hist_path.read_text(encoding="utf-8"))
+                if isinstance(fh_now, dict):
+                    cls_rows, cls_refs = format_scan.classify_rows(
+                        fh_now.get("rows") or [],
+                        fh_now.get("history") or [],
+                    )
+                    em = dict(merged_out.get("emerging") or {})
+                    em["formats"] = dict(
+                        date=fh_now.get("date") or format_scan.utc_today().isoformat(),
+                        rows=cls_rows,
+                        references=cls_refs,
+                        attempts_used=fh_now.get("attempts_used", 0),
+                        attempts_limit=fh_now.get("attempts_limit", format_scan.MAX_DAILY_ATTEMPTS),
+                        queue_remaining=len(fh_now.get("queue") or []),
+                        stopped_reason=fh_now.get("stopped_reason"),
+                    )
+                    merged_out["emerging"] = em
+            except Exception:
+                pass
+        reliability.atomic_write_json(out_path, merged_out)
+        print(
+            f"[visual_only] Recomputed {out_path.name} (0 extra API): "
+            f"{len(baby_early_22lang)} baby_early_22lang, "
+            f"{len(pivot_breakouts)} pivot_breakouts, "
+            f"{niche_explorer['total_microniches']} niche_explorer."
+        )
+        return 0
+
     prior = {}
     try:
         import emerging
@@ -805,4 +868,5 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    import sys
+    raise SystemExit(main(sys.argv[1:]))

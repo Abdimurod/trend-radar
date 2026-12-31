@@ -457,6 +457,395 @@ class TestSharedVisualHistory(unittest.TestCase):
             self.assertEqual(merged["stopped_reason"], "HTTP 429")
             self.assertEqual([q["id"] for q in merged["queue"]], ["VID_KEEP_Q"])
 
+    def test_adversarial_unmigrated_cloud_blocks_api_and_migration_preserves_all_state(self) -> None:
+        """Adversarial 1: Cloud MUST spend 0 visual API until Windows history is migrated;
+        one-time migration backs up with SHA-256, preserves old evidence + today's attempts
+        under single UTC day boundary, refuses empty JSON, and unlocks remaining cloud quota."""
+        utc_day = fs.utc_today()
+        utc_day_str = utc_day.isoformat()
+        v1 = _make_video("VID_NEW_MIG1", "UC_M1", today=utc_day)
+        data = {"videos": [v1]}
+
+        # 1a. Cloud without migrated history -> FAIL CLOSED (0 API calls)
+        with tempfile.TemporaryDirectory(dir=_tmp_root()) as td:
+            td_path = Path(td)
+            # Case A: file missing completely
+            with mock.patch.dict(
+                os.environ,
+                {"GITHUB_ACTIONS": "true", "TREND_RADAR_ALLOW_VISUAL_API": "1", "TREND_RADAR_REQUIRE_MIGRATED_HISTORY": "1"},
+                clear=False,
+            ):
+                with mock.patch.object(fs, "inspect", side_effect=AssertionError("Unmigrated cloud MUST NOT call visual API!")):
+                    r_missing = fs.scan(data, td_path, today=utc_day, require_migrated=True, allow_api=True)
+            self.assertEqual(r_missing["stopped_reason"], "awaiting_history_migration")
+            self.assertFalse((td_path / "format_history_local.json").exists())
+
+            # Case B: file exists but shared_history_migrated is missing/False
+            (td_path / "format_history_local.json").write_text(json.dumps({
+                "date": utc_day_str,
+                "history": [],
+                "checked_ids": ["VID_OLD"],
+                "attempts_date": utc_day_str,
+                "attempts_used": 2,
+            }), encoding="utf-8")
+            with mock.patch.object(fs, "inspect", side_effect=AssertionError("Unmigrated cloud MUST NOT call visual API!")):
+                r_unmig = fs.scan(data, td_path, today=utc_day, require_migrated=True, allow_api=True)
+            self.assertEqual(r_unmig["stopped_reason"], "awaiting_history_migration")
+
+        # 1b. One-time safe migration from Windows to bare origin/main + refusal on empty JSON
+        with tempfile.TemporaryDirectory(dir=_tmp_root()) as td:
+            root = Path(td)
+            bare = root / "origin.git"
+            pc = root / "pc"
+            bare.mkdir()
+            _git(bare, "init", "--bare", "--initial-branch=main")
+
+            seed = root / "seed"
+            seed.mkdir()
+            _git(seed, "init", "--initial-branch=main")
+            _git(seed, "config", "user.name", "Seed")
+            _git(seed, "config", "user.email", "seed@example.com")
+            _git(seed, "remote", "add", "origin", str(bare))
+            (seed / "channels.json").write_text("[]", encoding="utf-8")
+            _git(seed, "add", "channels.json")
+            _git(seed, "commit", "-m", "seed")
+            _git(seed, "push", "origin", "main")
+
+            _git(root, "clone", str(bare), str(pc))
+            _git(pc, "config", "user.name", "PC")
+            _git(pc, "config", "user.email", "pc@example.com")
+
+            # Empty JSON must be rejected by migration
+            (pc / "format_history_local.json").write_text("{}", encoding="utf-8")
+            with self.assertRaises(ValueError):
+                du.migrate_visual_history_to_cloud(pc, push=True)
+
+            # Simulate Windows UTC+5 ahead-of-UTC date with 7 attempts already used today + old evidence
+            ahead_date_str = (utc_day + timedelta(days=1)).isoformat()
+            win_fh = {
+                "date": ahead_date_str,
+                "history": [_make_concrete_result("VID_WIN_OLD", "UC_WO", today_str=utc_day_str)],
+                "checked_ids": ["VID_WIN_OLD"],
+                "rows": [],
+                "references": [],
+                "queue": [{"id": "VID_NEW_MIG1", "old": False, "queued_date": utc_day_str}],
+                "pending": True,
+                "attempts_date": ahead_date_str,
+                "attempts_used": 7,
+                "attempts_limit": 12,
+                "stopped_reason": None,
+                "recovery_used": False,
+            }
+            (pc / "format_history_local.json").write_text(json.dumps(win_fh), encoding="utf-8")
+            mig_res = du.migrate_visual_history_to_cloud(pc, push=True)
+            self.assertTrue(mig_res["ok"])
+            self.assertTrue(mig_res["pushed"])
+            self.assertTrue(mig_res["shared_history_migrated"])
+            self.assertEqual(mig_res["attempts_date"], utc_day_str)
+            self.assertEqual(mig_res["attempts_used"], 7)
+            self.assertTrue(Path(str(mig_res["backup_path"])).exists())
+
+            # Cloud clones migrated origin/main -> now allowed, and sees 7 attempts used (only 5 left, NEVER 12!)
+            cloud = root / "cloud"
+            _git(root, "clone", str(bare), str(cloud))
+            cloud_fh = json.loads((cloud / "format_history_local.json").read_text(encoding="utf-8"))
+            self.assertTrue(fs.is_history_migrated(cloud_fh))
+            self.assertEqual(cloud_fh["attempts_used"], 7)
+            self.assertEqual(cloud_fh["attempts_date"], utc_day_str)
+            self.assertEqual(cloud_fh["checked_ids"], ["VID_WIN_OLD"])
+
+            videos_10 = [_make_video(f"VID_POST_{i}", f"UC_P{i}", age_days=2, views=70000 - i * 1000, today=utc_day) for i in range(10)]
+            inspected: list[str] = []
+
+            def _fake_inspect(v, api_key, *, can_attempt, record_attempt, gemini_call=None):
+                if not can_attempt():
+                    return {"id": v["id"], "field": v["category"]}, "daily_limit"
+                record_attempt()
+                inspected.append(v["id"])
+                return _make_concrete_result(v["id"], v["channel_id"], today_str=utc_day_str), None
+
+            with mock.patch.object(fs, "inspect", side_effect=_fake_inspect):
+                r_cloud = fs.scan(
+                    {"videos": videos_10},
+                    cloud,
+                    today=utc_day,
+                    key="fake-key",
+                    allow_api=True,
+                    require_migrated=True,
+                )
+            self.assertEqual(len(inspected), 5)
+            self.assertEqual(r_cloud["attempts_used"], 12)
+            self.assertTrue(fs.is_history_migrated(r_cloud))
+
+    def test_adversarial_visual_only_recomputes_baby_niche_explorer_stage3_with_zero_extra_api(self) -> None:
+        """Adversarial 2: Cloud visual_only recomputes Baby, Niche Explorer & Stage3 from new
+        visual evidence with 0 extra API calls, preserving prior non-visual sections."""
+        import niche_predictor as npred
+        import stage3_signals as s3
+
+        wf_text = (REPO_ROOT / ".github" / "workflows" / "daily.yml").read_text(encoding="utf-8")
+        self.assertIn("python niche_predictor.py --recompute-visual-only", wf_text)
+        self.assertIn("python stage3_signals.py", wf_text)
+        self.assertIn("format_history_local.json predicted_niches.json stage3_signals.json", wf_text)
+        self.assertIn('TREND_RADAR_REQUIRE_MIGRATED_HISTORY: "1"', wf_text)
+        self.assertIn('TREND_RADAR_PERSIST_QUOTA_TO_GITHUB: "1"', wf_text)
+
+        today = fs.utc_today()
+        today_str = today.isoformat()
+        pub_iso = (today - timedelta(days=2)).isoformat() + "T10:00:00Z"
+        created_iso = (today - timedelta(days=8)).isoformat() + "T10:00:00Z"
+
+        with tempfile.TemporaryDirectory(dir=_tmp_root()) as td:
+            td_path = Path(td)
+            (td_path / "logs").mkdir()
+            (td_path / "data.json").write_text(json.dumps({
+                "generated_at": f"{today_str}T10:00:00+00:00",
+                "channels": [
+                    {"id": "UC_BABY_V1", "name": "Aqueduct Lab", "category": "History", "language": "English", "subs": 800, "video_count": 2, "created_at": created_iso},
+                ],
+                "videos": [
+                    {
+                        "id": "VID_BABY_V1",
+                        "channel_id": "UC_BABY_V1",
+                        "channel_name": "Aqueduct Lab",
+                        "title": "How Roman Aqueducts Defied Gravity",
+                        "category": "History",
+                        "language": "English",
+                        "published_at": pub_iso,
+                        "channel_created_at": created_iso,
+                        "channel_age_days": 8,
+                        "channel_subs": 800,
+                        "video_count": 2,
+                        "age_days": 2,
+                        "duration": 720,
+                        "view_count": 90000,
+                        "views_per_day": 45000.0,
+                        "views_7d_velocity": 45000.0,
+                        "views_per_sub": 112.5,
+                        "multiplier": 10.0,
+                    }
+                ],
+            }), encoding="utf-8")
+            (td_path / "baby_breakouts.json").write_text(json.dumps({"channels": []}), encoding="utf-8")
+            (td_path / "early_radar.json").write_text(json.dumps({"early_signals": [], "niche_clusters": []}), encoding="utf-8")
+            # Prior predicted_niches.json had UNVERIFIED baby + existing verified_recommendations & concepts
+            (td_path / "predicted_niches.json").write_text(json.dumps({
+                "updated_at": f"{today_str}T08:00:00+00:00",
+                "summary": {"verified_recommendations": 1, "predicted_niches": 1, "pivot_breakouts": 0, "baby_early_22lang_30d": 1},
+                "verified_recommendations": [{"id": "KEEP_REC_1"}],
+                "predicted_niches": [{"id": "KEEP_PRED_1"}],
+                "old_channel_breakouts": [],
+                "baby_early_22lang": [{"video_id": "VID_BABY_V1", "channel_id": "UC_BABY_V1", "faceless_status": "UNVERIFIED"}],
+                "pivot_breakouts": [],
+                "niche_explorer": {"total_microniches": 0, "strong_signal_count": 0, "early_candidate_count": 0, "microniches": []},
+                "emerging": {"date": today_str, "rows": [], "concepts": {"status": "ok", "ideas": [{"title": "KEEP_CONCEPT"}]}},
+            }), encoding="utf-8")
+            # Fresh visual audit evidence confirms VID_BABY_V1 as faceless (host=none)
+            (td_path / "format_history_local.json").write_text(json.dumps({
+                "date": today_str,
+                "shared_history_migrated": True,
+                "history": [_make_concrete_result("VID_BABY_V1", "UC_BABY_V1", today_str=today_str)],
+                "checked_ids": ["VID_BABY_V1"],
+                "rows": [_make_concrete_result("VID_BABY_V1", "UC_BABY_V1", today_str=today_str)],
+                "references": [],
+                "queue": [],
+                "attempts_date": today_str,
+                "attempts_used": 1,
+                "attempts_limit": 12,
+                "stopped_reason": None,
+            }), encoding="utf-8")
+
+            # Seed initialized stage3_seen.json so new confirmed visual evidence surfaces as active
+            (td_path / "logs" / "stage3_seen.json").write_text(json.dumps({
+                "version": 2,
+                "initialized": True,
+                "updated_at": today_str,
+                "tracks": {},
+            }), encoding="utf-8")
+
+            with mock.patch.object(npred, "BASE", td_path), \
+                 mock.patch.object(fs, "scan", side_effect=AssertionError("visual_only recompute MUST NOT call format_scan.scan!")), \
+                 mock.patch.object(fs, "inspect", side_effect=AssertionError("visual_only recompute MUST NOT call visual API!")):
+                rc_np = npred.main(["--recompute-visual-only"])
+                self.assertEqual(rc_np, 0)
+                rc_s3 = s3.main(base_dir=td_path)
+                self.assertEqual(rc_s3, 0)
+
+            pred_after = json.loads((td_path / "predicted_niches.json").read_text(encoding="utf-8"))
+            # Non-visual sections preserved
+            self.assertEqual(pred_after["verified_recommendations"], [{"id": "KEEP_REC_1"}])
+            self.assertEqual(pred_after["emerging"]["concepts"]["ideas"][0]["title"], "KEEP_CONCEPT")
+            # Baby recomputed as CONFIRMED from new visual evidence
+            babies = pred_after["baby_early_22lang"]
+            self.assertEqual(len(babies), 1)
+            self.assertEqual(babies[0]["video_id"], "VID_BABY_V1")
+            self.assertEqual(babies[0]["faceless_status"], "CONFIRMED")
+            self.assertEqual(babies[0]["faceless_source"], "vision_audit")
+            # Niche Explorer recomputed
+            self.assertIn("niche_explorer", pred_after)
+            self.assertEqual(pred_after["summary"]["baby_early_22lang_30d"], 1)
+            self.assertEqual(pred_after["emerging"]["formats"]["attempts_used"], 1)
+
+            # Stage3 recomputed with CONFIRMED baby_channel in active track
+            s3_after = json.loads((td_path / "stage3_signals.json").read_text(encoding="utf-8"))
+            active_babies = [
+                x for x in s3_after["tracks"]["early_baby"]["active"]
+                if x.get("kind") == "baby_channel" and x.get("video_id") == "VID_BABY_V1"
+            ]
+            self.assertEqual(len(active_babies), 1)
+            self.assertEqual(active_babies[0]["faceless_status"], "CONFIRMED")
+
+    def test_adversarial_pre_attempt_quota_push_failure_and_mid_run_crash_never_reopen_12(self) -> None:
+        """Adversarial 3:
+        (a) If pre-attempt GitHub quota push fails, 0 Gemini API calls are made (fail-closed).
+        (b) If runner crashes MID-API-call after quota reservation pushed to GitHub, the next
+            runner sees the reserved attempt on origin/main and NEVER reopens 12 fresh attempts."""
+        utc_day = fs.utc_today()
+        utc_day_str = utc_day.isoformat()
+
+        # 3a. Push failure -> fail-closed BEFORE Gemini API call
+        with tempfile.TemporaryDirectory(dir=_tmp_root()) as td:
+            td_path = Path(td)
+            (td_path / "format_history_local.json").write_text(json.dumps({
+                "date": utc_day_str,
+                "shared_history_migrated": True,
+                "history": [],
+                "checked_ids": [],
+                "rows": [],
+                "references": [],
+                "queue": [],
+                "pending": True,
+                "attempts_date": utc_day_str,
+                "attempts_used": 3,
+                "attempts_limit": 12,
+                "stopped_reason": None,
+            }), encoding="utf-8")
+            api_calls = 0
+
+            def _forbidden_gemini(model, body, key):
+                nonlocal api_calls
+                api_calls += 1
+                raise AssertionError("Gemini API MUST NOT be called when quota push fails!")
+
+            v1 = _make_video("VID_FAILPUSH1", "UC_FP1", today=utc_day)
+            res = fs.scan(
+                {"videos": [v1]},
+                td_path,
+                today=utc_day,
+                key="fake-key",
+                gemini_call=_forbidden_gemini,
+                allow_api=True,
+                require_migrated=True,
+                persist_quota_hook=lambda _snap: False,
+            )
+            self.assertEqual(api_calls, 0)
+            self.assertEqual(res["stopped_reason"], "quota_sync_failed")
+            self.assertEqual(res["attempts_used"], 3)
+            self.assertEqual([q["id"] for q in res["queue"]], ["VID_FAILPUSH1"])
+            self.assertEqual(res["checked_ids"], [])
+
+        # 3b. Runner 1 crashes mid-API-call AFTER pre-attempt quota push -> Runner 2 only gets remaining quota!
+        with tempfile.TemporaryDirectory(dir=_tmp_root()) as td:
+            root = Path(td)
+            bare = root / "origin.git"
+            runner1 = root / "runner1"
+            runner2 = root / "runner2"
+            bare.mkdir()
+            _git(bare, "init", "--bare", "--initial-branch=main")
+
+            seed = root / "seed"
+            seed.mkdir()
+            _git(seed, "init", "--initial-branch=main")
+            _git(seed, "config", "user.name", "Seed")
+            _git(seed, "config", "user.email", "seed@example.com")
+            _git(seed, "remote", "add", "origin", str(bare))
+            (seed / "format_history_local.json").write_text(json.dumps({
+                "date": utc_day_str,
+                "shared_history_migrated": True,
+                "history": [],
+                "checked_ids": [],
+                "rows": [],
+                "references": [],
+                "queue": [],
+                "pending": True,
+                "attempts_date": utc_day_str,
+                "attempts_used": 9,
+                "attempts_limit": 12,
+                "stopped_reason": None,
+            }), encoding="utf-8")
+            _git(seed, "add", "format_history_local.json")
+            _git(seed, "commit", "-m", "seed quota=9")
+            _git(seed, "push", "origin", "main")
+
+            _git(root, "clone", str(bare), str(runner1))
+            _git(runner1, "config", "user.name", "CloudBot")
+            _git(runner1, "config", "user.email", "bot@example.com")
+
+            videos = [_make_video(f"VID_CR_{i}", f"UC_CR_{i}", age_days=2, views=60000 - i * 1000, today=utc_day) for i in range(6)]
+
+            class _RunnerCrash(BaseException):
+                pass
+
+            def _crashing_gemini(model, body, key):
+                raise _RunnerCrash("Simulated SIGKILL during Gemini call after quota push!")
+
+            with self.assertRaises(_RunnerCrash):
+                fs.scan(
+                    {"videos": videos},
+                    runner1,
+                    today=utc_day,
+                    key="fake-key",
+                    gemini_call=_crashing_gemini,
+                    allow_api=True,
+                    require_migrated=True,
+                    persist_quota_hook=lambda _snap: du.persist_visual_quota_to_github(runner1, today_str=utc_day_str),
+                )
+
+            # Runner 2 starts fresh from origin/main after Runner 1 died:
+            # GitHub MUST already have attempts_used=10, so Runner 2 can make AT MOST 2 calls (11, 12)!
+            _git(root, "clone", str(bare), str(runner2))
+            _git(runner2, "config", "user.name", "CloudBot")
+            _git(runner2, "config", "user.email", "bot@example.com")
+            r2_initial = json.loads((runner2 / "format_history_local.json").read_text(encoding="utf-8"))
+            self.assertEqual(r2_initial["attempts_used"], 10)
+
+            r2_calls: list[str] = []
+
+            def _ok_gemini(model, body, key):
+                r2_calls.append(model)
+                payload = {
+                    "host": "none",
+                    "layout": "single",
+                    "visual": "animation",
+                    "audio": "narration",
+                    "device": "explanation",
+                    "startSec": 10,
+                    "midSec": 360,
+                    "topic": "Roman aqueduct blueprint",
+                    "visual_style": "isometric parchment 3D terrain blueprint with red contour arrows",
+                    "storytelling_mechanic": "chronological blueprint breakdown with cutaway diagram callouts",
+                    "format_name": "3D Blueprint Atlas",
+                    "novelty_note": "Combines isometric parchment terrain with cutaway hydraulic diagrams",
+                    "opening": "Opens on dark parchment 3D isometric terrain map with glowing red aqueduct line",
+                    "middle": "Midpoint zooms into cutaway cross-section diagram showing water gravity slope",
+                    "sound": "Calm documentary voiceover with subtle parchment rustle and low ambient strings",
+                }
+                return {"candidates": [{"content": {"parts": [{"text": json.dumps(payload)}]}}]}
+
+            r2_res = fs.scan(
+                {"videos": videos},
+                runner2,
+                today=utc_day,
+                key="fake-key",
+                gemini_call=_ok_gemini,
+                allow_api=True,
+                require_migrated=True,
+                persist_quota_hook=lambda _snap: du.persist_visual_quota_to_github(runner2, today_str=utc_day_str),
+            )
+            self.assertEqual(len(r2_calls), 2)
+            self.assertEqual(r2_res["attempts_used"], 12)
+            self.assertEqual(r2_res["stopped_reason"], "daily_limit")
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

@@ -4,6 +4,8 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
+import io
 import json
 import os
 import shutil
@@ -954,6 +956,157 @@ def sync_cloud_format_history_from_origin(
     return False
 
 
+def persist_visual_quota_to_github(
+    repo_dir: Path | None = None,
+    *,
+    today_str: str | None = None,
+    log_fh=None,
+) -> bool:
+    """Durably reserve/persist incremented visual audit quota on origin/main BEFORE an API call.
+
+    Fail-closed guarantees:
+    - Fetches latest origin/main first; if remote already hit MAX_DAILY_ATTEMPTS on the same UTC day,
+      writes merged state locally and returns False (blocks extra call).
+    - If git push fails for any reason, returns False so caller aborts BEFORE spending visual API.
+    """
+    import format_scan
+
+    target_dir = repo_dir or BASE_DIR
+    utc_day = today_str or format_scan.utc_today().isoformat()
+    local_path = target_dir / FORMAT_HISTORY_FILE
+    if not local_path.exists():
+        return False
+
+    fh = log_fh if log_fh is not None else io.StringIO()
+    fetch_rc = run_step("git fetch origin main (quota pre-check)", ["git", "fetch", "origin", "main"], fh, cwd=target_dir)
+    if fetch_rc != 0:
+        return False
+
+    remote_fh = _load_git_json_at_ref(target_dir, "origin/main", FORMAT_HISTORY_FILE)
+    try:
+        local_fh = json.loads(local_path.read_text(encoding="utf-8"))
+        if not isinstance(local_fh, dict):
+            return False
+    except Exception:
+        return False
+
+    if isinstance(remote_fh, dict) and str(remote_fh.get("attempts_date") or "") == utc_day:
+        remote_used = int(remote_fh.get("attempts_used") or 0)
+        if remote_used >= format_scan.MAX_DAILY_ATTEMPTS:
+            merged = format_scan.merge_format_history(local_fh, remote_fh)
+            merged["stopped_reason"] = "daily_limit"
+            format_scan._safe_write_format_history(local_path, merged)
+            return False
+        local_used = int(local_fh.get("attempts_used") or 0)
+        if remote_used >= local_used:
+            next_used = remote_used + 1
+            if next_used > format_scan.MAX_DAILY_ATTEMPTS:
+                merged = format_scan.merge_format_history(local_fh, remote_fh)
+                merged["stopped_reason"] = "daily_limit"
+                format_scan._safe_write_format_history(local_path, merged)
+                return False
+            local_fh["attempts_used"] = next_used
+            format_scan._safe_write_format_history(local_path, local_fh)
+
+    rc = sync_data_to_github(
+        [FORMAT_HISTORY_FILE],
+        fh,
+        commit_message="chore: reserve visual audit quota [skip ci]",
+        max_attempts=4,
+        base_dir=target_dir,
+    )
+    return rc == 0
+
+
+def migrate_visual_history_to_cloud(
+    repo_dir: Path | None = None,
+    *,
+    log_fh=None,
+    backup_root: Path | None = None,
+    push: bool = True,
+) -> dict[str, object]:
+    """One-time safe migration of existing Windows visual history (format_history_local.json) to GitHub.
+
+    1. Validates local format_history_local.json has real evidence/attempts (refuses empty JSON).
+    2. Backs up local file with SHA-256 into backups/visual_history_migration_<timestamp>/.
+    3. Merges non-destructively with any remote origin/main:format_history_local.json.
+    4. Normalizes active today attempts_date to the single UTC day boundary without losing today's attempts.
+    5. Marks shared_history_migrated=True and pushes ONLY format_history_local.json when push=True.
+    """
+    import format_scan
+
+    target_dir = repo_dir or BASE_DIR
+    local_path = target_dir / FORMAT_HISTORY_FILE
+    fh = log_fh if log_fh is not None else io.StringIO()
+
+    if not local_path.exists():
+        raise FileNotFoundError(f"{local_path} not found; cannot migrate empty/missing visual history")
+
+    raw_bytes = local_path.read_bytes()
+    local_fh = json.loads(raw_bytes.decode("utf-8"))
+    if not isinstance(local_fh, dict) or not format_scan._has_visual_state_content(local_fh):
+        raise ValueError("Refusing to migrate empty visual history JSON")
+
+    # 1. Backup with SHA-256
+    ts_tag = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
+    bk_dir = (backup_root or (target_dir / "backups")) / f"visual_history_migration_{ts_tag}"
+    bk_dir.mkdir(parents=True, exist_ok=True)
+    bk_file = bk_dir / FORMAT_HISTORY_FILE
+    bk_file.write_bytes(raw_bytes)
+    sha256_hex = hashlib.sha256(raw_bytes).hexdigest()
+    (bk_dir / "sha256.txt").write_text(f"{sha256_hex}  {FORMAT_HISTORY_FILE}\n", encoding="utf-8")
+
+    # 2. Fetch & merge with any existing remote history on origin/main
+    remote_fh: dict = {}
+    fetch_rc = run_step("git fetch origin main (migration)", ["git", "fetch", "origin", "main"], fh, cwd=target_dir)
+    if fetch_rc == 0:
+        loaded_rem = _load_git_json_at_ref(target_dir, "origin/main", FORMAT_HISTORY_FILE)
+        if isinstance(loaded_rem, dict):
+            remote_fh = loaded_rem
+
+    merged = format_scan.merge_format_history(local_fh, remote_fh)
+
+    # 3. Single UTC day boundary: if local attempts_date was already today (or ahead due to local UTC+ offset),
+    # align to UTC today so cloud immediately honors today's spent attempts without resetting to 0.
+    utc_day_str = format_scan.utc_today().isoformat()
+    att_date = str(merged.get("attempts_date") or "")
+    if att_date and att_date > utc_day_str:
+        merged["attempts_date"] = utc_day_str
+        if str(merged.get("date") or "") > utc_day_str:
+            merged["date"] = utc_day_str
+
+    merged["shared_history_migrated"] = True
+    merged.setdefault("migrated_at", datetime.now(timezone.utc).isoformat(timespec="seconds"))
+    merged.setdefault("migrated_from", "windows")
+    merged = format_scan._safe_write_format_history(local_path, merged)
+
+    pushed = False
+    if push:
+        rc = sync_data_to_github(
+            [FORMAT_HISTORY_FILE],
+            fh,
+            commit_message="chore: migrate Windows visual audit history to shared cloud state [skip ci]",
+            max_attempts=4,
+            base_dir=target_dir,
+        )
+        if rc != 0:
+            raise RuntimeError(f"Failed to push migrated {FORMAT_HISTORY_FILE} to origin/main (exit={rc})")
+        pushed = True
+
+    return {
+        "ok": True,
+        "backup_path": str(bk_file),
+        "backup_sha256": sha256_hex,
+        "history_count": len(merged.get("history") or []),
+        "checked_ids_count": len(merged.get("checked_ids") or []),
+        "queue_count": len(merged.get("queue") or []),
+        "attempts_date": merged.get("attempts_date"),
+        "attempts_used": int(merged.get("attempts_used") or 0),
+        "shared_history_migrated": bool(merged.get("shared_history_migrated")),
+        "pushed": pushed,
+    }
+
+
 def decide_cloud_run_mode(
     repo_dir: Path | None = None,
     *,
@@ -1146,11 +1299,22 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         default="schedule",
         help="GitHub Actions event name for --cloud-mode (e.g. schedule, workflow_dispatch).",
     )
+    parser.add_argument(
+        "--migrate-visual-history",
+        action="store_true",
+        help="Back up local Windows format_history_local.json and safely migrate it once to origin/main.",
+    )
     return parser.parse_args(argv)
 
 
 if __name__ == "__main__":
     args = parse_args()
+    if args.migrate_visual_history:
+        LOGS_DIR.mkdir(exist_ok=True)
+        with open(LOG_PATH, "a", encoding="utf-8") as log_fh:
+            res = migrate_visual_history_to_cloud(BASE_DIR, log_fh=log_fh, push=True)
+        print(json.dumps(res, indent=2, ensure_ascii=False))
+        raise SystemExit(0)
     if args.cloud_mode:
         decision = decide_cloud_run_mode(BASE_DIR, event_name=args.event)
         print(f"mode={decision['mode']}")

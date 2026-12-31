@@ -20,7 +20,7 @@ import os
 import re
 import time
 import urllib.request
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any, Callable
 
@@ -104,6 +104,11 @@ STATUS_EARLY_LEAD = "EARLY LEAD"
 STATUS_UNVERIFIED = "UNVERIFIED"
 STATUS_PREVIOUS = "PREVIOUSLY OBSERVED"
 STATUS_EXCLUDED = "EXCLUDED LEGACY"
+
+
+def utc_today() -> date:
+    """Single canonical UTC day boundary shared by Windows and GitHub Actions."""
+    return datetime.now(timezone.utc).date()
 
 
 def _parse_date(val: Any) -> date | None:
@@ -308,7 +313,7 @@ def _compute_real_age_days(
     today: date | None = None,
 ) -> tuple[int | None, int | None]:
     """Recompute (video_age_days, channel_age_days) from real dates; NEVER default unknown age to 1."""
-    ref_today = today or date.today()
+    ref_today = today or utc_today()
     queued_d = _parse_date(v.get("queued_date"))
     elapsed_since_queue = max(0, (ref_today - queued_d).days) if queued_d is not None else 0
 
@@ -341,7 +346,7 @@ def _normalize_baby_candidate(b: dict, today: date | None = None) -> dict | None
         return None
     dur = int(b.get("duration") or round(float(b.get("duration_min") or 0) * 60))
     views = int(b.get("view_count") or b.get("views") or b.get("top_video_views") or 0)
-    ref_today = today or date.today()
+    ref_today = today or utc_today()
     age_val, ch_age_val = _compute_real_age_days(b, today=ref_today)
     if b.get("views_7d_velocity") is not None:
         vel = float(b["views_7d_velocity"])
@@ -493,7 +498,7 @@ def choose(
     4-archive, or 22-language rotation limits.
     Never selects already-inspected video IDs.
     """
-    ref_today = today or date.today()
+    ref_today = today or utc_today()
     seen_ids = set(checked_ids or set()) | {x["id"] for x in history if x.get("id")}
     videos = data.get("videos") or []
     by_id: dict[str, dict] = {v["id"]: v for v in videos if v.get("id")}
@@ -885,7 +890,11 @@ def inspect(
         if can_attempt is not None and not can_attempt():
             return dict(row, error="Daily Gemini attempt limit reached"), "daily_limit"
         if record_attempt is not None:
-            record_attempt()
+            reserved = record_attempt()
+            if reserved is False:
+                if can_attempt is not None and not can_attempt():
+                    return dict(row, error="Daily Gemini attempt limit reached"), "daily_limit"
+                return dict(row, error="Stopped on quota_sync_failed"), "quota_sync_failed"
         try:
             ans = call_fn(model, body, key)
             text = ans["candidates"][0]["content"]["parts"][-1]["text"]
@@ -915,7 +924,7 @@ def classify_rows(
     Returns (classified_rows, reference_items).
     Never promotes Bodycam/AI Drama, generic tag matches, or stale (>14d) items.
     """
-    now = today or date.today()
+    now = today or utc_today()
     pool_by_id: dict[str, dict] = {}
     for item in list(history) + list(rows):
         if item.get("id") and item.get("model"):
@@ -1182,6 +1191,32 @@ def is_visual_api_allowed() -> bool:
     return os.environ.get("GITHUB_ACTIONS", "").strip().lower() == "true"
 
 
+def is_history_migrated(state: object) -> bool:
+    """True only when Windows visual history has been explicitly migrated into shared cloud state."""
+    return bool(isinstance(state, dict) and state.get("shared_history_migrated") is True)
+
+
+def is_migration_required() -> bool:
+    """Cloud visual API must stay fail-closed until Windows visual history has been migrated."""
+    override = os.environ.get("TREND_RADAR_REQUIRE_MIGRATED_HISTORY", "").strip().lower()
+    if override in ("1", "true", "yes"):
+        return True
+    if override in ("0", "false", "no"):
+        return False
+    return os.environ.get("GITHUB_ACTIONS", "").strip().lower() == "true"
+
+
+def _copy_migration_metadata(dst: dict, *sources: dict) -> None:
+    migrated = any(isinstance(s, dict) and s.get("shared_history_migrated") is True for s in sources)
+    if migrated:
+        dst["shared_history_migrated"] = True
+        for k in ("migrated_at", "migrated_from"):
+            for s in sources:
+                if isinstance(s, dict) and s.get(k):
+                    dst[k] = s[k]
+                    break
+
+
 def _has_visual_state_content(state: object) -> bool:
     if not isinstance(state, dict) or not state:
         return False
@@ -1374,6 +1409,7 @@ def merge_format_history(local_data: dict | None, remote_data: dict | None) -> d
     }
     if retry_after is not None:
         merged["retry_after"] = retry_after
+    _copy_migration_metadata(merged, loc, rem)
     return merged
 
 
@@ -1413,12 +1449,20 @@ def scan(
     gemini_call: Callable[[str, bytes, str], dict] | None = None,
     baby_candidates: list[dict] | None = None,
     allow_api: bool | None = None,
+    require_migrated: bool | None = None,
+    persist_quota_hook: Callable[[dict], bool] | None = None,
 ) -> dict:
     """Run daily rotating Emerging Formats scan with strict 12-attempt Gemini cap.
 
     When allow_api is False (or on Windows where GitHub Actions is the sole visual auditor),
     returns classified ready evidence from format_history_local.json with 0 API calls and
     without mutating or clearing the shared queue/history.
+
+    When require_migrated is True (default on GitHub Actions production runs), refuses to call
+    visual API until format_history_local.json carries shared_history_migrated=True.
+
+    When persist_quota_hook is provided (or TREND_RADAR_PERSIST_QUOTA_TO_GITHUB=1), durably
+    persists incremented attempts_used to GitHub BEFORE every API call and fails closed if push fails.
     """
     path = Path(folder) / "format_history_local.json"
     with reliability.file_lock("format_scan", timeout_sec=2) as ok:
@@ -1427,7 +1471,7 @@ def scan(
         state = json.loads(path.read_text("utf8")) if path.exists() else {}
         if not isinstance(state, dict):
             state = {}
-        now = today or date.today()
+        now = today or utc_today()
         today_str = str(now)
 
         history: list[dict] = list(state.get("history") or [])
@@ -1435,6 +1479,11 @@ def scan(
             x["id"] for x in history if x.get("id") and x.get("model")
         }
         queue: list[dict] = list(state.get("queue") or [])
+        migration_meta = {
+            k: state[k]
+            for k in ("shared_history_migrated", "migrated_at", "migrated_from")
+            if k in state
+        }
 
         if allow_api is not None:
             api_allowed = bool(allow_api)
@@ -1457,7 +1506,28 @@ def scan(
             out_state["attempts_limit"] = MAX_DAILY_ATTEMPTS
             return out_state
 
-        # Daily rotation: reset attempts counter on a new day
+        if require_migrated is not None:
+            must_be_migrated = bool(require_migrated)
+        elif gemini_call is not None or key is not None or allow_api is not None:
+            must_be_migrated = False
+        else:
+            must_be_migrated = is_migration_required()
+
+        # Fail-closed cloud migration guard: do NOT spend visual API until Windows history is migrated.
+        if must_be_migrated and not is_history_migrated(state):
+            rows, refs = classify_rows(state.get("rows") or [], history, today=now)
+            out_state = dict(state)
+            out_state.setdefault("date", today_str)
+            out_state["history"] = history
+            out_state["checked_ids"] = sorted(checked_ids)
+            out_state["queue"] = queue
+            out_state["rows"] = rows
+            out_state["references"] = refs
+            out_state["attempts_limit"] = MAX_DAILY_ATTEMPTS
+            out_state["stopped_reason"] = "awaiting_history_migration"
+            return out_state
+
+        # Daily rotation: reset attempts counter on a new UTC day
         if state.get("attempts_date") == today_str:
             attempts_used = int(state.get("attempts_used") or 0)
         else:
@@ -1526,6 +1596,7 @@ def scan(
                 attempts_used=attempts_used,
                 attempts_limit=MAX_DAILY_ATTEMPTS,
             )
+            _copy_migration_metadata(state, migration_meta)
             _safe_write_format_history(path, state)
             return state
 
@@ -1555,14 +1626,66 @@ def scan(
             "stopped_reason": None,
             "recovery_used": recovery_used,
         }
+        _copy_migration_metadata(state, migration_meta)
         _safe_write_format_history(path, state)
+
+        quota_hook = persist_quota_hook
+        if (
+            quota_hook is None
+            and gemini_call is None
+            and key is None
+            and os.environ.get("TREND_RADAR_PERSIST_QUOTA_TO_GITHUB", "").strip().lower() in ("1", "true", "yes")
+        ):
+            import daily_update as _du
+
+            def _default_github_quota_hook(snapshot: dict) -> bool:
+                return _du.persist_visual_quota_to_github(path.parent, today_str=today_str)
+
+            quota_hook = _default_github_quota_hook
 
         def can_attempt() -> bool:
             return state["attempts_used"] < MAX_DAILY_ATTEMPTS
 
-        def record_attempt() -> None:
-            state["attempts_used"] += 1
+        def record_attempt() -> bool:
+            prev_used = int(state["attempts_used"])
+            state["attempts_used"] = prev_used + 1
             _safe_write_format_history(path, state)
+            if quota_hook is not None:
+                try:
+                    ok_sync = bool(quota_hook(dict(state)))
+                except Exception:
+                    ok_sync = False
+                if not ok_sync:
+                    # Re-check disk in case remote already hit MAX_DAILY_ATTEMPTS during sync
+                    try:
+                        disk_st = json.loads(path.read_text(encoding="utf-8"))
+                        if (
+                            isinstance(disk_st, dict)
+                            and disk_st.get("attempts_date") == today_str
+                            and int(disk_st.get("attempts_used") or 0) >= MAX_DAILY_ATTEMPTS
+                        ):
+                            state["attempts_used"] = int(disk_st["attempts_used"])
+                            state["stopped_reason"] = "daily_limit"
+                            _safe_write_format_history(path, state)
+                            return False
+                    except Exception:
+                        pass
+                    state["attempts_used"] = prev_used
+                    state["stopped_reason"] = "quota_sync_failed"
+                    _safe_write_format_history(path, state)
+                    return False
+                # Sync any merged remote attempts_used back into in-memory state
+                try:
+                    disk_st = json.loads(path.read_text(encoding="utf-8"))
+                    if (
+                        isinstance(disk_st, dict)
+                        and disk_st.get("attempts_date") == today_str
+                        and int(disk_st.get("attempts_used") or 0) > state["attempts_used"]
+                    ):
+                        state["attempts_used"] = int(disk_st["attempts_used"])
+                except Exception:
+                    pass
+            return True
 
         remaining_queue: list[dict] = []
         stopped_reason: str | None = None
