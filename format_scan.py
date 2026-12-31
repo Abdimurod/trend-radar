@@ -1089,6 +1089,8 @@ def _queue_entry(v: dict, queued_date: str = "") -> dict:
     """Serialize a batch item for persistent retry queue (preserving Baby fields & date for real age recomputation)."""
     is_old = (v.get("age_days") or 0) >= ARCHIVE_MIN_AGE_DAYS
     entry: dict[str, Any] = {"id": v["id"], "old": is_old}
+    if queued_date:
+        entry["queued_date"] = queued_date
     if v.get("_is_baby_candidate"):
         for k in (
             "channel_id", "channel_name", "title", "category", "language",
@@ -1099,9 +1101,60 @@ def _queue_entry(v: dict, queued_date: str = "") -> dict:
         ):
             if k in v:
                 entry[k] = v[k]
-        if queued_date:
-            entry["queued_date"] = queued_date
     return entry
+
+
+def _defer_unpicked_queue(
+    existing_queue: list[dict],
+    batch_ids: set[str],
+    seen_ids: set[str],
+    data: dict,
+    baby_candidates: list[dict] | None,
+    now: date,
+    today_str: str,
+) -> list[dict]:
+    """Keep still-valid queued items that did not fit in today's batch for the next scan.
+    Drops already-inspected, picked, or expired items so stale retries never return."""
+    if not existing_queue:
+        return []
+    videos = data.get("videos") or []
+    by_id: dict[str, dict] = {v["id"]: v for v in videos if v.get("id")}
+    baby_by_id: dict[str, dict] = {}
+    for raw_b in baby_candidates or []:
+        nb = _normalize_baby_candidate(raw_b, today=now)
+        if nb and nb["id"] not in seen_ids and _is_eligible_baby(nb, today=now):
+            baby_by_id[nb["id"]] = nb
+
+    deferred: list[dict] = []
+    deferred_ids: set[str] = set()
+    for q in existing_queue:
+        qid = q.get("id")
+        if not qid or qid in batch_ids or qid in seen_ids or qid in deferred_ids:
+            continue
+        live = baby_by_id.get(qid) or by_id.get(qid, q)
+        if q.get("old") or (live.get("age_days") or 0) >= ARCHIVE_MIN_AGE_DAYS:
+            if not _is_eligible_archive(live):
+                continue
+        elif live.get("_is_baby_candidate"):
+            live = _normalize_baby_candidate(live, today=now) or live
+            if not _is_eligible_baby(live, today=now):
+                continue
+        else:
+            # Recompute age for regular recent retry if published_at or queued_date is present
+            cand = dict(live)
+            pub_d = _parse_date(cand.get("published_at"))
+            if pub_d is not None:
+                cand["age_days"] = max(0, (now - pub_d).days)
+            elif cand.get("age_days") is not None and q.get("queued_date"):
+                qd = _parse_date(q.get("queued_date"))
+                if qd is not None:
+                    cand["age_days"] = max(0, int(cand["age_days"]) + max(0, (now - qd).days))
+            if not _is_eligible_recent(cand):
+                continue
+            live = cand
+        deferred.append(_queue_entry(live, today_str))
+        deferred_ids.add(qid)
+    return deferred
 
 
 def scan(
@@ -1205,6 +1258,17 @@ def scan(
             reliability.atomic_write_json(path, state)
             return state
 
+        batch_ids = {v["id"] for v in batch if v.get("id")}
+        deferred_queue = _defer_unpicked_queue(
+            queue,
+            batch_ids,
+            checked_ids | {x["id"] for x in history if x.get("id")},
+            data,
+            baby_candidates,
+            now,
+            today_str,
+        )
+
         # Carry over today's rows only; previous days live in history
         current_rows: list[dict] = list(state.get("rows") or []) if state.get("date") == today_str else []
         state = {
@@ -1212,7 +1276,7 @@ def scan(
             "history": history,
             "checked_ids": sorted(checked_ids),
             "rows": current_rows,
-            "queue": [_queue_entry(v, today_str) for v in batch],
+            "queue": [_queue_entry(v, today_str) for v in batch] + deferred_queue,
             "pending": True,
             "attempts_date": today_str,
             "attempts_used": attempts_used,
@@ -1265,14 +1329,14 @@ def scan(
 
             state["checked_ids"] = sorted(checked_ids)
             state["history"] = list({h["id"]: h for h in history if h.get("id")}.values())[-MAX_HISTORY_ITEMS:]
-            state["queue"] = remaining_queue + [_queue_entry(rv, today_str) for rv in batch[idx + 1 :]]
+            state["queue"] = remaining_queue + [_queue_entry(rv, today_str) for rv in batch[idx + 1 :]] + deferred_queue
             state["stopped_reason"] = stopped_reason
             print(x["field"], x["id"], x.get("model", "failed"), flush=True)
             reliability.atomic_write_json(path, state)
 
         if stopped_reason is not None:
             state["stopped_reason"] = stopped_reason
-            state["queue"] = remaining_queue
+        state["queue"] = remaining_queue + deferred_queue
         return finish(state, path, today=now)
 
 
