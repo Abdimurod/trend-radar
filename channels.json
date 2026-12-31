@@ -13950,5 +13950,498 @@
     "faceless_reason": "AI-generated animated fiction story.",
     "faceless_source": "channel_thumbnail_audit",
     "enabled": true
+  },
+  {
+    "name": " Bodycam Recall",
+    "handle": "@bodycamrecallyt",
+    "channel_id": "UCl3ILm13mr6JG7fRqM7rtDQ",
+    "url": "https://www.youtube.com/@bodycamrecallyt/videos",
+    "category": "True Crime",
+    "language": "English",
+    "country": "",
+    "source_query": "bodycam footage interrogation",
+    "source_queries": [
+      "bodycam footage interrogation"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "True crime bodycam footage compilation",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Bodycam Yankee",
+    "handle": "@bodycamyankee",
+    "channel_id": "UCmIzBV2Wk89YMKsx5IMEBMQ",
+    "url": "https://www.youtube.com/@bodycamyankee/videos",
+    "category": "True Crime",
+    "language": "English",
+    "country": "US",
+    "source_query": "bodycam footage interrogation",
+    "source_queries": [
+      "bodycam footage interrogation"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "True crime bodycam narrative style.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "ICONARIUM",
+    "handle": "@iconariumtv",
+    "channel_id": "UCeRhVNTAIecR1L70JaWVzdA",
+    "url": "https://www.youtube.com/@iconariumtv/videos",
+    "category": "Quizzes & Riddles",
+    "language": "Russian",
+    "country": "",
+    "source_query": "настоящая история как было на самом деле",
+    "source_queries": [
+      "настоящая история как было на самом деле"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "independent narrated educational countdowns",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Cine Perfecto",
+    "handle": "@cineperfecto-i9m",
+    "channel_id": "UCpYtd2J3BoKpLxFJzSs0kOg",
+    "url": "https://www.youtube.com/@cineperfecto-i9m/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "Spanish",
+    "country": "AR",
+    "source_query": "mundo despues de la humanidad",
+    "source_queries": [
+      "mundo despues de la humanidad"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI-generated sci-fi and fantasy content",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Terra Indomada",
+    "handle": "@terraindomada",
+    "channel_id": "UCvVA_DXPjK6jPXgRVmuflzA",
+    "url": "https://www.youtube.com/@terraindomada/videos",
+    "category": "Nature & Wildlife",
+    "language": "Portuguese",
+    "country": "BR",
+    "source_query": "documentário animais natureza selvagem",
+    "source_queries": [
+      "documentário animais natureza selvagem"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent nature wildlife documentaries",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "8andahalfby11",
+    "handle": "@8andahalfby11",
+    "channel_id": "UC0Yg0qesk7gWDj51m80UE3A",
+    "url": "https://www.youtube.com/@8andahalfby11/videos",
+    "category": "Military & Geopolitics",
+    "language": "English",
+    "country": "US",
+    "source_query": "why did empire collapse",
+    "source_queries": [
+      "why did empire collapse"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent geopolitical documentary creator",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Elementar Doku",
+    "handle": "@elementarde",
+    "channel_id": "UCDrc_rOjPG6UC0J3siOyJXg",
+    "url": "https://www.youtube.com/@elementarde/videos",
+    "category": "Disasters & Survival",
+    "language": "German",
+    "country": "",
+    "source_query": "schlimmste katastrophen geschichte doku",
+    "source_queries": [
+      "schlimmste katastrophen geschichte doku"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent documentary style natural disaster content",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "DeadZone",
+    "handle": "@deadzonejason",
+    "channel_id": "UCHTw8qRqvobFq-8XhTVC8Zg",
+    "url": "https://www.youtube.com/@deadzonejason/videos",
+    "category": "Disasters & Survival",
+    "language": "English",
+    "country": "ES",
+    "source_query": "the only you story",
+    "source_queries": [
+      "the only you story"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Animated survival stories content",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Planet Vastora",
+    "handle": "@planetvastora",
+    "channel_id": "UCD9rrN-KDuCArzm7GuExYDw",
+    "url": "https://www.youtube.com/@planetvastora/videos",
+    "category": "Documentary / History",
+    "language": "English",
+    "country": "US",
+    "source_query": "extreme survival story",
+    "source_queries": [
+      "extreme survival story"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent narrated geography documentary.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Survive Until The End",
+    "handle": "@surviveuntiltheend",
+    "channel_id": "UC9L3aupEyt29lk6qumZyO_A",
+    "url": "https://www.youtube.com/@surviveuntiltheend/videos",
+    "category": "Disasters & Survival",
+    "language": "English",
+    "country": "IT",
+    "source_query": "the only you story",
+    "source_queries": [
+      "the only you story"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Engaging AI survival challenge content.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Whim Walker",
+    "handle": "@whimwalker",
+    "channel_id": "UC4JmzSMWOdrbbonnM-HeSjg",
+    "url": "https://www.youtube.com/@whimwalker/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "source_query": "the only you story",
+    "source_queries": [
+      "the only you story"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI story animation channel.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "IfGang",
+    "handle": "@ifgang-f4o",
+    "channel_id": "UCwmYZkRolGgzUMVl-21tD3A",
+    "url": "https://www.youtube.com/@ifgang-f4o/videos",
+    "category": "Micro-Niches",
+    "language": "English",
+    "country": "",
+    "source_query": "the only you story",
+    "source_queries": [
+      "the only you story"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Animated hypothetical storytelling format",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Wayne Mathes",
+    "handle": "@waynemathes-m9v",
+    "channel_id": "UCNkCGoPxez9kGi1u0EyPXMw",
+    "url": "https://www.youtube.com/@waynemathes-m9v/videos",
+    "category": "Mystery / UFO",
+    "language": "French",
+    "country": "",
+    "source_query": "secret sombre de",
+    "source_queries": [
+      "secret sombre de"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Clickbait sensationalist mystery storytelling",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "LajotaMine",
+    "handle": "@lajotamine",
+    "channel_id": "UCRWHTmX5ga7ih7YdWwTikzA",
+    "url": "https://www.youtube.com/@lajotamine/videos",
+    "category": "Gaming Lore & 3D Stories",
+    "language": "Portuguese",
+    "country": "BR",
+    "source_query": "sobrevivir a un tsunami",
+    "source_queries": [
+      "sobrevivir a un tsunami"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Animated gaming storytelling content",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "404TV",
+    "handle": "@payaso404tv",
+    "channel_id": "UChT6CxLSY6Kj0SmziZUCztw",
+    "url": "https://www.youtube.com/@payaso404tv/videos",
+    "category": "Gaming Lore & 3D Stories",
+    "language": "Spanish",
+    "country": "",
+    "source_query": "sobrevivir a un tsunami",
+    "source_queries": [
+      "sobrevivir a un tsunami"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent AI gaming story channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Peak Studios",
+    "handle": "@peakstudios-y6m",
+    "channel_id": "UCGn7RFejZMrRPw8FL2TB7_w",
+    "url": "https://www.youtube.com/@peakstudios-y6m/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "",
+    "source_query": "ai kortfilm drama berättelse",
+    "source_queries": [
+      "ai kortfilm drama berättelse"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "independent AI generated dramatic stories",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "The Lamp of Hermes",
+    "handle": "@thelampofhermes",
+    "channel_id": "UCNhLY6oOb-Lxsbff2PugYqQ",
+    "url": "https://www.youtube.com/@thelampofhermes/videos",
+    "category": "Documentary / History",
+    "language": "English",
+    "country": "ES",
+    "source_query": "היסטוריה דוקומנטרי",
+    "source_queries": [
+      "היסטוריה דוקומנטרי"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent documentary style history channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Undying Past",
+    "handle": "@undyingpast",
+    "channel_id": "UCoYGvooz8qO2OQT2_StHqsQ",
+    "url": "https://www.youtube.com/@undyingpast/videos",
+    "category": "Documentary / History",
+    "language": "English",
+    "country": "GB",
+    "source_query": "היסטוריה דוקומנטרי",
+    "source_queries": [
+      "היסטוריה דוקומנטרי"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent historical documentary channel format.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Wilder Meridian",
+    "handle": "@wildermeridian",
+    "channel_id": "UCSi1rJmNce9GW8Hm-MKrcPQ",
+    "url": "https://www.youtube.com/@wildermeridian/videos",
+    "category": "Nature & Wildlife",
+    "language": "German",
+    "country": "US",
+    "source_query": "tierdokumentation natur wildnis doku",
+    "source_queries": [
+      "tierdokumentation natur wildnis doku"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent nature documentary channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Resaca Stories",
+    "handle": "@resacastories",
+    "channel_id": "UC1Rqv0P6Nu8Ncf8drezKO7g",
+    "url": "https://www.youtube.com/@resacastories/videos",
+    "category": "Disasters & Survival",
+    "language": "Spanish",
+    "country": "ES",
+    "source_query": "naufrage survie histoire",
+    "source_queries": [
+      "naufrage survie histoire"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Narrated documentary about maritime survival.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Mirror Wars History",
+    "handle": "@mirrorwarshistory",
+    "channel_id": "UCb_DOBjjlfG-B_tUlCnvRJg",
+    "url": "https://www.youtube.com/@mirrorwarshistory/videos",
+    "category": "Documentary / History",
+    "language": "English",
+    "country": "CA",
+    "source_query": "היסטוריה דוקומנטרי",
+    "source_queries": [
+      "היסטוריה דוקומנטרי"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI narrated historical documentary format",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "MINELA STUDIOS",
+    "handle": "@minelastudios",
+    "channel_id": "UCtS8_DSJbPh42tgMq10MjeA",
+    "url": "https://www.youtube.com/@minelastudios/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "BE",
+    "source_query": "short ai film drama",
+    "source_queries": [
+      "short ai film drama"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI drama channel with stories",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Babaji and Me",
+    "handle": "@babajibliss",
+    "channel_id": "UCIOh2DIIQJ60Wh3LeSrNgPQ",
+    "url": "https://www.youtube.com/@babajibliss/videos",
+    "category": "Documentary / History",
+    "language": "English",
+    "country": "US",
+    "source_query": "The Full Story documentary",
+    "source_queries": [
+      "The Full Story documentary"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "independent spiritual documentary content",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Hieu AI MEDIA",
+    "handle": "@hieuaimedia",
+    "channel_id": "UCrK-sTAO_hRfxkq7TDCTbjg",
+    "url": "https://www.youtube.com/@hieuaimedia/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "English",
+    "country": "US",
+    "source_query": "ai sci fi short film full movie",
+    "source_queries": [
+      "ai sci fi short film full movie"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI generated sci fi action stories",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Ancient Worlds",
+    "handle": "@ancientworlds_documentaries",
+    "channel_id": "UC5xy7NSTzvX2TpnyX0alXrw",
+    "url": "https://www.youtube.com/@ancientworlds_documentaries/videos",
+    "category": "Documentary / History",
+    "language": "English",
+    "country": "GB",
+    "source_query": "The Full Story documentary",
+    "source_queries": [
+      "The Full Story documentary"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent documentary history channel content",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Polizeiüberwachung",
+    "handle": "@policewatchh_de",
+    "channel_id": "UCquJtbvALH_9H894KGREV0A",
+    "url": "https://www.youtube.com/@policewatchh_de/videos",
+    "category": "True Crime",
+    "language": "German",
+    "country": "DE",
+    "source_query": "versteckte kamera polizei",
+    "source_queries": [
+      "versteckte kamera polizei"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "True crime bodycam narrative format",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Alfombra Roja",
+    "handle": "@alfombrarojacine",
+    "channel_id": "UCaoM8ePhBZGx8AjS-Y9I8Fg",
+    "url": "https://www.youtube.com/@alfombrarojacine/videos",
+    "category": "AI Drama",
+    "language": "Spanish",
+    "country": "BR",
+    "source_query": "sobrevivió a una caída",
+    "source_queries": [
+      "sobrevivió a una caída"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI drama storytelling channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Historia para soñadores",
+    "handle": "@factsparadormir",
+    "channel_id": "UCNeebeGa9fqD-tdLEr0WPsA",
+    "url": "https://www.youtube.com/@factsparadormir/videos",
+    "category": "Sleep History",
+    "language": "Spanish",
+    "country": "ES",
+    "source_query": "dokumentär historia",
+    "source_queries": [
+      "dokumentär historia"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI narrated history documentary style",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "PITT DOCS",
+    "handle": "@pittdocs",
+    "channel_id": "UCT1Ct1Dxmk_pYGcwhL76GoQ",
+    "url": "https://www.youtube.com/@pittdocs/videos",
+    "category": "Documentary / History",
+    "language": "Spanish",
+    "country": "ES",
+    "source_query": "dokumentär historia",
+    "source_queries": [
+      "dokumentär historia"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "narrated pop culture history documentary",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
   }
 ]
