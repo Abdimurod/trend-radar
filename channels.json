@@ -15157,5 +15157,226 @@
     "faceless_reason": "Independent historical documentary storytelling channel",
     "faceless_source": "channel_thumbnail_audit",
     "enabled": true
+  },
+  {
+    "name": "RentenLeben",
+    "handle": "@rentenleben",
+    "channel_id": "UCYYl5xc1iaFEuXBCbtAzLzw",
+    "url": "https://www.youtube.com/@rentenleben/videos",
+    "category": "Disasters & Survival",
+    "language": "English",
+    "country": "",
+    "source_query": "היסטוריה דוקומנטרי",
+    "source_queries": [
+      "היסטוריה דוקומנטרי"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent documentary survival storytelling.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "History_as_it_is",
+    "handle": "@history_as_it_is",
+    "channel_id": "UCVkExf4AaWceUHMxcLtRswQ",
+    "url": "https://www.youtube.com/@history_as_it_is/videos",
+    "category": "Military & Geopolitics",
+    "language": "English",
+    "country": "",
+    "source_query": "historie dokumentar",
+    "source_queries": [
+      "historie dokumentar"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent documentary history channel.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Past Historia ",
+    "handle": "@past_historia",
+    "channel_id": "UCmy75jA936vfQclDRiVcWuQ",
+    "url": "https://www.youtube.com/@past_historia/videos",
+    "category": "Documentary / History",
+    "language": "English",
+    "country": "",
+    "source_query": "storia dimenticata documentario",
+    "source_queries": [
+      "storia dimenticata documentario"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI historical narrative documentary style",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "John Horse Documentary",
+    "handle": "@john_horse_documentary",
+    "channel_id": "UCR2fXd3Jm4yJKAZK04NMG7g",
+    "url": "https://www.youtube.com/@john_horse_documentary/videos",
+    "category": "Documentary / History",
+    "language": "English",
+    "country": "",
+    "source_query": "storia dimenticata documentario",
+    "source_queries": [
+      "storia dimenticata documentario"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent narrated history documentary",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Savage Total",
+    "handle": "@savagetotal",
+    "channel_id": "UCB39tOH48DUIUGvJxuikraQ",
+    "url": "https://www.youtube.com/@savagetotal/videos",
+    "category": "Nature & Wildlife",
+    "language": "Spanish",
+    "country": "MX",
+    "source_query": "documental de animales naturaleza salvaje",
+    "source_queries": [
+      "documental de animales naturaleza salvaje"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent nature wildlife documentary channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Imperio Natural",
+    "handle": "@imperionaturaldoc",
+    "channel_id": "UCFv07y7k4obceifdnVZx-CA",
+    "url": "https://www.youtube.com/@imperionaturaldoc/videos",
+    "category": "Nature & Wildlife",
+    "language": "Spanish",
+    "country": "MX",
+    "source_query": "documental de animales naturaleza salvaje",
+    "source_queries": [
+      "documental de animales naturaleza salvaje"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent nature documentary channel.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "FeralDocs - Español",
+    "handle": "@feraldocs0",
+    "channel_id": "UC2xbMy1yGt1GyUG5JZg_G0Q",
+    "url": "https://www.youtube.com/@feraldocs0/videos",
+    "category": "Nature & Wildlife",
+    "language": "Spanish",
+    "country": "ES",
+    "source_query": "documental de animales naturaleza salvaje",
+    "source_queries": [
+      "documental de animales naturaleza salvaje"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent nature wildlife documentaries",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "CaseX",
+    "handle": "@casexcrimestory",
+    "channel_id": "UCfo1YqpGP8G6qU6gKdt5Efg",
+    "url": "https://www.youtube.com/@casexcrimestory/videos",
+    "category": "Bodycam",
+    "language": "English",
+    "country": "US",
+    "source_query": "police bodycam interrogation documentary",
+    "source_queries": [
+      "police bodycam interrogation documentary"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent true crime police footage",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Juvenile Case Files",
+    "handle": "@ayadifiras-j9l",
+    "channel_id": "UCkUw5ZtN2ORJzv_FKiVejnw",
+    "url": "https://www.youtube.com/@ayadifiras-j9l/videos",
+    "category": "True Crime",
+    "language": "English",
+    "country": "US",
+    "source_query": "police bodycam interrogation documentary",
+    "source_queries": [
+      "police bodycam interrogation documentary"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent true crime documentary content",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "DramaShine AI",
+    "handle": "@dramamusera",
+    "channel_id": "UCoprla9wytZImapoQlj5rLg",
+    "url": "https://www.youtube.com/@dramamusera/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "source_query": "short ai film drama",
+    "source_queries": [
+      "short ai film drama"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI generated dramatic storytelling channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Tayler Dooms",
+    "handle": "@taylerdooms",
+    "channel_id": "UCoeqIscGzg9VMpBABLQq8rg",
+    "url": "https://www.youtube.com/@taylerdooms/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "source_query": "film court ia sci fi",
+    "source_queries": [
+      "film court ia sci fi"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI drama storytelling channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Domain Films A.I",
+    "handle": "@domainfilmsa.i",
+    "channel_id": "UCM-XPFv_VoHHxx-77Ux_a_w",
+    "url": "https://www.youtube.com/@domainfilmsa.i/videos",
+    "category": "AI Sci-Fi & Fantasy",
+    "language": "English",
+    "country": "US",
+    "source_query": "film court ia sci fi",
+    "source_queries": [
+      "film court ia sci fi"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI sci-fi story generator channel.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Denkraum",
+    "handle": "@denkraumofficial",
+    "channel_id": "UCgweNKOG7zyoYtIBeM9lCZQ",
+    "url": "https://www.youtube.com/@denkraumofficial/videos",
+    "category": "Science & Space",
+    "language": "German",
+    "country": "DE",
+    "source_query": "ki kurzfilm deutsch",
+    "source_queries": [
+      "ki kurzfilm deutsch"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent documentary science channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
   }
 ]

@@ -1,10 +1,10 @@
 {
-  "updated_at": "2027-01-01T20:10:57",
+  "updated_at": "2027-01-01T21:37:26",
   "algorithm_version": "2.1-phase1",
-  "next_scheduled_run": "2027-01-01 22:02",
+  "next_scheduled_run": "2027-01-01 23:28",
   "today_date": "2027-01-01",
-  "today_runs": 5,
-  "today_added_channels": 20,
+  "today_runs": 6,
+  "today_added_channels": 33,
   "today_api_errors": 24,
   "today_sync_errors": 0,
   "today_step_errors": 0,
@@ -19,6 +19,32 @@
   ],
   "runs": [
     {
+      "timestamp": "2027-01-01T21:28:22",
+      "date": "2027-01-01",
+      "time": "21:28",
+      "evaluated": 17,
+      "added": 13,
+      "fast_evaluated": 8,
+      "fast_added": 7,
+      "wide_evaluated": 9,
+      "wide_added": 6,
+      "total_channels": 1300,
+      "total_videos": 22029,
+      "duration_sec": 544.0,
+      "fetch_duration_sec": 200.2,
+      "baby_count": 27,
+      "pivot_count": 239,
+      "api_errors": 0,
+      "api_error_samples": [],
+      "sync_errors": 0,
+      "sync_error_samples": [],
+      "sync_failed": false,
+      "step_errors": [],
+      "status": "RUNNING",
+      "scan_completed": true,
+      "sync_completed": false
+    },
+    {
       "timestamp": "2027-01-01T20:02:38",
       "date": "2027-01-01",
       "time": "20:02",
@@ -30,7 +56,7 @@
       "wide_added": 7,
       "total_channels": 1287,
       "total_videos": 21813,
-      "duration_sec": 498.0,
+      "duration_sec": 518.0,
       "fetch_duration_sec": 198.3,
       "baby_count": 29,
       "pivot_count": 235,
@@ -40,9 +66,9 @@
       "sync_error_samples": [],
       "sync_failed": false,
       "step_errors": [],
-      "status": "RUNNING",
+      "status": "OK",
       "scan_completed": true,
-      "sync_completed": false
+      "sync_completed": true
     },
     {
       "timestamp": "2027-01-01T13:28:22",
@@ -841,48 +867,6 @@
       "status": "ERROR",
       "scan_completed": true,
       "sync_completed": true
-    },
-    {
-      "timestamp": "2026-12-29T05:28:23",
-      "date": "2026-12-29",
-      "time": "05:28",
-      "evaluated": 0,
-      "added": 0,
-      "fast_evaluated": 0,
-      "fast_added": 0,
-      "wide_evaluated": 0,
-      "wide_added": 0,
-      "total_channels": 1126,
-      "total_videos": 0,
-      "duration_sec": 153.0,
-      "fetch_duration_sec": 0.0,
-      "baby_count": null,
-      "pivot_count": null,
-      "api_errors": 4,
-      "api_error_samples": [
-        "[WARN] search 'menschheitsgeschichte steinzeit doku' (de) failed: HTTP 429 (rateLimitExceeded: Quota exceeded for quota metric 'Search Queries' and limit 'Search Queries per day' o",
-        "[WARN] search 'military battle tactics animated history documentary' (en) failed: HTTP 429 (rateLimitExceeded: Quota exceeded for quota metric 'Search Queries' and limit 'Search Qu",
-        "[WARN] search 'historia militar batallas documental' (es) failed: HTTP 429 (rateLimitExceeded: Quota exceeded for quota metric 'Search Queries' and limit 'Search Queries per day' o",
-        "[WARN] search 'היסטוריה דוקומנטרי' (he) failed: HTTP 429 (rateLimitExceeded: Quota exceeded for quota metric 'Search Queries' and limit 'Search Queries per day' of service 'youtube"
-      ],
-      "sync_errors": 0,
-      "sync_error_samples": [],
-      "sync_failed": false,
-      "step_errors": [
-        "discover.py (exit=1073807364)",
-        "fetch.py (exit=3221225794)",
-        "baby_hunter.py (exit=3221225794)",
-        "niche_predictor.py (exit=3221225794)",
-        "early_radar_gen.py (exit=3221225794)",
-        "signal_provenance.py (exit=3221225794)",
-        "stage3_signals.py (exit=3221225794)",
-        "telegram_alerts.py (exit=3221225794)",
-        "tg_channel_watcher.py (exit=3221225794)",
-        "scan_report_gen.py (exit=3221225794)"
-      ],
-      "status": "ERROR",
-      "scan_completed": false,
-      "sync_completed": false
     }
   ]
 }
