@@ -14885,5 +14885,39 @@
     "faceless_reason": "Independent nature wildlife documentary content",
     "faceless_source": "channel_thumbnail_audit",
     "enabled": true
+  },
+  {
+    "name": "Behind The Lights",
+    "handle": "@behindthelights-z2z",
+    "channel_id": "UCYa3wGt6OBg9O-hLiB8aoAg",
+    "url": "https://www.youtube.com/@behindthelights-z2z/videos",
+    "category": "Documentary / History",
+    "language": "English",
+    "country": "US",
+    "source_query": "real estate investing documentary",
+    "source_queries": [
+      "real estate investing documentary"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent documentary style video.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Mind Beyond Limits ",
+    "handle": "@mindbeyondlimits-1.5m",
+    "channel_id": "UC1dKKw7epJ-BO94gaD2_sTA",
+    "url": "https://www.youtube.com/@mindbeyondlimits-1.5m/videos",
+    "category": "Stoicism & Wisdom",
+    "language": "Spanish",
+    "country": "",
+    "source_query": "estoicismo filosofía marco aurelio lecciones",
+    "source_queries": [
+      "estoicismo filosofía marco aurelio lecciones"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI narrated stoicism video compilation",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
   }
 ]

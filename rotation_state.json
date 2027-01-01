@@ -1,92 +1,15 @@
 {
-  "offset": 2803,
-  "runs": 176,
-  "last_run": "2027-01-01T06:58:52.060984+00:00",
+  "offset": 2850,
+  "runs": 177,
+  "last_run": "2027-01-01T07:54:34.796555+00:00",
   "total_queries": 862,
   "retry_queue": [
-    [
-      "nl",
-      "Dutch",
-      "NL",
-      "Mystery / UFO",
-      "mysterie documentaire"
-    ],
-    [
-      "sk",
-      "Slovak",
-      "SK",
-      "Micro-Niches",
-      "skutočný príbeh história"
-    ],
-    [
-      "es",
-      "Spanish",
-      "ES",
-      "AI & Code Explainers",
-      "qué pasaría si animación 3d explicado"
-    ],
-    [
-      "fr",
-      "French",
-      "FR",
-      "Ancient & Medieval Life",
-      "la vie secrete au moyen age"
-    ],
-    [
-      "hr",
-      "Croatian",
-      "HR",
-      "Micro-Niches",
-      "istinita priča povijest"
-    ],
-    [
-      "ja",
-      "Japanese",
-      "JP",
-      "Gaming Lore",
-      "surprising game lore"
-    ],
-    [
-      "pt",
-      "Portuguese",
-      "PT",
-      "Documentary / History",
-      "história oculta documentário completo"
-    ],
-    [
-      "sk",
-      "Slovak",
-      "SK",
-      "Documentary / History",
-      "skrytá história dokument"
-    ],
-    [
-      "bg",
-      "Bulgarian",
-      "BG",
-      "Mystery / UFO",
-      "неразгадани мистерии документален"
-    ],
     [
       "cs",
       "Czech",
       "CZ",
       "Finance & Business",
       "ekonomika historie firem dokument"
-    ],
-    [
-      "de",
-      "German",
-      "DE",
-      "Ancient & Medieval Life",
-      "Was machte man im alten Rom"
-    ],
-    [
-      "en",
-      "English",
-      "US",
-      "Real Estate & Property",
-      "real estate investing documentary"
     ],
     [
       "fi",
@@ -96,11 +19,158 @@
       "luontodokumentti villieläimet"
     ],
     [
-      "he",
-      "Hebrew",
-      "IL",
+      "hu",
+      "Hungarian",
+      "HU",
+      "AI Drama",
+      "ai rövidfilm drámai történet"
+    ],
+    [
+      "no",
+      "Norwegian",
+      "NO",
       "Mystery / UFO",
-      "תעלומות לא פתורות"
+      "mysterier dokumentar"
+    ],
+    [
+      "es",
+      "Spanish",
+      "ES",
+      "Health & Longevity",
+      "salud después de los 60 longevidad"
+    ],
+    [
+      "hr",
+      "Croatian",
+      "HR",
+      "Documentary / History",
+      "zaboravljena povijest dokumentarac"
+    ],
+    [
+      "ja",
+      "Japanese",
+      "JP",
+      "Gaming Lore",
+      "rpg mystery lore"
+    ],
+    [
+      "ko",
+      "Korean",
+      "KR",
+      "Nature & Wildlife",
+      "야생동물 자연 다큐멘터리"
+    ],
+    [
+      "nl",
+      "Dutch",
+      "NL",
+      "Documentary / History",
+      "vergeten geschiedenis documentaire"
+    ],
+    [
+      "no",
+      "Norwegian",
+      "NO",
+      "Nature & Wildlife",
+      "naturdokumentar ville dyr"
+    ],
+    [
+      "ro",
+      "Romanian",
+      "RO",
+      "Micro-Niches",
+      "adevărata poveste istorie"
+    ],
+    [
+      "ru",
+      "Russian",
+      "RU",
+      "Nature & Wildlife",
+      "дикая природа животные документальный фильм"
+    ],
+    [
+      "sv",
+      "Swedish",
+      "SE",
+      "Documentary / History",
+      "dokumentär historia"
+    ],
+    [
+      "cs",
+      "Czech",
+      "CZ",
+      "Nature & Wildlife",
+      "přírodopisný dokument divoká zvířata"
+    ],
+    [
+      "de",
+      "German",
+      "DE",
+      "True Crime",
+      "polizei soko ermittelt"
+    ],
+    [
+      "en",
+      "English",
+      "US",
+      "Finance & Business",
+      "personal finance mistakes documentary"
+    ],
+    [
+      "fi",
+      "Finnish",
+      "FI",
+      "Mystery / UFO",
+      "ratkaisematon mysteeri dokumentti"
+    ],
+    [
+      "fr",
+      "French",
+      "FR",
+      "Ancient & Medieval Life",
+      "la vie secุte au moyen age"
+    ],
+    [
+      "ja",
+      "Japanese",
+      "JP",
+      "Disasters & Survival",
+      "南海トラフ シミュレーション パニック"
+    ],
+    [
+      "es",
+      "Spanish",
+      "ES",
+      "Disasters & Survival",
+      "sobrevivió a una selva"
+    ],
+    [
+      "en",
+      "English",
+      "US",
+      "AI Drama",
+      "Short AI Film drama"
+    ],
+    [
+      "en",
+      "English",
+      "US",
+      "Finance & Business",
+      "Why Did Collapse Documentary"
+    ],
+    [
+      "en",
+      "English",
+      "US",
+      "Nature & Wildlife",
+      "Wild Animals Chase River"
+    ],
+    [
+      "en",
+      "English",
+      "US",
+      "True Crime",
+      "Predator Arrested Police Uncover"
     ]
   ]
 }
