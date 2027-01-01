@@ -1,7 +1,106 @@
 {
-  "offset": 2749,
-  "runs": 175,
-  "last_run": "2026-12-31T22:28:24.845182+00:00",
-  "total_queries": 861,
-  "retry_queue": []
+  "offset": 2803,
+  "runs": 176,
+  "last_run": "2027-01-01T06:58:52.060984+00:00",
+  "total_queries": 862,
+  "retry_queue": [
+    [
+      "nl",
+      "Dutch",
+      "NL",
+      "Mystery / UFO",
+      "mysterie documentaire"
+    ],
+    [
+      "sk",
+      "Slovak",
+      "SK",
+      "Micro-Niches",
+      "skutočný príbeh história"
+    ],
+    [
+      "es",
+      "Spanish",
+      "ES",
+      "AI & Code Explainers",
+      "qué pasaría si animación 3d explicado"
+    ],
+    [
+      "fr",
+      "French",
+      "FR",
+      "Ancient & Medieval Life",
+      "la vie secrete au moyen age"
+    ],
+    [
+      "hr",
+      "Croatian",
+      "HR",
+      "Micro-Niches",
+      "istinita priča povijest"
+    ],
+    [
+      "ja",
+      "Japanese",
+      "JP",
+      "Gaming Lore",
+      "surprising game lore"
+    ],
+    [
+      "pt",
+      "Portuguese",
+      "PT",
+      "Documentary / History",
+      "história oculta documentário completo"
+    ],
+    [
+      "sk",
+      "Slovak",
+      "SK",
+      "Documentary / History",
+      "skrytá história dokument"
+    ],
+    [
+      "bg",
+      "Bulgarian",
+      "BG",
+      "Mystery / UFO",
+      "неразгадани мистерии документален"
+    ],
+    [
+      "cs",
+      "Czech",
+      "CZ",
+      "Finance & Business",
+      "ekonomika historie firem dokument"
+    ],
+    [
+      "de",
+      "German",
+      "DE",
+      "Ancient & Medieval Life",
+      "Was machte man im alten Rom"
+    ],
+    [
+      "en",
+      "English",
+      "US",
+      "Real Estate & Property",
+      "real estate investing documentary"
+    ],
+    [
+      "fi",
+      "Finnish",
+      "FI",
+      "Nature & Wildlife",
+      "luontodokumentti villieläimet"
+    ],
+    [
+      "he",
+      "Hebrew",
+      "IL",
+      "Mystery / UFO",
+      "תעלומות לא פתורות"
+    ]
+  ]
 }
