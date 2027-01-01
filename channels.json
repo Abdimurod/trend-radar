@@ -14919,5 +14919,124 @@
     "faceless_reason": "AI narrated stoicism video compilation",
     "faceless_source": "channel_thumbnail_audit",
     "enabled": true
+  },
+  {
+    "name": "Crush Spark",
+    "handle": "@crushspark-z",
+    "channel_id": "UCeHhcmDAuFWpSJ-akUp8zCg",
+    "url": "https://www.youtube.com/@crushspark-z/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "source_query": "histoire IA secrete milliardaire",
+    "source_queries": [
+      "histoire IA secrete milliardaire"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI drama storytelling video format",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Wild Animal Tales",
+    "handle": "@wildanimaltales888",
+    "channel_id": "UC3OyhNGDraYaYOC8ipJgXiw",
+    "url": "https://www.youtube.com/@wildanimaltales888/videos",
+    "category": "Nature & Wildlife",
+    "language": "English",
+    "country": "US",
+    "source_query": "chased by wild dogs",
+    "source_queries": [
+      "chased by wild dogs"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent wildlife documentary narration channel.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": " Animais Survival",
+    "handle": "@animaissurvival888",
+    "channel_id": "UCcYowXHUDVtuNCq9l_E8AyA",
+    "url": "https://www.youtube.com/@animaissurvival888/videos",
+    "category": "Nature & Wildlife",
+    "language": "English",
+    "country": "US",
+    "source_query": "chased by wild dogs",
+    "source_queries": [
+      "chased by wild dogs"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent wildlife documentary channel style",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Les Histoires de Alia",
+    "handle": "@leshistoiresdealia",
+    "channel_id": "UCi_rJN_R0ReoouLaN0Gw7Rg",
+    "url": "https://www.youtube.com/@leshistoiresdealia/videos",
+    "category": "AI Drama",
+    "language": "French",
+    "country": "FR",
+    "source_query": "histoire IA secrete milliardaire",
+    "source_queries": [
+      "histoire IA secrete milliardaire"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI narrated dramatic story videos.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "ゆっくり暗闇の事件簿",
+    "handle": "@yukkuri_kurayami_ziken",
+    "channel_id": "UC9uFcE4HYGPmCGXh_O2xHMg",
+    "url": "https://www.youtube.com/@yukkuri_kurayami_ziken/videos",
+    "category": "True Crime",
+    "language": "Japanese",
+    "country": "JP",
+    "source_query": "未解決事件の謎",
+    "source_queries": [
+      "未解決事件の謎"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent true crime documentary channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Dr. Luis Eduardo",
+    "handle": "@dr.luiseduardo6",
+    "channel_id": "UCIm17Uyo41r4gSqwX_41E6g",
+    "url": "https://www.youtube.com/@dr.luiseduardo6/videos",
+    "category": "Health & Longevity",
+    "language": "Spanish",
+    "country": "ES",
+    "source_query": "salud después de los 60 longevidad",
+    "source_queries": [
+      "salud después de los 60 longevidad"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI narrated health and longevity.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Aprendizaje Supervisado",
+    "handle": "@aprendizaje_supervisado",
+    "channel_id": "UCgDpBFyXEiwJCpLS-Vg40MQ",
+    "url": "https://www.youtube.com/@aprendizaje_supervisado/videos",
+    "category": "Tech & AI",
+    "language": "Spanish",
+    "country": "ES",
+    "source_query": "inteligencia artificial tecnología futuro documental",
+    "source_queries": [
+      "inteligencia artificial tecnología futuro documental"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI narrative tech documentary",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
   }
 ]
