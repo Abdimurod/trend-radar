@@ -15038,5 +15038,124 @@
     "faceless_reason": "AI narrative tech documentary",
     "faceless_source": "channel_thumbnail_audit",
     "enabled": true
+  },
+  {
+    "name": "India Shift",
+    "handle": "@indiashift-e1c",
+    "channel_id": "UCGObFKOE2U7Im6cPJahnpew",
+    "url": "https://www.youtube.com/@indiashift-e1c/videos",
+    "category": "Megaprojects & Engineering",
+    "language": "English",
+    "country": "",
+    "source_query": "ev electric car industry documentary",
+    "source_queries": [
+      "ev electric car industry documentary"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Narrated documentary style content.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "The Final Word",
+    "handle": "@thefinalword79",
+    "channel_id": "UC2kN4wfjJEVILfQYFUMY1Tw",
+    "url": "https://www.youtube.com/@thefinalword79/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "source_query": "Billionaire Posed as Beggar",
+    "source_queries": [
+      "Billionaire Posed as Beggar"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI drama storytelling channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Painted Borders",
+    "handle": "@paintedborders",
+    "channel_id": "UCDPWh8dnhmOB15pUJOgV8WQ",
+    "url": "https://www.youtube.com/@paintedborders/videos",
+    "category": "Documentary / History",
+    "language": "English",
+    "country": "US",
+    "source_query": "Why Did Collapse Documentary",
+    "source_queries": [
+      "Why Did Collapse Documentary"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent narrated historical documentaries channel.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Queenubby stories ",
+    "handle": "@rejoiceworld2",
+    "channel_id": "UCo6CA8MGrNAR4zGNSry0loQ",
+    "url": "https://www.youtube.com/@rejoiceworld2/videos",
+    "category": "Quizzes & Riddles",
+    "language": "English",
+    "country": "",
+    "source_query": "iq test raetsel",
+    "source_queries": [
+      "iq test raetsel"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Consistent quiz and riddle content.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "상식칠판",
+    "handle": "@상식칠판",
+    "channel_id": "UCMo4ZaiArl3iMHHGSgUmmag",
+    "url": "https://www.youtube.com/@상식칠판/videos",
+    "category": "Quizzes & Riddles",
+    "language": "Korean",
+    "country": "KR",
+    "source_query": "상식 퀴즈 테스트",
+    "source_queries": [
+      "상식 퀴즈 테스트"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent quiz channel with thumbnails.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "똑똑해지는 콩퀴즈",
+    "handle": "@똑똑해지는콩퀴즈",
+    "channel_id": "UCFPP9jpGJVbZOTEhnE6I0zA",
+    "url": "https://www.youtube.com/@똑똑해지는콩퀴즈/videos",
+    "category": "Quizzes & Riddles",
+    "language": "Korean",
+    "country": "KR",
+    "source_query": "상식 퀴즈 테스트",
+    "source_queries": [
+      "상식 퀴즈 테스트"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent quiz channel content.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Atlas Invisível",
+    "handle": "@oatlasinvisivel",
+    "channel_id": "UCcrS2pvBY5bkqXNn0x82AAg",
+    "url": "https://www.youtube.com/@oatlasinvisivel/videos",
+    "category": "Documentary / History",
+    "language": "Portuguese",
+    "country": "BR",
+    "source_query": "Why Did Collapse Documentary",
+    "source_queries": [
+      "Why Did Collapse Documentary"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent historical documentary storytelling channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
   }
 ]
