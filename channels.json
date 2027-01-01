@@ -15599,5 +15599,158 @@
     "faceless_reason": "independent documentary style channel",
     "faceless_source": "channel_thumbnail_audit",
     "enabled": true
+  },
+  {
+    "name": "Bluebird Lane Stories",
+    "handle": "@bluebirdlanestories",
+    "channel_id": "UC7BaMMg4erMeqlaPOQfdC6g",
+    "url": "https://www.youtube.com/@bluebirdlanestories/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "source_query": "billionaire disguised as beggar",
+    "source_queries": [
+      "billionaire disguised as beggar"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI drama channel with custom thumbnails",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Rise Dame Drama",
+    "handle": "@risedamedrama",
+    "channel_id": "UCb_lzMZyt9zQyJ_jrZh8fwA",
+    "url": "https://www.youtube.com/@risedamedrama/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "source_query": "billionaire disguised as beggar",
+    "source_queries": [
+      "billionaire disguised as beggar"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI drama channel format",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "AlphaDramA",
+    "handle": "@alphadrama888",
+    "channel_id": "UCmbbJl06QU3tlFlU7jWIJuA",
+    "url": "https://www.youtube.com/@alphadrama888/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "source_query": "billionaire disguised as beggar",
+    "source_queries": [
+      "billionaire disguised as beggar"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI drama channel with custom thumbnails",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "LegendX Drama Hub",
+    "handle": "@legendxdramahub",
+    "channel_id": "UC1cCg6XAq3kGtkCTfCR8woQ",
+    "url": "https://www.youtube.com/@legendxdramahub/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "source_query": "billionaire disguised as beggar",
+    "source_queries": [
+      "billionaire disguised as beggar"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI drama channel creation",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "DramaSpark",
+    "handle": "@dramaspark-z1u",
+    "channel_id": "UC1NqCvyShVfb7vlj5eq5lpQ",
+    "url": "https://www.youtube.com/@dramaspark-z1u/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "source_query": "billionaire disguised as beggar",
+    "source_queries": [
+      "billionaire disguised as beggar"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI drama vertical video content",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "L'Onivers des Océans Anciens",
+    "handle": "@loniversdesoceansanciens",
+    "channel_id": "UCKvOTc813uq8j0c_Wn6j4Iw",
+    "url": "https://www.youtube.com/@loniversdesoceansanciens/videos",
+    "category": "Nature & Wildlife",
+    "language": "French",
+    "country": "",
+    "source_query": "la vraie histoire de documentaire",
+    "source_queries": [
+      "la vraie histoire de documentaire"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Narrated prehistoric ocean documentaries.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Agrippa",
+    "handle": "@inframundoc",
+    "channel_id": "UC78gCADRp7ansfuhd32tahQ",
+    "url": "https://www.youtube.com/@inframundoc/videos",
+    "category": "True Crime",
+    "language": "French",
+    "country": "",
+    "source_query": "la vraie histoire de documentaire",
+    "source_queries": [
+      "la vraie histoire de documentaire"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent historical true crime documentary.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "TRVME ",
+    "handle": "@latrvme",
+    "channel_id": "UCT7dPTLdhTlRuW1WYWEP8WA",
+    "url": "https://www.youtube.com/@latrvme/videos",
+    "category": "True Crime",
+    "language": "French",
+    "country": "",
+    "source_query": "la vraie histoire de documentaire",
+    "source_queries": [
+      "la vraie histoire de documentaire"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Engaging documentary style true crime content",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Lavender Science",
+    "handle": "@lavenderscience",
+    "channel_id": "UC8HVftflBWLwTew7uZ2F6oQ",
+    "url": "https://www.youtube.com/@lavenderscience/videos",
+    "category": "Megaprojects & Engineering",
+    "language": "Spanish",
+    "country": "FR",
+    "source_query": "que hacia la gente",
+    "source_queries": [
+      "que hacia la gente"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent narrated documentary content.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
   }
 ]
