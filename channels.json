@@ -15378,5 +15378,90 @@
     "faceless_reason": "Independent documentary science channel",
     "faceless_source": "channel_thumbnail_audit",
     "enabled": true
+  },
+  {
+    "name": "Oddly Cubed",
+    "handle": "@oddlycubed",
+    "channel_id": "UCua-kX86KZ0XX6Tgb8UZe7w",
+    "url": "https://www.youtube.com/@oddlycubed/videos",
+    "category": "Disasters & Survival",
+    "language": "English",
+    "country": "US",
+    "source_query": "aviation plane crash investigation documentary",
+    "source_queries": [
+      "aviation plane crash investigation documentary"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI narrated disaster survival documentary",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Cold Interrogation",
+    "handle": "@coldinterrogation",
+    "channel_id": "UCN4VwdxIzBRmKFC8oneecUw",
+    "url": "https://www.youtube.com/@coldinterrogation/videos",
+    "category": "True Crime",
+    "language": "English",
+    "country": "US",
+    "source_query": "Predator Arrested After Police",
+    "source_queries": [
+      "Predator Arrested After Police"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "independent true crime bodycam channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Last Altitude",
+    "handle": "@lastaltitude3d",
+    "channel_id": "UCqHxo3Rq1mOBE3ZHnCUfv4w",
+    "url": "https://www.youtube.com/@lastaltitude3d/videos",
+    "category": "Disasters & Survival",
+    "language": "English",
+    "country": "US",
+    "source_query": "aviation plane crash investigation documentary",
+    "source_queries": [
+      "aviation plane crash investigation documentary"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI narrated disaster documentaries",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "AfterRadar",
+    "handle": "@afterradar",
+    "channel_id": "UCMGGomhfBM8JJGfwgQyug7w",
+    "url": "https://www.youtube.com/@afterradar/videos",
+    "category": "Disasters & Survival",
+    "language": "English",
+    "country": "US",
+    "source_query": "aviation plane crash investigation documentary",
+    "source_queries": [
+      "aviation plane crash investigation documentary"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Engaging disaster documentary style thumbnails.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Настоящий Космос",
+    "handle": "@настоящиикосмос-к5я",
+    "channel_id": "UC8rLNr7rsaSTrm0t8KhS1ig",
+    "url": "https://www.youtube.com/@настоящиикосмос-к5я/videos",
+    "category": "Science & Space",
+    "language": "Russian",
+    "country": "US",
+    "source_query": "тайны космоса наука документальный",
+    "source_queries": [
+      "тайны космоса наука документальный"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI space documentary channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
   }
 ]
