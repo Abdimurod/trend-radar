@@ -15463,5 +15463,141 @@
     "faceless_reason": "AI space documentary channel",
     "faceless_source": "channel_thumbnail_audit",
     "enabled": true
+  },
+  {
+    "name": "Movies & Dramas",
+    "handle": "@moviesdramas-d4g",
+    "channel_id": "UCkz3wQ9-q5nqxwTym_JID7w",
+    "url": "https://www.youtube.com/@moviesdramas-d4g/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "source_query": "Short AI Film drama",
+    "source_queries": [
+      "Short AI Film drama"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "ai generated dramatic storytelling",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "The Standing Truth",
+    "handle": "@thestandingtruth",
+    "channel_id": "UCy2QHekqun_34BGZW4ZWXTQ",
+    "url": "https://www.youtube.com/@thestandingtruth/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "source_query": "Why Did Collapse Story",
+    "source_queries": [
+      "Why Did Collapse Story"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI narrated emotional story videos.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "His Own Device",
+    "handle": "@hisowndevicecrimen",
+    "channel_id": "UC9hAX1rpVOzNBIHxskMYVJw",
+    "url": "https://www.youtube.com/@hisowndevicecrimen/videos",
+    "category": "True Crime",
+    "language": "English",
+    "country": "",
+    "source_query": "Predator Arrested After Police",
+    "source_queries": [
+      "Predator Arrested After Police"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent documentary true crime content",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Meadow Drama",
+    "handle": "@cedardrama",
+    "channel_id": "UCGKmrHJtfqJpyf3l-f_13CQ",
+    "url": "https://www.youtube.com/@cedardrama/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "source_query": "Millionaire groom test",
+    "source_queries": [
+      "Millionaire groom test"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI-generated dramatic narrative thumbnails.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Letzte Schicht",
+    "handle": "@letzteschichtdoku",
+    "channel_id": "UCRuzUetZ69f1Rc1C03W7k-g",
+    "url": "https://www.youtube.com/@letzteschichtdoku/videos",
+    "category": "Business Collapses",
+    "language": "German",
+    "country": "",
+    "source_query": "warum ging die firma pleite",
+    "source_queries": [
+      "warum ging die firma pleite"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent documentary style storytelling.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Shim_QP",
+    "handle": "@shim_qp",
+    "channel_id": "UCUGLFGv-R8eKqBYaws9ZUoA",
+    "url": "https://www.youtube.com/@shim_qp/videos",
+    "category": "AI Drama",
+    "language": "Japanese",
+    "country": "JP",
+    "source_query": "ai 映画 ドラマ",
+    "source_queries": [
+      "ai 映画 ドラマ"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI drama storytelling channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "경제한컵",
+    "handle": "@경제한컵",
+    "channel_id": "UC3qsliRIszQVx6mDvvcvQUQ",
+    "url": "https://www.youtube.com/@경제한컵/videos",
+    "category": "Military & Geopolitics",
+    "language": "Korean",
+    "country": "KR",
+    "source_query": "세계에서 가장 큰 배",
+    "source_queries": [
+      "세계에서 가장 큰 배"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Standard Korean commentary info channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "KR경제",
+    "handle": "@kr경제",
+    "channel_id": "UClWcOJ2Y2k3gFLIN9N3CTIQ",
+    "url": "https://www.youtube.com/@kr경제/videos",
+    "category": "Megaprojects & Engineering",
+    "language": "Korean",
+    "country": "KR",
+    "source_query": "세계에서 가장 큰 배",
+    "source_queries": [
+      "세계에서 가장 큰 배"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "independent documentary style channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
   }
 ]
