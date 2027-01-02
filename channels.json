@@ -15990,5 +15990,56 @@
     "faceless_reason": "Independent narrated gaming iceberg documentaries.",
     "faceless_source": "channel_thumbnail_audit",
     "enabled": true
+  },
+  {
+    "name": "Unknown Planet",
+    "handle": "@unknownplanetdoc",
+    "channel_id": "UCkjJyLxx36BJiXAOFaY_5EA",
+    "url": "https://www.youtube.com/@unknownplanetdoc/videos",
+    "category": "Documentary / History",
+    "language": "English",
+    "country": "US",
+    "source_query": "היסטוריה דוקומנטרי",
+    "source_queries": [
+      "היסטוריה דוקומנטרי"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "independent documentary channel with AI imagery",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Chamber Drama",
+    "handle": "@chamberdrama",
+    "channel_id": "UCceTldCOMeTHlIYF0YA9V5g",
+    "url": "https://www.youtube.com/@chamberdrama/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "source_query": "billionaire test bride",
+    "source_queries": [
+      "billionaire test bride"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Original AI drama narrative content",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Unbroken Thread",
+    "handle": "@unbrokenthread-b7j",
+    "channel_id": "UCpsqK0w-rBgz4Mymu6swmOA",
+    "url": "https://www.youtube.com/@unbrokenthread-b7j/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "",
+    "source_query": "billionaire test bride",
+    "source_queries": [
+      "billionaire test bride"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Original AI drama series format.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
   }
 ]
