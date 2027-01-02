@@ -1,7 +1,232 @@
 {
-  "offset": 3302,
-  "runs": 185,
-  "last_run": "2027-01-02T06:24:47.572392+00:00",
+  "offset": 3362,
+  "runs": 186,
+  "last_run": "2027-01-02T07:21:09.329627+00:00",
   "total_queries": 877,
-  "retry_queue": []
+  "retry_queue": [
+    [
+      "no",
+      "Norwegian",
+      "NO",
+      "Documentary / History",
+      "historie dokumentar"
+    ],
+    [
+      "pt",
+      "Portuguese",
+      "BR",
+      "AI Drama",
+      "curta metragem ia história emocionante"
+    ],
+    [
+      "cs",
+      "Czech",
+      "CZ",
+      "Mystery / UFO",
+      "nevyřešené záhady dokument"
+    ],
+    [
+      "fi",
+      "Finnish",
+      "FI",
+      "Nature & Wildlife",
+      "luontodokumentti villieläimet"
+    ],
+    [
+      "fr",
+      "French",
+      "FR",
+      "Finance & Business",
+      "histoire des marques business faillite"
+    ],
+    [
+      "he",
+      "Hebrew",
+      "IL",
+      "Mystery / UFO",
+      "תעלומות לא פתורות"
+    ],
+    [
+      "hu",
+      "Hungarian",
+      "HU",
+      "AI Drama",
+      "ai rövidfilm drámai történet"
+    ],
+    [
+      "ja",
+      "Japanese",
+      "JP",
+      "Gaming Lore",
+      "elden ring ungelöstes mysterium"
+    ],
+    [
+      "no",
+      "Norwegian",
+      "NO",
+      "Mystery / UFO",
+      "mysterier dokumentar"
+    ],
+    [
+      "pl",
+      "Polish",
+      "PL",
+      "Mystery / UFO",
+      "niewyjaśnione tajemnice dokument"
+    ],
+    [
+      "pt",
+      "Portuguese",
+      "BR",
+      "Nature & Wildlife",
+      "documentário animais natureza selvagem"
+    ],
+    [
+      "ro",
+      "Romanian",
+      "RO",
+      "Mystery / UFO",
+      "mistere neelucidate documentar"
+    ],
+    [
+      "sk",
+      "Slovak",
+      "SK",
+      "Mystery / UFO",
+      "nevyriešené záhady dokument"
+    ],
+    [
+      "sv",
+      "Swedish",
+      "SE",
+      "Nature & Wildlife",
+      "naturdokumentär vilda djur"
+    ],
+    [
+      "cs",
+      "Czech",
+      "CZ",
+      "Finance & Business",
+      "ekonomika historie firem dokument"
+    ],
+    [
+      "de",
+      "German",
+      "DE",
+      "Business Collapses",
+      "marken pleite erklärung"
+    ],
+    [
+      "en",
+      "English",
+      "US",
+      "AI Horror",
+      "creepy scifi horror short film"
+    ],
+    [
+      "es",
+      "Spanish",
+      "ES",
+      "True crime",
+      "Crimenes reales sin resolver"
+    ],
+    [
+      "fr",
+      "French",
+      "FR",
+      "Psychology & Behavior",
+      "psychologie humaine biais cognitifs documentaire"
+    ],
+    [
+      "he",
+      "Hebrew",
+      "IL",
+      "Finance & Business",
+      "כלכלה היסטוריה עסקים"
+    ],
+    [
+      "hr",
+      "Croatian",
+      "HR",
+      "Documentary / History",
+      "zaboravljena povijest dokumentarac"
+    ],
+    [
+      "hu",
+      "Hungarian",
+      "HU",
+      "Documentary / History",
+      "elfeledett történelem dokumentumfilm"
+    ],
+    [
+      "ja",
+      "Japanese",
+      "JP",
+      "Quizzes & Riddles",
+      "unmögliche rätsel test"
+    ],
+    [
+      "ko",
+      "Korean",
+      "KR",
+      "Psychology & Behavior",
+      "소시오패스 특징"
+    ],
+    [
+      "nl",
+      "Dutch",
+      "NL",
+      "Documentary / History",
+      "vergeten geschiedenis documentaire"
+    ],
+    [
+      "no",
+      "Norwegian",
+      "NO",
+      "Nature & Wildlife",
+      "naturdokumentar ville dyr"
+    ],
+    [
+      "es",
+      "Spanish",
+      "ES",
+      "Disasters & Survival",
+      "sobrevivio en la amazonas"
+    ],
+    [
+      "es",
+      "Spanish",
+      "ES",
+      "Disasters & Survival",
+      "sobrevivio selva amazonica"
+    ],
+    [
+      "en",
+      "English",
+      "US",
+      "AI Drama",
+      "short ai film"
+    ],
+    [
+      "en",
+      "English",
+      "US",
+      "Finance & Business",
+      "company collapse documentary"
+    ],
+    [
+      "en",
+      "English",
+      "US",
+      "Nature & Wildlife",
+      "wild dogs chased ostrich"
+    ],
+    [
+      "en",
+      "English",
+      "US",
+      "Bodycam",
+      "cops uncover love triangle"
+    ]
+  ]
 }

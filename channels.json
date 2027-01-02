@@ -15820,5 +15820,39 @@
     "faceless_reason": "Narrated disaster survival documentaries",
     "faceless_source": "channel_thumbnail_audit",
     "enabled": true
+  },
+  {
+    "name": "Untold Washington",
+    "handle": "@untoldwashington",
+    "channel_id": "UCOgyCEZuRZqi2BvhnqxXI-g",
+    "url": "https://www.youtube.com/@untoldwashington/videos",
+    "category": "Mystery / UFO",
+    "language": "English",
+    "country": "BR",
+    "source_query": "misteri irrisolti documentario",
+    "source_queries": [
+      "misteri irrisolti documentario"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent documentary style creator",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Prima la ragione",
+    "handle": "@primalaragione",
+    "channel_id": "UCoE6M4ASmHn9P3j80UW644A",
+    "url": "https://www.youtube.com/@primalaragione/videos",
+    "category": "Documentary / History",
+    "language": "Italian",
+    "country": "",
+    "source_query": "storia dimenticata documentario",
+    "source_queries": [
+      "storia dimenticata documentario"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Narrated historical and religious documentaries.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
   }
 ]
