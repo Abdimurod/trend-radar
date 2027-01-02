@@ -16058,5 +16058,209 @@
     "faceless_reason": "independent faceless gaming lore creator",
     "faceless_source": "channel_thumbnail_audit",
     "enabled": true
+  },
+  {
+    "name": "VASE STORIES",
+    "handle": "@vasestory",
+    "channel_id": "UChmD9eHa6my4N_kDjx_Vviw",
+    "url": "https://www.youtube.com/@vasestory/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "source_query": "corrupt cop arrested",
+    "source_queries": [
+      "corrupt cop arrested"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI drama storytelling channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "PlotAholic ⭐",
+    "handle": "@plotaholicdrama",
+    "channel_id": "UCAbg9k5mvcoQNeeRYhlCzqQ",
+    "url": "https://www.youtube.com/@plotaholicdrama/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "source_query": "ai 億万長者 ドラマ",
+    "source_queries": [
+      "ai 億万長者 ドラマ"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI drama storytelling channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "RAID Reports",
+    "handle": "@raidreports-w8c",
+    "channel_id": "UCVh93PmEHlYpFPOAJfljC2Q",
+    "url": "https://www.youtube.com/@raidreports-w8c/videos",
+    "category": "True Crime",
+    "language": "English",
+    "country": "US",
+    "source_query": "corrupt cop arrested",
+    "source_queries": [
+      "corrupt cop arrested"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent documentary style true crime content.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Reverse Badge",
+    "handle": "@reversebadge",
+    "channel_id": "UCH8H0zteoa8qAgBrWzF2qKQ",
+    "url": "https://www.youtube.com/@reversebadge/videos",
+    "category": "True Crime",
+    "language": "English",
+    "country": "",
+    "source_query": "corrupt cop arrested",
+    "source_queries": [
+      "corrupt cop arrested"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "True crime bodycam narration channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Velvet Lantern Pictures",
+    "handle": "@velvetlanternpictures",
+    "channel_id": "UCNjJ0ogbBKZcWMMh6PZisow",
+    "url": "https://www.youtube.com/@velvetlanternpictures/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "source_query": "court métrage ia histoire dramatique",
+    "source_queries": [
+      "court métrage ia histoire dramatique"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI drama storytelling channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Drama Soda Doux",
+    "handle": "@dramasodadoux",
+    "channel_id": "UCL0mJnuSVsHcwDfMBq8fcjQ",
+    "url": "https://www.youtube.com/@dramasodadoux/videos",
+    "category": "AI Drama",
+    "language": "French",
+    "country": "FR",
+    "source_query": "court métrage ia histoire dramatique",
+    "source_queries": [
+      "court métrage ia histoire dramatique"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Popular vertical AI drama shorts",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "星绎漫TV",
+    "handle": "@星绎漫tv",
+    "channel_id": "UCxOfzL9MhiQn6DCzRDP0vFw",
+    "url": "https://www.youtube.com/@星绎漫tv/videos",
+    "category": "AI Drama",
+    "language": "Japanese",
+    "country": "JP",
+    "source_query": "ai 億万長者 ドラマ",
+    "source_queries": [
+      "ai 億万長者 ドラマ"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI drama storytelling channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "月影シアター",
+    "handle": "@sighwovenstories",
+    "channel_id": "UCpX6GShvePZ_ef8Q_4xhwpA",
+    "url": "https://www.youtube.com/@sighwovenstories/videos",
+    "category": "AI Drama",
+    "language": "Japanese",
+    "country": "JP",
+    "source_query": "ai 億万長者 ドラマ",
+    "source_queries": [
+      "ai 億万長者 ドラマ"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI drama storytelling channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "星恋シアター",
+    "handle": "@星恋シアター",
+    "channel_id": "UC-quSfltXgl-2Kj3sHFpGCQ",
+    "url": "https://www.youtube.com/@星恋シアター/videos",
+    "category": "AI Drama",
+    "language": "Japanese",
+    "country": "JP",
+    "source_query": "ai 億万長者 ドラマ",
+    "source_queries": [
+      "ai 億万長者 ドラマ"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI drama channel with thumbnails",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "阿满讲故事Drama",
+    "handle": "@fulfillno1shortdrama",
+    "channel_id": "UCKAH7rpdqhprfzvv4cB5CJA",
+    "url": "https://www.youtube.com/@fulfillno1shortdrama/videos",
+    "category": "AI Drama",
+    "language": "Japanese",
+    "country": "JP",
+    "source_query": "ai 億万長者 ドラマ",
+    "source_queries": [
+      "ai 億万長者 ドラマ"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI drama channel with stories",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "となりのドラマ",
+    "handle": "@となりのドラマ-m9j",
+    "channel_id": "UCFK1dCqvlTGWslt_L33b9PQ",
+    "url": "https://www.youtube.com/@となりのドラマ-m9j/videos",
+    "category": "AI Drama",
+    "language": "Japanese",
+    "country": "",
+    "source_query": "ai 億万長者 ドラマ",
+    "source_queries": [
+      "ai 億万長者 ドラマ"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI drama channel with thumbnails",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Historias Explica",
+    "handle": "@historiasexplica",
+    "channel_id": "UCxngMs9SPCAtHOqqAja3saA",
+    "url": "https://www.youtube.com/@historiasexplica/videos",
+    "category": "True Crime",
+    "language": "Spanish",
+    "country": "ES",
+    "source_query": "crimenes reales resueltos",
+    "source_queries": [
+      "crimenes reales resueltos"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent illustrated true crime storytelling.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
   }
 ]
