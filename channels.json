@@ -15752,5 +15752,73 @@
     "faceless_reason": "Independent narrated documentary content.",
     "faceless_source": "channel_thumbnail_audit",
     "enabled": true
+  },
+  {
+    "name": "Wild Us",
+    "handle": "@wildus-x7s",
+    "channel_id": "UCZydGyRSqyflVj8L4x15aEg",
+    "url": "https://www.youtube.com/@wildus-x7s/videos",
+    "category": "Nature & Wildlife",
+    "language": "English",
+    "country": "US",
+    "source_query": "wild animals attack river",
+    "source_queries": [
+      "wild animals attack river"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent nature documentary channel.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "The Badge Code",
+    "handle": "@thebadgecode",
+    "channel_id": "UCGV0PNhetnWhzrPpmZqVELQ",
+    "url": "https://www.youtube.com/@thebadgecode/videos",
+    "category": "Bodycam",
+    "language": "English",
+    "country": "US",
+    "source_query": "police bodycam footage arrested",
+    "source_queries": [
+      "police bodycam footage arrested"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Standard police bodycam narration channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "William Jackson Court",
+    "handle": "@william_jackson_court",
+    "channel_id": "UCTm8QIyuJz6esOR50pWNkFA",
+    "url": "https://www.youtube.com/@william_jackson_court/videos",
+    "category": "True Crime",
+    "language": "English",
+    "country": "US",
+    "source_query": "police bodycam footage arrested",
+    "source_queries": [
+      "police bodycam footage arrested"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "narrated true crime bodycam channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Comment Survivre",
+    "handle": "@commentsurvivre",
+    "channel_id": "UCiy9Z-2NDbMZsudwNeidV2A",
+    "url": "https://www.youtube.com/@commentsurvivre/videos",
+    "category": "Disasters & Survival",
+    "language": "French",
+    "country": "FR",
+    "source_query": "attaque d animal sauvage",
+    "source_queries": [
+      "attaque d animal sauvage"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Narrated disaster survival documentaries",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
   }
 ]
