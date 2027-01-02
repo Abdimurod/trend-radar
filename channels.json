@@ -15854,5 +15854,141 @@
     "faceless_reason": "Narrated historical and religious documentaries.",
     "faceless_source": "channel_thumbnail_audit",
     "enabled": true
+  },
+  {
+    "name": "Survival Odyssey",
+    "handle": "@gussurvives-o9",
+    "channel_id": "UCZWooMRil3X2PbpyKs_8N8A",
+    "url": "https://www.youtube.com/@gussurvives-o9/videos",
+    "category": "Disasters & Survival",
+    "language": "English",
+    "country": "US",
+    "source_query": "extreme survival story",
+    "source_queries": [
+      "extreme survival story"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent survival documentary storytelling channel",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "hiddentwistfile",
+    "handle": "@hiddentwistfile",
+    "channel_id": "UCMr0uVcVJcRnejXBq9nlKzw",
+    "url": "https://www.youtube.com/@hiddentwistfile/videos",
+    "category": "Disasters & Survival",
+    "language": "English",
+    "country": "US",
+    "source_query": "extreme survival story",
+    "source_queries": [
+      "extreme survival story"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "surviving extreme cold challenge stories",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Creatix Studio",
+    "handle": "@creatix-studio-yt",
+    "channel_id": "UCgSvOeu1AmSyJc-Wc9XpRUw",
+    "url": "https://www.youtube.com/@creatix-studio-yt/videos",
+    "category": "Tech & AI",
+    "language": "English",
+    "country": "US",
+    "source_query": "curta metragem ia história emocionante",
+    "source_queries": [
+      "curta metragem ia história emocionante"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent AI software and tutorials",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Liora drama",
+    "handle": "@pm-hgl44-l4h",
+    "channel_id": "UCWpHCbaUHDbt7aAVjs3S0Hw",
+    "url": "https://www.youtube.com/@pm-hgl44-l4h/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "US",
+    "source_query": "ИИ короткометражка драма история",
+    "source_queries": [
+      "ИИ короткометражка драма история"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI drama content with narration",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Lore Horse",
+    "handle": "@lorehorseyt",
+    "channel_id": "UCl5ss0kdz67cuC1xSSJ7S2g",
+    "url": "https://www.youtube.com/@lorehorseyt/videos",
+    "category": "Gaming Lore & 3D Stories",
+    "language": "English",
+    "country": "CA",
+    "source_query": "secret lore explained",
+    "source_queries": [
+      "secret lore explained"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Narrated lore video essays",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Hugo Drama",
+    "handle": "@hugodrama-u6u",
+    "channel_id": "UCctzBEYV9F_4totF0FVL6xw",
+    "url": "https://www.youtube.com/@hugodrama-u6u/videos",
+    "category": "AI Drama",
+    "language": "English",
+    "country": "GB",
+    "source_query": "billionaire posed as a beggar",
+    "source_queries": [
+      "billionaire posed as a beggar"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "AI drama channel with narration",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "Evil Blitz",
+    "handle": "@evilblitz",
+    "channel_id": "UCXDKpSFTeKPM7SnZ_EpBNcw",
+    "url": "https://www.youtube.com/@evilblitz/videos",
+    "category": "Gaming Lore & 3D Stories",
+    "language": "English",
+    "country": "US",
+    "source_query": "secret lore explained",
+    "source_queries": [
+      "secret lore explained"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "independent faceless gaming lore creator",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
+  },
+  {
+    "name": "DekuGaming",
+    "handle": "@dekugaming7",
+    "channel_id": "UCDiiC6KYI6EXDXKOTKz0msg",
+    "url": "https://www.youtube.com/@dekugaming7/videos",
+    "category": "Gaming Lore & 3D Stories",
+    "language": "German",
+    "country": "",
+    "source_query": "zelda lore explained",
+    "source_queries": [
+      "zelda lore explained"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "Independent narrated gaming iceberg documentaries.",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
   }
 ]

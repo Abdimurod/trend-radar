@@ -1,6 +1,6 @@
 {
-  "updated_at": "2027-01-01T08:36:25.338335+00:00",
-  "count": 119,
+  "updated_at": "2027-01-02T08:37:03.225018+00:00",
+  "count": 118,
   "videos": [
     {
       "id": "9FqwhW0B3tY",
@@ -10,7 +10,7 @@
       "thumbnail": "https://i.ytimg.com/vi/9FqwhW0B3tY/mqdefault.jpg",
       "category": "Science & Space",
       "remake_format": "3D Simulation + 4K AI Visuals",
-      "views": 44344723,
+      "views": 44352885,
       "duration": 2912,
       "published_at": "2020-04-17T13:00:02Z",
       "age_years": 6.7,
@@ -24,7 +24,7 @@
       "thumbnail": "https://i.ytimg.com/vi/d2lJUOv0hLA/mqdefault.jpg",
       "category": "Documentary / History",
       "remake_format": "4K AI Cinema + 2.5D Parallax",
-      "views": 41618443,
+      "views": 41625386,
       "duration": 8869,
       "published_at": "2020-08-16T15:35:39Z",
       "age_years": 6.4,
@@ -38,11 +38,11 @@
       "thumbnail": "https://i.ytimg.com/vi/EF8C4v7JIbA/mqdefault.jpg",
       "category": "Science & Space",
       "remake_format": "3D Simulation + 4K AI Visuals",
-      "views": 31771561,
+      "views": 31785014,
       "duration": 4043,
       "published_at": "2023-09-06T13:00:12Z",
       "age_years": 3.3,
-      "last_comment_days_ago": 2
+      "last_comment_days_ago": 3
     },
     {
       "id": "GfhrANjxWno",
@@ -52,7 +52,7 @@
       "thumbnail": "https://i.ytimg.com/vi/GfhrANjxWno/mqdefault.jpg",
       "category": "Open / Any Niche",
       "remake_format": "3D Cutaway + Clean Animation",
-      "views": 29227395,
+      "views": 29229220,
       "duration": 605,
       "published_at": "2017-03-22T21:00:01Z",
       "age_years": 9.8,
@@ -66,11 +66,11 @@
       "thumbnail": "https://i.ytimg.com/vi/5WmBt6BBUzs/mqdefault.jpg",
       "category": "Disasters",
       "remake_format": "3D Flight Path + Evidence-Board",
-      "views": 24494908,
+      "views": 24506510,
       "duration": 1078,
       "published_at": "2021-09-19T14:47:47Z",
       "age_years": 5.3,
-      "last_comment_days_ago": 1
+      "last_comment_days_ago": 2
     },
     {
       "id": "oHSehKtDyoI",
@@ -80,11 +80,11 @@
       "thumbnail": "https://i.ytimg.com/vi/oHSehKtDyoI/mqdefault.jpg",
       "category": "True Crime",
       "remake_format": "Evidence-Board + Red-String Map",
-      "views": 23971613,
+      "views": 23973111,
       "duration": 1202,
       "published_at": "2017-03-10T23:00:58Z",
       "age_years": 9.8,
-      "last_comment_days_ago": 3
+      "last_comment_days_ago": 0
     },
     {
       "id": "PZ7lDrwYdZc",
@@ -94,11 +94,11 @@
       "thumbnail": "https://i.ytimg.com/vi/PZ7lDrwYdZc/mqdefault.jpg",
       "category": "Open / Any Niche",
       "remake_format": "Modern 2.5D + Motion Graphics",
-      "views": 22412273,
+      "views": 22413981,
       "duration": 1691,
       "published_at": "2021-10-06T11:00:04Z",
       "age_years": 5.2,
-      "last_comment_days_ago": 3
+      "last_comment_days_ago": 4
     },
     {
       "id": "klnYxLLcceE",
@@ -108,11 +108,11 @@
       "thumbnail": "https://i.ytimg.com/vi/klnYxLLcceE/mqdefault.jpg",
       "category": "Disasters",
       "remake_format": "3D Flight Path + Evidence-Board",
-      "views": 21775026,
+      "views": 21780632,
       "duration": 983,
       "published_at": "2022-04-08T07:30:55Z",
       "age_years": 4.7,
-      "last_comment_days_ago": 6
+      "last_comment_days_ago": 7
     },
     {
       "id": "9mkLmxUkhRw",
@@ -122,11 +122,11 @@
       "thumbnail": "https://i.ytimg.com/vi/9mkLmxUkhRw/mqdefault.jpg",
       "category": "Nature & Wildlife",
       "remake_format": "Photoreal 2.5D + Time-Jump",
-      "views": 19361118,
+      "views": 19362492,
       "duration": 5640,
       "published_at": "2023-11-17T22:00:03Z",
       "age_years": 3.1,
-      "last_comment_days_ago": 2
+      "last_comment_days_ago": 3
     },
     {
       "id": "Lr7GMr1NzV0",
@@ -136,11 +136,11 @@
       "thumbnail": "https://i.ytimg.com/vi/Lr7GMr1NzV0/mqdefault.jpg",
       "category": "Documentary / History",
       "remake_format": "4K AI Cinema + 2.5D Parallax",
-      "views": 18602129,
+      "views": 18606198,
       "duration": 1060,
       "published_at": "2022-09-05T17:11:07Z",
       "age_years": 4.3,
-      "last_comment_days_ago": 2
+      "last_comment_days_ago": 3
     },
     {
       "id": "Job-3HzVJYQ",
@@ -150,39 +150,11 @@
       "thumbnail": "https://i.ytimg.com/vi/Job-3HzVJYQ/mqdefault.jpg",
       "category": "Mystery / UFO",
       "remake_format": "Evidence-Board + Atmospheric AI",
-      "views": 17858843,
+      "views": 17860038,
       "duration": 8546,
       "published_at": "2023-07-05T22:52:58Z",
       "age_years": 3.5,
       "last_comment_days_ago": 0
-    },
-    {
-      "id": "WOexiVyLSdw",
-      "title": "The Strangest Disappearances In The Bermuda Triangle",
-      "channel_name": "BuzzFeed Unsolved Network",
-      "url": "https://www.youtube.com/watch?v=WOexiVyLSdw",
-      "thumbnail": "https://i.ytimg.com/vi/WOexiVyLSdw/mqdefault.jpg",
-      "category": "Mystery / UFO",
-      "remake_format": "Evidence-Board + Atmospheric AI",
-      "views": 16884501,
-      "duration": 864,
-      "published_at": "2017-05-05T22:00:00Z",
-      "age_years": 9.7,
-      "last_comment_days_ago": 7
-    },
-    {
-      "id": "z0AKoCMydkc",
-      "title": "The Mysterious Disappearance Of The Sodder Children",
-      "channel_name": "BuzzFeed Unsolved Network",
-      "url": "https://www.youtube.com/watch?v=z0AKoCMydkc",
-      "thumbnail": "https://i.ytimg.com/vi/z0AKoCMydkc/mqdefault.jpg",
-      "category": "Mystery / UFO",
-      "remake_format": "Evidence-Board + Atmospheric AI",
-      "views": 16778695,
-      "duration": 1011,
-      "published_at": "2016-12-23T16:00:05Z",
-      "age_years": 10.0,
-      "last_comment_days_ago": 7
     },
     {
       "id": "xjmXzYdxuTQ",
@@ -192,11 +164,11 @@
       "thumbnail": "https://i.ytimg.com/vi/xjmXzYdxuTQ/mqdefault.jpg",
       "category": "Mystery / UFO",
       "remake_format": "Evidence-Board + Atmospheric AI",
-      "views": 16597346,
+      "views": 16598105,
       "duration": 1339,
       "published_at": "2017-11-24T23:00:41Z",
       "age_years": 9.1,
-      "last_comment_days_ago": 2
+      "last_comment_days_ago": 3
     },
     {
       "id": "tzLS4O7YaUg",
@@ -206,7 +178,7 @@
       "thumbnail": "https://i.ytimg.com/vi/tzLS4O7YaUg/mqdefault.jpg",
       "category": "Open / Any Niche",
       "remake_format": "Modern 2.5D + Motion Graphics",
-      "views": 15887922,
+      "views": 15890450,
       "duration": 730,
       "published_at": "2023-03-19T21:30:07Z",
       "age_years": 3.8,
@@ -220,24 +192,10 @@
       "thumbnail": "https://i.ytimg.com/vi/EFkyxzJtiv4/mqdefault.jpg",
       "category": "Philosophy & Wisdom",
       "remake_format": "Minimalist Cinematic AI",
-      "views": 14362514,
+      "views": 14375135,
       "duration": 772,
       "published_at": "2021-04-30T17:30:00Z",
       "age_years": 5.7,
-      "last_comment_days_ago": 0
-    },
-    {
-      "id": "6sggQqdvqHs",
-      "title": "Antonov An-225 - The World's Largest Aircraft | Full Documentary",
-      "channel_name": "WELT Documentary",
-      "url": "https://www.youtube.com/watch?v=6sggQqdvqHs",
-      "thumbnail": "https://i.ytimg.com/vi/6sggQqdvqHs/mqdefault.jpg",
-      "category": "Disasters",
-      "remake_format": "3D Flight Path + Evidence-Board",
-      "views": 13586493,
-      "duration": 2950,
-      "published_at": "2020-02-10T00:00:11Z",
-      "age_years": 6.9,
       "last_comment_days_ago": 0
     },
     {
@@ -248,11 +206,11 @@
       "thumbnail": "https://i.ytimg.com/vi/bnnRIrxGGX8/mqdefault.jpg",
       "category": "Mystery / UFO",
       "remake_format": "Evidence-Board + Atmospheric AI",
-      "views": 13492290,
+      "views": 13494352,
       "duration": 3220,
       "published_at": "2021-08-30T19:00:13Z",
       "age_years": 5.3,
-      "last_comment_days_ago": 5
+      "last_comment_days_ago": 6
     },
     {
       "id": "3CccfnRpPtM",
@@ -262,11 +220,11 @@
       "thumbnail": "https://i.ytimg.com/vi/3CccfnRpPtM/mqdefault.jpg",
       "category": "Tech & Internet History",
       "remake_format": "Evidence-Board + Screen Motion",
-      "views": 13015444,
+      "views": 13017225,
       "duration": 1478,
       "published_at": "2019-03-01T15:06:46Z",
       "age_years": 7.8,
-      "last_comment_days_ago": 0
+      "last_comment_days_ago": 1
     },
     {
       "id": "oI_X2cMHNe0",
@@ -276,11 +234,11 @@
       "thumbnail": "https://i.ytimg.com/vi/oI_X2cMHNe0/mqdefault.jpg",
       "category": "Open / Any Niche",
       "remake_format": "3D Cutaway + Clean Animation",
-      "views": 12928391,
+      "views": 12931122,
       "duration": 1471,
       "published_at": "2022-04-29T13:59:54Z",
       "age_years": 4.7,
-      "last_comment_days_ago": 0
+      "last_comment_days_ago": 1
     },
     {
       "id": "_gM6NG2PN4Q",
@@ -290,25 +248,11 @@
       "thumbnail": "https://i.ytimg.com/vi/_gM6NG2PN4Q/mqdefault.jpg",
       "category": "True Crime",
       "remake_format": "Evidence-Board + Red-String Map",
-      "views": 12516389,
+      "views": 12517073,
       "duration": 489,
       "published_at": "2016-04-02T00:45:48Z",
-      "age_years": 10.7,
-      "last_comment_days_ago": 3
-    },
-    {
-      "id": "OFh5Z-DL8_8",
-      "title": "What really happened to Natalee Holloway? Mysterious Disappearance | Mystery & Makeup Bailey Sarian",
-      "channel_name": "Bailey Sarian",
-      "url": "https://www.youtube.com/watch?v=OFh5Z-DL8_8",
-      "thumbnail": "https://i.ytimg.com/vi/OFh5Z-DL8_8/mqdefault.jpg",
-      "category": "Mystery / UFO",
-      "remake_format": "Evidence-Board + Atmospheric AI",
-      "views": 12286014,
-      "duration": 3466,
-      "published_at": "2021-11-15T20:27:15Z",
-      "age_years": 5.1,
-      "last_comment_days_ago": 0
+      "age_years": 10.8,
+      "last_comment_days_ago": 4
     },
     {
       "id": "bptr7UvrCbQ",
@@ -318,10 +262,24 @@
       "thumbnail": "https://i.ytimg.com/vi/bptr7UvrCbQ/mqdefault.jpg",
       "category": "True Crime",
       "remake_format": "Evidence-Board + Red-String Map",
-      "views": 12285639,
+      "views": 12287890,
       "duration": 5254,
       "published_at": "2021-04-17T02:48:57Z",
       "age_years": 5.7,
+      "last_comment_days_ago": 2
+    },
+    {
+      "id": "OFh5Z-DL8_8",
+      "title": "What really happened to Natalee Holloway? Mysterious Disappearance | Mystery & Makeup Bailey Sarian",
+      "channel_name": "Bailey Sarian",
+      "url": "https://www.youtube.com/watch?v=OFh5Z-DL8_8",
+      "thumbnail": "https://i.ytimg.com/vi/OFh5Z-DL8_8/mqdefault.jpg",
+      "category": "Mystery / UFO",
+      "remake_format": "Evidence-Board + Atmospheric AI",
+      "views": 12286449,
+      "duration": 3466,
+      "published_at": "2021-11-15T20:27:15Z",
+      "age_years": 5.1,
       "last_comment_days_ago": 1
     },
     {
@@ -332,11 +290,11 @@
       "thumbnail": "https://i.ytimg.com/vi/quLhkqwtOg8/mqdefault.jpg",
       "category": "Documentary / History",
       "remake_format": "4K AI Cinema + 2.5D Parallax",
-      "views": 12108888,
+      "views": 12109575,
       "duration": 2642,
       "published_at": "2020-10-01T02:00:04Z",
       "age_years": 6.3,
-      "last_comment_days_ago": 6
+      "last_comment_days_ago": 7
     },
     {
       "id": "-YfJaYuLjVk",
@@ -346,11 +304,11 @@
       "thumbnail": "https://i.ytimg.com/vi/-YfJaYuLjVk/mqdefault.jpg",
       "category": "Disasters",
       "remake_format": "3D Flight Path + Evidence-Board",
-      "views": 11639589,
+      "views": 11645852,
       "duration": 5144,
       "published_at": "2022-12-16T20:00:08Z",
       "age_years": 4.0,
-      "last_comment_days_ago": 2
+      "last_comment_days_ago": 3
     },
     {
       "id": "xGLoylT4hzQ",
@@ -360,11 +318,11 @@
       "thumbnail": "https://i.ytimg.com/vi/xGLoylT4hzQ/mqdefault.jpg",
       "category": "Open / Any Niche",
       "remake_format": "3D Cutaway + Clean Animation",
-      "views": 10499297,
+      "views": 10500624,
       "duration": 985,
       "published_at": "2022-02-14T18:00:34Z",
       "age_years": 4.9,
-      "last_comment_days_ago": 2
+      "last_comment_days_ago": 3
     },
     {
       "id": "z8A0LpX7_yM",
@@ -374,11 +332,11 @@
       "thumbnail": "https://i.ytimg.com/vi/z8A0LpX7_yM/mqdefault.jpg",
       "category": "Documentary / History",
       "remake_format": "4K AI Cinema + 2.5D Parallax",
-      "views": 10355242,
+      "views": 10355454,
       "duration": 2675,
       "published_at": "2021-04-16T16:09:23Z",
       "age_years": 5.7,
-      "last_comment_days_ago": 5
+      "last_comment_days_ago": 0
     },
     {
       "id": "erNHF8ONhb4",
@@ -388,11 +346,11 @@
       "thumbnail": "https://i.ytimg.com/vi/erNHF8ONhb4/mqdefault.jpg",
       "category": "Open / Any Niche",
       "remake_format": "Modern 2.5D + Motion Graphics",
-      "views": 10150665,
+      "views": 10151612,
       "duration": 548,
       "published_at": "2020-07-17T22:53:18Z",
       "age_years": 6.5,
-      "last_comment_days_ago": 0
+      "last_comment_days_ago": 1
     },
     {
       "id": "1CR3hS5Y-PI",
@@ -402,11 +360,11 @@
       "thumbnail": "https://i.ytimg.com/vi/1CR3hS5Y-PI/mqdefault.jpg",
       "category": "Open / Any Niche",
       "remake_format": "4K AI Cinema + 2.5D Parallax",
-      "views": 10116602,
+      "views": 10119962,
       "duration": 1237,
       "published_at": "2022-09-22T14:19:45Z",
       "age_years": 4.3,
-      "last_comment_days_ago": 1
+      "last_comment_days_ago": 2
     },
     {
       "id": "StqZI9pMq0U",
@@ -416,11 +374,11 @@
       "thumbnail": "https://i.ytimg.com/vi/StqZI9pMq0U/mqdefault.jpg",
       "category": "Nature & Wildlife",
       "remake_format": "Photoreal 2.5D + Time-Jump",
-      "views": 10045858,
+      "views": 10046593,
       "duration": 2612,
       "published_at": "2015-09-30T11:46:37Z",
       "age_years": 11.3,
-      "last_comment_days_ago": 4
+      "last_comment_days_ago": 5
     },
     {
       "id": "qUnH3JNjayc",
@@ -430,11 +388,11 @@
       "thumbnail": "https://i.ytimg.com/vi/qUnH3JNjayc/mqdefault.jpg",
       "category": "Open / Any Niche",
       "remake_format": "3D Cutaway + Clean Animation",
-      "views": 9782764,
+      "views": 9784232,
       "duration": 1953,
       "published_at": "2023-08-28T17:00:25Z",
       "age_years": 3.3,
-      "last_comment_days_ago": 2
+      "last_comment_days_ago": 3
     },
     {
       "id": "UNi0dvB-4L0",
@@ -444,11 +402,11 @@
       "thumbnail": "https://i.ytimg.com/vi/UNi0dvB-4L0/mqdefault.jpg",
       "category": "True Crime",
       "remake_format": "Evidence-Board + Red-String Map",
-      "views": 9142690,
+      "views": 9148510,
       "duration": 1972,
       "published_at": "2021-02-15T15:54:54Z",
       "age_years": 5.9,
-      "last_comment_days_ago": 1
+      "last_comment_days_ago": 2
     },
     {
       "id": "LyKkyL1hPPs",
@@ -458,25 +416,11 @@
       "thumbnail": "https://i.ytimg.com/vi/LyKkyL1hPPs/mqdefault.jpg",
       "category": "Science & Space",
       "remake_format": "3D Simulation + 4K AI Visuals",
-      "views": 9066990,
+      "views": 9069800,
       "duration": 3508,
       "published_at": "2023-05-20T13:00:17Z",
       "age_years": 3.6,
-      "last_comment_days_ago": 5
-    },
-    {
-      "id": "xPGdOXstSyk",
-      "title": "Ancient Warfare Expert Rates 10 Battle Tactics In Movies And TV | How Real Is It?  | Insider",
-      "channel_name": "Insider",
-      "url": "https://www.youtube.com/watch?v=xPGdOXstSyk",
-      "thumbnail": "https://i.ytimg.com/vi/xPGdOXstSyk/mqdefault.jpg",
-      "category": "Military & Geopolitics",
-      "remake_format": "3D Tactical Map + 2.5D Parallax",
-      "views": 8851351,
-      "duration": 1220,
-      "published_at": "2021-02-02T21:00:14Z",
-      "age_years": 5.9,
-      "last_comment_days_ago": 7
+      "last_comment_days_ago": 6
     },
     {
       "id": "1xBrxWzKzDQ",
@@ -486,11 +430,11 @@
       "thumbnail": "https://i.ytimg.com/vi/1xBrxWzKzDQ/mqdefault.jpg",
       "category": "Nature & Wildlife",
       "remake_format": "Photoreal 2.5D + Time-Jump",
-      "views": 8708546,
+      "views": 8716141,
       "duration": 4281,
       "published_at": "2022-08-05T18:30:03Z",
       "age_years": 4.4,
-      "last_comment_days_ago": 3
+      "last_comment_days_ago": 4
     },
     {
       "id": "B965f8AcNbw",
@@ -500,11 +444,11 @@
       "thumbnail": "https://i.ytimg.com/vi/B965f8AcNbw/mqdefault.jpg",
       "category": "Documentary / History",
       "remake_format": "4K AI Cinema + 2.5D Parallax",
-      "views": 8366456,
+      "views": 8368884,
       "duration": 3825,
       "published_at": "2020-04-08T10:43:26Z",
       "age_years": 6.7,
-      "last_comment_days_ago": 0
+      "last_comment_days_ago": 1
     },
     {
       "id": "myBmq87fJeQ",
@@ -514,10 +458,10 @@
       "thumbnail": "https://i.ytimg.com/vi/myBmq87fJeQ/mqdefault.jpg",
       "category": "Science & Space",
       "remake_format": "3D Simulation + 4K AI Visuals",
-      "views": 8333694,
+      "views": 8348450,
       "duration": 2843,
       "published_at": "2023-01-19T16:00:22Z",
-      "age_years": 3.9,
+      "age_years": 4.0,
       "last_comment_days_ago": 0
     },
     {
@@ -528,11 +472,11 @@
       "thumbnail": "https://i.ytimg.com/vi/KECHTe9QsPw/mqdefault.jpg",
       "category": "Mystery / UFO",
       "remake_format": "Evidence-Board + Atmospheric AI",
-      "views": 8269062,
+      "views": 8271473,
       "duration": 1780,
       "published_at": "2021-03-31T22:03:55Z",
       "age_years": 5.8,
-      "last_comment_days_ago": 1
+      "last_comment_days_ago": 2
     },
     {
       "id": "lyTxdT4u60I",
@@ -542,11 +486,11 @@
       "thumbnail": "https://i.ytimg.com/vi/lyTxdT4u60I/mqdefault.jpg",
       "category": "Open / Any Niche",
       "remake_format": "3D Cutaway + Clean Animation",
-      "views": 8268928,
+      "views": 8269978,
       "duration": 1250,
       "published_at": "2023-02-27T18:00:22Z",
       "age_years": 3.8,
-      "last_comment_days_ago": 2
+      "last_comment_days_ago": 3
     },
     {
       "id": "FGAVpJfG1yQ",
@@ -556,11 +500,11 @@
       "thumbnail": "https://i.ytimg.com/vi/FGAVpJfG1yQ/mqdefault.jpg",
       "category": "Open / Any Niche",
       "remake_format": "3D Cutaway + Clean Animation",
-      "views": 7891038,
+      "views": 7892953,
       "duration": 925,
       "published_at": "2023-10-16T17:00:09Z",
       "age_years": 3.2,
-      "last_comment_days_ago": 0
+      "last_comment_days_ago": 1
     },
     {
       "id": "OmH4FDs3yl0",
@@ -570,11 +514,11 @@
       "thumbnail": "https://i.ytimg.com/vi/OmH4FDs3yl0/mqdefault.jpg",
       "category": "Documentary / History",
       "remake_format": "4K AI Cinema + 2.5D Parallax",
-      "views": 6834641,
+      "views": 6836271,
       "duration": 2843,
       "published_at": "2023-01-12T16:00:16Z",
       "age_years": 4.0,
-      "last_comment_days_ago": 1
+      "last_comment_days_ago": 2
     },
     {
       "id": "kipF5zoCGAk",
@@ -584,11 +528,11 @@
       "thumbnail": "https://i.ytimg.com/vi/kipF5zoCGAk/mqdefault.jpg",
       "category": "Military & Geopolitics",
       "remake_format": "3D Tactical Map + 2.5D Parallax",
-      "views": 6817537,
+      "views": 6818884,
       "duration": 906,
       "published_at": "2018-06-01T19:26:14Z",
       "age_years": 8.6,
-      "last_comment_days_ago": 3
+      "last_comment_days_ago": 0
     },
     {
       "id": "Lsdm8VyWlbk",
@@ -598,7 +542,7 @@
       "thumbnail": "https://i.ytimg.com/vi/Lsdm8VyWlbk/mqdefault.jpg",
       "category": "Military & Geopolitics",
       "remake_format": "3D Tactical Map + 2.5D Parallax",
-      "views": 6729193,
+      "views": 6731314,
       "duration": 2466,
       "published_at": "2022-12-23T18:00:06Z",
       "age_years": 4.0,
@@ -612,11 +556,11 @@
       "thumbnail": "https://i.ytimg.com/vi/ImV8f0pOoXQ/mqdefault.jpg",
       "category": "Science & Space",
       "remake_format": "3D Simulation + 4K AI Visuals",
-      "views": 6614231,
+      "views": 6614587,
       "duration": 3455,
       "published_at": "2023-01-29T22:00:06Z",
       "age_years": 3.9,
-      "last_comment_days_ago": 1
+      "last_comment_days_ago": 2
     },
     {
       "id": "_cSpBqXj_X8",
@@ -626,11 +570,11 @@
       "thumbnail": "https://i.ytimg.com/vi/_cSpBqXj_X8/mqdefault.jpg",
       "category": "Mystery / UFO",
       "remake_format": "Evidence-Board + Atmospheric AI",
-      "views": 6528800,
+      "views": 6529566,
       "duration": 1154,
       "published_at": "2020-06-26T22:50:07Z",
       "age_years": 6.5,
-      "last_comment_days_ago": 0
+      "last_comment_days_ago": 1
     },
     {
       "id": "8ImtbHTX9gc",
@@ -640,11 +584,11 @@
       "thumbnail": "https://i.ytimg.com/vi/8ImtbHTX9gc/mqdefault.jpg",
       "category": "Nature & Wildlife",
       "remake_format": "Photoreal 2.5D + Time-Jump",
-      "views": 6420872,
+      "views": 6427680,
       "duration": 3212,
       "published_at": "2022-11-29T23:00:07Z",
       "age_years": 4.1,
-      "last_comment_days_ago": 0
+      "last_comment_days_ago": 1
     },
     {
       "id": "QISwNN1k-_w",
@@ -654,11 +598,11 @@
       "thumbnail": "https://i.ytimg.com/vi/QISwNN1k-_w/mqdefault.jpg",
       "category": "True Crime",
       "remake_format": "Evidence-Board + Red-String Map",
-      "views": 5708310,
+      "views": 5709045,
       "duration": 2951,
       "published_at": "2021-01-02T19:47:15Z",
       "age_years": 6.0,
-      "last_comment_days_ago": 0
+      "last_comment_days_ago": 1
     },
     {
       "id": "YkLgUNLxEVQ",
@@ -668,11 +612,11 @@
       "thumbnail": "https://i.ytimg.com/vi/YkLgUNLxEVQ/mqdefault.jpg",
       "category": "Philosophy & Wisdom",
       "remake_format": "Minimalist Cinematic AI",
-      "views": 5683733,
+      "views": 5684169,
       "duration": 891,
       "published_at": "2022-06-23T17:56:10Z",
       "age_years": 4.5,
-      "last_comment_days_ago": 5
+      "last_comment_days_ago": 6
     },
     {
       "id": "6n8i7ua0mSw",
@@ -682,11 +626,11 @@
       "thumbnail": "https://i.ytimg.com/vi/6n8i7ua0mSw/mqdefault.jpg",
       "category": "Open / Any Niche",
       "remake_format": "3D Cutaway + Clean Animation",
-      "views": 5637444,
+      "views": 5638619,
       "duration": 745,
       "published_at": "2017-02-09T00:13:33Z",
       "age_years": 9.9,
-      "last_comment_days_ago": 0
+      "last_comment_days_ago": 1
     },
     {
       "id": "Q5tR5lMqc8w",
@@ -696,11 +640,11 @@
       "thumbnail": "https://i.ytimg.com/vi/Q5tR5lMqc8w/mqdefault.jpg",
       "category": "Disasters",
       "remake_format": "2.5D Parallax + 3D Blueprint",
-      "views": 5348445,
+      "views": 5349110,
       "duration": 1681,
       "published_at": "2023-02-01T19:00:13Z",
       "age_years": 3.9,
-      "last_comment_days_ago": 2
+      "last_comment_days_ago": 3
     },
     {
       "id": "uPxWULX8MZw",
@@ -710,11 +654,11 @@
       "thumbnail": "https://i.ytimg.com/vi/uPxWULX8MZw/mqdefault.jpg",
       "category": "Survival & Expeditions",
       "remake_format": "4K Cinematic AI + Map Route",
-      "views": 5242080,
+      "views": 5243270,
       "duration": 2876,
       "published_at": "2022-11-28T17:57:58Z",
       "age_years": 4.1,
-      "last_comment_days_ago": 5
+      "last_comment_days_ago": 6
     },
     {
       "id": "NaB--lU1KH0",
@@ -724,11 +668,11 @@
       "thumbnail": "https://i.ytimg.com/vi/NaB--lU1KH0/mqdefault.jpg",
       "category": "Nature & Wildlife",
       "remake_format": "Photoreal 2.5D + Time-Jump",
-      "views": 4685011,
+      "views": 4686320,
       "duration": 3001,
       "published_at": "2021-12-27T09:48:26Z",
       "age_years": 5.0,
-      "last_comment_days_ago": 0
+      "last_comment_days_ago": 1
     },
     {
       "id": "24O00Jz8R04",
@@ -738,11 +682,11 @@
       "thumbnail": "https://i.ytimg.com/vi/24O00Jz8R04/mqdefault.jpg",
       "category": "Open / Any Niche",
       "remake_format": "4K AI Cinema + 2.5D Parallax",
-      "views": 4662605,
+      "views": 4662923,
       "duration": 2065,
       "published_at": "2019-10-18T14:49:30Z",
       "age_years": 7.2,
-      "last_comment_days_ago": 0
+      "last_comment_days_ago": 1
     },
     {
       "id": "18lsxFcDrjo",
@@ -752,11 +696,11 @@
       "thumbnail": "https://i.ytimg.com/vi/18lsxFcDrjo/mqdefault.jpg",
       "category": "Open / Any Niche",
       "remake_format": "4K AI Cinema + 2.5D Parallax",
-      "views": 4319224,
+      "views": 4319521,
       "duration": 717,
       "published_at": "2011-09-07T10:03:22Z",
       "age_years": 15.3,
-      "last_comment_days_ago": 0
+      "last_comment_days_ago": 1
     },
     {
       "id": "2Yueni460aM",
@@ -766,11 +710,11 @@
       "thumbnail": "https://i.ytimg.com/vi/2Yueni460aM/mqdefault.jpg",
       "category": "True Crime",
       "remake_format": "Evidence-Board + Red-String Map",
-      "views": 3893937,
+      "views": 3895357,
       "duration": 2896,
       "published_at": "2023-10-31T03:59:23Z",
       "age_years": 3.2,
-      "last_comment_days_ago": 1
+      "last_comment_days_ago": 0
     },
     {
       "id": "jIqF95qiQSs",
@@ -780,11 +724,11 @@
       "thumbnail": "https://i.ytimg.com/vi/jIqF95qiQSs/mqdefault.jpg",
       "category": "Tech & Internet History",
       "remake_format": "Evidence-Board + Screen Motion",
-      "views": 3789350,
+      "views": 3791954,
       "duration": 843,
       "published_at": "2022-01-04T00:49:20Z",
       "age_years": 5.0,
-      "last_comment_days_ago": 0
+      "last_comment_days_ago": 1
     },
     {
       "id": "4ODWihfxAgM",
@@ -794,11 +738,11 @@
       "thumbnail": "https://i.ytimg.com/vi/4ODWihfxAgM/mqdefault.jpg",
       "category": "True Crime",
       "remake_format": "Evidence-Board + Red-String Map",
-      "views": 3591377,
+      "views": 3591939,
       "duration": 1681,
       "published_at": "2021-02-23T15:03:19Z",
       "age_years": 5.9,
-      "last_comment_days_ago": 1
+      "last_comment_days_ago": 2
     },
     {
       "id": "heh5XLwZVOY",
@@ -808,11 +752,11 @@
       "thumbnail": "https://i.ytimg.com/vi/heh5XLwZVOY/mqdefault.jpg",
       "category": "Philosophy & Wisdom",
       "remake_format": "Minimalist Cinematic AI",
-      "views": 3589195,
+      "views": 3589878,
       "duration": 634,
       "published_at": "2021-11-05T18:15:01Z",
       "age_years": 5.2,
-      "last_comment_days_ago": 4
+      "last_comment_days_ago": 5
     },
     {
       "id": "Auuk1y4DRgk",
@@ -822,25 +766,25 @@
       "thumbnail": "https://i.ytimg.com/vi/Auuk1y4DRgk/mqdefault.jpg",
       "category": "Philosophy & Wisdom",
       "remake_format": "Minimalist Cinematic AI",
-      "views": 3582908,
+      "views": 3585966,
       "duration": 2549,
       "published_at": "2020-06-03T01:56:35Z",
       "age_years": 6.6,
-      "last_comment_days_ago": 1
+      "last_comment_days_ago": 2
     },
     {
-      "id": "9kS6DL72tVo",
-      "title": "The Bermuda Triangle - The Most Mysterious Places on the Planet - [Hindi] - Infinity Stream",
-      "channel_name": "Infinity Stream",
-      "url": "https://www.youtube.com/watch?v=9kS6DL72tVo",
-      "thumbnail": "https://i.ytimg.com/vi/9kS6DL72tVo/mqdefault.jpg",
-      "category": "Science & Space",
-      "remake_format": "3D Simulation + 4K AI Visuals",
-      "views": 3449817,
-      "duration": 1928,
-      "published_at": "2023-10-10T06:37:13Z",
-      "age_years": 3.2,
-      "last_comment_days_ago": 7
+      "id": "iFYwLGaVKTk",
+      "title": "Why was the German Army so Effective in World War 2?",
+      "channel_name": "Knowledgia",
+      "url": "https://www.youtube.com/watch?v=iFYwLGaVKTk",
+      "thumbnail": "https://i.ytimg.com/vi/iFYwLGaVKTk/mqdefault.jpg",
+      "category": "Military & Geopolitics",
+      "remake_format": "3D Tactical Map + 2.5D Parallax",
+      "views": 3375179,
+      "duration": 861,
+      "published_at": "2021-05-17T10:07:31Z",
+      "age_years": 5.6,
+      "last_comment_days_ago": 3
     },
     {
       "id": "OM28E1-XH-s",
@@ -850,7 +794,7 @@
       "thumbnail": "https://i.ytimg.com/vi/OM28E1-XH-s/mqdefault.jpg",
       "category": "Nature & Wildlife",
       "remake_format": "Photoreal 2.5D + Time-Jump",
-      "views": 3183500,
+      "views": 3185826,
       "duration": 2588,
       "published_at": "2023-12-26T19:00:16Z",
       "age_years": 3.0,
@@ -864,11 +808,11 @@
       "thumbnail": "https://i.ytimg.com/vi/InoZ7xJJ1Bs/mqdefault.jpg",
       "category": "Survival & Expeditions",
       "remake_format": "4K Cinematic AI + Map Route",
-      "views": 3065290,
+      "views": 3066065,
       "duration": 2181,
       "published_at": "2023-06-18T15:00:19Z",
       "age_years": 3.5,
-      "last_comment_days_ago": 1
+      "last_comment_days_ago": 2
     },
     {
       "id": "6HGapDZUz00",
@@ -878,25 +822,11 @@
       "thumbnail": "https://i.ytimg.com/vi/6HGapDZUz00/mqdefault.jpg",
       "category": "True Crime",
       "remake_format": "Evidence-Board + Red-String Map",
-      "views": 2847517,
+      "views": 2847639,
       "duration": 2697,
       "published_at": "2020-01-10T12:00:02Z",
       "age_years": 7.0,
-      "last_comment_days_ago": 0
-    },
-    {
-      "id": "djNWXp8ON3Y",
-      "title": "Amy Winehouse (Full) The Untold  Story - Documentary Channel 5",
-      "channel_name": "Alex.anter",
-      "url": "https://www.youtube.com/watch?v=djNWXp8ON3Y",
-      "thumbnail": "https://i.ytimg.com/vi/djNWXp8ON3Y/mqdefault.jpg",
-      "category": "Open / Any Niche",
-      "remake_format": "4K AI Cinema + 2.5D Parallax",
-      "views": 2831834,
-      "duration": 2669,
-      "published_at": "2011-09-24T13:40:53Z",
-      "age_years": 15.3,
-      "last_comment_days_ago": 7
+      "last_comment_days_ago": 1
     },
     {
       "id": "zxQgyHlekFg",
@@ -906,11 +836,11 @@
       "thumbnail": "https://i.ytimg.com/vi/zxQgyHlekFg/mqdefault.jpg",
       "category": "True Crime",
       "remake_format": "Evidence-Board + Red-String Map",
-      "views": 2469293,
+      "views": 2469968,
       "duration": 1277,
       "published_at": "2021-03-13T00:15:19Z",
       "age_years": 5.8,
-      "last_comment_days_ago": 0
+      "last_comment_days_ago": 1
     },
     {
       "id": "X2p6qFT_Zjg",
@@ -920,11 +850,11 @@
       "thumbnail": "https://i.ytimg.com/vi/X2p6qFT_Zjg/mqdefault.jpg",
       "category": "Documentary / History",
       "remake_format": "Evidence-Board + Archival 2.5D",
-      "views": 2365934,
+      "views": 2366056,
       "duration": 3905,
       "published_at": "2018-01-04T17:30:23Z",
       "age_years": 9.0,
-      "last_comment_days_ago": 2
+      "last_comment_days_ago": 3
     },
     {
       "id": "bOFORPxRPW0",
@@ -934,25 +864,25 @@
       "thumbnail": "https://i.ytimg.com/vi/bOFORPxRPW0/mqdefault.jpg",
       "category": "Documentary / History",
       "remake_format": "Evidence-Board + Archival 2.5D",
-      "views": 2149308,
+      "views": 2150427,
       "duration": 1296,
       "published_at": "2023-11-22T11:30:15Z",
       "age_years": 3.1,
-      "last_comment_days_ago": 1
+      "last_comment_days_ago": 2
     },
     {
-      "id": "onHIpArMENU",
-      "title": "Early Christianity Explained: 1st to 5th Century | Full Documentary",
-      "channel_name": "TheoEngage",
-      "url": "https://www.youtube.com/watch?v=onHIpArMENU",
-      "thumbnail": "https://i.ytimg.com/vi/onHIpArMENU/mqdefault.jpg",
-      "category": "Open / Any Niche",
-      "remake_format": "3D Simulation + 4K AI Visuals",
-      "views": 2111990,
-      "duration": 5722,
-      "published_at": "2020-10-27T00:00:10Z",
-      "age_years": 6.2,
-      "last_comment_days_ago": 2
+      "id": "pfkAO8VcKBg",
+      "title": "Vanished: The Missing Surrey Schoolgirl (Unsolved Case Documentary) | Real Stories Original",
+      "channel_name": "Real Stories",
+      "url": "https://www.youtube.com/watch?v=pfkAO8VcKBg",
+      "thumbnail": "https://i.ytimg.com/vi/pfkAO8VcKBg/mqdefault.jpg",
+      "category": "True Crime",
+      "remake_format": "Evidence-Board + Red-String Map",
+      "views": 2105542,
+      "duration": 1824,
+      "published_at": "2018-04-27T17:00:05Z",
+      "age_years": 8.7,
+      "last_comment_days_ago": 0
     },
     {
       "id": "f4szJ_e4zsQ",
@@ -962,11 +892,11 @@
       "thumbnail": "https://i.ytimg.com/vi/f4szJ_e4zsQ/mqdefault.jpg",
       "category": "Human Body & Health",
       "remake_format": "3D Anatomy + Clean Motion",
-      "views": 1956447,
+      "views": 1957215,
       "duration": 706,
       "published_at": "2021-12-13T08:53:51Z",
-      "age_years": 5.0,
-      "last_comment_days_ago": 1
+      "age_years": 5.1,
+      "last_comment_days_ago": 0
     },
     {
       "id": "STHu4dESJH0",
@@ -976,11 +906,11 @@
       "thumbnail": "https://i.ytimg.com/vi/STHu4dESJH0/mqdefault.jpg",
       "category": "Nature & Wildlife",
       "remake_format": "Photoreal 2.5D + Time-Jump",
-      "views": 1939795,
+      "views": 1940017,
       "duration": 2436,
       "published_at": "2022-07-25T20:00:11Z",
       "age_years": 4.4,
-      "last_comment_days_ago": 4
+      "last_comment_days_ago": 5
     },
     {
       "id": "dzKY-ZXgwFI",
@@ -990,11 +920,11 @@
       "thumbnail": "https://i.ytimg.com/vi/dzKY-ZXgwFI/mqdefault.jpg",
       "category": "Human Body & Health",
       "remake_format": "3D Anatomy + Clean Motion",
-      "views": 1809786,
+      "views": 1809950,
       "duration": 617,
       "published_at": "2021-02-19T17:00:14Z",
       "age_years": 5.9,
-      "last_comment_days_ago": 2
+      "last_comment_days_ago": 3
     },
     {
       "id": "G6j6cMT-Ync",
@@ -1004,10 +934,24 @@
       "thumbnail": "https://i.ytimg.com/vi/G6j6cMT-Ync/mqdefault.jpg",
       "category": "Human Body & Health",
       "remake_format": "3D Anatomy + Clean Motion",
-      "views": 1778700,
+      "views": 1778980,
       "duration": 487,
       "published_at": "2021-06-18T14:00:06Z",
       "age_years": 5.5,
+      "last_comment_days_ago": 3
+    },
+    {
+      "id": "VItItJY6Hp0",
+      "title": "Early Warning | Full Movie | End Times Classic!",
+      "channel_name": "Christian Movies",
+      "url": "https://www.youtube.com/watch?v=VItItJY6Hp0",
+      "thumbnail": "https://i.ytimg.com/vi/VItItJY6Hp0/mqdefault.jpg",
+      "category": "Open / Any Niche",
+      "remake_format": "3D Simulation + 4K AI Visuals",
+      "views": 1746451,
+      "duration": 5152,
+      "published_at": "2020-04-25T01:12:50Z",
+      "age_years": 6.7,
       "last_comment_days_ago": 2
     },
     {
@@ -1018,11 +962,11 @@
       "thumbnail": "https://i.ytimg.com/vi/Q_sHed3k8gM/mqdefault.jpg",
       "category": "Documentary / History",
       "remake_format": "Evidence-Board + Archival 2.5D",
-      "views": 1509825,
+      "views": 1510204,
       "duration": 3049,
       "published_at": "2020-04-18T17:00:09Z",
       "age_years": 6.7,
-      "last_comment_days_ago": 6
+      "last_comment_days_ago": 7
     },
     {
       "id": "rejpzjsVb_0",
@@ -1032,7 +976,7 @@
       "thumbnail": "https://i.ytimg.com/vi/rejpzjsVb_0/mqdefault.jpg",
       "category": "Documentary / History",
       "remake_format": "Evidence-Board + Archival 2.5D",
-      "views": 1506216,
+      "views": 1506427,
       "duration": 1184,
       "published_at": "2023-11-27T11:30:31Z",
       "age_years": 3.1,
@@ -1046,11 +990,11 @@
       "thumbnail": "https://i.ytimg.com/vi/V5WUIzrCxxo/mqdefault.jpg",
       "category": "Documentary / History",
       "remake_format": "Evidence-Board + Archival 2.5D",
-      "views": 1480637,
+      "views": 1480890,
       "duration": 1107,
       "published_at": "2023-06-05T10:30:39Z",
       "age_years": 3.6,
-      "last_comment_days_ago": 1
+      "last_comment_days_ago": 2
     },
     {
       "id": "iYTos-1FfnM",
@@ -1060,11 +1004,11 @@
       "thumbnail": "https://i.ytimg.com/vi/iYTos-1FfnM/mqdefault.jpg",
       "category": "Tech & Internet History",
       "remake_format": "Evidence-Board + Screen Motion",
-      "views": 1434893,
+      "views": 1434926,
       "duration": 775,
       "published_at": "2019-08-12T14:11:54Z",
       "age_years": 7.4,
-      "last_comment_days_ago": 3
+      "last_comment_days_ago": 4
     },
     {
       "id": "6H5Hkj8iUQE",
@@ -1074,11 +1018,11 @@
       "thumbnail": "https://i.ytimg.com/vi/6H5Hkj8iUQE/mqdefault.jpg",
       "category": "Open / Any Niche",
       "remake_format": "3D Simulation + 4K AI Visuals",
-      "views": 1172622,
+      "views": 1173395,
       "duration": 1744,
       "published_at": "2022-12-14T20:21:28Z",
       "age_years": 4.0,
-      "last_comment_days_ago": 7
+      "last_comment_days_ago": 0
     },
     {
       "id": "J6mzGAdNB74",
@@ -1088,11 +1032,11 @@
       "thumbnail": "https://i.ytimg.com/vi/J6mzGAdNB74/mqdefault.jpg",
       "category": "Documentary / History",
       "remake_format": "Evidence-Board + Archival 2.5D",
-      "views": 1076440,
+      "views": 1076593,
       "duration": 2095,
       "published_at": "2023-09-13T10:23:28Z",
       "age_years": 3.3,
-      "last_comment_days_ago": 0
+      "last_comment_days_ago": 1
     },
     {
       "id": "PN1KgMwZrJ8",
@@ -1102,11 +1046,11 @@
       "thumbnail": "https://i.ytimg.com/vi/PN1KgMwZrJ8/mqdefault.jpg",
       "category": "Documentary / History",
       "remake_format": "Evidence-Board + Archival 2.5D",
-      "views": 1028349,
+      "views": 1028605,
       "duration": 633,
       "published_at": "2023-03-22T11:03:41Z",
       "age_years": 3.8,
-      "last_comment_days_ago": 1
+      "last_comment_days_ago": 2
     },
     {
       "id": "on2yz8SN3fg",
@@ -1116,11 +1060,11 @@
       "thumbnail": "https://i.ytimg.com/vi/on2yz8SN3fg/mqdefault.jpg",
       "category": "Architecture & Megaprojects",
       "remake_format": "3D Blueprint + 2.5D Parallax",
-      "views": 55279063,
+      "views": 55279481,
       "duration": 991,
       "published_at": "2021-11-14T13:05:23Z",
       "age_years": 5.1,
-      "last_comment_days_ago": 10
+      "last_comment_days_ago": 11
     },
     {
       "id": "BnxfuvRHKDk",
@@ -1130,11 +1074,39 @@
       "thumbnail": "https://i.ytimg.com/vi/BnxfuvRHKDk/mqdefault.jpg",
       "category": "True Crime",
       "remake_format": "Evidence-Board + Red-String Map",
-      "views": 18681220,
+      "views": 18682069,
       "duration": 995,
       "published_at": "2017-08-04T22:00:12Z",
       "age_years": 9.4,
-      "last_comment_days_ago": 10
+      "last_comment_days_ago": 11
+    },
+    {
+      "id": "WOexiVyLSdw",
+      "title": "The Strangest Disappearances In The Bermuda Triangle",
+      "channel_name": "BuzzFeed Unsolved Network",
+      "url": "https://www.youtube.com/watch?v=WOexiVyLSdw",
+      "thumbnail": "https://i.ytimg.com/vi/WOexiVyLSdw/mqdefault.jpg",
+      "category": "Mystery / UFO",
+      "remake_format": "Evidence-Board + Atmospheric AI",
+      "views": 16885038,
+      "duration": 864,
+      "published_at": "2017-05-05T22:00:00Z",
+      "age_years": 9.7,
+      "last_comment_days_ago": 8
+    },
+    {
+      "id": "z0AKoCMydkc",
+      "title": "The Mysterious Disappearance Of The Sodder Children",
+      "channel_name": "BuzzFeed Unsolved Network",
+      "url": "https://www.youtube.com/watch?v=z0AKoCMydkc",
+      "thumbnail": "https://i.ytimg.com/vi/z0AKoCMydkc/mqdefault.jpg",
+      "category": "Mystery / UFO",
+      "remake_format": "Evidence-Board + Atmospheric AI",
+      "views": 16780363,
+      "duration": 1011,
+      "published_at": "2016-12-23T16:00:05Z",
+      "age_years": 10.0,
+      "last_comment_days_ago": 8
     },
     {
       "id": "0cS1SMptlnQ",
@@ -1144,11 +1116,25 @@
       "thumbnail": "https://i.ytimg.com/vi/0cS1SMptlnQ/mqdefault.jpg",
       "category": "Disasters",
       "remake_format": "3D Flight Path + Evidence-Board",
-      "views": 16162881,
+      "views": 16163534,
       "duration": 2425,
       "published_at": "2019-06-04T06:13:35Z",
       "age_years": 7.6,
-      "last_comment_days_ago": 10
+      "last_comment_days_ago": 11
+    },
+    {
+      "id": "lwP9H9qTuUY",
+      "title": "How Cocaine Trafficking Actually Works (By Air) | How Crime Works | Insider",
+      "channel_name": "Insider",
+      "url": "https://www.youtube.com/watch?v=lwP9H9qTuUY",
+      "thumbnail": "https://i.ytimg.com/vi/lwP9H9qTuUY/mqdefault.jpg",
+      "category": "Open / Any Niche",
+      "remake_format": "3D Cutaway + Clean Animation",
+      "views": 13441190,
+      "duration": 1026,
+      "published_at": "2021-12-07T20:03:43Z",
+      "age_years": 5.1,
+      "last_comment_days_ago": 18
     },
     {
       "id": "h0VqtQVm074",
@@ -1158,11 +1144,11 @@
       "thumbnail": "https://i.ytimg.com/vi/h0VqtQVm074/mqdefault.jpg",
       "category": "Disasters",
       "remake_format": "3D Flight Path + Evidence-Board",
-      "views": 12520745,
+      "views": 12521161,
       "duration": 1922,
       "published_at": "2020-12-04T16:30:02Z",
       "age_years": 6.1,
-      "last_comment_days_ago": 26
+      "last_comment_days_ago": 27
     },
     {
       "id": "y7zrjWp3fEk",
@@ -1172,11 +1158,11 @@
       "thumbnail": "https://i.ytimg.com/vi/y7zrjWp3fEk/mqdefault.jpg",
       "category": "Disasters",
       "remake_format": "3D Flight Path + Evidence-Board",
-      "views": 11788215,
+      "views": 11792803,
       "duration": 1046,
       "published_at": "2022-05-27T16:10:53Z",
       "age_years": 4.6,
-      "last_comment_days_ago": 9
+      "last_comment_days_ago": 10
     },
     {
       "id": "cEc7ZuHyKWE",
@@ -1186,11 +1172,11 @@
       "thumbnail": "https://i.ytimg.com/vi/cEc7ZuHyKWE/mqdefault.jpg",
       "category": "Mystery / UFO",
       "remake_format": "Evidence-Board + Atmospheric AI",
-      "views": 11165622,
+      "views": 11166422,
       "duration": 1429,
       "published_at": "2018-07-13T22:00:26Z",
       "age_years": 8.5,
-      "last_comment_days_ago": 18
+      "last_comment_days_ago": 19
     },
     {
       "id": "mIiPt1YVkP8",
@@ -1200,11 +1186,25 @@
       "thumbnail": "https://i.ytimg.com/vi/mIiPt1YVkP8/mqdefault.jpg",
       "category": "Disasters",
       "remake_format": "3D Flight Path + Evidence-Board",
-      "views": 10471529,
+      "views": 10473175,
       "duration": 1305,
       "published_at": "2023-05-08T14:27:00Z",
-      "age_years": 3.6,
-      "last_comment_days_ago": 22
+      "age_years": 3.7,
+      "last_comment_days_ago": 23
+    },
+    {
+      "id": "ill2cgCyTUc",
+      "title": "The Historic Disappearance of Louis Le Prince",
+      "channel_name": "BuzzFeed Unsolved Network",
+      "url": "https://www.youtube.com/watch?v=ill2cgCyTUc",
+      "thumbnail": "https://i.ytimg.com/vi/ill2cgCyTUc/mqdefault.jpg",
+      "category": "Mystery / UFO",
+      "remake_format": "Evidence-Board + Atmospheric AI",
+      "views": 10186168,
+      "duration": 1515,
+      "published_at": "2018-03-09T23:00:24Z",
+      "age_years": 8.8,
+      "last_comment_days_ago": 23
     },
     {
       "id": "KDHhSqydJJo",
@@ -1214,11 +1214,11 @@
       "thumbnail": "https://i.ytimg.com/vi/KDHhSqydJJo/mqdefault.jpg",
       "category": "Open / Any Niche",
       "remake_format": "3D Cutaway + Clean Animation",
-      "views": 9317225,
+      "views": 9318519,
       "duration": 1128,
       "published_at": "2023-04-10T17:00:11Z",
       "age_years": 3.7,
-      "last_comment_days_ago": 13
+      "last_comment_days_ago": 14
     },
     {
       "id": "GWgwbReFIHs",
@@ -1228,11 +1228,11 @@
       "thumbnail": "https://i.ytimg.com/vi/GWgwbReFIHs/mqdefault.jpg",
       "category": "Science & Space",
       "remake_format": "3D Simulation + 4K AI Visuals",
-      "views": 9085278,
+      "views": 9087321,
       "duration": 685,
       "published_at": "2023-06-23T12:59:14Z",
       "age_years": 3.5,
-      "last_comment_days_ago": 22
+      "last_comment_days_ago": 23
     },
     {
       "id": "8p8tFcIQ8K4",
@@ -1242,11 +1242,11 @@
       "thumbnail": "https://i.ytimg.com/vi/8p8tFcIQ8K4/mqdefault.jpg",
       "category": "Nature & Wildlife",
       "remake_format": "Photoreal 2.5D + Time-Jump",
-      "views": 9004026,
+      "views": 9004330,
       "duration": 2545,
       "published_at": "2021-01-23T17:00:03Z",
       "age_years": 5.9,
-      "last_comment_days_ago": 8
+      "last_comment_days_ago": 9
     },
     {
       "id": "P-b4SUOfn_4",
@@ -1256,10 +1256,24 @@
       "thumbnail": "https://i.ytimg.com/vi/P-b4SUOfn_4/mqdefault.jpg",
       "category": "Geography & Borders",
       "remake_format": "3D Map Route + Data Viz",
-      "views": 8994447,
+      "views": 8994675,
       "duration": 956,
       "published_at": "2016-12-06T15:30:00Z",
       "age_years": 10.1,
+      "last_comment_days_ago": 9
+    },
+    {
+      "id": "xPGdOXstSyk",
+      "title": "Ancient Warfare Expert Rates 10 Battle Tactics In Movies And TV | How Real Is It?  | Insider",
+      "channel_name": "Insider",
+      "url": "https://www.youtube.com/watch?v=xPGdOXstSyk",
+      "thumbnail": "https://i.ytimg.com/vi/xPGdOXstSyk/mqdefault.jpg",
+      "category": "Military & Geopolitics",
+      "remake_format": "3D Tactical Map + 2.5D Parallax",
+      "views": 8851967,
+      "duration": 1220,
+      "published_at": "2021-02-02T21:00:14Z",
+      "age_years": 5.9,
       "last_comment_days_ago": 8
     },
     {
@@ -1270,11 +1284,11 @@
       "thumbnail": "https://i.ytimg.com/vi/JfsaCZMXDII/mqdefault.jpg",
       "category": "Open / Any Niche",
       "remake_format": "4K AI Cinema + 2.5D Parallax",
-      "views": 6787037,
+      "views": 6787065,
       "duration": 1177,
       "published_at": "2012-08-06T13:39:50Z",
       "age_years": 14.4,
-      "last_comment_days_ago": 42
+      "last_comment_days_ago": 43
     },
     {
       "id": "VlbYUIMjSOk",
@@ -1284,11 +1298,11 @@
       "thumbnail": "https://i.ytimg.com/vi/VlbYUIMjSOk/mqdefault.jpg",
       "category": "Human Body & Health",
       "remake_format": "3D Anatomy + Clean Motion",
-      "views": 6664647,
+      "views": 6664804,
       "duration": 660,
       "published_at": "2023-08-04T17:41:07Z",
       "age_years": 3.4,
-      "last_comment_days_ago": 19
+      "last_comment_days_ago": 20
     },
     {
       "id": "_p5Yvl2PbBU",
@@ -1298,11 +1312,11 @@
       "thumbnail": "https://i.ytimg.com/vi/_p5Yvl2PbBU/mqdefault.jpg",
       "category": "Open / Any Niche",
       "remake_format": "3D Cutaway + Clean Animation",
-      "views": 6605467,
+      "views": 6605590,
       "duration": 697,
       "published_at": "2022-03-20T01:15:01Z",
       "age_years": 4.8,
-      "last_comment_days_ago": 37
+      "last_comment_days_ago": 38
     },
     {
       "id": "PMU4sowae_8",
@@ -1312,25 +1326,11 @@
       "thumbnail": "https://i.ytimg.com/vi/PMU4sowae_8/mqdefault.jpg",
       "category": "Open / Any Niche",
       "remake_format": "4K AI Cinema + 2.5D Parallax",
-      "views": 6322583,
+      "views": 6324740,
       "duration": 573,
       "published_at": "2021-11-02T13:58:24Z",
       "age_years": 5.2,
-      "last_comment_days_ago": 33
-    },
-    {
-      "id": "q1adV0O7JmA",
-      "title": "Dogs & us - The secrets of an unbreakable friendship | DW Documentary",
-      "channel_name": "DW Documentary",
-      "url": "https://www.youtube.com/watch?v=q1adV0O7JmA",
-      "thumbnail": "https://i.ytimg.com/vi/q1adV0O7JmA/mqdefault.jpg",
-      "category": "Nature & Wildlife",
-      "remake_format": "Photoreal 2.5D + Time-Jump",
-      "views": 5740816,
-      "duration": 2546,
-      "published_at": "2021-09-19T16:00:34Z",
-      "age_years": 5.3,
-      "last_comment_days_ago": 8
+      "last_comment_days_ago": 34
     },
     {
       "id": "psU4YbCf0bE",
@@ -1340,11 +1340,11 @@
       "thumbnail": "https://i.ytimg.com/vi/psU4YbCf0bE/mqdefault.jpg",
       "category": "Architecture & Megaprojects",
       "remake_format": "3D Blueprint + 2.5D Parallax",
-      "views": 5498128,
+      "views": 5498423,
       "duration": 1753,
       "published_at": "2023-04-20T18:00:30Z",
       "age_years": 3.7,
-      "last_comment_days_ago": 27
+      "last_comment_days_ago": 28
     },
     {
       "id": "C65iqOSCZOY",
@@ -1354,25 +1354,11 @@
       "thumbnail": "https://i.ytimg.com/vi/C65iqOSCZOY/mqdefault.jpg",
       "category": "Open / Any Niche",
       "remake_format": "Modern 2.5D + Motion Graphics",
-      "views": 5076679,
+      "views": 5076978,
       "duration": 1123,
       "published_at": "2020-04-17T13:00:00Z",
       "age_years": 6.7,
-      "last_comment_days_ago": 26
-    },
-    {
-      "id": "_yESRpkqVx4",
-      "title": "The Mysterious Disappearance of D.B Cooper",
-      "channel_name": "Zem TV",
-      "url": "https://www.youtube.com/watch?v=_yESRpkqVx4",
-      "thumbnail": "https://i.ytimg.com/vi/_yESRpkqVx4/mqdefault.jpg",
-      "category": "Mystery / UFO",
-      "remake_format": "Evidence-Board + Atmospheric AI",
-      "views": 4367675,
-      "duration": 739,
-      "published_at": "2022-08-03T12:27:02Z",
-      "age_years": 4.4,
-      "last_comment_days_ago": 9
+      "last_comment_days_ago": 27
     },
     {
       "id": "t_S_cN2re4g",
@@ -1382,10 +1368,24 @@
       "thumbnail": "https://i.ytimg.com/vi/t_S_cN2re4g/mqdefault.jpg",
       "category": "Science & Space",
       "remake_format": "3D Simulation + 4K AI Visuals",
-      "views": 4293090,
+      "views": 4294419,
       "duration": 36000,
       "published_at": "2018-06-20T09:06:55Z",
       "age_years": 8.5,
+      "last_comment_days_ago": 9
+    },
+    {
+      "id": "9kS6DL72tVo",
+      "title": "The Bermuda Triangle - The Most Mysterious Places on the Planet - [Hindi] - Infinity Stream",
+      "channel_name": "Infinity Stream",
+      "url": "https://www.youtube.com/watch?v=9kS6DL72tVo",
+      "thumbnail": "https://i.ytimg.com/vi/9kS6DL72tVo/mqdefault.jpg",
+      "category": "Science & Space",
+      "remake_format": "3D Simulation + 4K AI Visuals",
+      "views": 3450111,
+      "duration": 1928,
+      "published_at": "2023-10-10T06:37:13Z",
+      "age_years": 3.2,
       "last_comment_days_ago": 8
     },
     {
@@ -1396,11 +1396,25 @@
       "thumbnail": "https://i.ytimg.com/vi/yljjCPOQf44/mqdefault.jpg",
       "category": "Documentary / History",
       "remake_format": "Evidence-Board + Archival 2.5D",
-      "views": 2990297,
+      "views": 2990458,
       "duration": 874,
       "published_at": "2023-02-13T11:08:45Z",
       "age_years": 3.9,
-      "last_comment_days_ago": 18
+      "last_comment_days_ago": 19
+    },
+    {
+      "id": "djNWXp8ON3Y",
+      "title": "Amy Winehouse (Full) The Untold  Story - Documentary Channel 5",
+      "channel_name": "Alex.anter",
+      "url": "https://www.youtube.com/watch?v=djNWXp8ON3Y",
+      "thumbnail": "https://i.ytimg.com/vi/djNWXp8ON3Y/mqdefault.jpg",
+      "category": "Open / Any Niche",
+      "remake_format": "4K AI Cinema + 2.5D Parallax",
+      "views": 2832214,
+      "duration": 2669,
+      "published_at": "2011-09-24T13:40:53Z",
+      "age_years": 15.3,
+      "last_comment_days_ago": 8
     },
     {
       "id": "Yhn1Fe8cT0Q",
@@ -1410,11 +1424,11 @@
       "thumbnail": "https://i.ytimg.com/vi/Yhn1Fe8cT0Q/mqdefault.jpg",
       "category": "Philosophy & Wisdom",
       "remake_format": "Minimalist Cinematic AI",
-      "views": 2787030,
+      "views": 2787973,
       "duration": 1119,
       "published_at": "2018-09-25T21:16:37Z",
       "age_years": 8.3,
-      "last_comment_days_ago": 10
+      "last_comment_days_ago": 11
     },
     {
       "id": "0f8Z8VM5LNg",
@@ -1424,11 +1438,11 @@
       "thumbnail": "https://i.ytimg.com/vi/0f8Z8VM5LNg/mqdefault.jpg",
       "category": "Nature & Wildlife",
       "remake_format": "Photoreal 2.5D + Time-Jump",
-      "views": 2305046,
+      "views": 2305129,
       "duration": 3069,
       "published_at": "2022-11-18T13:56:19Z",
       "age_years": 4.1,
-      "last_comment_days_ago": 24
+      "last_comment_days_ago": 25
     },
     {
       "id": "atHl1ie5Koo",
@@ -1438,11 +1452,11 @@
       "thumbnail": "https://i.ytimg.com/vi/atHl1ie5Koo/mqdefault.jpg",
       "category": "Open / Any Niche",
       "remake_format": "3D Simulation + 4K AI Visuals",
-      "views": 2259833,
+      "views": 2262393,
       "duration": 8054,
       "published_at": "2013-10-24T05:45:42Z",
       "age_years": 13.2,
-      "last_comment_days_ago": 21
+      "last_comment_days_ago": 22
     },
     {
       "id": "yUjPFCosmNA",
@@ -1452,11 +1466,11 @@
       "thumbnail": "https://i.ytimg.com/vi/yUjPFCosmNA/mqdefault.jpg",
       "category": "Philosophy & Wisdom",
       "remake_format": "Minimalist Cinematic AI",
-      "views": 2247377,
+      "views": 2247528,
       "duration": 748,
       "published_at": "2020-10-01T17:00:13Z",
-      "age_years": 6.2,
-      "last_comment_days_ago": 9
+      "age_years": 6.3,
+      "last_comment_days_ago": 10
     },
     {
       "id": "IAxDjhCaNNk",
@@ -1466,11 +1480,11 @@
       "thumbnail": "https://i.ytimg.com/vi/IAxDjhCaNNk/mqdefault.jpg",
       "category": "Philosophy & Wisdom",
       "remake_format": "Minimalist Cinematic AI",
-      "views": 2189014,
+      "views": 2189946,
       "duration": 1747,
       "published_at": "2023-11-05T17:00:20Z",
       "age_years": 3.2,
-      "last_comment_days_ago": 26
+      "last_comment_days_ago": 27
     },
     {
       "id": "GqKQPMpIOxg",
@@ -1480,25 +1494,11 @@
       "thumbnail": "https://i.ytimg.com/vi/GqKQPMpIOxg/mqdefault.jpg",
       "category": "True Crime",
       "remake_format": "Evidence-Board + Red-String Map",
-      "views": 1950367,
+      "views": 1950568,
       "duration": 1826,
       "published_at": "2021-02-11T15:28:50Z",
       "age_years": 5.9,
-      "last_comment_days_ago": 15
-    },
-    {
-      "id": "jZF4zuPDINA",
-      "title": "Vanished: Unsolved Mysterious Disappearances | Missing People Documentary",
-      "channel_name": "Tonton Channel",
-      "url": "https://www.youtube.com/watch?v=jZF4zuPDINA",
-      "thumbnail": "https://i.ytimg.com/vi/jZF4zuPDINA/mqdefault.jpg",
-      "category": "Mystery / UFO",
-      "remake_format": "Evidence-Board + Atmospheric AI",
-      "views": 1851614,
-      "duration": 4489,
-      "published_at": "2020-10-11T13:18:10Z",
-      "age_years": 6.2,
-      "last_comment_days_ago": 15
+      "last_comment_days_ago": 16
     },
     {
       "id": "ojyjJAUll6E",
@@ -1508,11 +1508,11 @@
       "thumbnail": "https://i.ytimg.com/vi/ojyjJAUll6E/mqdefault.jpg",
       "category": "Psychology & Behavior",
       "remake_format": "Minimalist 3D + Cinematic AI",
-      "views": 1819261,
+      "views": 1820013,
       "duration": 2913,
       "published_at": "2022-10-18T21:06:11Z",
       "age_years": 4.2,
-      "last_comment_days_ago": 26
+      "last_comment_days_ago": 27
     },
     {
       "id": "uJsKy_XN850",
@@ -1522,11 +1522,11 @@
       "thumbnail": "https://i.ytimg.com/vi/uJsKy_XN850/mqdefault.jpg",
       "category": "Military & Geopolitics",
       "remake_format": "3D Tactical Map + 2.5D Parallax",
-      "views": 1800043,
+      "views": 1800415,
       "duration": 1328,
       "published_at": "2023-09-05T17:00:28Z",
       "age_years": 3.3,
-      "last_comment_days_ago": 16
+      "last_comment_days_ago": 17
     },
     {
       "id": "aGAfNrg_Bt8",
@@ -1536,11 +1536,11 @@
       "thumbnail": "https://i.ytimg.com/vi/aGAfNrg_Bt8/mqdefault.jpg",
       "category": "Nature & Wildlife",
       "remake_format": "Photoreal 2.5D + Time-Jump",
-      "views": 1687451,
+      "views": 1687804,
       "duration": 1869,
       "published_at": "2023-01-27T17:25:59Z",
       "age_years": 3.9,
-      "last_comment_days_ago": 19
+      "last_comment_days_ago": 20
     },
     {
       "id": "-io_RfLBpgc",
@@ -1550,25 +1550,11 @@
       "thumbnail": "https://i.ytimg.com/vi/-io_RfLBpgc/mqdefault.jpg",
       "category": "Documentary / History",
       "remake_format": "Evidence-Board + Archival 2.5D",
-      "views": 1525545,
+      "views": 1525644,
       "duration": 2772,
       "published_at": "2016-11-17T13:38:39Z",
       "age_years": 10.1,
-      "last_comment_days_ago": 26
-    },
-    {
-      "id": "aedl-ljPwQQ",
-      "title": "Why The Devil Fought For Moses' Body (Biblical Stories Explained)",
-      "channel_name": "Grace Digital Network",
-      "url": "https://www.youtube.com/watch?v=aedl-ljPwQQ",
-      "thumbnail": "https://i.ytimg.com/vi/aedl-ljPwQQ/mqdefault.jpg",
-      "category": "Human Body & Health",
-      "remake_format": "3D Anatomy + Clean Motion",
-      "views": 1509153,
-      "duration": 631,
-      "published_at": "2022-11-29T16:50:43Z",
-      "age_years": 4.1,
-      "last_comment_days_ago": 24
+      "last_comment_days_ago": 27
     },
     {
       "id": "5IfrzoeVef8",
@@ -1578,11 +1564,11 @@
       "thumbnail": "https://i.ytimg.com/vi/5IfrzoeVef8/mqdefault.jpg",
       "category": "Open / Any Niche",
       "remake_format": "3D Simulation + 4K AI Visuals",
-      "views": 1390618,
+      "views": 1390810,
       "duration": 2571,
       "published_at": "2019-07-17T02:00:00Z",
       "age_years": 7.5,
-      "last_comment_days_ago": 16
+      "last_comment_days_ago": 17
     },
     {
       "id": "BnDbdQa_r38",
@@ -1592,11 +1578,11 @@
       "thumbnail": "https://i.ytimg.com/vi/BnDbdQa_r38/mqdefault.jpg",
       "category": "Finance & Business",
       "remake_format": "Motion Graphics + Evidence-Board",
-      "views": 1342919,
+      "views": 1343058,
       "duration": 775,
       "published_at": "2021-01-13T19:00:02Z",
       "age_years": 6.0,
-      "last_comment_days_ago": 10
+      "last_comment_days_ago": 11
     },
     {
       "id": "7577lEbYgF0",
@@ -1606,11 +1592,11 @@
       "thumbnail": "https://i.ytimg.com/vi/7577lEbYgF0/mqdefault.jpg",
       "category": "Documentary / History",
       "remake_format": "Evidence-Board + Archival 2.5D",
-      "views": 1220696,
+      "views": 1220763,
       "duration": 843,
       "published_at": "2022-10-27T10:50:01Z",
       "age_years": 4.2,
-      "last_comment_days_ago": 20
+      "last_comment_days_ago": 21
     },
     {
       "id": "7A-gqcPn4ks",
@@ -1620,11 +1606,11 @@
       "thumbnail": "https://i.ytimg.com/vi/7A-gqcPn4ks/mqdefault.jpg",
       "category": "Documentary / History",
       "remake_format": "Evidence-Board + Archival 2.5D",
-      "views": 1201030,
+      "views": 1201738,
       "duration": 956,
       "published_at": "2023-11-01T10:42:27Z",
       "age_years": 3.2,
-      "last_comment_days_ago": 8
+      "last_comment_days_ago": 9
     },
     {
       "id": "4OGAz1j5yF8",
@@ -1634,11 +1620,11 @@
       "thumbnail": "https://i.ytimg.com/vi/4OGAz1j5yF8/mqdefault.jpg",
       "category": "Nature & Wildlife",
       "remake_format": "Photoreal 2.5D + Time-Jump",
-      "views": 1192048,
+      "views": 1192363,
       "duration": 2865,
       "published_at": "2023-07-07T16:00:02Z",
       "age_years": 3.5,
-      "last_comment_days_ago": 9
+      "last_comment_days_ago": 10
     },
     {
       "id": "LOWOLJci8d8",
@@ -1648,11 +1634,11 @@
       "thumbnail": "https://i.ytimg.com/vi/LOWOLJci8d8/mqdefault.jpg",
       "category": "Tech & Internet History",
       "remake_format": "Evidence-Board + Screen Motion",
-      "views": 1106792,
+      "views": 1106891,
       "duration": 1092,
       "published_at": "2020-07-17T18:00:03Z",
       "age_years": 6.5,
-      "last_comment_days_ago": 32
+      "last_comment_days_ago": 33
     },
     {
       "id": "3jAsNXXCiBg",
@@ -1662,11 +1648,11 @@
       "thumbnail": "https://i.ytimg.com/vi/3jAsNXXCiBg/mqdefault.jpg",
       "category": "Survival & Expeditions",
       "remake_format": "4K Cinematic AI + Map Route",
-      "views": 1047611,
+      "views": 1047733,
       "duration": 1333,
       "published_at": "2020-11-07T18:30:01Z",
       "age_years": 6.1,
-      "last_comment_days_ago": 39
+      "last_comment_days_ago": 40
     }
   ]
 }
