@@ -16041,5 +16041,22 @@
     "faceless_reason": "Original AI drama series format.",
     "faceless_source": "channel_thumbnail_audit",
     "enabled": true
+  },
+  {
+    "name": "SquashThief",
+    "handle": "@squashthief",
+    "channel_id": "UCh-A7jEXcMpou0hK8xwhKqA",
+    "url": "https://www.youtube.com/@squashthief/videos",
+    "category": "Gaming Lore & 3D Stories",
+    "language": "English",
+    "country": "US",
+    "source_query": "les secrets cachés de l'histoire",
+    "source_queries": [
+      "les secrets cachés de l'histoire"
+    ],
+    "faceless_status": "CONFIRMED",
+    "faceless_reason": "independent faceless gaming lore creator",
+    "faceless_source": "channel_thumbnail_audit",
+    "enabled": true
   }
 ]
